@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L493) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L14)
 
+[Task UX.md · 专属规范](../../ux/productivity/basecamp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L16)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Basecamp · DESIGN.md](../../docs/gallery/basecamp-design.png)](../../docs/gallery/basecamp-design.png) | [![Basecamp · DESIGN.md + UX.md](../../docs/gallery/basecamp-design-ux.png)](../../docs/gallery/basecamp-design-ux.png) |
 
-Keep context beside the conversation. Return from details without replacing the active draft. 会话旁保留相关资料，查看后回来仍能继续当前对话。
+**UX.md**　`Draft May 8 reply` → `May 8 draft`　·　Undo / 返回　`Hide May 8 draft`
+
+Keep one reply draft per check-in date. Answering the previous question must leave this week’s question and unfinished response intact. 按日期隔离每周问答，补答上期后本周仍是未答，草稿可以接着写。
 
 **Try · 试一试**　`Reply to May 1` → `May 1 · Answered`
 

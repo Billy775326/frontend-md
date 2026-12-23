@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L189) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L278)
 
+[Task UX.md · 专属规范](../../ux/ai/x.ai/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L411)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![xAI · DESIGN.md](../../docs/gallery/x.ai-design.png)](../../docs/gallery/x.ai-design.png) | [![xAI · DESIGN.md + UX.md](../../docs/gallery/x.ai-design-ux.png)](../../docs/gallery/x.ai-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Test string client` → `String accepted`　·　Undo / 返回　`Close client check`
+
+Put a parser check directly below the response sample. Re-evaluate the same string client on each release so a breaking shape is easy to spot. 切换版本时拿同一旧客户端检查返回值，指出从字符串变成对象的具体影响。
 
 **Try · 试一试**　`v2.1` → `March 18`
 

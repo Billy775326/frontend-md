@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L997) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/enterprise.js#L17)
 
+[Task UX.md · 专属规范](../../ux/enterprise/mckinsey/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/enterprise.js#L11)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![McKinsey · DESIGN.md](../../docs/gallery/mckinsey-design.png)](../../docs/gallery/mckinsey-design.png) | [![McKinsey · DESIGN.md + UX.md](../../docs/gallery/mckinsey-design-ux.png)](../../docs/gallery/mckinsey-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Show team counts` → `48 hybrid teams`　·　Undo / 返回　`Hide counts`
+
+Pair the numbered exhibit with its sample base. Convert shares to counts without detaching the data from the quarter and report. 在第 03 号图表旁按同一季度换算团队数，保留分母与调查口径。
 
 **Try · 试一试**　`View exhibit data` → `Survey responses`
 

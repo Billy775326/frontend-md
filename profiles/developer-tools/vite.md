@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L325) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L209)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/vite/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L260)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Vite · DESIGN.md](../../docs/gallery/vite-design.png)](../../docs/gallery/vite-design.png) | [![Vite · DESIGN.md + UX.md](../../docs/gallery/vite-design-ux.png)](../../docs/gallery/vite-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Show time shares` → `76.4%`　·　Undo / 返回　`Use durations`
+
+Normalize each build stage against total build time. Let developers inspect the longest stage without losing the relative cost. 以总构建耗时为分母换算各段占比，打开插件明细时保留比例。
 
 **Try · 试一试**　`Inspect transform` → `plugin: styles`
 

@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1005) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/enterprise.js#L33)
 
+[Task UX.md · 专属规范](../../ux/enterprise/palantir/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/enterprise.js#L26)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Palantir · DESIGN.md](../../docs/gallery/palantir-design.png)](../../docs/gallery/palantir-design.png) | [![Palantir · DESIGN.md + UX.md](../../docs/gallery/palantir-design-ux.png)](../../docs/gallery/palantir-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Prepare handoff` → `80 − 68 = 12`　·　Undo / 返回　`Close summary`
+
+Prepare an evidence summary tied to the case number. Update the handoff owner independently of the two original scan events. 转交时用案例号绑定两次扫描与差额，只变更责任人，保留原证据。
 
 **Try · 试一试**　`Assign to operations` → `Owner · Operations`
 

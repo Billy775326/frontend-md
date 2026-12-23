@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L53) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L61)
 
+[Task UX.md · 专属规范](../../ux/ai/elevenlabs/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L95)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![ElevenLabs · DESIGN.md](../../docs/gallery/elevenlabs-design.png)](../../docs/gallery/elevenlabs-design.png) | [![ElevenLabs · DESIGN.md + UX.md](../../docs/gallery/elevenlabs-design-ux.png)](../../docs/gallery/elevenlabs-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Jump to final phrase` → `00:16`　·　Undo / 返回　`Return to 00:08`
+
+Use the waveform as the playback ruler. A phrase jump should move one playhead and keep that time across auditions. 波形和时间码共用一个播放位置，切到另一种声音时从同一句开始。
 
 **Try · 试一试**　`June` → `June · 00:08`
 

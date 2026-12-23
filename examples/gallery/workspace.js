@@ -1,13 +1,6 @@
 // The visual reference supplies the palette and type treatment. Both versions
 // use the same scene renderer and the same records. Differences belong here.
-const layouts = {
-  read: ['Article', '阅读', 'Change the text size and keep the passage in view while checking references.', '切换阅读字号，在正文旁查阅资料，保留阅读位置。'],
-  studio: ['Editor', '编辑', 'Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space.', '在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。'],
-  chat: ['Conversation', '会话', 'Keep context beside the conversation. Return from details without replacing the active draft.', '会话旁保留相关资料，查看后回来仍能继续当前对话。'],
-  desk: ['Workspace', '工作区', 'Compare records and inspect the relevant detail together. Keep the selected item when returning.', '把对照数据和详情放在同一视野，返回时保留选择。'],
-  flow: ['Review', '核对', 'Check conditions before acting. Show the result beside the same requirements.', '先核对操作条件，执行后可回看相同条件。'],
-  market: ['Overview', '概览', 'Keep the current configuration visible while comparing specifications. Return without reselecting options.', '比较规格时保留当前配置，返回时无需重新选择。'],
-}
+const layouts = { read: 'Article', studio: 'Editor', chat: 'Conversation', desk: 'Workspace', flow: 'Review', market: 'Overview' }
 const plain = escapeText
 function navButton(key, text, active = false) {
   return '<button type="button" data-view="' + key + '" aria-pressed="' + active + '">' + plain(text) + '</button>'
@@ -49,7 +42,7 @@ function kyotoScene() {
     </svg>`
 }
 
-function travelPage(step, ux, entry) {
+function travelPage(step, ux, entry, followUp = '') {
   const topics = [
     ['What should we see before the crowds?', 'Start at the river. The first bakery opens at six.'],
     ['Where should we stop for tea?', 'Try the small tea house behind the market.'],
@@ -62,9 +55,12 @@ function travelPage(step, ux, entry) {
     row('<span class="person">M</span>', stack(heading('Mika'), label('Local guide · Kyoto'))),
     '<p class="bubble visitor">' + question + '</p>',
     '<p class="bubble">' + reply + '</p>',
+    followUp,
     step ? signIn : row(button('Keep conversation'), ux ? label('Sign in to save · Free to explore') : ''),
   ) + '</div>'
-  return ux ? stack(art, conversation) : cols(art, conversation)
+  const topicsNav = row(...pageSpecs.get('character').entries.map(({title}, i) =>
+    '<button data-entry="' + i + '" aria-pressed="' + (i === entry) + '">' + title + '</button>'))
+  return cols(art, ux ? stack(topicsNav, conversation) : conversation)
 }
 function renderWorkspace(item, state) {
   const sample = demos.get(item.id)
@@ -72,30 +68,25 @@ function renderWorkspace(item, state) {
   const { kind, section, brief, reference, entries } = page
   const { ux, entry, step, view } = state
   const [space, area] = section.split(' / ')
-  const [tab] = layouts[kind]
-  const focus = view === 'focus'
+  const tab = layouts[kind]
   const showInfo = view === 'info'
   const status = '<div class="identity">' + plain(item.name) + '</div>'
   const mast = '<div class="brandbar">' + status + '<span class="location">' + plain(space) + ' / ' + plain(area) +
     '</span><div class="worknav">' + navButton('main',tab,view==='main') +
-    navButton('info',reference,showInfo) + (ux ? navButton('focus',focus ? 'Exit focus' : 'Focus',focus) : '') + '</div></div>'
+    navButton('info',reference,showInfo) + '</div></div>'
   const title = '<div class="intro"><div class="eyebrow">' + plain(area) + '</div><h2>' + plain(sample.title) +
     '</h2><p>' + plain(brief) + '</p></div>'
   const context = contextPanel(page, state)
   const selected = entries[entry]
-  const tools = '<div class="selected-info"><strong>' + plain(selected.title) + '</strong><span>' + plain(selected.content) + '</span></div>'
   const body = '<section class="work" aria-label="' + plain(item.task) + '">' +
-    (ux && !focus && kind==='flow' ? tools : '') +
-    '<div class="task-surface" aria-live="polite">' + sample.render(step, ux, entry) + '</div>' +
-    '</section>'
+    '<div class="task-surface" aria-live="polite">' + taskContent(item.id, state) + '</div></section>'
   const notes = '<section class="reader"><div class="section-label">' + plain(reference) + '</div>' +
     '<h3>' + plain(selected.title) + '</h3><p>' + plain(selected.content) + '</p>' +
     '<div class="row">' + navButton('main','Return to ' + tab.toLowerCase()) + '</div></section>'
   const foot = '<div class="pagefoot"><span>' + plain(item.name) + '　/　' + plain(area) +
     '</span><button data-top>Back to top ↑</button></div>'
-  const onLeft = ['chat', 'studio', 'flow'].includes(kind)
   const layout = showInfo ? '<div class="info-view">' + context + notes + '</div>' :
-    '<div class="page-layout">' + (focus ? body : ux && onLeft ? context + body : body + context) + '</div>'
+    '<div class="page-layout">' + body + (ux ? '' : context) + '</div>'
   return mast + '<div class="body">' + title + layout + '</div>' + foot
 }
 
@@ -115,19 +106,19 @@ function prepareTools(root, state) {
     toolbar.append(button)
     return button
   }
-  if (kind === 'read' || kind === 'studio') {
-    const action = kind === 'read' ? 'Large text' : 'Zoom in'
+  if (kind === 'read' || root.dataset.profile === 'claude') {
+    const action = 'Large text'
     const update = button => {
       surface.classList.toggle('magnified', state.zoom)
       button.setAttribute('aria-pressed', String(state.zoom))
-      button.textContent = state.zoom ? (kind === 'read' ? 'Default text' : 'Actual size') : action
+      button.textContent = state.zoom ? 'Default text' : action
     }
     update(tool(action, button => {
       state.zoom = !state.zoom
       update(button)
     }))
   }
-  if (kind === 'desk') {
+  if (['ibm', 'clickhouse', 'sentry', 'supabase', 'algolia'].includes(root.dataset.profile)) {
     const table = surface.querySelector('[role=table]')
     const rows = [...(table?.querySelectorAll('[role=row]') ?? [])].slice(1)
     if (rows.length > 1) {
@@ -158,7 +149,7 @@ function prepareTools(root, state) {
       return
     }
   }
-  if (kind === 'market' || kind === 'studio') {
+  if ((kind === 'market' || kind === 'studio') && root.dataset.profile !== 'midjourney') {
     const images = surface.querySelectorAll('.art')
     images.forEach((art, i) => {
       const title = art.innerText.trim() || ('Image ' + (i + 1))
@@ -194,38 +185,4 @@ function prepareTools(root, state) {
     })
   }
   if (toolbar.childElementCount) surface.prepend(toolbar)
-}
-
-function pageDifference(id) {
-  const { kind, reference } = pageSpecs.get(id)
-  const examples = {
-    character: [
-      'Move the topics beside the chat. Choose Local flavors, open the save prompt and dismiss it. The tea conversation stays selected.',
-      '把话题移到对话旁。选 Local flavors，打开保存提示后关闭，核对茶馆话题是否保留。',
-    ],
-    ibm: [
-      'Filter by Orion and inspect its run with the sampling plan still available. Clear an unmatched filter to recover the list.',
-      '按 Orion 筛选，打开任务核对进度和采样计划。输入无匹配的条件，再清除筛选恢复列表。',
-    ],
-    slack: [
-      'The wide layout places the channel, two threads and the active reply together. Check the recipient and draft when switching threads.',
-      '宽屏并列频道、讨论和回复。切换两条讨论，核对收件人和各自的草稿。',
-    ],
-    sap: [
-      'Put the approval limit above the request. Compare the amount with the limit before opening the review.',
-      '审批额度前移到申请上方，打开审批详情前即可比较申请金额和个人权限。',
-    ],
-  }
-  if (examples[id]) return examples[id]
-  if (kind === 'desk' || kind === 'market') {
-    const sample = document.createElement('div')
-    sample.innerHTML = demos.get(id).render(0, true, 0)
-    if (kind === 'desk' && sample.querySelectorAll('[role=row]').length > 2)
-      return ['Filter rows while keeping ' + reference + ' nearby. Clear an unmatched query to restore the table.',
-        '在表格中筛选记录，同时核对 ' + reference + '。无匹配时可清除条件，恢复原列表。']
-    if (kind === 'market' && sample.querySelector('.art'))
-      return ['Enlarge an image, then press Esc. Check that the current options and focus survive the preview.',
-        '点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。']
-  }
-  return layouts[kind].slice(2)
 }

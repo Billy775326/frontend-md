@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L181) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L266)
 
+[Task UX.md · 专属规范](../../ux/ai/voltagent/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L397)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![VoltAgent · DESIGN.md](../../docs/gallery/voltagent-design.png)](../../docs/gallery/voltagent-design.png) | [![VoltAgent · DESIGN.md + UX.md](../../docs/gallery/voltagent-design-ux.png)](../../docs/gallery/voltagent-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Failures only` → `1 timeout`　·　Undo / 返回　`All events`
+
+Isolate the failure line without consuming buffered events. Preserve the pause state and show the newer count while the filter is active. 单独查失败行时保留暂停位置和新事件计数，恢复跟随后仍可切回完整日志。
 
 **Try · 试一试**　`Pause and inspect` → `3 newer events`
 

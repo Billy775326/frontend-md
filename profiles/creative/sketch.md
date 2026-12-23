@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L661) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L92)
 
+[Task UX.md · 专属规范](../../ux/creative/sketch/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L86)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Sketch · DESIGN.md](../../docs/gallery/sketch-design.png)](../../docs/gallery/sketch-design.png) | [![Sketch · DESIGN.md + UX.md](../../docs/gallery/sketch-design-ux.png)](../../docs/gallery/sketch-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Reset padding` → `2 overrides`　·　Undo / 返回　`Restore padding`
+
+Offer independent resets for text and spacing with a live override count. The instance icon must survive either order of reset. 文字与间距可以分别还原，联动剩余覆盖数，两项都还原后仍保留星形图标。
 
 **Try · 试一试**　`Reset label` → `Label restored`
 

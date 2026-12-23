@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L725) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L80)
 
+[Task UX.md · 专属规范](../../ux/finance/nerdwallet/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L112)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![NerdWallet · DESIGN.md](../../docs/gallery/nerdwallet-design.png)](../../docs/gallery/nerdwallet-design.png) | [![NerdWallet · DESIGN.md + UX.md](../../docs/gallery/nerdwallet-design-ux.png)](../../docs/gallery/nerdwallet-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Calculate difference` → `1 × $4 = $4`　·　Undo / 返回　`Hide calculation`
+
+Compare the difference using the same term for both plans. Include the multiplier so switching periods cannot hide a change of units. 两方案按同一周期算差额，同时列出月差额和月份乘数。
 
 **Try · 试一试**　`12 months` → `12-month totals`
 

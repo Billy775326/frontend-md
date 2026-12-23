@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L557) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L118)
 
+[Task UX.md · 专属规范](../../ux/productivity/monday/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L134)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![monday.com · DESIGN.md](../../docs/gallery/monday-design.png)](../../docs/gallery/monday-design.png) | [![monday.com · DESIGN.md + UX.md](../../docs/gallery/monday-design-ux.png)](../../docs/gallery/monday-design-ux.png) |
 
-Filter rows while keeping Release notes nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Release notes。无匹配时可清除条件，恢复原列表。
+**UX.md**　`Simulate save failure` → `Preview unchanged`　·　Undo / 返回　`Retry editing`
+
+Rehearse a failed status save only on Preview. Restore that cell and keep the other owner and status untouched, then allow retry. 模拟单行保存失败，恢复原状态并保留重试，另一行无需回滚。
 
 **Try · 试一试**　`Mark ready` → `Preview · Ready`
 

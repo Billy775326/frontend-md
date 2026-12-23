@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L93) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L128)
 
+[Task UX.md · 专属规范](../../ux/ai/midjourney/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L199)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Midjourney · DESIGN.md](../../docs/gallery/midjourney-design.png)](../../docs/gallery/midjourney-design.png) | [![Midjourney · DESIGN.md + UX.md](../../docs/gallery/midjourney-design-ux.png)](../../docs/gallery/midjourney-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Zoom pair` → `Both crops · 170%`　·　Undo / 返回　`Fit pair`
+
+Lock both crops to the same magnification so the horizon remains comparable as candidates change. Keep each seed with its image. 同步放大参考图和候选图，再切换候选图，保持取景和倍率一致，种子跟图走。
 
 **Try · 试一试**　`Candidate B` → `Seed 78`
 

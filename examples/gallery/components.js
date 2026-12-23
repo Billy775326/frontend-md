@@ -13,7 +13,7 @@ const escapeText = (text) =>
 const block =
   (cls) =>
   (...items) =>
-    '<div class="' + cls + '">' + items.join('') + '</div>'
+    '<div class="' + cls + '">' + items.filter(item => item !== false).join('') + '</div>'
 const stack = block('stack'),
   row = block('row'),
   box = block('box stack'),

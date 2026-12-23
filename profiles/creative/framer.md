@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L645) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L63)
 
+[Task UX.md · 专属规范](../../ux/creative/framer/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L56)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Framer · DESIGN.md](../../docs/gallery/framer-design.png)](../../docs/gallery/framer-design.png) | [![Framer · DESIGN.md + UX.md](../../docs/gallery/framer-design-ux.png)](../../docs/gallery/framer-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Compare to desktop` → `100% of desktop`　·　Undo / 返回　`Hide ruler`
+
+Measure the actual specimen against its requested width. Keep the ruler outside the artboard so it does not change the measurement. 把标尺放在画板外，对照 800 像素设计宽度，切到非预设值时更新差额。
 
 **Try · 试一试**　`Set 624 px` → `624 px · Custom`
 

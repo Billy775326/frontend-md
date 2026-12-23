@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L893) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L95)
 
+[Task UX.md · 专属规范](../../ux/media/nvidia/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L126)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![NVIDIA · DESIGN.md](../../docs/gallery/nvidia-design.png)](../../docs/gallery/nvidia-design.png) | [![NVIDIA · DESIGN.md + UX.md](../../docs/gallery/nvidia-design-ux.png)](../../docs/gallery/nvidia-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Calculate FPS gap` → `9 fps`　·　Undo / 返回　`Hide gap`
+
+Calculate a frame-rate gap only at matched resolution. Suspend the result while showing why a mixed-resolution ranking would mislead. 同分辨率才显示帧率差，切到 4K 后立即撤下旧差值并说明条件不一致。
 
 **Try · 试一试**　`Compare 4K` → `Different resolutions`
 

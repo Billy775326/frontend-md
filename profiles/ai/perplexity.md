@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L141) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L202)
 
+[Task UX.md · 专属规范](../../ux/ai/perplexity/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L298)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Perplexity · DESIGN.md](../../docs/gallery/perplexity-design.png)](../../docs/gallery/perplexity-design.png) | [![Perplexity · DESIGN.md + UX.md](../../docs/gallery/perplexity-design-ux.png)](../../docs/gallery/perplexity-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`[1] Daylight` → `Source 01`　·　Undo / 返回　`Return to daylight`
+
+Attach each source to the exact clause it supports. Highlight that clause when evidence opens, and return focus to the citation when dismissed. 让两条主张各自带出处，展开后标记对应语句，关闭来源时焦点回到原引用。
 
 **Try · 试一试**　`[2] Leaf pigments` → `Source 02`
 

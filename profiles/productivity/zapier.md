@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L605) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L204)
 
+[Task UX.md · 专属规范](../../ux/productivity/zapier/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L252)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Zapier · DESIGN.md](../../docs/gallery/zapier-design.png)](../../docs/gallery/zapier-design.png) | [![Zapier · DESIGN.md + UX.md](../../docs/gallery/zapier-design-ux.png)](../../docs/gallery/zapier-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Trace dependencies` → `Email → Map`　·　Undo / 返回　`Hide dependency path`
+
+Follow the source field through the mapping before notifying. Mark stale downstream steps and suspend notification until the new mapping passes. 沿来源字段查看受影响步骤，改字段后旧测试失效，通知等待重测。
 
 **Try · 试一试**　`Change source field` → `Retest required`
 

@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1013) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L1)
 
+[Task UX.md · 专属规范](../../ux/automotive/bmw/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L1)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![BMW · DESIGN.md](../../docs/gallery/bmw-design.png)](../../docs/gallery/bmw-design.png) | [![BMW · DESIGN.md + UX.md](../../docs/gallery/bmw-design-ux.png)](../../docs/gallery/bmw-design-ux.png) |
 
-Keep the current configuration visible while comparing specifications. Return without reselecting options. 比较规格时保留当前配置，返回时无需重新选择。
+**UX.md**　`Use millimetres` → `457.2 mm`　·　Undo / 返回　`Use inches`
+
+Give wheel sizes a shared unit switch above the comparison. Preserve the powertrain and both trims across filtering. 两列同步换算轮径，只看差异时保留单位和两款电动车型。
 
 **Try · 试一试**　`Differences only` → `1 difference`
 

@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L269) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L113)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/replit/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L147)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Replit · DESIGN.md](../../docs/gallery/replit-design.png)](../../docs/gallery/replit-design.png) | [![Replit · DESIGN.md + UX.md](../../docs/gallery/replit-design-ux.png)](../../docs/gallery/replit-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Show launch history` → `Attempt 1`　·　Undo / 返回　`Hide history`
+
+Keep the workspace identity next to a first-run log. On retry append the recovered port so a failed launch cannot look like a lost workspace. 按工作区查看首次运行记录，重试后追加新端口，区分环境就绪和应用启动。
 
 **Try · 试一试**　`Retry first run` → `Running on port 3000`
 

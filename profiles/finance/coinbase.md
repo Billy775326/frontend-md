@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L693) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L27)
 
+[Task UX.md · 专属规范](../../ux/finance/coinbase/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L35)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Coinbase · DESIGN.md](../../docs/gallery/coinbase-design.png)](../../docs/gallery/coinbase-design.png) | [![Coinbase · DESIGN.md + UX.md](../../docs/gallery/coinbase-design-ux.png)](../../docs/gallery/coinbase-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`View TR-907 receipt` → `Pending · 3 AUR`　·　Undo / 返回　`Close receipt`
+
+Reconcile the balance by transaction ID. Move the transfer from pending to settled only once and show the arithmetic on the receipt. 打开同一流水凭据，待入账金额单列，完成后核对余额只增加一次。
 
 **Try · 试一试**　`Complete transfer` → `Settled balance · 8`
 

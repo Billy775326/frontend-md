@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L197) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L1)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/bitbucket/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L1)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Bitbucket · DESIGN.md](../../docs/gallery/bitbucket-design.png)](../../docs/gallery/bitbucket-design.png) | [![Bitbucket · DESIGN.md + UX.md](../../docs/gallery/bitbucket-design-ux.png)](../../docs/gallery/bitbucket-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Compare approved value` → `Approved baseline · 45`　·　Undo / 返回　`Close comparison`
+
+Compare the active timeout against the approved revision, with the target branch above the diff. Invalidate approval if the inspected value changes. 把当前超时值跟已批修订对齐，加载新提交后显示净变化和失效的审批。
 
 **Try · 试一试**　`Load new revision` → `Approval required`
 

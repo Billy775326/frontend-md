@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L949) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L186)
 
+[Task UX.md · 专属规范](../../ux/media/theverge/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L232)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![The Verge · DESIGN.md](../../docs/gallery/theverge-design.png)](../../docs/gallery/theverge-design.png) | [![The Verge · DESIGN.md + UX.md](../../docs/gallery/theverge-design-ux.png)](../../docs/gallery/theverge-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Save 09:18 story` → `Saved · 09:18`　·　Undo / 返回　`Remove saved story`
+
+Pin a story by its publication time in the reading list. Keep it reachable even as the large cover headline changes. 把时间流中正在看的文章加入稍后阅读，头条更新时保留原标题与时间。
 
 **Try · 试一试**　`Refresh lead` → `New lead`
 

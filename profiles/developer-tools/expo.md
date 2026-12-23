@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L213) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L22)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/expo/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L35)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Expo · DESIGN.md](../../docs/gallery/expo-design.png)](../../docs/gallery/expo-design.png) | [![Expo · DESIGN.md + UX.md](../../docs/gallery/expo-design-ux.png)](../../docs/gallery/expo-design-ux.png) |
 
-Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
+**UX.md**　`Prepare tester note` → `Internal · iOS`　·　Undo / 返回　`Discard note`
+
+Derive a tester handoff from the active build. Always include platform and channel with the link to prevent cross-device mixups. 按平台生成测试交接信息，切换系统时同时更新构建号和下载地址。
 
 **Try · 试一试**　`Android` → `Build A-28`
 

@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L357) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L27)
 
+[Task UX.md · 专属规范](../../ux/infrastructure/clickhouse/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L32)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![ClickHouse · DESIGN.md](../../docs/gallery/clickhouse-design.png)](../../docs/gallery/clickhouse-design.png) | [![ClickHouse · DESIGN.md + UX.md](../../docs/gallery/clickhouse-design-ux.png)](../../docs/gallery/clickhouse-design-ux.png) |
 
-Filter rows while keeping Query window nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Query window。无匹配时可清除条件，恢复原列表。
+**UX.md**　`Compare with q93` → `67 M more rows`　·　Undo / 返回　`Close query comparison`
+
+Compare the largest scan with the longest duration by query ID. A pinned query must remain the reference when the sort changes. 固定 q71，排序变化时按 ID 比较扫描量与耗时，避免把新首行当成原查询。
 
 **Try · 试一试**　`Sort by rows` → `Largest scan first`
 

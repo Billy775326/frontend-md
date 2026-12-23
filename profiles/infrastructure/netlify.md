@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L413) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L120)
 
+[Task UX.md · 专属规范](../../ux/infrastructure/netlify/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L148)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Netlify · DESIGN.md](../../docs/gallery/netlify-design.png)](../../docs/gallery/netlify-design.png) | [![Netlify · DESIGN.md + UX.md](../../docs/gallery/netlify-design-ux.png)](../../docs/gallery/netlify-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Annotate build 41` → `Review for #41`　·　Undo / 返回　`Hide review note`
+
+Record review notes against build 41. A newer build may announce readiness but must never inherit a draft for the older preview. 验收意见绑定固定的构建 41，新构建就绪时不迁移草稿。
 
 **Try · 试一试**　`Finish newer build` → `Build 42 ready`
 

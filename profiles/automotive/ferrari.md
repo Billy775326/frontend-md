@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1037) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L36)
 
+[Task UX.md · 专属规范](../../ux/automotive/ferrari/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L50)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Ferrari · DESIGN.md](../../docs/gallery/ferrari-design.png)](../../docs/gallery/ferrari-design.png) | [![Ferrari · DESIGN.md + UX.md](../../docs/gallery/ferrari-design-ux.png)](../../docs/gallery/ferrari-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Text archive` → `Season index`　·　Undo / 返回　`Show film still`
+
+Let readers replace film with a chronological text index. Follow the selected season without starting playback. 可直接切到赛季文字索引，换年份时标出当季记录，全程不自动播放。
 
 **Try · 试一试**　`1984 season` → `Monza · 1984`
 

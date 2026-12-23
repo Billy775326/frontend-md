@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L701) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L42)
 
+[Task UX.md · 专属规范](../../ux/finance/kraken/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L54)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Kraken · DESIGN.md](../../docs/gallery/kraken-design.png)](../../docs/gallery/kraken-design.png) | [![Kraken · DESIGN.md + UX.md](../../docs/gallery/kraken-design-ux.png)](../../docs/gallery/kraken-design-ux.png) |
 
-Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
+**UX.md**　`Test threshold` → `$100 · No alert`　·　Undo / 返回　`Close test`
+
+Test the direction with prices on either side of the threshold and at equality. Keep the test separate from enabling notifications. 用低于、等于和高于阈值的三个样本验证方向，测试不会启用通知。
 
 **Try · 试一试**　`Below` → `falls below`
 

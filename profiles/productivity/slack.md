@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L589) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L182)
 
+[Task UX.md · 专属规范](../../ux/productivity/slack/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L209)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Slack · DESIGN.md](../../docs/gallery/slack-design.png)](../../docs/gallery/slack-design.png) | [![Slack · DESIGN.md + UX.md](../../docs/gallery/slack-design-ux.png)](../../docs/gallery/slack-design-ux.png) |
 
-The wide layout places the channel, two threads and the active reply together. Check the recipient and draft when switching threads. 宽屏并列频道、讨论和回复。切换两条讨论，核对收件人和各自的草稿。
+**UX.md**　`Preview channel share` → `Evan → #product`　·　Undo / 返回　`Cancel preview`
+
+Preview channel sharing for one thread only. Keep each recipient and draft separate, and require a fresh decision after a thread switch. 只预览当前讨论串转到频道的内容，切换时关闭预览，分别保留给 Evan 和 Mina 的草稿。
 
 **Try · 试一试**　`Sprint notes` → `Thread 2`
 

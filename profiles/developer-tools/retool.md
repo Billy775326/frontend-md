@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L277) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L123)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/retool/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L163)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Retool · DESIGN.md](../../docs/gallery/retool-design.png)](../../docs/gallery/retool-design.png) | [![Retool · DESIGN.md + UX.md](../../docs/gallery/retool-design-ux.png)](../../docs/gallery/retool-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Compare city fields` → `Paris → Lyon`　·　Undo / 返回　`Show mapped table`
+
+Inspect the proposed city mapping by record. Line up both address values and keep the name column stable for verification. 逐行对照居住和账单城市，切换字段后突出映射结果，姓名列不参与修改。
 
 **Try · 试一试**　`Billing city` → `Lyon`
 

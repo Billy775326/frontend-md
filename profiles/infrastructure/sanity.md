@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L453) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L175)
 
+[Task UX.md · 专属规范](../../ux/infrastructure/sanity/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L232)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Sanity · DESIGN.md](../../docs/gallery/sanity-design.png)](../../docs/gallery/sanity-design.png) | [![Sanity · DESIGN.md + UX.md](../../docs/gallery/sanity-design-ux.png)](../../docs/gallery/sanity-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Trace requests` → `v18 → displayed`　·　Undo / 返回　`Close trace`
+
+Expose request order alongside the preview revision. When a stale response arrives, record the discard and retain the newer article. 用请求记录核对返回顺序，迟到的旧预览标记为已丢弃，正文仍绑定新修订。
 
 **Try · 试一试**　`Receive late preview` → `Older response ignored`
 

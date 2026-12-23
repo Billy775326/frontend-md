@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L773) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L163)
 
+[Task UX.md · 专属规范](../../ux/finance/wise/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L226)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Wise · DESIGN.md](../../docs/gallery/wise-design.png)](../../docs/gallery/wise-design.png) | [![Wise · DESIGN.md + UX.md](../../docs/gallery/wise-design-ux.png)](../../docs/gallery/wise-design-ux.png) |
 
-Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
+**UX.md**　`Show conversion math` → `£97 × 1.20`　·　Undo / 返回　`Hide conversion`
+
+Break out the fee before exchange. After refresh, show the recipient delta against the expired quote and retain the send amount. 先扣费再换算，更新报价后对照旧值标出到账差额，汇出金额不变。
 
 **Try · 试一试**　`Refresh expired quote` → `€115.20`
 

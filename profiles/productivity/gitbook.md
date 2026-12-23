@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L517) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L51)
 
+[Task UX.md · 专属规范](../../ux/productivity/gitbook/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L61)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![GitBook · DESIGN.md](../../docs/gallery/gitbook-design.png)](../../docs/gallery/gitbook-design.png) | [![GitBook · DESIGN.md + UX.md](../../docs/gallery/gitbook-design-ux.png)](../../docs/gallery/gitbook-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Open Imports overview` → `Imports overview · v2`　·　Undo / 返回　`Return to topic`
+
+Open the nearest shared parent when a version lacks the topic. Keep the requested path so returning to v2 can recover the example. 旧版缺页时查看最近的共有父级，返回新版仍定位到原章节。
 
 **Try · 试一试**　`Version 1` → `Unavailable in v1`
 

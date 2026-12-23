@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L981) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L235)
 
+[Task UX.md · 专属规范](../../ux/media/wired/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L290)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![WIRED · DESIGN.md](../../docs/gallery/wired-design.png)](../../docs/gallery/wired-design.png) | [![WIRED · DESIGN.md + UX.md](../../docs/gallery/wired-design-ux.png)](../../docs/gallery/wired-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Compare growth` → `North +13`　·　Undo / 返回　`Hide growth`
+
+Bring the weekly increase into the paragraph. Keep the exhibit reachable for readers who want to verify the subtraction for each corridor. 在原段落核对每周班次增量，展开图表后可对照两条线路的原始年份数据。
 
 **Try · 试一试**　`Open exhibit 3` → `Exhibit 3 · Source values`
 

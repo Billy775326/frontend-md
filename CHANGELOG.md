@@ -4,6 +4,8 @@
 
 ### Added
 
+- Open a dedicated UX.md for each of the 134 visual references. Each specification identifies the design cues, task, edge cases, recovery and an acceptance scenario.
+
 - Find Wiki examples through 16 UX questions or open a dedicated walkthrough from each of the 134 profiles. English and Chinese guides walk through a draft switch and a failed save.
 - Compare two working pages for each of the 134 profiles. Switch between DESIGN.md and DESIGN.md + UX.md with the same data, selection and draft. Open Full page for a wider view.
 
@@ -14,6 +16,8 @@
 - English and Chinese Wiki previews show how a filtered task moves between layouts, survives a failed save and returns from Trash.
 
 ### Changed
+
+- The second gallery page now demonstrates a task-specific decision. Wiki images show the resulting state and include the control names to reproduce and reverse it.
 
 - Compare two pages side by side in the Wiki, expand the interaction instructions and open any screenshot as a full-size PNG. Each walkthrough links to its visual reference and sample data.
 - The project now uses the name frontend-md. UX.md remains the standalone interaction guide. IBM and Linear moved into category folders with links at their previous paths.

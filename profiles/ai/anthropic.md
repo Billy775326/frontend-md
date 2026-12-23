@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L13) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L1)
 
+[Task UX.md · 专属规范](../../ux/ai/anthropic/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L1)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Anthropic · DESIGN.md](../../docs/gallery/anthropic-design.png)](../../docs/gallery/anthropic-design.png) | [![Anthropic · DESIGN.md + UX.md](../../docs/gallery/anthropic-design-ux.png)](../../docs/gallery/anthropic-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Check study scope` → `12 desktop sessions`　·　Undo / 返回　`Hide scope`
+
+Anchor the study limits to Finding 03. Keep the passage on screen so readers can judge whether the evidence applies to them. 在引句旁就能核对样本范围，展开附录时仍看得见论点。
 
 **Try · 试一试**　`Evidence [3]` → `Appendix C`
 

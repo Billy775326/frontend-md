@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L757) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L131)
 
+[Task UX.md · 专属规范](../../ux/finance/squareup/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L181)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Square · DESIGN.md](../../docs/gallery/squareup-design.png)](../../docs/gallery/squareup-design.png) | [![Square · DESIGN.md + UX.md](../../docs/gallery/squareup-design-ux.png)](../../docs/gallery/squareup-design-ux.png) |
 
-Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
+**UX.md**　`Print preview` → `2 items`　·　Undo / 返回　`Back to register`
+
+Let the cashier check the print copy before handoff. Update line extensions, item count and total on each quantity change. 预览打印小票，修改咖啡数量后件数、小计和总额同步重算。
 
 **Try · 试一试**　`Add one coffee` → `$11.00`
 

@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L221) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L34)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/github/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L55)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![GitHub · DESIGN.md](../../docs/gallery/github-design.png)](../../docs/gallery/github-design.png) | [![GitHub · DESIGN.md + UX.md](../../docs/gallery/github-design-ux.png)](../../docs/gallery/github-design-ux.png) |
 
-Keep context beside the conversation. Return from details without replacing the active draft. 会话旁保留相关资料，查看后回来仍能继续当前对话。
+**UX.md**　`Jump to Jo` → `Linked reply`　·　Undo / 返回　`Return to thread`
+
+Keep the parent question in the timeline when jumping to the last reply. Unfold only this thread and mark the destination. 从讨论串直达最后一条回复，自动展开父级并标记落点，返回后恢复原展开状态。
 
 **Try · 试一试**　`Reveal 2 replies` → `Comment 18`
 

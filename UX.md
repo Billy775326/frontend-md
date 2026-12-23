@@ -1,6 +1,6 @@
 # UX.md
 
-[Compare 134 interaction examples](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [See recovery in a worked example](https://github.com/Billy775326/frontend-md/wiki/UX)
+[Choose a task-specific UX.md](https://github.com/Billy775326/frontend-md/tree/main/ux) · [Compare 134 interaction examples](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [See recovery in a worked example](https://github.com/Billy775326/frontend-md/wiki/UX)
 
 Interaction defaults for people building web apps and for coding agents. Use this file alongside the project's visual system and workflow notes. Preserve user instructions, permissions, platform conventions and existing product commitments. Record a workflow exception with the reason and a test. Apply only relevant sections.
 

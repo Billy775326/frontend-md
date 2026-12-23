@@ -1,10 +1,16 @@
 # frontend-md
 
-[简体中文](docs/README.zh-CN.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki) · [Getting started](https://github.com/Billy775326/frontend-md/wiki/Getting-Started) · [Find by UX question](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [Compare 134 examples](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Six design decisions](FRONTEND.md) · [UX.md](UX.md)
+[134 task-specific UX.md files](ux/README.md) · [简体中文](docs/README.zh-CN.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki) · [Getting started](https://github.com/Billy775326/frontend-md/wiki/Getting-Started) · [Find by UX question](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [Compare 134 examples](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Six design decisions](FRONTEND.md) · [UX.md](UX.md)
 
 A front-end design guide for developers and AI coding agents. Start with the user's task, turn a DESIGN.md reference into a layout and controls, then verify that people can finish the work and recover from mistakes.
 
 **Where should an edit action go?** Put a frequent [status change](profiles/productivity/monday.md) in its cell. Show the amount and exceptions before a [purchase approval](profiles/productivity/sap.md). In a comparison table, give the space to data and move infrequent edits into detail. The same operation can need different controls.
+
+## Choose a UX.md
+
+Use the root [UX.md](UX.md) for shared interaction rules. Choose one [task specification](ux/README.md) and pair it with the DESIGN.md linked at its top. Adapt its acceptance case to your product.
+
+Even within [AI](ux/README.md#ai), [Claude](ux/ai/claude/UX.md) lets the author read an edit in context before accepting it. [Gemini](ux/ai/gemini/UX.md) retries a failed upload independently. [Midjourney](ux/ai/midjourney/UX.md) keeps reference and candidate crops at the same scale.
 
 ## Browse by task
 
@@ -14,7 +20,7 @@ The [catalog](profiles/README.md) covers all 134 visual references in the pinned
 | --- | --- |
 | [![IBM · DESIGN.md](docs/gallery/ibm-design.png)](docs/gallery/ibm-design.png) | [![IBM · DESIGN.md + UX.md](docs/gallery/ibm-design-ux.png)](docs/gallery/ibm-design-ux.png) |
 
-Both pages use the same reference, task and fictional data. The second adds row filtering, recovery from an empty result and an adjacent plan. Select a screenshot to inspect it or switch versions offline.
+Both pages use the same reference, task and fictional data. In the second, choose **Show remaining questions** to compare unfinished work. Filter by Orion and check that clearing a failed search restores the rows. Select a screenshot to inspect it or switch versions offline.
 
 | Collection | Profiles | Example task |
 | --- | ---: | --- |

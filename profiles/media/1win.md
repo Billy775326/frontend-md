@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L837) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L1)
 
+[Task UX.md · 专属规范](../../ux/media/1win/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L1)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![1win · DESIGN.md](../../docs/gallery/1win-design.png)](../../docs/gallery/1win-design.png) | [![1win · DESIGN.md + UX.md](../../docs/gallery/1win-design-ux.png)](../../docs/gallery/1win-design-ux.png) |
 
-Filter rows while keeping Matchday nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Matchday。无匹配时可清除条件，恢复原列表。
+**UX.md**　`Follow pitch 02` → `Pitch 02 · 63′`　·　Undo / 返回　`All fixtures`
+
+Follow one fixture by pitch ID through a score update. Let the reader isolate City and Park without losing the surrounding schedule. 按场次锁定 02 号球场，比分刷新后保留关注对象，退出后恢复全场赛程。
 
 **Try · 试一试**　`Refresh scores` → `Orchard 2`
 

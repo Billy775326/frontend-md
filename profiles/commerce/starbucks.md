@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L829) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L79)
 
+[Task UX.md · 专属规范](../../ux/commerce/starbucks/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L90)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Starbucks · DESIGN.md](../../docs/gallery/starbucks-design.png)](../../docs/gallery/starbucks-design.png) | [![Starbucks · DESIGN.md + UX.md](../../docs/gallery/starbucks-design-ux.png)](../../docs/gallery/starbucks-design-ux.png) |
 
-Keep the current configuration visible while comparing specifications. Return without reselecting options. 比较规格时保留当前配置，返回时无需重新选择。
+**UX.md**　`Review drink` → `West end · Grande`　·　Undo / 返回　`Edit drink`
+
+Summarize the drink separately from store availability. If the milk becomes unavailable, interrupt review while preserving the compatible choices. 切店后复核饮品，保留杯型和冰量，缺货时明确需要重新选奶或门店。
 
 **Try · 试一试**　`Central station` → `Oat drink unavailable`
 

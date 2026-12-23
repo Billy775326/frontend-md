@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L293) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L155)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/superhuman/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L204)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Superhuman · DESIGN.md](../../docs/gallery/superhuman-design.png)](../../docs/gallery/superhuman-design.png) | [![Superhuman · DESIGN.md + UX.md](../../docs/gallery/superhuman-design-ux.png)](../../docs/gallery/superhuman-design-ux.png) |
 
-Keep context beside the conversation. Return from details without replacing the active draft. 会话旁保留相关资料，查看后回来仍能继续当前对话。
+**UX.md**　`Check All mail` → `All mail · North Studio`　·　Undo / 返回　`Back to invoices`
+
+Expose the archived message in All mail even when the current invoice list is empty. Undo must restore its unread place. 归档后可在全部邮件中找回原信，列表清空时也保留撤销入口。
 
 **Try · 试一试**　`Archive` → `No invoices left`
 

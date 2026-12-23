@@ -11,7 +11,9 @@ const groups = new Map()
 const exampleSource = new Map()
 function sourceURL(file, call, id) {
   if (!exampleSource.has(file)) exampleSource.set(file, read(file).split('\n'))
-  const line = exampleSource.get(file).findIndex((text) => text.startsWith(call + "('" + id + "',"))
+  const lines = exampleSource.get(file)
+  const line = lines.findIndex((text, i) =>
+    text.startsWith(call + "('" + id + "',") || (text === call + '(' && lines[i+1]?.trim() === "'" + id + "',"))
   assert(line >= 0, 'Missing ' + id + ' in ' + file)
   return repo + '/blob/main/' + file + '#L' + (line + 1)
 }
@@ -23,9 +25,10 @@ try {
   examples = await page.evaluate(() =>
     catalog.map((item) => {
       const { action, outcome } = demos.get(item.id)
-      const { rule, reference, entries } = pageSpecs.get(item.id)
+      const { rule, reference } = pageSpecs.get(item.id)
       const [difference, change] = pageDifference(item.id)
-      return { ...item, action, outcome, rule, reference, first: entries[0].title, difference, change }
+      const { action: tryUX, undo, expected } = interactions.get(item.id)
+      return { ...item, action, outcome, rule, reference, tryUX, undo, expected, difference, change }
     }),
   )
 } finally {
@@ -54,6 +57,23 @@ const casePage = (id) => 'Example-' + id.replaceAll('.', '-')
 const exampleURL = ({ id }) => wiki + '/' + casePage(id)
 const index = read('profiles/README.md')
 const chinese = read('docs/catalog.zh-CN.md')
+const specs = read('ux/README.md')
+const decisions = new Set()
+function checkSpec(item) {
+  const { id, group, name, task, difference, change, tryUX, undo, expected } = item
+  const path = group + '/' + id + '/UX.md'
+  assert(specs.includes('](' + path + ')'), 'Missing UX index entry for ' + id)
+  const spec = read('ux/' + path)
+  assert(spec.startsWith('# ' + name + ' · ' + task + '\n'))
+  for (const text of [item.visualSource, difference, change, item.acceptance, tryUX, undo, expected, item.action, item.outcome])
+    assert(spec.includes(text), path + ' missing ' + text)
+  const decision = spec.split(difference + '\n\n')[1]?.split('\n')[0]
+  assert(decision && !decisions.has(decision), 'Missing or repeated design guidance for ' + id)
+  decisions.add(decision)
+  item.spec = repo + '/blob/main/ux/' + path
+  item.uxCode = sourceURL('examples/gallery/interactions/' + group + '.js', 'adapt', id)
+  item.caption = '**UX.md**　`' + tryUX + '` → `' + expected + '`　·　Undo / 返回　`' + undo + '`'
+}
 const category = (doc, group) =>
   doc
     .split('<a id="' + group + '"></a>')[1]
@@ -84,11 +104,14 @@ for (const sample of examples) {
   sample.evidence = firstLine('Visual evidence')
   sample.tradeOff = firstLine('Trade-off')
   sample.acceptance = firstLine('Acceptance case')
+  checkSpec(sample)
   const section = [
     start,
     '## UI and UX example',
     'Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](' + sample.pageSource + ') · [Interaction · 交互](' + sample.dataSource + ')',
+    '[Task UX.md · 专属规范](../../ux/' + group + '/' + id + '/UX.md) · [UX code · 交互实现](' + sample.uxCode + ')',
     preview(sample, '../../docs/gallery/'),
+    sample.caption,
     sample.difference + ' ' + sample.change,
     '**Try · 试一试**　`' + action + '` → `' + outcome + '`',
     '[UX.md · ' +
@@ -126,6 +149,14 @@ function disclosure(label, contents) {
   return `<details>\n<summary>${escaped}</summary>\n\n${contents}\n\n</details>`
 }
 
+// Preserve the upstream category while helping readers choose an AI task.
+const aiTasks = [
+  ['Read and check evidence · 阅读与查证', 'anthropic openai perplexity'],
+  ['Compose and revise · 对话与创作', 'character claude deepseek gemini jobright'],
+  ['Compare generated media · 生成与比较', 'elevenlabs midjourney minimax runwayml v0'],
+  ['Select and reproduce models · 选型与复现', 'cohere huggingface mistral.ai ollama replicate together.ai x.ai'],
+  ['Inspect and debug · 诊断与调试', 'langchain opencode.ai voltagent'],
+]
 const browse = []
 for (const [group, items] of groups) {
   const page = 'Gallery-' + group
@@ -135,22 +166,35 @@ for (const [group, items] of groups) {
   browse.push(`| ${link(en, wiki + '/' + page)} | ${link(zhCategory, wiki + '/' + page)} | ${items.length} |`)
   const directory = table('| Example · 示例 | Task · 任务 |', items.map((item) =>
     `| ${link(item.name, exampleURL(item))} | ${item.task} · ${item.zh} |`))
+  const recommendations = []
+  if (group === 'ai') {
+    const assigned = aiTasks.flatMap(([, ids]) => ids.split(' '))
+    assert.deepEqual(assigned.sort(), items.map(item => item.id).sort())
+    recommendations.push(table('| Goal · 先选任务 | UX.md · 按设计语言选方案 |', aiTasks.map(([goal, ids]) => {
+      const links = ids.split(' ').map(id => {
+        const item = items.find(entry => entry.id === id)
+        return link(item.name, item.spec)
+      })
+      return '| ' + goal + ' | ' + links.join(' · ') + ' |'
+    })))
+  }
   const body = [
     [gallery, topics, guide].join(' · '),
     '# ' + en + ' · ' + zhCategory,
     marker('examples'),
     disclosure(`Browse ${items.length} examples · 按任务选择示例（${items.length}）`, directory),
-    'Both pages use the same visual reference and fictional data. Select a screenshot for its full size or expand the task instructions.',
-    '两版使用相同的视觉参考与演示数据。点图查看原图，展开「试一试」查看操作步骤。',
+    ...specs.split('<a id="' + group + '"></a>')[1].trim().split('\n\n').slice(1, 3),
+    ...recommendations,
+    'Both pages use the same visual reference and fictional records. The second image shows the result of the named action. Select an image for its full size.',
+    '左图为基础页面，右图展示触发专属交互后的状态。点图查看原图，进入 UX.md 查阅设计依据、异常处理和验收条件。',
   ]
   for (const [position, sample] of items.entries()) {
     const { id, task, name, zh, action, outcome, summary, proposal, rule } = sample
     const profile = repo + '/blob/main/profiles/' + group + '/' + id + '.md'
     const step = '`' + action + '` → `' + outcome + '`'
-    const inspect = 'Open **' + sample.reference + '** and press Esc to return. In the UX version, inspect **' +
-      sample.first + '** alongside your work. Try **Focus** to hide the panel.'
-    const inspectZh = '打开 **' + sample.reference + '**，按 Esc 返回。切到第二版，可在工作区旁核对 **' +
-      sample.first + '**，再点 **Focus** 收起资料区。'
+    const inspect = 'Reset the UX version before trying the second image. ' + sample.caption
+    const inspectZh = '切换到第二版并重置，再按上面的操作复现右图。打开 **' + sample.reference + '**，按 Esc 返回，核对操作结果是否保留。'
+    const specLink = link('UX.md · 专属规范', sample.spec)
     const caseName = casePage(id)
     const previous = items[position - 1]
     const next = items[position + 1]
@@ -171,6 +215,8 @@ for (const [group, items] of groups) {
       'The main task comes first. **' + sample.reference + '** follows below. 主任务在上，相关资料在页面下方。' ,
       screenshot(sample, raw, 'design'),
       '## DESIGN.md + UX.md',
+      specLink + ' · ' + link('UX interaction · 专属交互', sample.uxCode),
+      sample.caption,
       sample.difference + ' ' + sample.change,
       screenshot(sample, raw, 'design-ux'),
       '## Try both pages · 动手对照',
@@ -190,9 +236,12 @@ for (const [group, items] of groups) {
     ].join('\n\n'))
     body.push(
       '## ' + name + ' · ' + zh,
-      '**' + task + '**',
+      '**' + task + '**　·　' + specLink,
+      sample.summary,
+      sample.difference,
+      sample.caption,
       preview(sample, raw),
-      disclosure('Try both pages · 试一试　' + action, [step, inspect, inspectZh].join('\n\n')),
+      disclosure('Try both pages · 试一试　' + action, [step, inspectZh, link('UX code · 交互实现', sample.uxCode)].join('\n\n')),
       link('Walkthrough · 大图与验收', exampleURL(sample)) + ' · ' + link('Data · 示例数据', sample.dataSource) + ' · ' + ruleLink(rule) + ' · [↑ Index · 目录](#user-content-examples)',
     )
   }
@@ -202,7 +251,8 @@ for (const [group, items] of groups) {
 pages.set('Gallery', [
   [topics, guide].join(' · '),
   '# Workflow gallery · 交互对照图库',
-  'Compare the two layouts in a category. Expand the instructions for a task, or select a screenshot for the original PNG.',
+  link('134 task specifications · 专属 UX.md', repo + '/tree/main/ux'),
+  'Compare the two implementations in a category. Expand the instructions for a task, or select a screenshot for the original PNG.',
   '按分类比较 DESIGN.md 和 DESIGN.md + UX.md 两版页面，点图片查看原图。展开「试一试」查看操作步骤，点「大图与验收」连续阅读完整案例。',
   table('| Category | 分类 | Examples |', browse),
   '## One list, three decisions · 表格里该放什么操作？',
@@ -281,6 +331,7 @@ for (const sample of examples) {
   assert(pages.has(casePage(sample.id)))
   for (const name of [casePage(sample.id), 'Gallery-' + sample.group]) {
     const body = pages.get(name)
+    assert(body.includes(sample.spec) && body.includes(sample.caption), name + ' missing UX evidence')
     for (const stage of ['design', 'design-ux']) {
       const url = raw + sample.id + '-' + stage + '.png'
       assert(body.includes('](' + url + ')](' + url + ')'), name + ' missing original image link ' + url)

@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1021) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L14)
 
+[Task UX.md · 专属规范](../../ux/automotive/bmw-m/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L15)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![BMW M · DESIGN.md](../../docs/gallery/bmw-m-design.png)](../../docs/gallery/bmw-m-design.png) | [![BMW M · DESIGN.md + UX.md](../../docs/gallery/bmw-m-design-ux.png)](../../docs/gallery/bmw-m-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Show splits` → `34 seconds`　·　Undo / 返回　`Hide splits`
+
+Scrub between sectors using the numbered controls. Put elapsed time beside the selected interval so a driver need not subtract timestamps. 在赛段时间轴上同时核对单段用时和起止时间，换段后更新定位。
 
 **Try · 试一试**　`Sector 2` → `00:34 — 01:02`
 

@@ -1,8 +1,8 @@
 # Choose a workflow
 
-[中文选型目录](../docs/catalog.zh-CN.md) · [Project guide](../README.md) · [Interaction rules](../UX.md)
+[Task-specific UX.md](../ux/README.md) · [中文选型目录](../docs/catalog.zh-CN.md) · [Project guide](../README.md) · [Interaction rules](../UX.md)
 
-Choose by task first. Each of the 134 profiles pairs a visual reference with one proposed workflow, a rejected alternative and an acceptance case. A visual system can support several workflows. Each example has a [two-page comparison](https://github.com/Billy775326/frontend-md/wiki/Gallery), a [local simulation](../examples/gallery/README.md) and a browser check for one interaction. Broader acceptance cases remain review prompts.
+Choose by task first. Each of the 134 profiles pairs a visual reference with one proposed workflow, a rejected alternative and an acceptance case. A visual system can support several workflows. Each example has a [two-page comparison](https://github.com/Billy775326/frontend-md/wiki/Gallery), a [local simulation](../examples/gallery/README.md) and browser checks for the shared task and the dedicated interaction. Broader acceptance cases remain review prompts.
 
 Use the links inside a profile to check the exact upstream layout and component guidance. Adapt the proposal using the [worksheet](../templates/ui.md) and the project's existing controls. The [source notice](../THIRD_PARTY_NOTICES.md) identifies the pinned collection.
 

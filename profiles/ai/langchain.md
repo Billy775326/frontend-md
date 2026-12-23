@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L85) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L110)
 
+[Task UX.md · 专属规范](../../ux/ai/langchain/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L176)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![LangChain · DESIGN.md](../../docs/gallery/langchain-design.png)](../../docs/gallery/langchain-design.png) | [![LangChain · DESIGN.md + UX.md](../../docs/gallery/langchain-design-ux.png)](../../docs/gallery/langchain-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Plot call times` → `415 ms`　·　Undo / 返回　`Collapse timings`
+
+Bind each trace node to its measured duration. Show the three calls on one scale with the selected span and parent still identifiable. 三次同名搜索用统一时间尺度比较，选中节点后沿父调用查看输入与结果。
 
 **Try · 试一试**　`Search 02` → `span_b2`
 

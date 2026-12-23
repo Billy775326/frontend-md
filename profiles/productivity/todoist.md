@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L597) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L194)
 
+[Task UX.md · 专属规范](../../ux/productivity/todoist/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L234)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Todoist · DESIGN.md](../../docs/gallery/todoist-design.png)](../../docs/gallery/todoist-design.png) | [![Todoist · DESIGN.md + UX.md](../../docs/gallery/todoist-design-ux.png)](../../docs/gallery/todoist-design-ux.png) |
 
-Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
+**UX.md**　`Preview task` → `Due · Friday`　·　Undo / 返回　`Edit task`
+
+Review the exact typed title and inferred date as separate values. Removing the suggestion should leave the word Friday in the original text. 把识别到的日期与标题分开复核，移除提醒不会删掉标题里的星期五。
 
 **Try · 试一试**　`Remove date` → `No due date`
 

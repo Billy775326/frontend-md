@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L77) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L96)
 
+[Task UX.md · 专属规范](../../ux/ai/jobright/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L156)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Jobright · DESIGN.md](../../docs/gallery/jobright-design.png)](../../docs/gallery/jobright-design.png) | [![Jobright · DESIGN.md + UX.md](../../docs/gallery/jobright-design-ux.png)](../../docs/gallery/jobright-design-ux.png) |
 
-Keep the current configuration visible while comparing specifications. Return without reselecting options. 比较规格时保留当前配置，返回时无需重新选择。
+**UX.md**　`Check portfolio fit` → `Accessible forms`　·　Undo / 返回　`Hide criteria`
+
+Show which portfolio evidence supports each recommendation. Hiding a role must remove its explanation and undo must restore the original rank. 按职位展开匹配证据，忽略后同步移除该条依据，撤销时按原排序恢复。
 
 **Try · 试一试**　`Dismiss` → `1 job hidden`
 

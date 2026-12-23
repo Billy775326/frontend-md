@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L613) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L1)
 
+[Task UX.md · 专属规范](../../ux/creative/airtable/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L1)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Airtable · DESIGN.md](../../docs/gallery/airtable-design.png)](../../docs/gallery/airtable-design.png) | [![Airtable · DESIGN.md + UX.md](../../docs/gallery/airtable-design-ux.png)](../../docs/gallery/airtable-design-ux.png) |
 
-Filter rows while keeping Publication notes nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Publication notes。无匹配时可清除条件，恢复原列表。
+**UX.md**　`Approve Orbit` → `Approved`　·　Undo / 返回　`Undo approval`
+
+Edit the stage on record 31 itself. Both the row and the illustrated card must show that edit, even after switching views. 直接改第 31 条的阶段，表格与画廊共享同一记录，切换后能撤回。
 
 **Try · 试一试**　`Gallery` → `Gallery view`
 

@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L37) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L34)
 
+[Task UX.md · 专属规范](../../ux/ai/cohere/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L59)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Cohere · DESIGN.md](../../docs/gallery/cohere-design.png)](../../docs/gallery/cohere-design.png) | [![Cohere · DESIGN.md + UX.md](../../docs/gallery/cohere-design-ux.png)](../../docs/gallery/cohere-design-ux.png) |
 
-Filter rows while keeping Evaluation setup nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Evaluation setup。无匹配时可清除条件，恢复原列表。
+**UX.md**　`Compare recall` → `3 percentage points`　·　Undo / 返回　`Hide difference`
+
+Compute a difference only across matched evaluation sets. On a dataset switch, retire the previous delta as soon as one run is missing. 仅在同一评测集上计算召回率差值。切到工单集时取消差值，缺测不能算零分。
 
 **Try · 试一试**　`Support tickets` → `Run B unavailable`
 

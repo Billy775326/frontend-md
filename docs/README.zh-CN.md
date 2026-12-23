@@ -1,6 +1,6 @@
 # frontend-md
 
-[English](../README.md) · [中文 Wiki](https://github.com/Billy775326/frontend-md/wiki/Home-zh-CN) · [快速入门](https://github.com/Billy775326/frontend-md/wiki/Getting-Started-zh-CN) · [按交互问题查找](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [134 套效果对照](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [六个设计问题](FRONTEND.zh-CN.md) · [中文交互规范](UX.zh-CN.md)
+[134 套专属 UX.md](../ux/README.md) · [English](../README.md) · [中文 Wiki](https://github.com/Billy775326/frontend-md/wiki/Home-zh-CN) · [快速入门](https://github.com/Billy775326/frontend-md/wiki/Getting-Started-zh-CN) · [按交互问题查找](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [134 套效果对照](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [六个设计问题](FRONTEND.zh-CN.md) · [中文交互规范](UX.zh-CN.md)
 
 面向开发者和 AI 编程助手的前端设计决策与验收指南。先看用户要完成的任务，再结合 DESIGN.md 决定信息层级、控件与操作位置，最后验证结果和失败恢复。
 
@@ -8,13 +8,15 @@
 
 ## 按业务任务选型
 
-[完整目录](catalog.zh-CN.md)覆盖固定版本中的全部 134 套视觉参考。每套包含中文场景摘要、英文分析、设计来源、建议交互、取舍理由和验收用例。每套均提供[两版整页对照](https://github.com/Billy775326/frontend-md/wiki/Gallery)和[本地可操作示例](../examples/gallery/README.md)。两套监测布局另有完整编辑与恢复流程。
+[完整目录](catalog.zh-CN.md)覆盖固定版本中的全部 134 套视觉参考。根目录 UX.md 负责通用规则。按任务挑一份[专属 UX.md](../ux/README.md)，配对文首的 DESIGN.md，再按自己的业务调整验收条件。
+
+同属 [AI](../ux/README.md#ai)，[Claude](../ux/ai/claude/UX.md) 在采纳前提供段落连读，[Gemini](../ux/ai/gemini/UX.md) 允许单独重试一个失败附件，[Midjourney](../ux/ai/midjourney/UX.md) 让参考图和候选图同步缩放。每套包含中文场景摘要、英文分析、设计来源、建议交互、取舍理由和验收用例。每套均提供[两版整页对照](https://github.com/Billy775326/frontend-md/wiki/Gallery)和[本地可操作示例](../examples/gallery/README.md)。两套监测布局另有完整编辑与恢复流程。
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![IBM · DESIGN.md](gallery/ibm-design.png)](gallery/ibm-design.png) | [![IBM · DESIGN.md + UX.md](gallery/ibm-design-ux.png)](gallery/ibm-design-ux.png) |
 
-两版都由本项目实现，共用上游视觉参考、业务任务与虚构数据。第二版增加列表筛选、无结果恢复和计划核对。点击图片查看大图，下载后可在同一页面切换版本。
+两版都由本项目实现，共用上游视觉参考、业务任务与虚构数据。第二版点击 **Show remaining questions** 可直接比较剩余题数，也可以按模型筛选并清空无结果的搜索。点击图片查看大图，下载后可在同一页面切换版本。
 
 | 分类 | 数量 | 业务场景示例 |
 | --- | ---: | --- |

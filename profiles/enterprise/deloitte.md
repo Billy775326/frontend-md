@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L989) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/enterprise.js#L1)
 
+[Task UX.md · 专属规范](../../ux/enterprise/deloitte/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/enterprise.js#L1)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Deloitte · DESIGN.md](../../docs/gallery/deloitte-design.png)](../../docs/gallery/deloitte-design.png) | [![Deloitte · DESIGN.md + UX.md](../../docs/gallery/deloitte-design-ux.png)](../../docs/gallery/deloitte-design-ux.png) |
 
-Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
+**UX.md**　`Check routing` → `Energy → North`　·　Undo / 返回　`Close routing`
+
+Carry the selected service path into the inquiry. Let the visitor reopen the routing summary without clearing the topic draft. 咨询草稿中可回看行业、地区和服务的分派路径，不覆盖已填主题。
 
 **Try · 试一试**　`Start inquiry` → `Inquiry draft`
 

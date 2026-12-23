@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L485) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L1)
 
+[Task UX.md · 专属规范](../../ux/productivity/arc/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L1)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Arc · DESIGN.md](../../docs/gallery/arc-design.png)](../../docs/gallery/arc-design.png) | [![Arc · DESIGN.md + UX.md](../../docs/gallery/arc-design-ux.png)](../../docs/gallery/arc-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Show export steps` → `1 · Open Settings`　·　Undo / 返回　`Close steps`
+
+Turn the migration paragraph into a small export checklist. Keep its progress visible while moving between notice and deadline. 把迁移步骤放在信件时间线里，切到截止日期时保留导出路径。
 
 **Try · 试一试**　`Jump to June` → `June 30`
 

@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1077) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/retro.js#L14)
 
+[Task UX.md · 专属规范](../../ux/retro/nintendo-2001/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/retro.js#L15)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Nintendo.com (2001) · DESIGN.md](../../docs/gallery/nintendo-2001-design.png)](../../docs/gallery/nintendo-2001-design.png) | [![Nintendo.com (2001) · DESIGN.md + UX.md](../../docs/gallery/nintendo-2001-design-ux.png)](../../docs/gallery/nintendo-2001-design-ux.png) |
 
-Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
+**UX.md**　`Text menu` → `Selected · Clips`　·　Undo / 返回　`Show artwork`
+
+Use a quiet text mode for the console menu. Preserve the selected media, its item code and duration or page count when artwork is hidden. 切到纯文字菜单，保留当前媒体编号、时长或页数，不依赖动效辨认选中态。
 
 **Try · 试一试**　`Manuals` → `Guide 07`
 

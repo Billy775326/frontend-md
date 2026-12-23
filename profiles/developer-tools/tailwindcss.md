@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L309) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L183)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/tailwindcss/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L230)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Tailwind CSS · DESIGN.md](../../docs/gallery/tailwindcss-design.png)](../../docs/gallery/tailwindcss-design.png) | [![Tailwind CSS · DESIGN.md + UX.md](../../docs/gallery/tailwindcss-design-ux.png)](../../docs/gallery/tailwindcss-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Measure breakpoint` → `408 px below md`　·　Undo / 返回　`Hide measurements`
+
+Show a breakpoint ruler with the active utility. Moving the specimen across md must change both the rule and column count. 在网格上方标出断点和当前宽度，跨过 md 时核对生效类名和列数。
 
 **Try · 试一试**　`Wide · 840 px` → `Three columns`
 

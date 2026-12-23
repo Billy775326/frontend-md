@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L461) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L186)
 
+[Task UX.md · 专属规范](../../ux/infrastructure/sentry/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L243)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Sentry · DESIGN.md](../../docs/gallery/sentry-design.png)](../../docs/gallery/sentry-design.png) | [![Sentry · DESIGN.md + UX.md](../../docs/gallery/sentry-design-ux.png)](../../docs/gallery/sentry-design-ux.png) |
 
-Filter rows while keeping Tracking window nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Tracking window。无匹配时可清除条件，恢复原列表。
+**UX.md**　`Compare impact` → `Widest reach`　·　Undo / 返回　`Close impact`
+
+Compare frequency against reach on separate scales. Keep the active stack tied to Login even if Upload moves to the first row. 分别标出高频故障和受影响人数最多的故障，改排序时保留登录异常堆栈。
 
 **Try · 试一试**　`Sort by users` → `Most users first`
 

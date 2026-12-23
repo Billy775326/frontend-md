@@ -11,4 +11,4 @@ Use these six decisions when building or reviewing a front end. Record the ones 
 
 ## Review prompt
 
-> Read the local instructions, DESIGN.md and UX.md. Choose the closest task in the profile catalog. State what is known from the product, what you infer and one alternative you rejected. Implement the smallest complete flow. Verify the outcome and recovery in a browser, then report what remains untested.
+> Read the local instructions, DESIGN.md and UX.md. Choose the closest task in the profile catalog and read its companion ux/<category>/<template>/UX.md. State what is known from the product, what you infer and one alternative you rejected. Implement the smallest complete flow. Verify the outcome and recovery in a browser, then report what remains untested.

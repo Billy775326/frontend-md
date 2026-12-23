@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L165) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L235)
 
+[Task UX.md · 专属规范](../../ux/ai/together.ai/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L355)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Together AI · DESIGN.md](../../docs/gallery/together.ai-design.png)](../../docs/gallery/together.ai-design.png) | [![Together AI · DESIGN.md + UX.md](../../docs/gallery/together.ai-design-ux.png)](../../docs/gallery/together.ai-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Use hourly rates` → `4,800 requests / h`　·　Undo / 返回　`Use minute rates`
+
+Show the assumptions behind capacity alongside comparable time units. Recompute both estimates on every concurrency change. 切换分钟与小时口径，基线和方案一起换算。调整并发时只改变方案。
 
 **Try · 试一试**　`Double concurrency` → `16 workers`
 

@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L157) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L227)
 
+[Task UX.md · 专属规范](../../ux/ai/runwayml/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L339)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Runway · DESIGN.md](../../docs/gallery/runwayml-design.png)](../../docs/gallery/runwayml-design.png) | [![Runway · DESIGN.md + UX.md](../../docs/gallery/runwayml-design-ux.png)](../../docs/gallery/runwayml-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Preview range` → `Loop · 04–10`　·　Undo / 返回　`Exit range preview`
+
+Use the space below the frame for a proportional trim track. Preview the selected interval before committing and keep the source recoverable. 画面下方用等比例轨道预览入出点，预览不会裁剪原片，应用后可以恢复。
 
 **Try · 试一试**　`Trim to selection` → `Clip duration · 6 s`
 

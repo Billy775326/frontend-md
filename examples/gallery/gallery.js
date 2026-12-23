@@ -5,15 +5,21 @@ const category = find('header select')
 const list = find('nav')
 let current
 const drafts = new Map()
-const fresh = () => ({ ux: true, step: 0, entry: 0, view: 'main', expanded: false, query: '', zoom: false })
+const fresh = () => ({ ux: true, step: 0, entry: 0, view: 'main', alternate: false, tips: new Set(), expanded: false, query: '', zoom: false })
 let state = fresh()
-function draw(origin) {
+function updateHint() {
+  const page = pageSpecs.get(current.id)
   const sample = demos.get(current.id)
+  const interaction = interactions.get(current.id)
+  const action = state.ux ? (state.alternate ? interaction.undo : interaction.action) : sample.action
+  find('#why').textContent = (state.ux ? 'DESIGN.md + UX.md' : 'DESIGN.md') +
+    '　/　' + (state.view === 'info' ? page.reference : 'Try · 试一试　' + action)
+}
+function draw(origin) {
   const page = pageSpecs.get(current.id)
   find('#before').setAttribute('aria-pressed', String(!state.ux))
   find('#after').setAttribute('aria-pressed', String(state.ux))
-  find('#why').textContent = (state.ux ? 'DESIGN.md + UX.md' : 'DESIGN.md') +
-    '　/　' + (state.view === 'info' ? page.reference : 'Try · 试一试　' + sample.action)
+  updateHint()
   scene.dataset.mode = state.ux ? 'ux' : 'design'
   scene.dataset.kind = page.kind
   scene.dataset.view = state.view
@@ -65,12 +71,12 @@ function openExample() {
   scene.className = current.style
   scene.style.cssText = '--paper:#' + paper + ';--ink:#' + ink + ';--accent:#' + accent + ';--on:#' + on
   find('#profile').href =
-    'https://github.com/Billy775326/frontend-md/blob/main/profiles/' +
+    'https://github.com/Billy775326/frontend-md/blob/main/ux/' +
     current.group +
     '/' +
     current.id +
-    '.md'
-  find('#profile').textContent = current.name + ' ↗'
+    '/UX.md'
+  find('#profile').textContent = current.name + ' · UX.md ↗'
   document.title = current.name + ' · frontend-md'
   find('#task').textContent = current.task + ' · ' + current.zh
   find('#step').textContent = sample.action + ' → ' + sample.outcome
@@ -91,7 +97,6 @@ for (const group of new Set(catalog.map((item) => item.group))) category.add(new
 category.onchange = search.oninput = filter
 function switchMode(ux) {
   state.ux = ux
-  if (!ux && state.view === 'focus') state.view = 'main'
   draw()
 }
 find('#before').onclick = () => switchMode(false)
@@ -108,7 +113,21 @@ find('#reset').onclick = () => {
   draw()
 }
 scene.oninput = (e) => {
-  if (e.target.dataset.field) drafts.set(e.target.dataset.field, e.target.value)
+  if (!e.target.dataset.field) return
+  drafts.set(e.target.dataset.field, e.target.value)
+  if (state.alternate && ['slack','supabase'].includes(current.id)) {
+    state.alternate = false
+    scene.querySelector('[data-preview]')?.remove()
+    if (state.ux) scene.querySelector('[data-alternate]').textContent = interactions.get(current.id).action
+    updateHint()
+  }
+}
+scene.onkeydown = event => {
+  if (current.id !== 'deepseek' || !state.ux || !event.target.matches('[data-field]')) return
+  if (event.key === 'Enter' && !event.isComposing && event.keyCode !== 229 && state.step === 0) {
+    event.preventDefault()
+    scene.querySelector('.work [data-to]').click()
+  }
 }
 scene.onclick = (e) => {
   const control = e.target.closest('button')
@@ -119,10 +138,22 @@ scene.onclick = (e) => {
     scene.scrollIntoView({block: 'start'})
     return
   }
+  if (control.hasAttribute('data-alternate')) {
+    if (current.id === 'deepseek') state.snapshot = state.alternate ? '' : scene.querySelector('[data-field]').value
+    state.alternate = !state.alternate
+    if (current.id === 'character') {
+      if (state.alternate) state.tips.add(state.entry)
+      else state.tips.delete(state.entry)
+    }
+    draw()
+    scene.querySelector('[data-alternate]').focus()
+    return
+  }
   if (view) {
-    state.view = view === 'focus' && state.view === 'focus' ? 'main' : view
+    state.view = view
   } else if (entry !== undefined) {
     state.entry = Number(entry)
+    if (current.id === 'character') state.alternate = state.tips.has(state.entry)
     if (!state.ux && current.id !== 'character') state.view = 'info'
   } else if (expand !== undefined) {
     state.expanded = !state.expanded
@@ -130,11 +161,14 @@ scene.onclick = (e) => {
     scene.querySelector('[data-expand]').focus({preventScroll: true})
     return
   } else if (to !== undefined) {
+    if (current.id === 'ollama' && state.step !== Number(to)) state.alternate = false
+    if (['gemini','slack'].includes(current.id)) state.alternate = false
     state.step = Number(to)
   } else return
   draw(control.textContent)
+  if (to !== undefined && state.ux && ['character','perplexity','anthropic','claude'].includes(current.id))
+    scene.querySelector('.work [data-to]')?.focus()
   if (view === 'info') scene.querySelector('.reader button').focus()
-  if (view === 'focus') scene.querySelector('[data-view=focus]').focus()
   if (view === 'main') scene.querySelector('[data-view=main]').focus()
 }
 document.addEventListener('keydown', e => {

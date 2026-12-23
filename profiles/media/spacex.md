@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L925) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L152)
 
+[Task UX.md · 专属规范](../../ux/media/spacex/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L182)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![SpaceX · DESIGN.md](../../docs/gallery/spacex-design.png)](../../docs/gallery/spacex-design.png) | [![SpaceX · DESIGN.md + UX.md](../../docs/gallery/spacex-design-ux.png)](../../docs/gallery/spacex-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Add Beijing time` → `22:00`　·　Undo / 返回　`UTC only`
+
+Attach a time conversion to the mission clock independently of video. Propagate schedule changes to both zones together. 在暂停视频时也能查看北京时间，延期后两地时钟同步更新。
 
 **Try · 试一试**　`Delay 30 min` → `14:30 UTC`
 

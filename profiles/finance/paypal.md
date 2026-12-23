@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L733) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L91)
 
+[Task UX.md · 专属规范](../../ux/finance/paypal/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L127)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![PayPal · DESIGN.md](../../docs/gallery/paypal-design.png)](../../docs/gallery/paypal-design.png) | [![PayPal · DESIGN.md + UX.md](../../docs/gallery/paypal-design-ux.png)](../../docs/gallery/paypal-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Verify requester` → `Evan Park · #91`　·　Undo / 返回　`Close verification`
+
+Resolve equal amounts by requester and purpose. Show the selected request ID with the currency in the review step, including on phones. 同额请求在复核时把姓名、用途、请求号和币种一起展示，避免选错人。
 
 **Try · 试一试**　`Request 92` → `Rina Patel`
 

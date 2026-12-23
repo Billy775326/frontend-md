@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L869) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L46)
 
+[Task UX.md · 专属规范](../../ux/media/ghost/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L72)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Ghost · DESIGN.md](../../docs/gallery/ghost-design.png)](../../docs/gallery/ghost-design.png) | [![Ghost · DESIGN.md + UX.md](../../docs/gallery/ghost-design-ux.png)](../../docs/gallery/ghost-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Audit recipients` → `0 of 1,208`　·　Undo / 返回　`Close audit`
+
+Separate test delivery from the subscriber count. Keep the full audience visibly pending after the editor receives the test. 核对测试与正式收件范围，试发后订阅者投递数仍为零。
 
 **Try · 试一试**　`Send test` → `Preview sent to editor`
 

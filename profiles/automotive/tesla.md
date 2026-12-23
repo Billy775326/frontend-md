@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1061) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L69)
 
+[Task UX.md · 专属规范](../../ux/automotive/tesla/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L115)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Tesla · DESIGN.md](../../docs/gallery/tesla-design.png)](../../docs/gallery/tesla-design.png) | [![Tesla · DESIGN.md + UX.md](../../docs/gallery/tesla-design-ux.png)](../../docs/gallery/tesla-design-ux.png) |
 
-Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
+**UX.md**　`Review selections` → `Cabin · Five seats`　·　Undo / 返回　`Close receipt`
+
+Keep a compact build receipt within reach of the paint step. Refresh only the changed finish on confirmation and retain seating and range. 选漆时可以随时核对配置单，确认后只更新车漆，座位和续航保持原选项。
 
 **Try · 试一试**　`Edit finish` → `Finish options`
 

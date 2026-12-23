@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L117) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L166)
 
+[Task UX.md · 专属规范](../../ux/ai/ollama/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L255)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Ollama · DESIGN.md](../../docs/gallery/ollama-design.png)](../../docs/gallery/ollama-design.png) | [![Ollama · DESIGN.md + UX.md](../../docs/gallery/ollama-design-ux.png)](../../docs/gallery/ollama-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Check sample output` → `Version matches`　·　Undo / 返回　`Clear check`
+
+Separate the package action from checking the installed version. Compare the returned string with the expected version before showing a match. 安装与验版本分开，比较示例返回值后才显示匹配，切换系统要重新检查。
 
 **Try · 试一试**　`Linux` → `Linux package`
 

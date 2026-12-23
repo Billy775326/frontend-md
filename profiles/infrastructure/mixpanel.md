@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L397) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L95)
 
+[Task UX.md · 专属规范](../../ux/infrastructure/mixpanel/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L115)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Mixpanel · DESIGN.md](../../docs/gallery/mixpanel-design.png)](../../docs/gallery/mixpanel-design.png) | [![Mixpanel · DESIGN.md + UX.md](../../docs/gallery/mixpanel-design-ux.png)](../../docs/gallery/mixpanel-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Show drop-offs` → `240 before start`　·　Undo / 返回　`Hide drop-offs`
+
+Show loss at each transition alongside overall conversion. Recalculate drop-offs from the selected cohort within the same seven days. 按漏斗相邻步骤计算流失人数，切换访客群后分母和流失值一起变化。
 
 **Try · 试一试**　`Returning` → `96 / 120`
 

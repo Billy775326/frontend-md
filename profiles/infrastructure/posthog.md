@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L437) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L156)
 
+[Task UX.md · 专属规范](../../ux/infrastructure/posthog/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L200)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![PostHog · DESIGN.md](../../docs/gallery/posthog-design.png)](../../docs/gallery/posthog-design.png) | [![PostHog · DESIGN.md + UX.md](../../docs/gallery/posthog-design-ux.png)](../../docs/gallery/posthog-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Bookmark 00:06` → `Saved · 00:06`　·　Undo / 返回　`Clear bookmark`
+
+Bookmark playback before seeking to the error. Offer a return to the captured time without forcing replay from the beginning. 查错前记下当前时间，定位错误后仍可回到刚才的播放点。
 
 **Try · 试一试**　`Inspect error` → `00:42 paused`
 

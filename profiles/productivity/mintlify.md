@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L549) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L107)
 
+[Task UX.md · 专属规范](../../ux/productivity/mintlify/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L123)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Mintlify · DESIGN.md](../../docs/gallery/mintlify-design.png)](../../docs/gallery/mintlify-design.png) | [![Mintlify · DESIGN.md + UX.md](../../docs/gallery/mintlify-design-ux.png)](../../docs/gallery/mintlify-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Limit to 10` → `10 documents`　·　Undo / 返回　`Restore 25`
+
+Keep the request limit outside the language switch. Update the displayed parameter and active language snippet from the same value. 文档参数与代码示例共用同一数值，切换编程语言时保留已选条数。
 
 **Try · 试一试**　`Python` → `client.list`
 

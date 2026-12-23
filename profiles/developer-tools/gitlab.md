@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L229) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L50)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/gitlab/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L75)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![GitLab · DESIGN.md](../../docs/gallery/gitlab-design.png)](../../docs/gallery/gitlab-design.png) | [![GitLab · DESIGN.md + UX.md](../../docs/gallery/gitlab-design-ux.png)](../../docs/gallery/gitlab-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Trace blockers` → `Tests → Docs`　·　Undo / 返回　`Hide dependencies`
+
+Trace the two blocked jobs back to Tests before retry. Explicitly exclude the successful build from the proposed run. 沿流水线查看阻塞依赖，重试预览列出下游任务并明确已成功的构建不重跑。
 
 **Try · 试一试**　`Preview retry` → `3 jobs in scope`
 

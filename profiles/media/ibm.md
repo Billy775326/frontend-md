@@ -12,11 +12,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L885) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L71)
 
+[Task UX.md · 专属规范](../../ux/media/ibm/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L107)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![IBM · DESIGN.md](../../docs/gallery/ibm-design.png)](../../docs/gallery/ibm-design.png) | [![IBM · DESIGN.md + UX.md](../../docs/gallery/ibm-design-ux.png)](../../docs/gallery/ibm-design-ux.png) |
 
-Filter by Orion and inspect its run with the sampling plan still available. Clear an unmatched filter to recover the list. 按 Orion 筛选，打开任务核对进度和采样计划。输入无匹配的条件，再清除筛选恢复列表。
+**UX.md**　`Show remaining questions` → `8 left`　·　Undo / 返回　`Show progress`
+
+Keep task names as the row entry and compare planned versus remaining work by model. Leave editing out of running rows. 用任务名进入详情，在表格原位切换剩余题数。运行中不放编辑和删除入口。
 
 **Try · 试一试**　`Search visibility` → `Task #2`
 

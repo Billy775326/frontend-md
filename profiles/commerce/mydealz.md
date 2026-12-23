@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L797) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L24)
 
+[Task UX.md · 专属规范](../../ux/commerce/mydealz/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L42)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![mydealz · DESIGN.md](../../docs/gallery/mydealz-design.png)](../../docs/gallery/mydealz-design.png) | [![mydealz · DESIGN.md + UX.md](../../docs/gallery/mydealz-design-ux.png)](../../docs/gallery/mydealz-design-ux.png) |
 
-Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
+**UX.md**　`Check eligibility` → `Membership required`　·　Undo / 返回　`Hide eligibility`
+
+Separate historic votes from current eligibility. Keep the conditions readable after expiry and remove any suggestion of redemption. 把历史票数和当前资格分开，过期后保留条件和评价，移除可兑换暗示。
 
 **Try · 试一试**　`Expire offer` → `Offer ended`
 

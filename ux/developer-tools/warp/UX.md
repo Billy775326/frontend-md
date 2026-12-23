@@ -1,0 +1,35 @@
+# Warp · Reuse a terminal command
+
+[DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/warp/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/warp/DESIGN.md?plain=1#L351) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/warp/DESIGN.md?plain=1#L417)
+
+**历史命令复用**　暖灰终端按命令分块，历史记录先填入编辑区，检查当前路径后再运行。
+
+## Design fit
+
+Warm charcoal and clean sans labels distinguish terminal context from dense command output.
+
+Keep command and output in a block. Copy a prior command into an editable prompt showing the current directory.
+
+**Trade-off** — Executing immediately from history could affect a different directory.
+
+## Recall without execution
+
+Show a working-directory diff beside the recalled command. Keep the current path visible while the user edits, with execution separate.
+
+Focus the editable prompt after recall. If the historic directory no longer exists, keep the command editable in the current directory with a visible warning. Require a separate execute gesture.
+
+**交互取舍**　把历史路径和当前路径并列核对，调回命令后只进入编辑，不执行。
+
+## Acceptance
+
+Recall a command after changing directories. It remains unexecuted and shows the current path.
+
+### Try the prototype · 本地验证
+
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#warp`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+
+1. In either version, choose **Recall command** and check for **Awaiting review**.
+2. Reset, select **DESIGN.md + UX.md**, then choose **Compare folders**. Look for **Directory changed**.
+3. Use **Hide folder diff** to reverse the change. Repeat with the keyboard and on a phone.
+
+[Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-warp) · [Profile](../../../profiles/developer-tools/warp.md) · [All UX specs](../../README.md#developer-tools)

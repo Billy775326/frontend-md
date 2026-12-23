@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1053) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L56)
 
+[Task UX.md · 专属规范](../../ux/automotive/renault/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L92)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Renault · DESIGN.md](../../docs/gallery/renault-design.png)](../../docs/gallery/renault-design.png) | [![Renault · DESIGN.md + UX.md](../../docs/gallery/renault-design-ux.png)](../../docs/gallery/renault-design-ux.png) |
 
-Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
+**UX.md**　`Compare wheel sets` → `Sport · Installed`　·　Undo / 返回　`Hide comparison`
+
+Show the conflicting wheel sets before the replacement prompt. Mark the installed set explicitly and let cancellation preserve it. 在确认前对齐两套餐件轮径，明确哪一项会被替换，取消后仍显示原厂运动轮。
 
 **Try · 试一试**　`Choose touring` → `Replace sport wheels?`
 

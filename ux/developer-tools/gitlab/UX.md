@@ -1,0 +1,35 @@
+# GitLab · Locate a failed pipeline stage
+
+[DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/gitlab/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/gitlab/DESIGN.md?plain=1#L563) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/gitlab/DESIGN.md?plain=1#L622)
+
+**流水线失败定位**　方形阶段块串联依赖，失败项旁预览重试范围，避免误跑整个流水线。
+
+## Design fit
+
+Square graphite sections and mono labels give stage names and identifiers distinct weight.
+
+Connect stages in order. Open the first failed job beside its dependencies and identify the retry scope.
+
+**Trade-off** — A single pipeline retry obscures which successful stages would repeat.
+
+## Bound the retry
+
+Trace the two blocked jobs back to Tests before retry. Explicitly exclude the successful build from the proposed run.
+
+Show prerequisites above dependent jobs and identify previously successful work. Recheck pipeline state before enqueueing. If state changed, refresh the scope and request another review.
+
+**交互取舍**　沿流水线查看阻塞依赖，重试预览列出下游任务并明确已成功的构建不重跑。
+
+## Acceptance
+
+Select a failed job with two dependents. Preview exactly which jobs a retry includes.
+
+### Try the prototype · 本地验证
+
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#gitlab`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+
+1. In either version, choose **Preview retry** and check for **3 jobs in scope**.
+2. Reset, select **DESIGN.md + UX.md**, then choose **Trace blockers**. Look for **Tests → Docs**.
+3. Use **Hide dependencies** to reverse the change. Repeat with the keyboard and on a phone.
+
+[Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-gitlab) · [Profile](../../../profiles/developer-tools/gitlab.md) · [All UX specs](../../README.md#developer-tools)

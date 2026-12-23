@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L373) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L62)
 
+[Task UX.md · 专属规范](../../ux/infrastructure/databricks/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L67)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Databricks · DESIGN.md](../../docs/gallery/databricks-design.png)](../../docs/gallery/databricks-design.png) | [![Databricks · DESIGN.md + UX.md](../../docs/gallery/databricks-design-ux.png)](../../docs/gallery/databricks-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Show job path` → `28 → sales_daily`　·　Undo / 返回　`Hide job path`
+
+Turn the lineage path into a versioned job trace. Preserve the original dataset revision as earlier ancestors come into view. 沿血缘逐层查任务，固定目标数据版本，返回上一层时收起更早的链路。
 
 **Try · 试一试**　`Trace upstream` → `orders_raw`
 

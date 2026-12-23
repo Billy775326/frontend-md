@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L381) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L73)
 
+[Task UX.md · 专属规范](../../ux/infrastructure/docker/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L85)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Docker · DESIGN.md](../../docs/gallery/docker-design.png)](../../docs/gallery/docker-design.png) | [![Docker · DESIGN.md + UX.md](../../docs/gallery/docker-design-ux.png)](../../docs/gallery/docker-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Inspect target` → `amd64 · 7c23`　·　Undo / 返回　`Close target`
+
+Inspect the architecture and digest as one pull target. Flag abbreviated digests as previews so the sample cannot be mistaken for a runnable command. 架构和摘要成对核对，切换平台后更新两者，截断摘要只用于预览。
 
 **Try · 试一试**　`ARM64` → `sha256:1f9d`
 

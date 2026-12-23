@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L933) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L163)
 
+[Task UX.md · 专属规范](../../ux/media/spotify/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L193)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Spotify · DESIGN.md](../../docs/gallery/spotify-design.png)](../../docs/gallery/spotify-design.png) | [![Spotify · DESIGN.md + UX.md](../../docs/gallery/spotify-design-ux.png)](../../docs/gallery/spotify-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Compact player` → `Now playing · Orbit`　·　Undo / 返回　`Expand cover`
+
+Use a compact now-playing view while rearranging the queue. Preserve the playhead and cover identity throughout an undo. 折叠封面后仍保留当前曲目与进度，重排或撤销只更新接下来播放的歌曲。
 
 **Try · 试一试**　`Move Echo to next` → `Next · Echo`
 

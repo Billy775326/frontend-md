@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L261) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L102)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/raycast/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L127)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Raycast · DESIGN.md](../../docs/gallery/raycast-design.png)](../../docs/gallery/raycast-design.png) | [![Raycast · DESIGN.md + UX.md](../../docs/gallery/raycast-design-ux.png)](../../docs/gallery/raycast-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Preview calculator` → `Calculator · Local`　·　Undo / 返回　`Back to matches`
+
+Resolve the ambiguous query before running a command. Let the calculator preview replace the calendar result without opening either application. 搜索结果可直接切换到计算器预览，回到日历后再执行，避免误开应用。
 
 **Try · 试一试**　`Open calendar` → `Calendar opened`
 

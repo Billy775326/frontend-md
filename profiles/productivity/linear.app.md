@@ -12,11 +12,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L533) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L80)
 
+[Task UX.md · 专属规范](../../ux/productivity/linear.app/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L97)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Linear · DESIGN.md](../../docs/gallery/linear.app-design.png)](../../docs/gallery/linear.app-design.png) | [![Linear · DESIGN.md + UX.md](../../docs/gallery/linear.app-design-ux.png)](../../docs/gallery/linear.app-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Inspect question plan` → `Orion · 8 pending`　·　Undo / 返回　`Hide plan`
+
+Move between the two selected plans without leaving the split view. Recalculate remaining questions from the active result and retain the mobile scope. 在常驻详情中核对剩余问题，切换任务时更新对应计划和题数，保留移动端范围。
 
 **Try · 试一试**　`Mobile support answers` → `#3 · Complete`
 

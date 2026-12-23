@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L573) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L145)
 
+[Task UX.md · 专属规范](../../ux/productivity/resend/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L175)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Resend · DESIGN.md](../../docs/gallery/resend-design.png)](../../docs/gallery/resend-design.png) | [![Resend · DESIGN.md + UX.md](../../docs/gallery/resend-design-ux.png)](../../docs/gallery/resend-design-ux.png) |
 
-Filter rows while keeping Message details nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Message details。无匹配时可清除条件，恢复原列表。
+**UX.md**　`Preview retry list` → `1 eligible · b@example.org`　·　Undo / 返回　`Close list`
+
+Preview the retry envelope using the message ID. Remove delivered addresses and distinguish a queued attempt from a confirmed delivery. 按邮件编号预览实际重发名单，剔除已成功收件人，排队后仍待确认。
 
 **Try · 试一试**　`Retry failed recipient` → `Attempt 2 queued`
 

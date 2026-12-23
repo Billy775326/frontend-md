@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L125) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L177)
 
+[Task UX.md · 专属规范](../../ux/ai/openai/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L266)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![OpenAI · DESIGN.md](../../docs/gallery/openai-design.png)](../../docs/gallery/openai-design.png) | [![OpenAI · DESIGN.md + UX.md](../../docs/gallery/openai-design-ux.png)](../../docs/gallery/openai-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Read Water and cities` → `How small districts share a river`　·　Undo / 返回　`Back to archive`
+
+Let the feature open in reading order without losing the archive query. Returning from the report should restore year and format. 在归档页打开报告摘要，返回时保留年份和格式筛选。
 
 **Try · 试一试**　`Reports only` → `1 report`
 

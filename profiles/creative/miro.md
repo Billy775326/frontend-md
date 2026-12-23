@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L653) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L74)
 
+[Task UX.md · 专属规范](../../ux/creative/miro/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L72)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Miro · DESIGN.md](../../docs/gallery/miro-design.png)](../../docs/gallery/miro-design.png) | [![Miro · DESIGN.md + UX.md](../../docs/gallery/miro-design-ux.png)](../../docs/gallery/miro-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Vote for B` → `B · 5 votes`　·　Undo / 返回　`Withdraw vote`
+
+Tie each ballot to the idea ID. Moving B changes only its slot, while undoing the vote returns exactly one credit. 投票绑定想法 B，移动位置不丢票，撤票时返还一次额度。
 
 **Try · 试一试**　`Move idea B` → `now in slot 1`
 

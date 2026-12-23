@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L301) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L169)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/svelte/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L219)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Svelte · DESIGN.md](../../docs/gallery/svelte-design.png)](../../docs/gallery/svelte-design.png) | [![Svelte · DESIGN.md + UX.md](../../docs/gallery/svelte-design-ux.png)](../../docs/gallery/svelte-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Preview default greeting` → `Starter · Good morning`　·　Undo / 返回　`Recover my greeting`
+
+Allow the greeting exercise to load its own starting value without touching the counter. Reverse that action to recover the learner’s text. 问候语单独预览初始值，再切回自己的内容，重置计数器不影响该练习。
 
 **Try · 试一试**　`Reset counter` → `Count · 0`
 

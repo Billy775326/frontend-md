@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L541) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L92)
 
+[Task UX.md · 专属规范](../../ux/productivity/loom/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L112)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Loom · DESIGN.md](../../docs/gallery/loom-design.png)](../../docs/gallery/loom-design.png) | [![Loom · DESIGN.md + UX.md](../../docs/gallery/loom-design-ux.png)](../../docs/gallery/loom-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Pin comment time` → `Pinned · 00:16`　·　Undo / 返回　`Unpin time`
+
+Let reviewers return from a seek to the original comment time. Leave the editable comment pinned to its creation instant. 时间戳可直接定位评论起点，拖动播放器后返回原时间继续输入。
 
 **Try · 试一试**　`Seek to 01:10` → `Player · 01:10`
 

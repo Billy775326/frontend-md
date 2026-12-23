@@ -864,7 +864,7 @@ page('dji', 'studio', 6,
   "Shoot notes",
   "Summit · A compressed frame of the mountain trail.",
   "Coast · A wide view across the shoreline.",
-  "Camera · Both examples use the Studio 3 body.",
+  "Camera · Summit uses Studio 3 and Coast uses Air 2.",
 )
 page('ghost', 'read', 4,
   "Newsletter / Drafts",

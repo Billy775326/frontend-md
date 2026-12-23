@@ -13,6 +13,10 @@
 | DESIGN.md | The visual reference informs the page. Try the main action and open the supporting section. | 根据视觉规范实现常规页面，主任务可以操作，补充资料在下方。 |
 | DESIGN.md + UX.md | The same data and task with contextual controls and navigation. | 使用相同数据，按任务组织上下文、焦点、核对和返回路径。 |
 
+Open the [task UX.md index](../../ux/README.md) for the visual basis, decision and recovery requirements. The first screenshot shows the base task. The second shows the named UX action after a reset. For example, in **Cohere** select **Compare recall**, then **Support tickets**. The comparison disappears because run B has no matching score.
+
+[专属 UX.md 目录](../../ux/README.md)记录视觉依据、设计决策和异常恢复。第一张图展示基础任务，第二张图展示重置后触发专属操作的结果。以 Cohere 为例，先选 **Compare recall**，再选 **Support tickets**。由于 B 缺测，原先的分差会消失。
+
 **Full page** hides the catalog. Use **Esc** to close an open preview or return from details before exiting full page. **Reset** clears local changes. Switching versions keeps the current task step and drafts.
 
 点击“整页查看”隐藏图库目录。按 Esc 依次退出图片预览、资料详情或整页模式。切换版本会保留任务进度和草稿，“重置”清空本页修改。
@@ -24,7 +28,7 @@
 
 ## Where the examples come from · 示例来源
 
-The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the initial page in each version. No original product history, user analytics or A/B test results are implied.
+The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the base page and the result of the [task-specific interaction](interactions). No original product history, user analytics or A/B test results are implied.
 
 上游 DESIGN.md 提供视觉参考，页面结构、交互方案和数据由本项目编写。两版都是单页演示，控件用英文，导览提供中英文。京都对话、金额、账号和统计值为虚构示例，未采集真实对话或用户行为。媒体播放、交易和服务返回均在本地模拟。可用性结论需要用户验证。完整编辑、重试和回收站恢复见[监测示例](../queue/index.html)。
 
@@ -40,4 +44,4 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 The refresh command only writes local files. It leaves the remote Wiki untouched. The [gallery styles](gallery.css), [shared renderers](components.js), [catalog](catalog.js) and [category scenarios](scenes) are plain browser files. The markup helpers accept only repository-authored text. User drafts are restored as input values.
 
-To refresh only the Markdown after editing navigation, run `node scripts/gallery-docs.mjs --write` from the repository root with Chromium installed. Review the changes to the profiles and the staged `Gallery*.md`, `Example-*.md` and `UX-Questions.md` pages. Keep the Wiki home pages, tutorials, sidebar and footer under manual control. Preserve the `Example-` page names when editing headings so profile links keep working.
+Edit the dedicated UX.md by hand when the task changes. The gallery check verifies the interaction text and leaves the file intact. To refresh only the Markdown after editing navigation, run `node scripts/gallery-docs.mjs --write` from the repository root with Chromium installed. Review the changes to the profiles and the staged `Gallery*.md`, `Example-*.md` and `UX-Questions.md` pages. Keep the Wiki home pages, tutorials, sidebar and footer under manual control. Preserve the `Example-` page names when editing headings so profile links keep working.

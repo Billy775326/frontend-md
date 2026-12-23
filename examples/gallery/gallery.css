@@ -737,12 +737,6 @@ small {
 #scene .reader { padding: 4% 7%; background: var(--soft); border-radius: var(--radius) }
 #scene .reader h3 { margin: 20px 0 }
 #scene .reader p { margin-bottom: 40px; font-size: 20px }
-#scene .selected-info {
-  display: flex; gap: 8px; padding: 14px 18px; background: var(--tint); font-size: 15px;
-  border-inline-start: 3px solid var(--accent); flex-wrap: wrap;
-}
-
-#scene .selected-info { margin-bottom: 22px }
 #scene .expand { margin-top: 20px; font-size: 14px; padding: 9px 13px; min-height: 40px }
 #scene[data-mode=ux] .context, #scene .info-view .context {
   padding: clamp(16px,2cqw,26px); background: var(--soft); border: 1px solid var(--line);
@@ -756,7 +750,6 @@ small {
 #scene .info-view button[data-entry][aria-pressed=true] .serial {
   background: var(--accent); color: var(--on); border-radius: 3px; padding: 3px;
 }
-#scene[data-mode=ux] .task-surface .mini { max-width: none }
 #scene[data-kind=read] .body { max-width: 1180px; margin: auto }
 #scene[data-kind=read] .intro { border-bottom: 1px solid var(--ink); margin-bottom: 30px }
 #scene[data-kind=read] .intro h2 { font-size: clamp(32px,5cqw,64px); max-width: 20ch }
@@ -782,20 +775,10 @@ small {
 #scene p.visitor { justify-self: end; background: #eae8f7; border-radius: 16px 16px 2px }
 #scene[data-profile=character][data-mode=ux] .context { background: #fff }
 @container (min-width: 765px) {
-  #scene[data-mode=ux]:not([data-view=focus]) .page-layout, #scene .info-view {
-    grid-template-columns: minmax(0,1fr) minmax(218px,25%);
-  }
-  #scene[data-mode=ux]:is([data-kind=chat],[data-kind=studio],[data-kind=flow]):not([data-view=focus]) .page-layout,
   #scene .info-view { grid-template-columns: minmax(204px,24%) minmax(0,1fr) }
-  #scene[data-mode=ux]:is([data-kind=chat],[data-kind=studio],[data-kind=flow]) .context { grid-area: 1 / 1 }
-  #scene[data-kind=desk][data-mode=ux] .context { border-radius: 0; background: transparent; border-width: 0 0 0 1px; padding-block: 0 }
-  #scene[data-mode=ux][data-kind=read] .context { background: transparent; border-width: 2px 0 0; padding-inline: 0; border-radius: 0 }
-  #scene[data-mode=ux][data-kind=market] .work .columns { grid-template-columns: 1.15fr 1fr }
-  #scene[data-mode=ux][data-kind=market] .context { background: transparent; padding: 0; border: 0 }
 }
 @container (max-width: 950px) {
   #scene .location { display:none }
-  #scene[data-mode=ux] .columns { grid-template-columns: 1fr }
   #scene .entries { gap: 12px }
 }
 @container (max-width: 765px) {
@@ -825,8 +808,6 @@ small {
 #scene[data-mode=ux][data-profile=slack] .context .serial { color: #f3cedf; background: transparent }
 #scene[data-mode=ux][data-profile=slack] .context [aria-pressed=true] { text-decoration: underline; text-underline-offset: 4px }
 @container (max-width: 764px) {
-  #scene[data-mode=ux] .page-layout .context { grid-row: 2 }
-  #scene[data-mode=ux] .page-layout .work { grid-row: 1 }
   #scene[data-mode=ux] .work button { min-height: 44px }
 }
 #scene .workspace-tools { display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:14px }
@@ -847,10 +828,16 @@ small {
 #scene .lightbox .art svg { max-height: 65vh }
 #scene .lightbox .zoom-mark { display:none }
 #scene .lightbox button { float:right }
-@container (min-width: 765px) {
-  #scene[data-mode=ux][data-kind=flow]:not([data-view=focus]) .page-layout { grid-template-columns:minmax(0,1fr); max-width: 920px; margin: auto }
-  #scene[data-mode=ux][data-kind=flow] .context { padding:0; border:0; background: transparent }
-  #scene[data-mode=ux][data-kind=flow] .entries { grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px }
-  #scene[data-mode=ux][data-kind=flow] .context .expand { margin-top:4px }
-  #scene[data-mode=ux][data-kind=flow] .selected-info { display:none }
-}
+
+#scene[data-mode=ux] .mini { margin-inline:auto }
+#scene[data-mode=ux][data-kind=flow] .work { width:100%; max-width:920px; margin:auto }
+#scene .work [data-alternate] { font-size: .9em; min-height:44px }
+#scene[data-mode=ux] .work button[data-entry] { padding: 8px 12px; width:auto; min-height:44px; border:1px solid var(--line) }
+#scene .work [data-entry][aria-pressed=true] { background:var(--ink); color:var(--paper) }
+#scene .paired.large .art { min-height: min(40cqw,500px) }
+#scene .paired.large .art svg { transform:scale(1.7) }
+#scene .segment { display:flex; height:22px; background:var(--line); border-radius:4px; overflow:hidden }
+#scene .segment span { background:var(--accent) }
+#scene .work mark { background:var(--tint); color:var(--ink); text-decoration:underline }
+#scene[data-mode=ux] .work .row { align-items:center }
+#scene[data-mode=ux] .work .row > * { min-width:0 }

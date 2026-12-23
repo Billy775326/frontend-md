@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L877) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L57)
 
+[Task UX.md · 专属规范](../../ux/media/hp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L92)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![HP · DESIGN.md](../../docs/gallery/hp-design.png)](../../docs/gallery/hp-design.png) | [![HP · DESIGN.md + UX.md](../../docs/gallery/hp-design-ux.png)](../../docs/gallery/hp-design-ux.png) |
 
-Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
+**UX.md**　`Verify package` → `13 → 13A`　·　Undo / 返回　`Close package check`
+
+Tie the package check to model and OS together. Update the package identifier when the model changes so old downloads cannot carry over. 型号与系统共同决定驱动包，换机后复核包名，防止沿用旧下载。
 
 **Try · 试一试**　`Studio 14` → `Driver 14B`
 

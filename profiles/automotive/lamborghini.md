@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1045) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L48)
 
+[Task UX.md · 专属规范](../../ux/automotive/lamborghini/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L74)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Lamborghini · DESIGN.md](../../docs/gallery/lamborghini-design.png)](../../docs/gallery/lamborghini-design.png) | [![Lamborghini · DESIGN.md + UX.md](../../docs/gallery/lamborghini-design-ux.png)](../../docs/gallery/lamborghini-design-ux.png) |
 
-Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
+**UX.md**　`Compare paints` → `Fixed lighting`　·　Undo / 返回　`Single car`
+
+Put both finishes under the same studio light for comparison. Leave the selection and camera independent of comparison mode. 在同一机位并排看两种车漆，切换选择不会改变光照或取景。
 
 **Try · 试一试**　`Glacier blue` → `Blue selected`
 

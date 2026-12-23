@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L501) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L27)
 
+[Task UX.md · 专属规范](../../ux/productivity/cal/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L27)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Cal.com · DESIGN.md](../../docs/gallery/cal-design.png)](../../docs/gallery/cal-design.png) | [![Cal.com · DESIGN.md + UX.md](../../docs/gallery/cal-design-ux.png)](../../docs/gallery/cal-design-ux.png) |
 
-Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
+**UX.md**　`Check both dates` → `Next day · 07:30`　·　Undo / 返回　`Single timezone`
+
+Review the same appointment in both cities together. Mark the date rollover explicitly so changing display zones cannot reschedule the meeting. 把两地日期并排复核，标明东京已是次日，切换时区不改预约时刻。
 
 **Try · 试一试**　`Tokyo` → `May 06`
 

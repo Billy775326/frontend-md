@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L333) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L217)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/warp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L283)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Warp · DESIGN.md](../../docs/gallery/warp-design.png)](../../docs/gallery/warp-design.png) | [![Warp · DESIGN.md + UX.md](../../docs/gallery/warp-design-ux.png)](../../docs/gallery/warp-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Compare folders` → `Directory changed`　·　Undo / 返回　`Hide folder diff`
+
+Show a working-directory diff beside the recalled command. Keep the current path visible while the user edits, with execution separate. 把历史路径和当前路径并列核对，调回命令后只进入编辑，不执行。
 
 **Try · 试一试**　`Recall command` → `Awaiting review`
 

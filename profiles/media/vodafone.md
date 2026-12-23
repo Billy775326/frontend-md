@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L973) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L223)
 
+[Task UX.md · 专属规范](../../ux/media/vodafone/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L271)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Vodafone · DESIGN.md](../../docs/gallery/vodafone-design.png)](../../docs/gallery/vodafone-design.png) | [![Vodafone · DESIGN.md + UX.md](../../docs/gallery/vodafone-design-ux.png)](../../docs/gallery/vodafone-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Compare cycles` → `−14 GB`　·　Undo / 返回　`Single cycle`
+
+Compare cycles as signed changes in each allowance’s own unit. Reverse the signs when the selected period changes. 按各自单位计算与另一周期的差值，切换月份后同步翻转差值方向。
 
 **Try · 试一试**　`May cycle` → `Resets June 1`
 

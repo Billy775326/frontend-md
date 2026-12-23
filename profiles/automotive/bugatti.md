@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1029) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L26)
 
+[Task UX.md · 专属规范](../../ux/automotive/bugatti/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L34)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Bugatti · DESIGN.md](../../docs/gallery/bugatti-design.png)](../../docs/gallery/bugatti-design.png) | [![Bugatti · DESIGN.md + UX.md](../../docs/gallery/bugatti-design-ux.png)](../../docs/gallery/bugatti-design-ux.png) |
 
-Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
+**UX.md**　`Show inspection key` → `01 · Front alloy`　·　Undo / 返回　`Hide key`
+
+Expose a numbered inspection key outside the photograph. Retain the camera number when moving between the silhouette and wheel. 在照片外按编号定位工艺细节，进出轮毂特写保留相机角度。
 
 **Try · 试一试**　`Inspect wheel` → `Detail 01`
 

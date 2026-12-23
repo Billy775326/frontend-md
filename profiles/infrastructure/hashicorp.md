@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L389) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L87)
 
+[Task UX.md · 专属规范](../../ux/infrastructure/hashicorp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L100)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![HashiCorp · DESIGN.md](../../docs/gallery/hashicorp-design.png)](../../docs/gallery/hashicorp-design.png) | [![HashiCorp · DESIGN.md + UX.md](../../docs/gallery/hashicorp-design-ux.png)](../../docs/gallery/hashicorp-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Review removal` → `1 add · 1 edit · 1 delete`　·　Undo / 返回　`Close removal review`
+
+Keep the destructive resource name in a dedicated review line. Summarize the whole plan separately from the active filter. 单独核对将删除的资源，筛选仅删除项时依然可见整体增改删数量。
 
 **Try · 试一试**　`Removals only` → `1 of 3 changes`
 

@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L821) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L65)
 
+[Task UX.md · 专属规范](../../ux/commerce/shopify/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L72)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Shopify · DESIGN.md](../../docs/gallery/shopify-design.png)](../../docs/gallery/shopify-design.png) | [![Shopify · DESIGN.md + UX.md](../../docs/gallery/shopify-design-ux.png)](../../docs/gallery/shopify-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Preview phone` → `Phone · 320 px`　·　Undo / 返回　`Fit storefront`
+
+Test long product names in a phone-width storefront before publishing. Preserve the live theme label outside the constrained preview. 用真实长度的商品名检查窄屏换行，切换草稿时线上主题标记始终留在预览外。
 
 **Try · 试一试**　`Try Studio` → `Unpublished draft`
 

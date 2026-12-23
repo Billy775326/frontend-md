@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L565) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L132)
 
+[Task UX.md · 专属规范](../../ux/productivity/notion/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L160)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Notion · DESIGN.md](../../docs/gallery/notion-design.png)](../../docs/gallery/notion-design.png) | [![Notion · DESIGN.md + UX.md](../../docs/gallery/notion-design-ux.png)](../../docs/gallery/notion-design-ux.png) |
 
-Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
+**UX.md**　`Preview hierarchy` → `Planning / Launch`　·　Undo / 返回　`Close hierarchy`
+
+Preview the entire subtree before changing indentation. Show the resulting path and keep both child blocks in their original order on undo. 缩进前预览整棵子树，改变层级时保留两个子块，撤销后回原位置。
 
 **Try · 试一试**　`Indent launch` → `Nested under planning`
 

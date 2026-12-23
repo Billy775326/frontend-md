@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L861) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L38)
 
+[Task UX.md · 专属规范](../../ux/media/dji/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L52)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![DJI · DESIGN.md](../../docs/gallery/dji-design.png)](../../docs/gallery/dji-design.png) | [![DJI · DESIGN.md + UX.md](../../docs/gallery/dji-design-ux.png)](../../docs/gallery/dji-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Compare shots` → `Coast · Air 2`　·　Undo / 返回　`Single frame`
+
+Keep the frame and its capture settings together. Use a contact sheet to compare focal lengths without losing which camera took each shot. 对照样片时把机身和镜头参数固定在各自照片下，当前场景单独标记。
 
 **Try · 试一试**　`Coast` → `24 mm`
 

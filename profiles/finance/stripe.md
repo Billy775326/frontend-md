@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L765) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L146)
 
+[Task UX.md · 专属规范](../../ux/finance/stripe/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L206)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Stripe · DESIGN.md](../../docs/gallery/stripe-design.png)](../../docs/gallery/stripe-design.png) | [![Stripe · DESIGN.md + UX.md](../../docs/gallery/stripe-design-ux.png)](../../docs/gallery/stripe-design-ux.png) |
 
-Filter rows while keeping Event payload nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Event payload。无匹配时可清除条件，恢复原列表。
+**UX.md**　`Review retry scope` → `Excluded · /orders`　·　Undo / 返回　`Close scope`
+
+Preview the failed endpoint separately from delivered targets. Mark queued delivery as pending until a response arrives and preserve the event ID. 只核对失败端点的重试范围，排队不能记作送达，成功的端点保持一次。
 
 **Try · 试一试**　`Retry /billing` → `Billing retry queued`
 

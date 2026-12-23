@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L669) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L105)
 
+[Task UX.md · 专属规范](../../ux/creative/webflow/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L105)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Webflow · DESIGN.md](../../docs/gallery/webflow-design.png)](../../docs/gallery/webflow-design.png) | [![Webflow · DESIGN.md + UX.md](../../docs/gallery/webflow-design-ux.png)](../../docs/gallery/webflow-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Inspect image 01` → `Caption for image 01`　·　Undo / 返回　`Close image field`
+
+Let the caption blocker open its exact field in context. Retain the caption draft when fixing the independent title issue. 从缺失说明定位到图片文本框，修复页面标题时不丢还未提交的说明。
 
 **Try · 试一试**　`Fix missing title` → `2 blockers left`
 

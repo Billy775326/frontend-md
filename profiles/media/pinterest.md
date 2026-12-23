@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L909) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L128)
 
+[Task UX.md · 专属规范](../../ux/media/pinterest/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L157)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Pinterest · DESIGN.md](../../docs/gallery/pinterest-design.png)](../../docs/gallery/pinterest-design.png) | [![Pinterest · DESIGN.md + UX.md](../../docs/gallery/pinterest-design-ux.png)](../../docs/gallery/pinterest-design-ux.png) |
 
-Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
+**UX.md**　`Preview Travel board` → `No Harbor pin`　·　Undo / 返回　`Close board`
+
+Inspect the Travel board without unmounting the gallery. Update membership immediately as the Harbor image is saved or removed. 在瀑布流原位预览旅行收藏夹，保存和移除港口图时同步更新。
 
 **Try · 试一试**　`Save to Travel` → `Saved to Travel`
 

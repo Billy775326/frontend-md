@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L205) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L11)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/cursor/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L16)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Cursor · DESIGN.md](../../docs/gallery/cursor-design.png)](../../docs/gallery/cursor-design.png) | [![Cursor · DESIGN.md + UX.md](../../docs/gallery/cursor-design-ux.png)](../../docs/gallery/cursor-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Reject unit change` → `Unit retained`　·　Undo / 返回　`Reopen unit suggestion`
+
+Make the unit edit independently rejectable. Recompute pending edits per hunk so accepting a size change cannot silently change the unit. 逐块处理建议，拒绝单位修改后仍能采纳尺寸修改，计数跟随两项决定。
 
 **Try · 试一试**　`Accept first change` → `1 remaining`
 

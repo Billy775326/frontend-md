@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L285) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L140)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/storybook/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L186)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Storybook · DESIGN.md](../../docs/gallery/storybook-design.png)](../../docs/gallery/storybook-design.png) | [![Storybook · DESIGN.md + UX.md](../../docs/gallery/storybook-design-ux.png)](../../docs/gallery/storybook-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Use 640 px canvas` → `w=640`　·　Undo / 返回　`Use 360 px canvas`
+
+Change the canvas width independently of upload state. Encode both in the share query, including when reproducing the error. 画布宽度独立于上传状态，切换变体后分享链接同时携带状态和宽度。
 
 **Try · 试一试**　`Error variant` → `Retry upload`
 

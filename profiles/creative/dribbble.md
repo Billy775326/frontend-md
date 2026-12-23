@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L629) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L36)
 
+[Task UX.md · 专属规范](../../ux/creative/dribbble/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L26)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Dribbble · DESIGN.md](../../docs/gallery/dribbble-design.png)](../../docs/gallery/dribbble-design.png) | [![Dribbble · DESIGN.md + UX.md](../../docs/gallery/dribbble-design-ux.png)](../../docs/gallery/dribbble-design-ux.png) |
 
-Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
+**UX.md**　`View Arun` → `Arun · Identity portfolio`　·　Undo / 返回　`Back to results`
+
+Let the artist credit open from the work without losing the shortlist. Keep the saved count in view during the detour. 从作品署名进入作者视图，返回时保留搜索和收藏数量。
 
 **Try · 试一试**　`Save Orbit` → `2 saved`
 

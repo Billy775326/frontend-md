@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L429) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L148)
 
+[Task UX.md · 专属规范](../../ux/infrastructure/planetscale/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L173)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![PlanetScale · DESIGN.md](../../docs/gallery/planetscale-design.png)](../../docs/gallery/planetscale-design.png) | [![PlanetScale · DESIGN.md + UX.md](../../docs/gallery/planetscale-design-ux.png)](../../docs/gallery/planetscale-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Compare schemas` → `region absent`　·　Undo / 返回　`Hide schemas`
+
+Keep an explicit before and after schema beside the diff. Reversing branches must also reverse which side would lose values. 在差异下核对源和目标字段，交换分支时列的存在状态和数据风险同时翻转。
 
 **Try · 试一试**　`Swap branches` → `DROP COLUMN`
 

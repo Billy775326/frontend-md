@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L477) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L216)
 
+[Task UX.md · 专属规范](../../ux/infrastructure/supabase/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L283)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Supabase · DESIGN.md](../../docs/gallery/supabase-design.png)](../../docs/gallery/supabase-design.png) | [![Supabase · DESIGN.md + UX.md](../../docs/gallery/supabase-design-ux.png)](../../docs/gallery/supabase-design-ux.png) |
 
-Filter rows while keeping Table schema nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Table schema。无匹配时可清除条件，恢复原列表。
+**UX.md**　`Review row #7` → `Pending · #7`　·　Undo / 返回　`Edit draft`
+
+Review the draft against the row primary key before saving. Keep the pending value tied to #7 even when Tokyo becomes the first record. 保存前按主键核对修改，倒序后草稿仍指向 7 号记录，返回可继续编辑。
 
 **Try · 试一试**　`Reverse sort` → `Descending`
 

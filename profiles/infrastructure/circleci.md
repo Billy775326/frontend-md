@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L349) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L17)
 
+[Task UX.md · 专属规范](../../ux/infrastructure/circleci/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L17)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![CircleCI · DESIGN.md](../../docs/gallery/circleci-design.png)](../../docs/gallery/circleci-design.png) | [![CircleCI · DESIGN.md + UX.md](../../docs/gallery/circleci-design-ux.png)](../../docs/gallery/circleci-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Pin first log` → `20dc · Attempt 1`　·　Undo / 返回　`Unpin log`
+
+Pin the failed test output to the commit. Keep the timeout available after a passing rerun for comparison. 把首轮失败输出钉在提交号下，重跑成功后仍能核对超时原因。
 
 **Try · 试一试**　`Run again` → `Attempt 2 passed`
 

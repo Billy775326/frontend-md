@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L149) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L215)
 
+[Task UX.md · 专属规范](../../ux/ai/replicate/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L324)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Replicate · DESIGN.md](../../docs/gallery/replicate-design.png)](../../docs/gallery/replicate-design.png) | [![Replicate · DESIGN.md + UX.md](../../docs/gallery/replicate-design-ux.png)](../../docs/gallery/replicate-design-ux.png) |
 
-Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
+**UX.md**　`Diff parameters` → `No changes`　·　Undo / 返回　`Close diff`
+
+Keep the saved run immutable. Compare pending parameters against the snapshot and flag exactly what a new run would change. 把已生成图片的参数锁定为快照，调整种子后可逐项比较，恢复后差异归零。
 
 **Try · 试一试**　`Change seed to 92` → `Unsaved seed 92`
 

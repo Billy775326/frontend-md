@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L789) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L13)
 
+[Task UX.md · 专属规范](../../ux/commerce/meta/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L19)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Meta · DESIGN.md](../../docs/gallery/meta-design.png)](../../docs/gallery/meta-design.png) | [![Meta · DESIGN.md + UX.md](../../docs/gallery/meta-design-ux.png)](../../docs/gallery/meta-design-ux.png) |
 
-Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
+**UX.md**　`Compare connectors` → `Studio II · Adapter`　·　Undo / 返回　`Close matrix`
+
+Place a connector matrix under the product image. Highlight the selected generation while leaving the alternative visible for comparison. 在产品图下按代际对齐充电底座接口，换代时高亮当前行并提示所需转接件。
 
 **Try · 试一试**　`Generation 2` → `Adapter required`
 

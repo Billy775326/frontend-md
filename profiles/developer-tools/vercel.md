@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L317) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L192)
 
+[Task UX.md · 专属规范](../../ux/developer-tools/vercel/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L245)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Vercel · DESIGN.md](../../docs/gallery/vercel-design.png)](../../docs/gallery/vercel-design.png) | [![Vercel · DESIGN.md + UX.md](../../docs/gallery/vercel-design-ux.png)](../../docs/gallery/vercel-design-ux.png) |
 
-Filter rows while keeping Project details nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Project details。无匹配时可清除条件，恢复原列表。
+**UX.md**　`Compare environments` → `Live · a15d`　·　Undo / 返回　`Close environment diff`
+
+Compare preview and production identifiers before requesting promotion. Keep the live target explicit even while inspecting a previous build. 对照环境和提交号，检查历史预览时保留生产目标，查看不会触发上线。
 
 **Try · 试一试**　`Inspect previous` → `Commit 71cb`
 

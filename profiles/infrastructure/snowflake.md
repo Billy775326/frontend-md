@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L469) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L208)
 
+[Task UX.md · 专属规范](../../ux/infrastructure/snowflake/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L262)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Snowflake · DESIGN.md](../../docs/gallery/snowflake-design.png)](../../docs/gallery/snowflake-design.png) | [![Snowflake · DESIGN.md + UX.md](../../docs/gallery/snowflake-design-ux.png)](../../docs/gallery/snowflake-design-ux.png) |
 
-Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
+**UX.md**　`Use UTC+08` → `06:00`　·　Undo / 返回　`Return to UTC`
+
+Translate the whole cross-midnight interval to a single explicit offset. Keep the job ID and usage fixed while labels roll to the next date. 对整段跨日数据统一换算时区，日期随偏移更新，任务号和用量不变。
 
 **Try · 试一试**　`Inspect spike` → `May 03`
 

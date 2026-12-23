@@ -10,11 +10,15 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L365) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L49)
 
+[Task UX.md · 专属规范](../../ux/infrastructure/composio/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L47)
+
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Composio · DESIGN.md](../../docs/gallery/composio-design.png)](../../docs/gallery/composio-design.png) | [![Composio · DESIGN.md + UX.md](../../docs/gallery/composio-design-ux.png)](../../docs/gallery/composio-design-ux.png) |
 
-Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
+**UX.md**　`Review permission scope` → `Read requested`　·　Undo / 返回　`Hide scope`
+
+Translate requested access into a read and write summary beside the target account. After cancellation show that neither permission was granted. 按读写分解本次授权，取消后显示未授予任何权限，防止把申请当成已连接。
 
 **Try · 试一试**　`Cancel authorization` → `Disconnected`
 
