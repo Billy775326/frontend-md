@@ -43,6 +43,15 @@ Example request for a coding agent
 
 > Read DESIGN.md, UX.md and docs/ui.md. Trace how an operator finds a failed run and returns to the same filtered list. Explain which actions stay visible and why. Reuse existing components, implement the flow and verify it by keyboard and on a narrow screen.
 
+### Turn a design choice into a test
+
+Suppose a list opens each task in a side panel. Edit the title of task A, leave it unsaved and select task B. What should happen to the draft?
+
+- If the panel keeps drafts, B must open with its own title. Return to A and check that the draft is still there.
+- If the panel asks before discarding edits, cancel the switch. Check that A stays selected and the title is still editable.
+
+Choose the behavior in the worksheet before implementation. Repeat the switch with the keyboard and check which task has focus.
+
 ## Try the example
 
 Download the repository and open [examples/queue/index.html](examples/queue/index.html) from disk. No build or server is required. Change layouts, search for Mobile, inspect a record, simulate a failed save and restore a removed task. Reload resets all sample data.
