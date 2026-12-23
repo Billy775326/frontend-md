@@ -1,11 +1,15 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
-import { cases, categories } from './enterprise-data.mjs'
+import { cases } from './enterprise-data.mjs'
+import { home } from './wiki-home.mjs'
+import {
+  categoryIntro, comparison, enterprise, guide, references, sectionLinks, seeAlso, topics, wiki,
+  categoryLink as gallery,
+} from './wiki-style.mjs'
 
 const update = process.argv.includes('--write')
 const repo = 'https://github.com/Billy775326/frontend-md'
-const wiki = repo + '/wiki'
 const raw = 'https://raw.githubusercontent.com/Billy775326/frontend-md/main/docs/gallery/'
 const read = (file) => readFileSync(file, 'utf8')
 const groups = new Map()
@@ -201,9 +205,6 @@ const ruleLink = (number) => {
   return link(heading, repo + '/blob/main/UX.md#' + ruleAnchor(heading))
 }
 const marker = (id) => `<a name="${id}"></a>`
-const gallery = link('Categories · 分类', wiki + '/Gallery#user-content-categories')
-const topics = link('UX questions · 按问题查找', wiki + '/UX-Questions')
-const guide = link('Try it offline', wiki + '/Getting-Started') + ' · ' + link('离线体验', wiki + '/Getting-Started-zh-CN')
 const table = (title, rows) => [title, title.replace(/[^|]+/g, ' --- '), ...rows].join('\n')
 function escapeHTML(label) {
   return label.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
@@ -221,30 +222,21 @@ const aiTasks = [
   ['Inspect and debug · 诊断与调试', 'langchain opencode.ai voltagent'],
 ]
 const stages = ['design', 'design-ux']
-const versionName = stage => stage === 'design' ? 'DESIGN.md' : 'DESIGN.md + UX.md'
 const imageURL = (item, stage) => raw + item.id + '-' + stage + '.png'
 const imageFile = (item, stage) => repo + '/blob/main/docs/gallery/' + item.id + '-' + stage + '.png'
 const previewID = item => casePage(item.id).toLowerCase()
 const jump = id => '#user-content-' + id
 
-// Keep both thumbnails inside the native toggle. Only the explicit PNG links navigate.
-function inlinePair(item) {
-  const picture = (stage, width) =>
-    `<picture><img src="${imageURL(item, stage)}" width="${width}%" align="top" alt="${escapeHTML(item.name)} · ${versionName(stage)}"></picture>`
-  const thumbs = stages.map(stage => picture(stage, 49)).join(' ')
-  return [
-    '<details>\n<summary><strong>DESIGN.md　/　DESIGN.md + UX.md</strong> · Expand or collapse · 点图展开或收起<br>\n' + thumbs + '</summary>',
-    ...stages.map(stage => '**' + versionName(stage) + '** · ' + link('Open PNG · 打开原图', imageURL(item, stage)) + '\n\n' + picture(stage, 100)),
-    link('↑ Back to thumbnails · 回到缩略图', jump(previewID(item))),
-    '</details>',
-  ].join('\n\n')
-}
+const inlinePair = item => comparison(item.name, previewID(item), stages.map(stage => imageURL(item, stage)))
 
 function resultText(result) {
   return disclosure('Text version after the action · 查看操作结果（文字版）', '~~~text\n' + result + '\n~~~')
 }
 
 const browse = []
+function addCategory(en, zh, url, count) {
+  browse.push(`| ${link(en, url)} | ${link(zh, url)} | ${count} |`)
+}
 const lookup = []
 const studyURL = id => wiki + '/Enterprise-' + id
 const lookupURL = wiki + '/Gallery-Index'
@@ -254,13 +246,12 @@ for (const [group, items] of groups) {
   const en = category(index, group).replace(/ \(\d+\)$/, '')
   const zhCategory = category(chinese, group).replace(/（\d+）$/, '')
   const categoryLink = link(en + ' · ' + zhCategory, wiki + '/' + page)
-  browse.push(`| ${link(en, wiki + '/' + page)} | ${link(zhCategory, wiki + '/' + page)} | ${items.length} |`)
+  addCategory(en, zhCategory, wiki + '/' + page, items.length)
   for (const item of items) {
     lookup.push(`| ${link(item.name, exampleURL(item))} | ${item.task} · ${item.zh} | ${en} · ${zhCategory} |`)
   }
   const localLink = item => link(item.name, jump(previewID(item)))
-  const directory = table('| Example · 示例 | Task · 任务 |', items.map(item =>
-    `| ${link(item.name, exampleURL(item))} | ${item.task} · ${item.zh} |`))
+  const rows = items.map(item => `| ${link(item.name, exampleURL(item))} | ${item.task} · ${item.zh} |`)
   let shortcuts = items.map(localLink).join(' · ')
   if (group === 'ai') {
     const assigned = aiTasks.flatMap(([, ids]) => ids.split(' '))
@@ -270,15 +261,8 @@ for (const [group, items] of groups) {
       return '- **' + goal + '**　' + links.join(' · ')
     }).join('\n')
   }
-  const body = [
-    [gallery, topics, guide].join(' · '),
-    '# ' + en + ' · ' + zhCategory,
-    marker('examples'),
-    shortcuts,
-    disclosure(`All ${items.length} walkthroughs · 按任务打开完整案例（${items.length}）`, directory),
-    ...specs.split('<a id="' + group + '"></a>')[1].trim().split('\n\n').slice(1, 3),
-    'Each pair shows the same action on fictional records. 两版采用同一视觉参考和虚构数据，在同一步截图。',
-  ]
+  const [summary, description] = specs.split('<a id="' + group + '"></a>')[1].trim().split('\n\n').slice(1, 3)
+  const body = categoryIntro({ en, zh: zhCategory, summary, description }, shortcuts, rows)
   for (const [position, sample] of items.entries()) {
     const { id, task, name, zh, action, outcome, proposal, rule } = sample
     const profile = repo + '/blob/main/profiles/' + group + '/' + id + '.md'
@@ -298,28 +282,27 @@ for (const [group, items] of groups) {
     ].filter(Boolean).join(' · ')
     assert(!pages.has(caseName), 'Duplicate example page ' + caseName)
     pages.set(caseName, [
-      [gallery, categoryLink].join(' / '),
-      '# ' + name + ' · ' + zh,
-      '**' + task + '**　·　[Try · 试走路径](#user-content-trial)　·　[Review · 设计评审](#user-content-review)',
+      '**' + name + ' · ' + zh + '**',
+      '**' + task + '**　' + sample.difference + ' ' + sample.change,
+      categoryLink + '　·　' + sectionLinks,
       '> **给参与者的任务**　' + sample.prompt,
       marker(target),
       '**Same action · 同一步操作**　' + step,
       inlinePair(sample),
-      sample.difference + ' ' + sample.change,
       'Both pages use the same fictional data. 两版均由本项目实现，使用同一组虚构数据。',
-      '## DESIGN.md',
+      marker('design'), '## DESIGN.md',
       '> **' + sample.title + '**\n>\n> ' + sample.brief,
       designStep,
       resultText(sample.designResult),
       [link('DESIGN.md · 视觉规范', sample.visualSource), link('Image file · 仓库截图', imageFile(sample, 'design')), link('Code · 示例代码', sample.dataSource)].join(' · '),
       '**Visual reference · 视觉参考**　' + sample.evidence,
-      '## DESIGN.md + UX.md',
+      marker('design-ux'), '## DESIGN.md + UX.md',
       '**体验目标**　' + sample.goal,
       '**Same action · 同一步操作**　' + step,
       resultText(sample.uxAtSameStep),
       [specLink, link('Image file · 仓库截图', imageFile(sample, 'design-ux')), link('Code · 示例代码', sample.uxCode)].join(' · '),
       marker('trial'),
-      '## Try both pages · 动手对照',
+      '## Walkthrough · 操作流程',
       '**User journey · 用户旅程**　' + sample.path,
       guide + '　·　`index.html#' + id + '`',
       'Reset before each trial. Keep the steps within a trial together. Open **' + sample.reference + '** and press Esc to verify the result is retained.',
@@ -335,10 +318,10 @@ for (const [group, items] of groups) {
       '**Check in your project · 项目验收**　' + sample.acceptance,
       '**Study prompt · 用户验证**　' + sample.study,
       'These are proposed interactions with fictional data. 以上是设计提案，尚未通过真实用户测试验证效果。',
+      seeAlso, navigation,
+      references,
       [link('Profile and sources · 方案与来源', profile), link('Page data · 页面数据', sample.pageSource), ruleLink(rule)].join(' · '),
       link('↑ Compare · 返回对照图', jump(target)),
-      '---',
-      navigation,
     ].join('\n\n'))
     body.push(
       marker(target),
@@ -350,43 +333,51 @@ for (const [group, items] of groups) {
       [link('Walkthrough · 完整案例', exampleURL(sample)), specLink, '[↑ Index · 目录](#user-content-examples)'].join(' · '),
     )
   }
-  body.push(gallery + ' · ' + topics)
+  body.push(seeAlso, [gallery, topics, guide].join(' · '))
   pages.set(page, body.join('\n\n'))
 }
-for (const [key, entries] of categories) {
-  const target = wiki + '/Gallery-workflow-' + key
-  const names = entries.map(([, item]) => item.title[1]).join(' · ')
-  browse.push(`| ${link(key, target)} | ${link(names, target)} | ${entries.length} |`)
-  for (const [id, item] of entries) {
-    lookup.push(`| ${link(item.project, studyURL(id))} | ${item.title.join(' · ')} | ${key} · ${item.role.join(' · ')} · ${item.pattern.join(' · ')} |`)
-  }
+addCategory(enterprise.en, enterprise.zh, enterprise.url, cases.size)
+for (const [id, item] of cases) {
+  lookup.push(`| ${link(item.project, studyURL(id))} | ${item.title.join(' · ')} | ${item.role.join(' · ')} · ${item.pattern.join(' · ')} |`)
 }
 assert.equal(lookup.length, allCount)
+const groupedIndex = Map.groupBy(lookup.sort((a,b) => a.localeCompare(b, 'en')), row => {
+  const reference = row.slice(3, row.indexOf(']'))
+  const initial = reference.match(/[A-Za-z0-9]/)?.[0].toUpperCase()
+  return !initial ? 'Other' : /[A-Z]/.test(initial) ? initial : '0–9'
+})
+const indexGroups = new Map([...groupedIndex].sort(([a], [b]) => a.localeCompare(b, 'en')))
+const initialId = key => 'index-' + (key === '0–9' ? 'numbers' : key.toLowerCase())
 pages.set('Gallery-Index', [
-  gallery + ' · ' + topics,
-  '# Find a workflow · 查找案例',
-  'Use Find on page (Ctrl+F or ⌘F) to search by task or reference. 使用浏览器页内查找搜索任务、参考项目、岗位或设计语言。',
-  'All examples use fictional data. Project names identify design references. 全部案例使用模拟数据，项目名称仅标明设计参考。',
-  table('| Reference · 参考 | Task · 业务流程 | Category and context · 分类与场景 |', lookup.sort()),
+  '**Workflow index · 案例索引**',
+  'The index lists examples by reference name. Entries link to simulated interactions. 案例按参考项目名称排列。可使用页内查找（Ctrl+F 或 ⌘F）搜索项目、任务和岗位。',
+  marker('alphabet'),
+  [...indexGroups.keys()].map(key => link(key, jump(initialId(key)))).join(' · '),
+  ...[...indexGroups].flatMap(([key, rows]) => [
+    marker(initialId(key)), '## ' + key,
+    table('| Reference · 参考 | Task · 任务 | Context · 场景 |', rows),
+    '[↑ Index · 返回索引](#user-content-alphabet)',
+  ]),
+  seeAlso, gallery + ' · ' + topics,
 ].join('\n\n'))
 const featured = examples.find(item => item.id === 'anthropic')
 pages.set('Gallery', [
-  [link('Find a workflow · 查找案例', lookupURL), topics, guide].join(' · '),
-  '# Workflow gallery · 交互对照图库',
-  `[${allCount} examples · ${groups.size + categories.size} categories · 全部分类](#user-content-categories) · [Five journeys · 五套精选](#user-content-highlights) · ` +
-    link('Browse by role · 按岗位选型', wiki + '/Enterprise'),
-  'Compare the same action in two designs using fictional records. 选择任务，对照同一操作前提下的两版设计。所有示例使用模拟数据。',
+  '**Workflow gallery · 交互对照图库**',
+  `The gallery contains ${allCount} examples across ${browse.length} categories. Each pair compares the same action using fictional records.`,
+  `图库收录 ${browse.length} 个分类、${allCount} 个案例。每组截图展示相同模拟数据下同一步操作的两种设计。`,
+  [link('Index · 案例索引', lookupURL), topics, link('Selected examples · 精选案例', jump('highlights'))].join(' · '),
+  marker('categories'),
+  '## Categories · 分类',
+  ['| Category | 分类 | Examples |', '| --- | --- | ---: |', ...browse].join('\n'),
+  '## Reading a comparison · 对照图示例',
   marker(previewID(featured)),
   '**' + link('Anthropic · 研究简报审阅', exampleURL(featured)) + '**　Can the study support a claim about phone readers? 研究结论适用于手机读者吗？',
   inlinePair(featured),
   'Both pages open **Evidence [3]**. Check whether the claim stays visible while you read the study limits. 两版都打开了第三条引证。核对研究范围时，还能看到原来的论点吗？',
-  marker('categories'),
-  '## Browse by category · 按分类浏览',
-  table('| Category | 分类 | Examples |', browse),
   marker('highlights'),
-  '## Five starting points · 五套精选',
+  '## Selected examples · 精选案例',
   examples.filter(item => item.standalone).map(item => '- ' + link(item.name + ' · ' + item.zh, exampleURL(item)) + ' — ' + item.path).join('\n'),
-  '## One list, three decisions · 表格里该放什么操作？',
+  '## Table interactions · 表格操作',
   [
     ['ibm', 'Compare runs', '横向比较批次，给状态和时间留出空间'],
     ['monday', 'Update a status', '频繁切换状态，就地修改并允许撤销'],
@@ -395,10 +386,10 @@ pages.set('Gallery', [
     const sample = examples.find((item) => item.id === id)
     return '- ' + link(sample.name + ' · ' + task, exampleURL(sample)) + ' — ' + zh
   }).join('\n'),
-  '## Sources · 示例从哪里来？',
+  seeAlso, guide, references,
   'References and open-source projects inform the designs. Both modes are local simulations. Open the offline example linked on each page.',
   '项目与上游设计文档提供参考。场景、交互提案和数据由本项目编写，截图来自本地演示。示例没有使用品牌历史截图、真实用户数据或 A/B 测试结果。',
-  link('How examples are made · 制作方法', repo + '/blob/main/examples/gallery/README.md'),
+  [link('Visual references · 视觉参考', repo + '/blob/main/examples/gallery/README.md'), link('Workflow references · 业务流程参考', repo + '/blob/main/enterprise/README.md')].join(' · '),
 ].join('\n\n'))
 
 const questions = [
@@ -428,7 +419,7 @@ const contents = questions.map((question, i) => {
   const rows = items.map((item) =>
     `| ${link(item.name, exampleURL(item))} | ${item.task} · ${item.zh} |`)
   for (const [key, item] of cases) {
-    if (item.rule === i + 1) rows.push(`| ${link(item.category + ' · ' + item.project, studyURL(key))} | ${item.title.join(' · ')} |`)
+    if (item.rule === i + 1) rows.push(`| ${link(item.project, studyURL(key))} | ${item.title.join(' · ')} |`)
   }
   // The queue walkthrough covers dialog focus and end-to-end acceptance.
   if ([7, 16].includes(i + 1)) {
@@ -442,14 +433,15 @@ const contents = questions.map((question, i) => {
   return '- ' + link(number + ' · ' + question, '#user-content-' + id)
 })
 pages.set('UX-Questions', [
-  gallery + ' · ' + link('UX.md', repo + '/blob/main/UX.md') + ' · ' + link('中文规范', repo + '/blob/main/docs/UX.zh-CN.md'),
-  '# Find an example by question · 按交互问题找示例',
-  'Choose a question to compare examples. 选择问题后，点击案例名称查看两版对照。编号对应 UX.md。',
-  marker('questions'),
+  '**Interaction questions · 交互问题索引**',
+  'Examples are grouped by the decision a user needs to make. The numbers follow UX.md. 案例按用户需要解决的交互问题归类，编号对应 UX.md 的条目。',
+  marker('questions'), '## Contents · 目录',
   '### Structure and actions · 结构与操作', contents.slice(0, 6).join('\n'),
   '### Feedback and recovery · 反馈与恢复', contents.slice(6, 11).join('\n'),
   '### Access and evaluation · 可用性与验收', contents.slice(11).join('\n'),
   ...sections,
+  seeAlso, gallery + ' · ' + link('Index · 案例索引', lookupURL),
+  references, link('UX.md', repo + '/blob/main/UX.md') + ' · ' + link('中文规范', repo + '/blob/main/docs/UX.zh-CN.md'),
 ].join('\n\n'))
 for (const id of cases.keys()) {
   for (const page of ['UX-Questions', 'Gallery-Index']) assert(pages.get(page).includes('(' + studyURL(id) + ')'), id)
@@ -516,8 +508,11 @@ for (const [name, body] of pages) {
     }
   }
 }
+for (const [page, zh] of [['Home', false], ['Home-zh-CN', true]]) {
+  pages.set(page, home(zh, allCount, browse.length))
+}
 if (update || process.argv.includes('--wiki')) {
   mkdirSync('wiki-preview', { recursive: true })
   for (const [name, body] of pages) writeFileSync('wiki-preview/' + name + '.md', body + '\n')
 }
-console.log(examples.length + ' profile previews checked in ' + groups.size + ' categories and ' + questions.length + ' UX topics')
+console.log(allCount + ' examples indexed in ' + browse.length + ' categories and ' + questions.length + ' UX topics')

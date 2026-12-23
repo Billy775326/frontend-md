@@ -86,6 +86,8 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
+For Wiki changes, follow the [Wiki editing guide](docs/wiki/README.md). Run `npm run wiki:check` with the Wiki checked out alongside this repository to compare the generated pages with the local Wiki.
+
 Run `npm run check` for local links, bilingual coverage and profile structure. Run `npm run enterprise:sources` online to verify enterprise file hashes and cited identifiers. Use `npm run enterprise:check` for the enterprise examples, or `npm test` for all browser suites. [Gallery checks](tests/gallery.mjs) compare all 134 pairs on desktop and mobile. [Task paths](tests/routes.mjs) and [custom workflows](tests/journeys.mjs) exercise sequences, state retention and recovery at additional widths. The [monitoring tests](tests/queue.mjs) cover the management example. Server guarantees and user preferences require separate verification.
 
 To compare against the original collection, replace the example path with a local Git checkout of [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) containing commit `990a5dc`. The check reads Git objects and leaves both working trees untouched.

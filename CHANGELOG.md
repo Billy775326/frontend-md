@@ -21,6 +21,8 @@
 
 ### Changed
 
+- Both Wiki home pages now feature a side-by-side comparison and routes by design question. Browse enterprise workflows under one category and see each business area on the example page. Existing category links still work.
+
 - Enterprise examples now show two interactive designs using identical fictional inputs. Original Wiki links still work. Project references and source lines remain available in WORKFLOW.md.
 
 - Start with user decisions and visual continuity in the English and Chinese guides. All 134 comparisons now capture both versions after the same action. Find UX.md under “体验设计与取舍” in the Wiki and profile pages.

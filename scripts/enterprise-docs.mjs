@@ -2,8 +2,21 @@ import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { cases, categories, repositories, read } from './enterprise-data.mjs'
 
+import {
+  categoryIntro,
+  categoryLink,
+  categoryURL,
+  comparison,
+  enterprise,
+  guide,
+  references as referenceHeading,
+  sectionLinks,
+  seeAlso,
+  topics,
+  wiki,
+  workflowCategory,
+} from './wiki-style.mjs'
 const repo = 'https://github.com/Billy775326/frontend-md'
-const wiki = repo + '/wiki'
 const write = process.argv.includes('--write')
 const join = (lines) => lines.filter(Boolean).join('\n\n') + '\n'
 const both = (pair) => pair.join(' · ')
@@ -23,28 +36,19 @@ const stage = (file, body) => {
   mkdirSync('wiki-preview', { recursive: true })
   writeFileSync('wiki-preview/' + file + '.md', body)
 }
-const categoryURL = (key) => wiki + '/Gallery-workflow-' + key
 const areaGroups = Map.groupBy([...cases], ([, item]) => both(item.area))
 const areaId = (area) => area.split(' · ')[0].toLowerCase().replaceAll(' ', '-')
 const paths = ['DESIGN.md', 'UX.md', 'WORKFLOW.md', 'demo.js']
 const pair = (id, item) => {
-  const modes = ['DESIGN.md', 'DESIGN.md + UX.md']
   const files = ['design.png', 'design-ux.png'].map(
     (file) => `https://raw.githubusercontent.com/Billy775326/frontend-md/main/enterprise/${id}/${file}`
   )
-  const pictures = (width) =>
-    files.map(
-      (src, i) =>
-        `<picture><img src="${src}" width="${width}%" align="top" alt="${name(item)} · ${modes[i]}"></picture>`
-    )
-  return [
-    `<a name="pair-${id}"></a>`,
-    '<details>\n<summary><strong>DESIGN.md　/　DESIGN.md + UX.md</strong> · Expand or collapse · 点图展开或收起<br>\n' +
-      pictures(49).join(' ') +
-      '</summary>',
-    ...pictures(100).map((img, i) => `**${modes[i]}** · [Open PNG · 打开原图](${files[i]})\n\n${img}`),
-    `[↑ Back · 回到缩略图](#user-content-pair-${id})\n\n</details>`,
-  ].join('\n\n')
+  return `<a name="pair-${id}"></a>\n\n` + comparison(name(item), 'pair-' + id, files)
+}
+const parent = `[${enterprise.en} · ${enterprise.zh}](${enterprise.url})`
+const contextLine = (item) => {
+  const { en, zh } = workflowCategory(item.category)
+  return `**Category · 类别**　${en} · ${zh}`
 }
 
 for (const [id, item] of cases) {
@@ -123,48 +127,77 @@ for (const [id, item] of cases) {
   stage(
     'Enterprise-' + id,
     join([
-      gallery,
-      `[${item.category}](${categoryURL(item.category)}) / ${both(item.role)}`,
-      heading,
-      question,
+      '**' + name(item) + '**',
+      both(item.question),
+      parent + '　·　' + sectionLinks,
+      contextLine(item),
       context,
-      step,
       '<a name="pair"></a>',
+      step,
       pair(id, item),
-      '**DESIGN.md**　' + both(item.layout),
-      delta,
-      task,
-      run,
-      recovery,
       note,
-      paths.map((d) => `[${d}](${repo}/blob/main/enterprise/${id}/${d})`).join(' · '),
-      '## Reference project · 参考项目',
+      '<a name="design"></a>',
+      '## DESIGN.md',
+      both(item.layout),
+      '<a name="design-ux"></a>',
+      '## DESIGN.md + UX.md',
+      both(item.delta),
+      '<a name="trial"></a>',
+      '## Walkthrough · 操作流程',
+      run,
+      task,
+      recovery,
+      '<a name="review"></a>',
+      '## Review · 设计评审',
+      ...item.sections.map((section) => `- **${both(section.title)}**　${both(section.proposal)}`),
+      seeAlso,
+      related,
+      categoryLink + ' · ' + topics,
+      referenceHeading,
       sources,
-      related && '**More in ' + item.category + ' · 同类案例**　' + related,
+      paths.map((d) => `[${d}](${repo}/blob/main/enterprise/${id}/${d})`).join(' · '),
     ])
   )
 }
 
-for (const [category, entries] of categories) {
+function showcase(page, info, entries, shortcuts) {
+  const grouped = page === 'Enterprise'
+  const headings = new Map()
+  if (grouped) {
+    for (const [area, group] of areaGroups) {
+      headings.set(group[0][0], `<a name="${areaId(area)}"></a>\n\n## ${area}`)
+    }
+  }
+  const rows = entries.map(([id, item]) => `| [${item.project}](${wiki}/Enterprise-${id}) | ${name(item)} |`)
   stage(
-    'Gallery-workflow-' + category,
+    page,
     join([
-      gallery,
-      '# ' + category + ' · Workflow gallery · 交互对照图库',
-      note,
-      entries
-        .map(([id, item]) => `- ${link(id, item)}　${both(item.role)} · ${both(item.pattern)}`)
-        .join('\n'),
+      ...categoryIntro(info, shortcuts, rows),
       ...entries.flatMap(([id, item]) => [
-        '## ' + name(item),
-        both(item.action),
+        headings.get(id),
+        `<a name="example-${id}"></a>`,
+        (grouped ? '### ' : '## ') + name(item),
+        contextLine(item),
+        `**${both(item.role)}**　·　${both(item.action)}`,
         pair(id, item),
         both(item.delta),
-        link(id, item) + ' · ' + gallery,
+        `[${item.project} · 完整案例](${wiki}/Enterprise-${id}) · [UX.md](${repo}/blob/main/enterprise/${id}/UX.md) · [↑ Index · 目录](#user-content-examples)`,
       ]),
+      seeAlso,
+      [page !== 'Enterprise' && parent, categoryLink, topics, guide].filter(Boolean).join(' · '),
     ])
   )
 }
+const shortcuts = (entries) =>
+  entries.map(([id, item]) => `[${name(item)}](#user-content-example-${id})`).join(' · ')
+// Keep existing deep links usable. The main catalog exposes only the umbrella category.
+for (const [key, entries] of categories) {
+  showcase('Gallery-workflow-' + key, workflowCategory(key), entries, shortcuts(entries))
+}
+const contents = [...areaGroups]
+  .map(([area, entries]) => `- [${area}](#user-content-${areaId(area)}) (${entries.length})`)
+  .join('\n')
+showcase('Enterprise', enterprise, [...areaGroups.values()].flat(), contents)
 
 const directory = [...areaGroups].map(([area, entries]) => {
   const rows = entries.map(
@@ -177,8 +210,6 @@ const summary = `${cases.size} workflows · ${categories.size} categories · ${r
 const title = '# Enterprise workflows · 企业应用与管理后台'
 const intro =
   'Filter by workflow, project, role and design language in the offline gallery. Switch modes without losing the draft. 离线版可组合筛选业务流程、参考项目、岗位和设计语言，切换版本会保留输入，同类方案可以两两对照。'
-const menu = [...areaGroups.keys()].map((area) => `[${area}](#user-content-${areaId(area)})`).join(' · ')
-stage('Enterprise', join([gallery, title, summary, menu, intro, offline, note, ...directory, gallery]))
 output(
   'README.md',
   join([
@@ -194,9 +225,9 @@ output(
       .map(([id, item]) => `- ${name(item)}　${paths.map((file) => `[${file}](${id}/${file})`).join(' · ')}`)
       .join('\n'),
     '## Maintain · 维护',
-    'Add a stable folder per distinct decision. No quota applies to projects, categories or variants. Provide a real reference at a pinned revision, a role, workflow, design language, UX question and observable trial. Keep simulated records separate from source observations.',
+    'Add a stable folder per distinct decision. For a new domain, define bilingual labels and scope in [categories.json](categories.json). No quota applies to projects, categories or variants. Provide a real reference at a pinned revision, a role, workflow, design language, UX question and observable trial. Keep simulated records separate from source observations.',
     'Edit `example.js` for bilingual metadata and `demo.js` for local behavior, fictional inputs and the shared screenshot action. Run `npm run enterprise:sources` online to verify upstream hashes and identifiers. After [browser setup](../README.md#verification), run `npm run enterprise:refresh` to discover folders, capture both modes and stage Wiki pages in `wiki-preview/`. Run `npm run enterprise:check` and review the changes before publishing.',
-    '按真实项目、岗位、业务流程和设计语言持续收录，同类可有多套方案，不设配额。每套需说明独立决策、参考依据与可复核操作。新增目录后运行刷新命令即可更新注册表、预览、图库和问题索引。核对本地 Wiki 工作区可运行 `npm run wiki:check`。',
+    '按真实项目、岗位、业务流程和设计语言持续收录，同类可有多套方案，不设配额。每套需说明独立决策、参考依据与可复核操作。新业务领域在 [categories.json](categories.json) 填写中英文名称与范围。新增目录后运行刷新命令即可更新注册表、预览、图库和问题索引。核对本地 Wiki 工作区可运行 `npm run wiki:check`。',
   ])
 )
 console.log(`${cases.size} enterprise workflows checked`)

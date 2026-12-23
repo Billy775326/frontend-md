@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 216" role="img" aria-labelledby="title desc">
+  <title id="title">frontend-md</title>
+  <desc id="desc">DESIGN.md and UX.md. A wireframe and an interactive interface show the same layout.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".2">
+      <stop stop-color="#101c30"/><stop offset=".54" stop-color="#162a42"/><stop offset="1" stop-color="#143c4b"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#73ead8" stop-opacity=".18"/><stop offset="1" stop-color="#73ead8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.1" fill="#93c9df" opacity=".36"/>
+    </pattern>
+    <clipPath id="panel"><rect width="1120" height="216" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#panel)">
+    <path fill="url(#sky)" d="M0 0h1120v216H0z"/>
+    <ellipse fill="url(#glow)" cx="846" cy="100" rx="369" ry="248"/>
+    <path fill="url(#dots)" d="M528 0h592v216H528z"/>
+    <g transform="translate(48 59)">
+      <path fill="#73ead8" d="M0 18 32 0l32 18-32 18z"/>
+      <path fill="#68a9fc" d="m0 31 10-5 22 13 22-13 10 5-32 19z"/>
+      <path fill="#faf9ee" d="m0 45 10-6 22 14 22-14 10 6-32 19z"/>
+    </g>
+    <text x="136" y="110" font-family="Inter,Arial,Helvetica,sans-serif" font-size="67" font-weight="700" letter-spacing="-2.8" fill="#f7fbff">frontend<tspan fill="#73ead8">-md</tspan></text>
+    <text x="140" y="157" font-family="ui-monospace,monospace" font-size="23" fill="#c8dcef">DESIGN.md<tspan fill="#73ead8"> + </tspan>UX.md</text>
+    <g transform="translate(631 38)" fill="none" stroke="#a9c9e1" stroke-width="1.6">
+      <rect width="197" height="140" rx="9" fill="#1a324a"/>
+      <path d="M0 25h197M14 13h4m6 0h4m6 0h4"/>
+      <rect x="14" y="40" width="59" height="85" rx="4"/>
+      <path d="m14 40 59 85m0-85-59 85M87 45h87m-87 13h58m-58 15h77m-77 13h69"/>
+      <rect x="87" y="103" width="63" height="22" rx="4"/>
+      <path d="M-11 3v-14H3m-14 148v14H3m191-162h14V3m0 134v14h-14" stroke="#70decc" stroke-dasharray="3 3"/>
+    </g>
+    <path d="M846 108h27m-8-8 8 8-8 8" fill="none" stroke="#9ff7de" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(890 38)">
+      <rect width="197" height="140" rx="9" fill="#eff7ff"/>
+      <circle cx="16" cy="13" r="3" fill="#ef805e"/><circle cx="26" cy="13" r="3" fill="#e2aa40"/><circle cx="36" cy="13" r="3" fill="#19b194"/>
+      <path d="M0 25h197" stroke="#cbdbe7"/>
+      <rect x="14" y="40" width="59" height="85" rx="4" fill="#a2dcd6"/>
+      <circle cx="53" cy="61" r="10" fill="#fff5b4"/>
+      <path d="m14 99 32-26 27 17v30q0 5-5 5H19q-5 0-5-5z" fill="#398784"/>
+      <path d="m14 104 14-9 45 17v8q0 5-5 5H19q-5 0-5-5z" fill="#185760"/>
+      <g stroke-linecap="round">
+        <path d="M90 46h85" stroke="#243b51" stroke-width="8"/>
+        <path d="M90 63h54m-54 12h79m-79 12h65" stroke="#9bb2c5" stroke-width="5"/>
+      </g>
+      <rect x="87" y="103" width="63" height="22" rx="5" fill="#1765cd"/>
+      <path d="M109 114h18m-5-5 5 5-5 5" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="m139 115 9 41 8-13 13 16 8-7-14-15 15-5z" stroke="#102539" stroke-width="3" stroke-linejoin="round" fill="#ffe58a"/>
+    </g>
+  </g>
+</svg>

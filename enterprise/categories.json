@@ -1,0 +1,16 @@
+{
+  "BI": ["Business Intelligence (BI)", "商业智能", "Analysts filter chart details and define when a metric should trigger an alert.", "分析师通过筛选查看图表明细，并设置指标提醒的触发条件。"],
+  "CRM": ["Customer Relationship Management (CRM)", "客户关系管理", "Sales teams reconcile duplicate opportunities and investigate leads that failed to synchronize.", "销售团队在这里核对重复商机的归属，并处理线索同步失败的记录。"],
+  "Support": ["Customer Support", "客户支持", "Service agents review recipients and attachments before replying to multiple tickets.", "客服人员在批量回复工单前核对收件范围和附件。"],
+  "ERP": ["Enterprise Resource Planning (ERP)", "企业资源计划", "The purchasing workflow links quotations, approved orders, receipts and invoices.", "采购流程连接询价、订单批准、收货与发票取数。"],
+  "HRM": ["Human Resource Management (HRM)", "人力资源管理", "Leave requests pass from employees to reviewers who can act on individual requests or a selection.", "员工提交休假申请后，审核人可逐条核准或批量处理。"],
+  "ITSM": ["IT Service Management (ITSM)", "IT 服务管理", "Service desk staff assess the urgency and impact of incidents to determine priority.", "服务台人员根据事件的紧急程度和影响范围确定工单优先级。"],
+  "MES": ["Manufacturing Execution Systems (MES)", "制造执行系统", "Production teams check material consumption and reconcile reported output with a work order.", "生产人员核对工单的组件消耗、报工数量与计划产量。"],
+  "OA": ["Office Automation (OA)", "办公自动化", "Approval workflows distinguish starting a request, revising it and returning it to a previous step.", "审批流程涉及发起申请、修订内容和退回指定节点。"],
+  "PLM": ["Product Lifecycle Management (PLM)", "产品生命周期管理", "Engineers compare component revisions and review the scope of a bill of materials check-in.", "工程师比较装配件的物料清单，核对版本差异和级联签入范围。"],
+  "PM": ["Project Management (PM)", "项目管理", "Project leads track issue status, priority and who can take ownership.", "项目负责人核对问题状态、优先级和可指派人员。"],
+  "QMS": ["Quality Management Systems (QMS)", "质量管理系统", "Quality teams record inspection results and follow up with corrective or preventive measures.", "质量团队记录检验结果，并跟进纠正与预防措施。"],
+  "SCM": ["Supply Chain Management (SCM)", "供应链管理", "Supply planners check the stock effect of purchase orders and adjust replenishment rules.", "供应计划人员核对采购进度对库存的影响，并调整补货规则。"],
+  "ADMIN": ["System Administration", "系统管理", "Administrators review role inheritance, organization membership and department-level data access.", "管理员核对角色继承关系、组织成员身份和部门数据权限。"],
+  "WMS": ["Warehouse Management Systems (WMS)", "仓储管理系统", "Warehouse staff allocate lots, pick items by barcode and verify inventory transfers.", "仓储人员分配批次、扫码拣货，并在调拨前后核对库存。"]
+}

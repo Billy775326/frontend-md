@@ -82,6 +82,8 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
+维护 Wiki 时，请将 Wiki 仓库放在同级目录 `../frontend-md.wiki`，运行 `npm run wiki:check` 比对生成页面和本地 Wiki。详见 [Wiki 编写指南](wiki/README.md)。
+
 运行 `npm run check` 检查本地链接、双语目录和方案结构。[图库检查](../tests/gallery.mjs)对照全部 134 套的两种版本。[任务路径](../tests/routes.mjs)与[独立流程](../tests/journeys.mjs)在额外宽度下验证连续操作、状态保持与恢复。[监测测试](../tests/queue.mjs)另行覆盖完整管理示例。服务端保障和真实偏好需要另行验证。
 
 核对上游时，把示例路径替换为包含 `990a5dc` 提交的 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 本地 Git 仓库。检查只读取 Git 对象，保留两边工作区。
