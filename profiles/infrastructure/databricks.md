@@ -4,6 +4,22 @@
 
 **数据血缘追溯** — 暖灰分区固定数据集，等宽路径逐层追溯，返回时保留版本。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Lineage has no path back · 血缘关系没有返回路径
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Databricks · Lineage has no path back](../../docs/gallery/databricks-before.png) | ![Databricks · Trace upstream](../../docs/gallery/databricks-ui.png) | ![Databricks · orders_raw](../../docs/gallery/databricks-ux.png) |
+
+**Try · 试一试**　`Trace upstream` → `orders_raw`
+
+[UX.md · 02. Navigation](../../UX.md#02-navigation) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-infrastructure)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Warm stone sections alternate with navy teal. Mono labels distinguish technical names.

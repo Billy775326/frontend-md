@@ -4,6 +4,22 @@
 
 **鞋款尺码筛选** — 中性商品区联动尺码和配色，组合缺货时阻止误加购。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Stock ignores size and finish · 库存未关联配色和尺码
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Nike · Stock ignores size and finish](../../docs/gallery/nike-before.png) | ![Nike · Sunset](../../docs/gallery/nike-ui.png) | ![Nike · Size 42 unavailable](../../docs/gallery/nike-ux.png) |
+
+**Try · 试一试**　`Sunset` → `Size 42 unavailable`
+
+[UX.md · 05. Forms and drafts](../../UX.md#05-forms-and-drafts) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-commerce)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Oversized campaign photography gives way to a neutral retail grid and filter rail.

@@ -10,3 +10,5 @@ Read README.md, UX.md and the affected profile. For the demo, read DESIGN.md and
 ## Catalog changes
 
 Read [FRONTEND.md](FRONTEND.md) before editing a workflow. Keep the upstream folder name as the filename under the appropriate category in profiles. Link the matching version of DESIGN.md and the exact layout and component sections. Update both catalogs and README counts. Preserve older public links on moves. Run the [source comparison](README.md#verification) when changing the reference set.
+
+For profile changes, update the matching [gallery](examples/gallery/README.md) entry, counterexample and interaction. Keep the baseline explicitly illustrative. Run `npm run gallery:refresh` and inspect the diff and screenshots. Keep the Wiki staging directory local. Publish only when authorized.

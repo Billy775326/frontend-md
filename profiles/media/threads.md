@@ -4,6 +4,22 @@
 
 **社交回复链阅读** — 细线分隔回复，保留父帖，展开上方分支不改变当前阅读锚点。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Replies lack their parent · 回复被平铺，缺少父帖关系
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Threads · Replies lack their parent](../../docs/gallery/threads-before.png) | ![Threads · Show earlier replies](../../docs/gallery/threads-ui.png) | ![Threads · Nora replied](../../docs/gallery/threads-ux.png) |
+
+**Try · 试一试**　`Show earlier replies` → `Nora replied`
+
+[UX.md · 01. Information architecture](../../UX.md#01-information-architecture) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 System typography and hairline divisions make the post the dominant element.

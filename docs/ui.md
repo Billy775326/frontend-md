@@ -1,6 +1,6 @@
 # Monitoring example workflow
 
-[Preview the layouts](https://github.com/Billy775326/frontend-md/wiki/UI)
+[All 134 examples](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Preview the layouts](https://github.com/Billy775326/frontend-md/wiki/UI)
 
 One operator reviews synthetic tasks during a single page visit. A task has a stable ID, name, optional plan, latest sample counts and a run state. The example keeps all writes in memory. Reloading resets tasks and trash. There is no account, backend, scheduler or permanent delete.
 

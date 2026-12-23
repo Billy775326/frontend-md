@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>frontend-md · Workflow gallery</title>
+<link rel="stylesheet" href="gallery.css">
+<header>
+  <strong>frontend-md</strong>
+  <input type="search" placeholder="Search · 搜索场景" aria-label="Search examples">
+  <select aria-label="Category"></select>
+  <span id="count" role="status"></span>
+</header>
+<div class="shell">
+  <nav aria-label="Examples"></nav>
+  <main>
+    <div class="guide">
+      <div><a id="profile" target="_blank" rel="noopener"></a><small id="task"></small></div>
+      <button id="reset">↺ Reset · 重置</button>
+    </div>
+    <div class="compare" role="group" aria-label="Compare design choices">
+      <button id="before" aria-pressed="false">Before · 优化前</button>
+      <button id="after" aria-pressed="true">With UX.md · 优化后</button>
+      <button id="result">Show result · 查看结果 →</button>
+    </div>
+    <p id="why" aria-live="polite"></p>
+    <article id="scene" aria-label="Interactive example"></article>
+    <div class="notes">
+      <div><b>Before · 模拟反例</b><p id="issue"></p></div>
+      <div><b>Try · 试一试</b><p id="step"></p></div>
+      <div><b><span id="rule"></span> · 交互取舍</b><p id="decision" lang="zh-CN"></p></div>
+    </div>
+    <footer>Local simulation · No real data or external actions · 本地交互示例，不连接真实服务</footer>
+  </main>
+</div>
+<script src="catalog.js"></script>
+<script src="components.js"></script>
+<script src="scenes/ai.js"></script>
+<script src="scenes/developer-tools.js"></script>
+<script src="scenes/infrastructure.js"></script>
+<script src="scenes/productivity.js"></script>
+<script src="scenes/creative.js"></script>
+<script src="scenes/finance.js"></script>
+<script src="scenes/commerce.js"></script>
+<script src="scenes/media.js"></script>
+<script src="scenes/enterprise.js"></script>
+<script src="scenes/automotive.js"></script>
+<script src="scenes/retro.js"></script>
+<script src="before.js"></script>
+<script src="gallery.js"></script>
+</html>

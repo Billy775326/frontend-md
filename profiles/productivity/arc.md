@@ -4,6 +4,22 @@
 
 **产品迁移公告** — 署名信配时间轴，迁移入口紧邻生效日期，窄屏可直接定位。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Deadlines hidden in a carousel · 迁移期限藏在轮播中
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Arc · Deadlines hidden in a carousel](../../docs/gallery/arc-before.png) | ![Arc · Jump to June](../../docs/gallery/arc-ui.png) | ![Arc · June 30](../../docs/gallery/arc-ux.png) |
+
+**Try · 试一试**　`Jump to June` → `June 30`
+
+[UX.md · 02. Navigation](../../UX.md#02-navigation) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-productivity)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 A signature band and scalloped transition introduce a serif letter and timeline.

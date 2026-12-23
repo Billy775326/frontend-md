@@ -4,6 +4,22 @@
 
 **邮件简报审稿** — 正文与发送区分离，测试投递和全量发送显示不同受众与状态。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Test and full delivery look alike · 测试和正式发送入口容易混淆
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Ghost · Test and full delivery look alike](../../docs/gallery/ghost-before.png) | ![Ghost · Send test](../../docs/gallery/ghost-ui.png) | ![Ghost · Preview sent to editor](../../docs/gallery/ghost-ux.png) |
+
+**Try · 试一试**　`Send test` → `Preview sent to editor`
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Bold editorial headings and contrasting slate bands separate reading from compact black actions.

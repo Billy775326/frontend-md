@@ -4,6 +4,22 @@
 
 **终端命令查阅** — 等宽手册按参数对齐，展开终端示例后只复制命令，排除提示符和输出。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Copy includes output and prompt · 复制范围包含提示符和输出
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![OpenCode AI · Copy includes output and prompt](../../docs/gallery/opencode.ai-before.png) | ![OpenCode AI · Show command only](../../docs/gallery/opencode.ai-ui.png) | ![OpenCode AI · Ready to copy](../../docs/gallery/opencode.ai-ux.png) |
+
+**Try · 试一试**　`Show command only` → `Ready to copy`
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Warm paper and monospaced text echo a manual. A dark terminal sample and bracket markers signal a change of context.

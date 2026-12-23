@@ -4,6 +4,22 @@
 
 **复古媒体库浏览** — 金属面板配琥珀色选中态和文字标识，减少动效时仍能用键盘切换。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Navigation depends on hover · 导航只能悬停触发
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Nintendo.com (2001) · Navigation depends on hover](../../docs/gallery/nintendo-2001-before.png) | ![Nintendo.com (2001) · Manuals](../../docs/gallery/nintendo-2001-ui.png) | ![Nintendo.com (2001) · Guide 07](../../docs/gallery/nintendo-2001-ux.png) |
+
+**Try · 试一试**　`Manuals` → `Guide 07`
+
+[UX.md · 14. Accessibility](../../UX.md#14-accessibility) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-retro)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Beveled periwinkle panels and amber active markers evoke console navigation.

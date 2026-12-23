@@ -4,6 +4,22 @@
 
 **转账报价复核** — 粗体并列两端金额，过期保留输入，更新费用后重新核对。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Rate alone hides the amount received · 只显示汇率看不到实收金额
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Wise · Rate alone hides the amount received](../../docs/gallery/wise-before.png) | ![Wise · Refresh expired quote](../../docs/gallery/wise-ui.png) | ![Wise · €115.20](../../docs/gallery/wise-ux.png) |
+
+**Try · 试一试**　`Refresh expired quote` → `€115.20`
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-finance)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Heavy display numbers and lime accents create a hierarchy for paired amounts.

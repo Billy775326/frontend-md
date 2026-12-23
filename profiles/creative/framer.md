@@ -4,6 +4,22 @@
 
 **页面断点预览** — 黑色画板外放宽度控制，可直接输入非预设宽度并核对标尺。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Only device presets are available · 只能选择预设设备
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Framer · Only device presets are available](../../docs/gallery/framer-before.png) | ![Framer · Set 624 px](../../docs/gallery/framer-ui.png) | ![Framer · 624 px · Custom](../../docs/gallery/framer-ux.png) |
+
+**Try · 试一试**　`Set 624 px` → `624 px · Custom`
+
+[UX.md · 12. Responsive layouts](../../UX.md#12-responsive-layouts) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-creative)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 White type and an almost black artboard frame give the specimen visual priority.

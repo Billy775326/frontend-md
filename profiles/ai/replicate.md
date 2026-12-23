@@ -4,6 +4,22 @@
 
 **推理结果复现** — 代码框绑定图片生成时的参数快照，更改种子后仍能复现旧结果。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Live edits obscure saved inputs · 当前输入与生成参数混在一起
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Replicate · Live edits obscure saved inputs](../../docs/gallery/replicate-before.png) | ![Replicate · Change seed to 92](../../docs/gallery/replicate-ui.png) | ![Replicate · Unsaved seed 92](../../docs/gallery/replicate-ux.png) |
+
+**Try · 试一试**　`Change seed to 92` → `Unsaved seed 92`
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Warm paper, monospaced code wells and square example images make parameters and outputs easy to pair.

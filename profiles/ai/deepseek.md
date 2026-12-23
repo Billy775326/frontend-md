@@ -4,6 +4,22 @@
 
 **首次提问** — 浅蓝背景突出单一输入框，中文选词不触发发送，失败保留问题。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Shortcuts push the prompt down · 入口过多挤压提问区
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![DeepSeek · Shortcuts push the prompt down](../../docs/gallery/deepseek-before.png) | ![DeepSeek · Send question](../../docs/gallery/deepseek-ui.png) | ![DeepSeek · Offline](../../docs/gallery/deepseek-ux.png) |
+
+**Try · 试一试**　`Send question` → `Offline`
+
+[UX.md · 05. Forms and drafts](../../UX.md#05-forms-and-drafts) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 The translucent composer dominates a pale sky. Thin headings leave cobalt to signal submission.

@@ -4,6 +4,22 @@
 
 **优惠有效性核对** — 白色信息卡分开展示热度和有效性，过期保留评价并移除兑换入口。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Popularity looks like availability · 热度无法说明优惠是否有效
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![mydealz · Popularity looks like availability](../../docs/gallery/mydealz-before.png) | ![mydealz · Expire offer](../../docs/gallery/mydealz-ui.png) | ![mydealz · Offer ended](../../docs/gallery/mydealz-ux.png) |
+
+**Try · 试一试**　`Expire offer` → `Offer ended`
+
+[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-commerce)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 A dense white card feed and recurring green cues support scanning many short-lived offers.

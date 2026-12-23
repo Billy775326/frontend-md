@@ -4,6 +4,22 @@
 
 **生成图变体评选** — 浅色工作区固定参考图并同步缩放，选图时收起高对比品牌装饰。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — The candidate replaces the reference · 切换候选后参考图消失
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Midjourney · The candidate replaces the reference](../../docs/gallery/midjourney-before.png) | ![Midjourney · Candidate B](../../docs/gallery/midjourney-ui.png) | ![Midjourney · Seed 78](../../docs/gallery/midjourney-ux.png) |
+
+**Try · 试一试**　`Candidate B` → `Seed 78`
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 The indigo ASCII landing treatment gives way to a light workspace that leaves room for image color.

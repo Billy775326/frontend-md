@@ -4,6 +4,22 @@
 
 **游戏版本内容核对** — 明暗章节间集中对齐平台和版本内容，切换平台解释不可用附加项。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Editions lack a feature comparison · 不同版本缺少内容对照
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![PlayStation · Editions lack a feature comparison](../../docs/gallery/playstation-before.png) | ![PlayStation · Previous console](../../docs/gallery/playstation-ui.png) | ![PlayStation · Expansion unavailable](../../docs/gallery/playstation-ux.png) |
+
+**Try · 试一试**　`Previous console` → `Expansion unavailable`
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Black, white and saturated blue chapters separate atmosphere from product detail.

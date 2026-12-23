@@ -4,6 +4,22 @@
 
 **版本化文档查阅** — 白色阅读区固定版本，旧版缺少章节时说明并返回最近父级。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Version change loses the topic · 切换版本后丢失章节
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![GitBook · Version change loses the topic](../../docs/gallery/gitbook-before.png) | ![GitBook · Version 1](../../docs/gallery/gitbook-ui.png) | ![GitBook · Unavailable in v1](../../docs/gallery/gitbook-ux.png) |
+
+**Try · 试一试**　`Version 1` → `Unavailable in v1`
+
+[UX.md · 02. Navigation](../../UX.md#02-navigation) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-productivity)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 White paper and a small orange emphasis favor a single reading path.

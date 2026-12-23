@@ -6,6 +6,22 @@
 
 **Task** — A reviewer moves through several results in sequence and checks each plan before moving on. Verify this assumption before adopting the layout.
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Reading requires reopening detail · 逐条打开详情打断连续审阅
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Linear · Reading requires reopening detail](../../docs/gallery/linear.app-before.png) | ![Linear · Mobile support answers](../../docs/gallery/linear.app-ui.png) | ![Linear · #3 · Complete](../../docs/gallery/linear.app-ux.png) |
+
+**Try · 试一试**　`Mobile support answers` → `#3 · Complete`
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-productivity)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 The [Linear visual reference](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md) describes dark surfaces, thin dividers and restrained lavender emphasis. The reference covers marketing pages. The split view and its keyboard behavior are decisions for this example.

@@ -4,6 +4,22 @@
 
 **摄影设备选型** — 方形样片紧邻拍摄参数，切换场景后设备与镜头同步变化。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Photos omit capture settings · 样片缺少设备和拍摄参数
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![DJI · Photos omit capture settings](../../docs/gallery/dji-before.png) | ![DJI · Coast](../../docs/gallery/dji-ui.png) | ![DJI · 24 mm](../../docs/gallery/dji-ux.png) |
+
+**Try · 试一试**　`Coast` → `24 mm`
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Square photographic tiles with clear gutters separate hardware families while rounded actions invite inspection.

@@ -4,6 +4,22 @@
 
 **明细收据生成** — 衬线店名与明细分层，预览后选择打印或电子送达，数量修改同步更新。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Preview omits quantities · 收据预览缺少数量
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Square · Preview omits quantities](../../docs/gallery/squareup-before.png) | ![Square · Add one coffee](../../docs/gallery/squareup-ui.png) | ![Square · $11.00](../../docs/gallery/squareup-ux.png) |
+
+**Try · 试一试**　`Add one coffee` → `$11.00`
+
+[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-finance)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 A display serif and geometric labels distinguish shop identity from line-item information.

@@ -4,6 +4,22 @@
 
 **研究简报审阅** — 象牙色长文靠粗体引句定位结论，引用跳转后回到原句，避免卡片切断论证。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Evidence detached from the claim · 引用与结论分离
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Anthropic · Evidence detached from the claim](../../docs/gallery/anthropic-before.png) | ![Anthropic · Evidence (3)](../../docs/gallery/anthropic-ui.png) | ![Anthropic · Appendix C](../../docs/gallery/anthropic-ux.png) |
+
+**Try · 试一试**　`Evidence [3]` → `Appendix C`
+
+[UX.md · 02. Navigation](../../UX.md#02-navigation) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 On ivory pages, a bold sans lead flows into serif prose. Small oat tabs keep navigation subordinate to reading.

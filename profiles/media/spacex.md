@@ -4,6 +4,22 @@
 
 **任务时间线跟踪** — 黑色影像下保留独立时间线，暂停视频后仍可查看延期状态和时区。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Status depends on video playback · 时间依赖视频播放
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![SpaceX · Status depends on video playback](../../docs/gallery/spacex-before.png) | ![SpaceX · Delay 30 min](../../docs/gallery/spacex-ui.png) | ![SpaceX · 14:30 UTC](../../docs/gallery/spacex-ux.png) |
+
+**Try · 试一试**　`Delay 30 min` → `14:30 UTC`
+
+[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 White uppercase headings and full-bleed imagery stand out against black.

@@ -4,6 +4,22 @@
 
 **基础设施变更审核** — 产品色标识工具，文字区分增减，筛选删除项仍能看到整体变更量。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Counts conceal affected resources · 总数掩盖移除对象
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![HashiCorp · Counts conceal affected resources](../../docs/gallery/hashicorp-before.png) | ![HashiCorp · Removals only](../../docs/gallery/hashicorp-ui.png) | ![HashiCorp · 1 of 3 changes](../../docs/gallery/hashicorp-ux.png) |
+
+**Try · 试一试**　`Removals only` → `1 of 3 changes`
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-infrastructure)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Product-specific accents divide a black canvas into recognizable tool contexts.

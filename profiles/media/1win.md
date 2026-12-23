@@ -4,6 +4,22 @@
 
 **实时赛程跟踪** — 深色密集赛程用文字配状态色，比分刷新后固定当前赛事与焦点。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Rotating scores hide the pinned game · 轮播切走正在看的比赛
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![1win · Rotating scores hide the pinned game](../../docs/gallery/1win-before.png) | ![1win · Refresh scores](../../docs/gallery/1win-ui.png) | ![1win · Orchard 2](../../docs/gallery/1win-ux.png) |
+
+**Try · 试一试**　`Refresh scores` → `Orchard 2`
+
+[UX.md · 10. Asynchronous work](../../UX.md#10-asynchronous-work) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Dense near-black rails use heavy type with green and blue signals.

@@ -4,6 +4,22 @@
 
 **多账户余额切换** — 彩色账户选择器配名称和币种，快速切换时余额与流水保持同一归属。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Color alone distinguishes accounts · 账户仅靠颜色区分
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Revolut · Color alone distinguishes accounts](../../docs/gallery/revolut-before.png) | ![Revolut · Travel · EUR](../../docs/gallery/revolut-ui.png) | ![Revolut · €820.00](../../docs/gallery/revolut-ux.png) |
+
+**Try · 试一试**　`Travel · EUR` → `€820.00`
+
+[UX.md · 14. Accessibility](../../UX.md#14-accessibility) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-finance)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Saturated product colors against black offer distinct account surfaces.

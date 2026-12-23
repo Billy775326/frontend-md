@@ -4,6 +4,22 @@
 
 **漏斗流失分析** — 浅色刻度对齐漏斗步骤，切换人群后同步核对分母与时间窗。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Percentage without population · 百分比缺少人数与口径
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Mixpanel · Percentage without population](../../docs/gallery/mixpanel-before.png) | ![Mixpanel · Returning](../../docs/gallery/mixpanel-ui.png) | ![Mixpanel · 96 / 120](../../docs/gallery/mixpanel-ux.png) |
+
+**Try · 试一试**　`Returning` → `96 / 120`
+
+[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-infrastructure)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Fine pale rules and restrained gray pills support a sequence of analytical decisions.

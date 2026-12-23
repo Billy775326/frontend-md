@@ -6,6 +6,22 @@
 
 **Task** — Operators compare the most recent run across many monitoring tasks, then inspect an outlier. This is a working hypothesis for the sample. Test it with operators before applying it to another product.
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Duplicate links and competing row actions · 入口重复，低频操作挤占信息列
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![IBM · Duplicate links and competing row actions](../../docs/gallery/ibm-before.png) | ![IBM · Search visibility](../../docs/gallery/ibm-ui.png) | ![IBM · Task #2](../../docs/gallery/ibm-ux.png) |
+
+**Try · 试一试**　`Search visibility` → `Task #2`
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 The [IBM visual reference](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/ibm/DESIGN.md) describes flat tiers, a blue accent, square controls and gray dividers. Its Known Gaps section explicitly leaves out product data tables. The following behavior is our proposal. Use the host application's table, layer and focus conventions.

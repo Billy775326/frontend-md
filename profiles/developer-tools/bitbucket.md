@@ -4,6 +4,22 @@
 
 **合并前审核** — 蓝色主操作绑定具体修订，差异区始终显示目标分支，新提交使旧确认失效。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Approval scope is ambiguous · 逐文件审批却没有修订范围
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Bitbucket · Approval scope is ambiguous](../../docs/gallery/bitbucket-before.png) | ![Bitbucket · Load new revision](../../docs/gallery/bitbucket-ui.png) | ![Bitbucket · Approval required](../../docs/gallery/bitbucket-ux.png) |
+
+**Try · 试一试**　`Load new revision` → `Approval required`
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-developer-tools)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Saturated blue on white singles out a decision. Framed screenshots suggest a bounded comparison area.

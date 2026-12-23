@@ -4,6 +4,22 @@
 
 **组件状态审阅** — 浅色目录与独立画布并排，分享链接保留组件变体和视口。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Thumbnails lose state and width · 缩略图缺少具体变体和宽度
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Storybook · Thumbnails lose state and width](../../docs/gallery/storybook-before.png) | ![Storybook · Error variant](../../docs/gallery/storybook-ui.png) | ![Storybook · Retry upload](../../docs/gallery/storybook-ux.png) |
+
+**Try · 试一试**　`Error variant` → `Retry upload`
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-developer-tools)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 The dark introduction gives way to a bright catalog with thin separators and documentation navigation.

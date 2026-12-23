@@ -4,6 +4,22 @@
 
 **代码补丁审查** — 暖白背景弱化未改行，按差异块采纳或拒绝，避免整文件替换。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — All edits share one decision · 两处修改只能一起采纳
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Cursor · All edits share one decision](../../docs/gallery/cursor-before.png) | ![Cursor · Accept first change](../../docs/gallery/cursor-ui.png) | ![Cursor · 1 remaining](../../docs/gallery/cursor-ux.png) |
+
+**Try · 试一试**　`Accept first change` → `1 remaining`
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-developer-tools)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Warm cream and soft near-black type leave contrast available for code changes.

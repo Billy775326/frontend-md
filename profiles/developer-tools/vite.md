@@ -4,6 +4,22 @@
 
 **构建耗时分析** — 暗色分格按统一刻度展示耗时，键盘选中分段后核对插件与明细。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Total hides the slow stage · 总时长无法说明慢在哪一步
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Vite · Total hides the slow stage](../../docs/gallery/vite-before.png) | ![Vite · Inspect transform](../../docs/gallery/vite-ui.png) | ![Vite · plugin: styles](../../docs/gallery/vite-ux.png) |
+
+**Try · 试一试**　`Inspect transform` → `plugin: styles`
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-developer-tools)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Violet emphasis and hairline cells divide a dark canvas into measurable sections.

@@ -4,6 +4,22 @@
 
 **灵感素材收藏** — 瀑布流保留可聚焦收藏入口，预览返回按图片标识恢复位置。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Hover is the only save path · 收藏只能依靠悬停
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Pinterest · Hover is the only save path](../../docs/gallery/pinterest-before.png) | ![Pinterest · Save to Travel](../../docs/gallery/pinterest-ui.png) | ![Pinterest · Saved to Travel](../../docs/gallery/pinterest-ux.png) |
+
+**Try · 试一试**　`Save to Travel` → `Saved to Travel`
+
+[UX.md · 14. Accessibility](../../UX.md#14-accessibility) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 A masonry grid lets images vary in height while red marks the save decision.

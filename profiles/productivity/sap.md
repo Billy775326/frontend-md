@@ -4,6 +4,22 @@
 
 **采购审批** — 灰白审批区集中申请人、金额和例外，超出权限时解释限制。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Approval precedes context · 未见金额和权限就能点审批
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![SAP · Approval precedes context](../../docs/gallery/sap-before.png) | ![SAP · Review request](../../docs/gallery/sap-ui.png) | ![SAP · Outside your limit](../../docs/gallery/sap-ux.png) |
+
+**Try · 试一试**　`Review request` → `Outside your limit`
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-productivity)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Restrained white panels, gray chrome and a single blue accent favor structured review.

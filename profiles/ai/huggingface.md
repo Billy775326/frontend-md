@@ -4,6 +4,22 @@
 
 **模型仓库选型** — 等宽仓库名连同所有者和版本展示，复制时保留完整标识，防止同名误选。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Same short name, no owner · 同名模型未显示归属
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Hugging Face · Same short name, no owner](../../docs/gallery/huggingface-before.png) | ![Hugging Face · field/atlas](../../docs/gallery/huggingface-ui.png) | ![Hugging Face · field/atlas@b22](../../docs/gallery/huggingface-ux.png) |
+
+**Try · 试一试**　`field/atlas` → `field/atlas@b22`
+
+[UX.md · 01. Information architecture](../../UX.md#01-information-architecture) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Monospaced repository names, compact gray hierarchy and strong black controls favor precise scanning.

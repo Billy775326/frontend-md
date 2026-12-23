@@ -4,6 +4,22 @@
 
 **待处理发票审核** — 浅色区并排发票和识别结果，字段定位原文，更正时保留原件。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Extracted text has no source beside it · 识别字段无法就近核对原件
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Mercury · Extracted text has no source beside it](../../docs/gallery/mercury-before.png) | ![Mercury · Correct reference](../../docs/gallery/mercury-ui.png) | ![Mercury · Reference matched](../../docs/gallery/mercury-ux.png) |
+
+**Try · 试一试**　`Correct reference` → `Reference matched`
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-finance)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Deep violet framing transitions into pale detail surfaces suited to reading documents.

@@ -4,6 +4,22 @@
 
 **上车点确认** — 黑白地址栏联动地图与入口，文字选择也能更换上车点。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — A map pin hides the entrance · 地图定位看不出具体入口
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Uber · A map pin hides the entrance](../../docs/gallery/uber-before.png) | ![Uber · East entrance](../../docs/gallery/uber-ui.png) | ![Uber · Gate E](../../docs/gallery/uber-ux.png) |
+
+**Try · 试一试**　`East entrance` → `Gate E`
+
+[UX.md · 03. Control selection](../../UX.md#03-control-selection) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 A black-and-white structure gives location text high priority beside a map.

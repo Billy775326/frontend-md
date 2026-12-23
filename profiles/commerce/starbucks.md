@@ -4,6 +4,22 @@
 
 **自取饮品定制** — 暖白分组定制饮品，绿色摘要保留门店与规格，切店只提示失效选项。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Store choice hides substitutions · 更换门店时看不到已选配料
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Starbucks · Store choice hides substitutions](../../docs/gallery/starbucks-before.png) | ![Starbucks · Central station](../../docs/gallery/starbucks-ui.png) | ![Starbucks · Oat drink unavailable](../../docs/gallery/starbucks-ux.png) |
+
+**Try · 试一试**　`Central station` → `Oat drink unavailable`
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-commerce)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Warm cream sections and a strong green identity give customization groups a consistent frame.

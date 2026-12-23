@@ -4,6 +4,22 @@
 
 **会议时段预约** — 白底时段旁显示时区，跨日切换后确认页保留同一时刻。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Time without date or zone · 预约时刻缺少日期和时区
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Cal.com · Time without date or zone](../../docs/gallery/cal-before.png) | ![Cal.com · Tokyo](../../docs/gallery/cal-ui.png) | ![Cal.com · May 06](../../docs/gallery/cal-ux.png) |
+
+**Try · 试一试**　`Tokyo` → `May 06`
+
+[UX.md · 13. Localization](../../UX.md#13-localization) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-productivity)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 White space, rounded controls and one black action suit a sequential selection.

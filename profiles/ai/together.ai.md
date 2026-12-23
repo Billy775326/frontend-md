@@ -4,6 +4,22 @@
 
 **推理资源估算** — 深色区介绍能力，浅色区并排显示负载假设和估算值，保留基线与单位。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Estimate has no workload context · 吞吐量缺少负载假设
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Together AI · Estimate has no workload context](../../docs/gallery/together.ai-before.png) | ![Together AI · Double concurrency](../../docs/gallery/together.ai-ui.png) | ![Together AI · 16 workers](../../docs/gallery/together.ai-ux.png) |
+
+**Try · 试一试**　`Double concurrency` → `16 workers`
+
+[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Dark introductory bands with a multicolor accent alternate with lighter detail surfaces.

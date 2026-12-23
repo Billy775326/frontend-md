@@ -4,6 +4,22 @@
 
 **阈值提醒设置** — 紫色突出当前条件，保存前用完整语句复核方向和阈值。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Threshold direction is missing · 阈值缺少触发方向
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Kraken · Threshold direction is missing](../../docs/gallery/kraken-before.png) | ![Kraken · Below](../../docs/gallery/kraken-ui.png) | ![Kraken · falls below](../../docs/gallery/kraken-ux.png) |
+
+**Try · 试一试**　`Below` → `falls below`
+
+[UX.md · 05. Forms and drafts](../../UX.md#05-forms-and-drafts) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-finance)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Purple emphasis on white gives the active rule a clear focal point.

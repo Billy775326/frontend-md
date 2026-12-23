@@ -4,6 +4,22 @@
 
 **住宿候选比较** — 圆角房源卡联动地图，返回时保留日期、人数和总价。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — A map hides trip totals · 地图缺少入住范围与总价
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Airbnb · A map hides trip totals](../../docs/gallery/airbnb-before.png) | ![Airbnb · Map view](../../docs/gallery/airbnb-ui.png) | ![Airbnb · Pin 12 selected](../../docs/gallery/airbnb-ux.png) |
+
+**Try · 试一试**　`Map view` → `Pin 12 selected`
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-commerce)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Soft image cards, a pill search bar and a warm accent put photos and search context together.

@@ -4,6 +4,22 @@
 
 **费用方案比较** — 薄荷色分区共享假设，调整周期后统一重算并展示明细。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Different periods share one comparison · 费用比较缺少统一周期
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![NerdWallet · Different periods share one comparison](../../docs/gallery/nerdwallet-before.png) | ![NerdWallet · 12 months](../../docs/gallery/nerdwallet-ui.png) | ![NerdWallet · 12-month totals](../../docs/gallery/nerdwallet-ux.png) |
+
+**Try · 试一试**　`12 months` → `12-month totals`
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-finance)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 A green hierarchy and mint sections support a transition from explanation to comparison.

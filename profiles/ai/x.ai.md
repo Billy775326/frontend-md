@@ -4,6 +4,22 @@
 
 **模型版本变更阅读** — 深色页面用描边选项切换版本，兼容性说明紧跟变化项，便于核对迁移影响。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Release pages have no comparison path · 版本介绍缺少切换入口
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![xAI · Release pages have no comparison path](../../docs/gallery/x.ai-before.png) | ![xAI · v2.1](../../docs/gallery/x.ai-ui.png) | ![xAI · March 18](../../docs/gallery/x.ai-ux.png) |
+
+**Try · 试一试**　`v2.1` → `March 18`
+
+[UX.md · 02. Navigation](../../UX.md#02-navigation) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Outlined light pills sit on near-black pages with sparse dusk accents and geometric headings.

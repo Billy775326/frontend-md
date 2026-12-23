@@ -1,6 +1,6 @@
 # frontend-md
 
-[简体中文](docs/README.zh-CN.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki) · [UI examples](https://github.com/Billy775326/frontend-md/wiki/UI) · [UX walkthrough](https://github.com/Billy775326/frontend-md/wiki/UX) · [Browse 134 workflows](profiles/README.md) · [Six design decisions](FRONTEND.md) · [UX.md](UX.md)
+[简体中文](docs/README.zh-CN.md) · [Compare 134 examples](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Wiki](https://github.com/Billy775326/frontend-md/wiki) · [UI examples](https://github.com/Billy775326/frontend-md/wiki/UI) · [UX walkthrough](https://github.com/Billy775326/frontend-md/wiki/UX) · [Browse 134 workflows](profiles/README.md) · [Six design decisions](FRONTEND.md) · [UX.md](UX.md)
 
 A front-end design guide for developers and AI coding agents. Start with the user's task, turn a DESIGN.md reference into a layout and controls, then verify that people can finish the work and recover from mistakes.
 
@@ -8,7 +8,13 @@ A front-end design guide for developers and AI coding agents. Start with the use
 
 ## Browse by task
 
-The [catalog](profiles/README.md) covers all 134 visual references in the pinned collection. Each profile cites the source, proposes an interaction, explains a trade-off and gives a testable scenario. These are design proposals. The two monitoring layouts below have a runnable implementation.
+The [catalog](profiles/README.md) covers all 134 visual references in the pinned collection. Each profile cites the source, proposes an interaction, explains a trade-off and gives a testable scenario. Each has a [three-frame comparison](https://github.com/Billy775326/frontend-md/wiki/Gallery) and a [local interactive example](examples/gallery/README.md). The two monitoring layouts below also have a longer workflow with editing and recovery.
+
+| Before · reconstructed example | Layout with UX.md | Result after selecting a task |
+| --- | --- | --- |
+| ![Repeated links crowd the task list](docs/gallery/ibm-before.png) | ![Task names open detail directly](docs/gallery/ibm-ui.png) | ![The selected running task explains when editing becomes available](docs/gallery/ibm-ux.png) |
+
+The first frame illustrates a potential problem. These examples use simulated data. They do not claim measured gains or reproduce historical brand interfaces.
 
 | Collection | Profiles | Example task |
 | --- | ---: | --- |
@@ -54,7 +60,7 @@ Choose the behavior in the worksheet before implementation. Repeat the switch wi
 
 ## Try the example
 
-Download the repository and open [examples/queue/index.html](examples/queue/index.html) from disk. No build or server is required. Change layouts, search for Mobile, inspect a record, simulate a failed save and restore a removed task. Reload resets all sample data.
+Download and extract the repository. Open [examples/gallery/index.html](examples/gallery/index.html) to search all 134 examples and compare the layouts. Open [examples/queue/index.html](examples/queue/index.html) from disk. No build or server is required. Change layouts, search for Mobile, inspect a record, simulate a failed save and restore a removed task. Reload resets all sample data.
 
 ## Verification
 
@@ -66,7 +72,7 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
-Run `npm run check` for local links, bilingual coverage and profile structure. The [browser tests](tests/queue.mjs) cover the synthetic monitoring example. Server guarantees and actual user preferences need separate verification.
+Run `npm run check` for local links, bilingual coverage and profile structure. The [gallery checks](tests/gallery.mjs) exercise one representative interaction and reset per profile on desktop and mobile. The [monitoring tests](tests/queue.mjs) cover the longer workflow. Server guarantees and actual user preferences need separate verification.
 
 To compare against the original collection, replace the example path with a local Git checkout of [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) containing commit `990a5dc`. The check reads Git objects and leaves both working trees untouched.
 
@@ -82,7 +88,7 @@ npm run check:sources -- ../awesome-design-md
 | [UX.md](UX.md) | Reuse interaction rules independently of the catalog. |
 | [profiles/](profiles/README.md) | Select by task across 11 categories. |
 | [templates/](templates) | Adapt workflow notes and agent instructions to a product. |
-| [examples/](examples/queue) and [tests/](tests) | Try the two layouts and inspect their checks. |
+| [examples/](examples/queue) and [tests/](tests) | Explore the gallery, the monitoring workflow and their checks. |
 | [DESIGN.md](DESIGN.md) and [docs/](docs/spec.md) | Understand the sample design and project boundaries. |
 
 [Contributing](AGENTS.md) · [Changes](CHANGELOG.md)

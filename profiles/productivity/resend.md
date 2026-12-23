@@ -4,6 +4,22 @@
 
 **邮件投递追踪** — 深色事件流按邮件标识归组，重发前仅列失败收件人。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Resend includes delivered mail · 失败重发包含成功收件人
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Resend · Resend includes delivered mail](../../docs/gallery/resend-before.png) | ![Resend · Retry failed recipient](../../docs/gallery/resend-ui.png) | ![Resend · Attempt 2 queued](../../docs/gallery/resend-ux.png) |
+
+**Try · 试一试**　`Retry failed recipient` → `Attempt 2 queued`
+
+[UX.md · 09. Errors and recovery](../../UX.md#09-errors-and-recovery) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-productivity)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Off-white text on black separates compact technical records from a restrained editorial heading.

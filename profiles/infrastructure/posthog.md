@@ -4,6 +4,22 @@
 
 **会话回放定位** — 暖色边栏承载事件说明，定位错误后从原时间继续回放。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — An event opens outside playback · 查看事件脱离回放位置
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![PostHog · An event opens outside playback](../../docs/gallery/posthog-before.png) | ![PostHog · Inspect error](../../docs/gallery/posthog-ui.png) | ![PostHog · 00:42 paused](../../docs/gallery/posthog-ux.png) |
+
+**Try · 试一试**　`Inspect error` → `00:42 paused`
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-infrastructure)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 A cream documentation surface and playful marginal illustrations invite exploration.

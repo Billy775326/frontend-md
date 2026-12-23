@@ -4,6 +4,22 @@
 
 **检索实验对比** — 深绿分区标明数据集，表格按同一尺度对齐分数，切换数据集后清除失效对比。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — The dataset is missing · 分数缺少数据集范围
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Cohere · The dataset is missing](../../docs/gallery/cohere-before.png) | ![Cohere · Support tickets](../../docs/gallery/cohere-ui.png) | ![Cohere · Run B unavailable](../../docs/gallery/cohere-ux.png) |
+
+**Try · 试一试**　`Support tickets` → `Run B unavailable`
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Mineral cards and deep green bands divide the white editorial field. A research table supplies a denser comparison surface.

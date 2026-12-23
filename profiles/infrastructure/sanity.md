@@ -4,6 +4,22 @@
 
 **内容发布前预览** — 深色面板标注预览修订，迟到响应不得覆盖新内容。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Preview has no revision label · 预览未标注修订版本
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Sanity · Preview has no revision label](../../docs/gallery/sanity-before.png) | ![Sanity · Receive late preview](../../docs/gallery/sanity-ui.png) | ![Sanity · Older response ignored](../../docs/gallery/sanity-ux.png) |
+
+**Try · 试一试**　`Receive late preview` → `Older response ignored`
+
+[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-infrastructure)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 A structured near-black working surface leaves room for visually independent content.

@@ -4,6 +4,22 @@
 
 **客服会话转接** — 暖白对话区旁预览接收方与转交摘要，取消时分别保留内外草稿。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Handoff hides what gets shared · 转接前看不到共享范围
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Intercom · Handoff hides what gets shared](../../docs/gallery/intercom-before.png) | ![Intercom · Cancel transfer](../../docs/gallery/intercom-ui.png) | ![Intercom · Transfer canceled](../../docs/gallery/intercom-ux.png) |
+
+**Try · 试一试**　`Cancel transfer` → `Transfer canceled`
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-productivity)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Soft cream, charcoal text and vivid orange give the main decision clear priority.

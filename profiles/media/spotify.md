@@ -4,6 +4,22 @@
 
 **播放队列排序** — 深色队列固定当前播放栏，调整下一首不打断播放进度。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Current track mixed with upcoming items · 播放中的曲目混在待播列表里
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Spotify · Current track mixed with upcoming items](../../docs/gallery/spotify-before.png) | ![Spotify · Move Echo to next](../../docs/gallery/spotify-ui.png) | ![Spotify · Next · Echo](../../docs/gallery/spotify-ux.png) |
+
+**Try · 试一试**　`Move Echo to next` → `Next · Echo`
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Album artwork supplies color within layered near-black surfaces.

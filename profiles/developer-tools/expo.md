@@ -4,6 +4,22 @@
 
 **测试构建分发** — 白底按平台分组，扫码和链接共用当前版本与渠道，切换后同步更新。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — No build or platform identity · 安装入口缺少平台和版本
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Expo · No build or platform identity](../../docs/gallery/expo-before.png) | ![Expo · Android](../../docs/gallery/expo-ui.png) | ![Expo · Build A-28](../../docs/gallery/expo-ux.png) |
+
+**Try · 试一试**　`Android` → `Build A-28`
+
+[UX.md · 01. Information architecture](../../UX.md#01-information-architecture) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-developer-tools)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Sky-blue gradients introduce a white surface with distinct ecosystem tiles.

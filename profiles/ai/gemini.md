@@ -4,6 +4,22 @@
 
 **带附件提问** — 悬浮输入区就近显示附件进度，单个上传失败时保留其余文件和问题。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Files are hidden away from the question · 附件失败原因藏在侧栏
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Gemini · Files are hidden away from the question](../../docs/gallery/gemini-before.png) | ![Gemini · Remove chart.png](../../docs/gallery/gemini-ui.png) | ![Gemini · Ready to send](../../docs/gallery/gemini-ux.png) |
+
+**Try · 试一试**　`Remove chart.png` → `Ready to send`
+
+[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 A white rail and floating prompt pill sit against a warm ground with a soft blue glow.

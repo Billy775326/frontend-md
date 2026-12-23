@@ -4,6 +4,22 @@
 
 **生成歌曲多版本试听** — 深色试听区按提示词归组，切换短版本时校正进度并停止旧音频。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Independent players obscure the playhead · 各版本进度相互独立
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Suno · Independent players obscure the playhead](../../docs/gallery/suno-before.png) | ![Suno · Take B](../../docs/gallery/suno-ui.png) | ![Suno · Clamped to 00:24](../../docs/gallery/suno-ux.png) |
+
+**Try · 试一试**　`Take B` → `Clamped to 00:24`
+
+[UX.md · 03. Control selection](../../UX.md#03-control-selection) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Ivory pills sit on a dark listening surface with expressive cover art.

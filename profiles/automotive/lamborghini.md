@@ -4,6 +4,22 @@
 
 **车身涂装预览** — 暗色展台切换涂装时固定光照与视角，色板旁保留名称。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Changing perspective obscures the finish · 比较涂装时视角不一致
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Lamborghini · Changing perspective obscures the finish](../../docs/gallery/lamborghini-before.png) | ![Lamborghini · Glacier blue](../../docs/gallery/lamborghini-ui.png) | ![Lamborghini · Blue selected](../../docs/gallery/lamborghini-ux.png) |
+
+**Try · 试一试**　`Glacier blue` → `Blue selected`
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-automotive)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 A near-black stage isolates illuminated body surfaces and contours.

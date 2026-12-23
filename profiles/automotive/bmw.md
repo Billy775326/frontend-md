@@ -4,6 +4,22 @@
 
 **车型配置级别对比** — 浅色目录固定两款配置，切换只看差异不重置动力选择。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Trim data sits on separate pages · 配置需要跨页记忆
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![BMW · Trim data sits on separate pages](../../docs/gallery/bmw-before.png) | ![BMW · Differences only](../../docs/gallery/bmw-ui.png) | ![BMW · 1 difference](../../docs/gallery/bmw-ux.png) |
+
+**Try · 试一试**　`Differences only` → `1 difference`
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-automotive)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Cream-tinted surfaces and measured corporate blue support an orderly catalogue.

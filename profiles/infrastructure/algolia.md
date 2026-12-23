@@ -4,6 +4,22 @@
 
 **搜索相关性调优** — 深色区固定查询，浅色双列对照排名，调权时保留原基线。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — A single ranking hides movement · 单一排序看不到排名变化
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Algolia · A single ranking hides movement](../../docs/gallery/algolia-before.png) | ![Algolia · Boost title](../../docs/gallery/algolia-ui.png) | ![Algolia · Moved up 2](../../docs/gallery/algolia-ux.png) |
+
+**Try · 试一试**　`Boost title` → `Moved up 2`
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-infrastructure)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Midnight bands separate query context from pale, tightly headed result sections.

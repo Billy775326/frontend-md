@@ -4,6 +4,22 @@
 
 **职位匹配初筛** — 薄荷色分组区分待看和已看，职位旁列出匹配依据，撤销忽略后回原位。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Scores hide the reason · 只有分数看不出匹配原因
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Jobright · Scores hide the reason](../../docs/gallery/jobright-before.png) | ![Jobright · Dismiss](../../docs/gallery/jobright-ui.png) | ![Jobright · 1 job hidden](../../docs/gallery/jobright-ux.png) |
+
+**Try · 试一试**　`Dismiss` → `1 job hidden`
+
+[UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Mint bands create clear groups while condensed display type gives titles prominence over supporting criteria.

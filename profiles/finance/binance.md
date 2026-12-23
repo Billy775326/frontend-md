@@ -4,6 +4,22 @@
 
 **行情自选观察** — 黑底用黄色定位关注项，数据延迟显示时间，更新不打乱当前行。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Price has no freshness indicator · 行情没有更新时间
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Binance · Price has no freshness indicator](../../docs/gallery/binance-before.png) | ![Binance · Pause updates](../../docs/gallery/binance-ui.png) | ![Binance · Delayed](../../docs/gallery/binance-ux.png) |
+
+**Try · 试一试**　`Pause updates` → `Delayed`
+
+[UX.md · 10. Asynchronous work](../../UX.md#10-asynchronous-work) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-finance)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 A bright yellow signal on near-black surfaces draws attention within dense numerical rows.

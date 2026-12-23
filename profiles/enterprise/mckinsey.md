@@ -4,6 +4,22 @@
 
 **研究图表核验** — 轻量大标题引入报告，编号图表就近展示口径与来源，返回时保留时期。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Chart omits sample and period · 图表缺少样本与时间范围
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![McKinsey · Chart omits sample and period](../../docs/gallery/mckinsey-before.png) | ![McKinsey · View exhibit data](../../docs/gallery/mckinsey-ui.png) | ![McKinsey · Survey responses](../../docs/gallery/mckinsey-ux.png) |
+
+**Try · 试一试**　`View exhibit data` → `Survey responses`
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-enterprise)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Light oversized headings and expansive photography introduce long editorial arguments.

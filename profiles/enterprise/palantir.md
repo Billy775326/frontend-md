@@ -4,6 +4,22 @@
 
 **运营异常研判** — 标题直述异常，证据链接到时间线，转交后保留原案例与依据。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Equal counters hide the exception · 平铺数值没有指出异常对象
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Palantir · Equal counters hide the exception](../../docs/gallery/palantir-before.png) | ![Palantir · Assign to operations](../../docs/gallery/palantir-ui.png) | ![Palantir · Owner · Operations](../../docs/gallery/palantir-ux.png) |
+
+**Try · 试一试**　`Assign to operations` → `Owner · Operations`
+
+[UX.md · 01. Information architecture](../../UX.md#01-information-architecture) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-enterprise)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Declarative editorial headings and compact demonstration links make a clear assertion prominent.

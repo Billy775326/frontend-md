@@ -4,6 +4,22 @@
 
 **产品配置选择** — 交替明暗展台保留悬浮配置摘要，对比时优先显示差异规格。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — The gallery hides configuration · 大图遮蔽已选配置
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Apple · The gallery hides configuration](../../docs/gallery/apple-before.png) | ![Apple · 512 GB](../../docs/gallery/apple-ui.png) | ![Apple · 512 GB selected](../../docs/gallery/apple-ux.png) |
+
+**Try · 试一试**　`512 GB` → `512 GB selected`
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Alternating light and dark photographic panels frame a product with a small floating bar.

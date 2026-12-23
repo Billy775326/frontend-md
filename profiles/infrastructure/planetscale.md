@@ -4,6 +4,22 @@
 
 **数据库分支差异检查** — 等宽差异区固定源和目标，交换分支后对应列的增减方向翻转。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — No direction for a schema change · 缺少源分支和目标分支
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![PlanetScale · No direction for a schema change](../../docs/gallery/planetscale-before.png) | ![PlanetScale · Swap branches](../../docs/gallery/planetscale-ui.png) | ![PlanetScale · DROP COLUMN](../../docs/gallery/planetscale-ux.png) |
+
+**Try · 试一试**　`Swap branches` → `DROP COLUMN`
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-infrastructure)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 One-size monospace, dotted rules and ASCII diagrams favor line-by-line inspection.

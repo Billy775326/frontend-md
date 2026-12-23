@@ -4,6 +4,22 @@
 
 **多模态模型选型** — 渐变卡区分输出类型，进入同类后按时长和格式对齐比较，解释不兼容项。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Each slide hides the other limit · 轮播需要记住上一项限制
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Minimax · Each slide hides the other limit](../../docs/gallery/minimax-before.png) | ![Minimax · Require 12 seconds](../../docs/gallery/minimax-ui.png) | ![Minimax · Limit exceeded](../../docs/gallery/minimax-ux.png) |
+
+**Try · 试一试**　`Require 12 seconds` → `Limit exceeded`
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Colored gradient cards differentiate model families. A white comparison matrix can hold exact capability values.

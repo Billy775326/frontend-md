@@ -1,6 +1,6 @@
 # frontend-md
 
-[English](../README.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki) · [UI 布局预览](https://github.com/Billy775326/frontend-md/wiki/UI-zh-CN) · [UX 交互演示](https://github.com/Billy775326/frontend-md/wiki/UX-zh-CN) · [134 套选型目录](catalog.zh-CN.md) · [六个设计问题](FRONTEND.zh-CN.md) · [中文交互规范](UX.zh-CN.md)
+[English](../README.md) · [134 套效果对照](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Wiki](https://github.com/Billy775326/frontend-md/wiki) · [UI 布局预览](https://github.com/Billy775326/frontend-md/wiki/UI-zh-CN) · [UX 交互演示](https://github.com/Billy775326/frontend-md/wiki/UX-zh-CN) · [134 套选型目录](catalog.zh-CN.md) · [六个设计问题](FRONTEND.zh-CN.md) · [中文交互规范](UX.zh-CN.md)
 
 面向开发者和 AI 编程助手的前端设计决策与验收指南。先看用户要完成的任务，再结合 DESIGN.md 决定信息层级、控件与操作位置，最后验证结果和失败恢复。
 
@@ -8,7 +8,13 @@
 
 ## 按业务任务选型
 
-[完整目录](catalog.zh-CN.md)覆盖固定版本中的全部 134 套视觉参考。每套包含中文场景摘要、英文分析、设计来源、建议交互、取舍理由和验收用例。下文的两种监测布局提供可运行实现。
+[完整目录](catalog.zh-CN.md)覆盖固定版本中的全部 134 套视觉参考。每套包含中文场景摘要、英文分析、设计来源、建议交互、取舍理由和验收用例。每套均提供[三图对照](https://github.com/Billy775326/frontend-md/wiki/Gallery)和[本地可操作示例](../examples/gallery/README.md)。两套监测布局另有完整编辑与恢复流程。
+
+| 优化前 · 模拟反例 | 应用 UX.md 后 | 选择任务后的结果 |
+| --- | --- | --- |
+| ![重复操作占据数据列](gallery/ibm-before.png) | ![任务名称直接打开详情](gallery/ibm-ui.png) | ![选中执行中的任务后说明何时可编辑](gallery/ibm-ux.png) |
+
+左图按设计问题重建。所有示例均使用模拟数据，未复刻品牌历史页面或测量真实用户体验提升。
 
 | 分类 | 数量 | 业务场景示例 |
 | --- | ---: | --- |
@@ -54,7 +60,7 @@
 
 ## 体验和验证
 
-下载仓库，用浏览器打开 [examples/queue/index.html](../examples/queue/index.html)。无需构建或启动服务。可切换中英文和布局，搜索“移动端”，查看任务、模拟保存失败、移至回收站并恢复。刷新后重置全部示例数据。
+下载并解压仓库，用浏览器打开 [examples/gallery/index.html](../examples/gallery/index.html)，可以搜索和操作全部 134 套示例。要体验完整的监测流程，打开 [examples/queue/index.html](../examples/queue/index.html)。无需构建或启动服务。可切换中英文和布局，搜索“移动端”，查看任务、模拟保存失败、移至回收站并恢复。刷新后重置全部示例数据。
 
 贡献者使用 Node.js 22 或更高版本和 npm，在仓库根目录执行以下命令。浏览器测试需要 Playwright Chromium 及其系统依赖。
 
@@ -64,7 +70,7 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
-运行 `npm run check` 可检查本地链接、双语目录覆盖范围和方案结构。[浏览器测试](../tests/queue.mjs)使用模拟监测数据。服务端保护和真实用户偏好需要另行验证。
+运行 `npm run check` 可检查本地链接、双语目录覆盖范围和方案结构。[图库检查](../tests/gallery.mjs)在桌面和手机宽度下逐套验证一个典型操作和重置，[监测测试](../tests/queue.mjs)另外覆盖完整编辑与恢复流程。服务端保护和真实用户偏好需要另行验证。
 
 核对上游时，把示例路径替换为包含 `990a5dc` 提交的 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 本地 Git 仓库。检查只读取 Git 对象，保留两边工作区。
 
@@ -80,7 +86,7 @@ npm run check:sources -- ../awesome-design-md
 | [UX.md](UX.zh-CN.md) | 可独立使用的交互规则 |
 | [profiles/](catalog.zh-CN.md) | 按 11 类检索具体业务场景 |
 | [templates/](../templates) | 业务流程与编程助手接入模板 |
-| [examples/](../examples/queue) 和 [tests/](../tests) | 双布局示例及验证 |
+| [examples/](../examples/queue) 和 [tests/](../tests) | 134 套交互图库、监测示例及验证 |
 | [DESIGN.md](../DESIGN.md) 和 [docs/](spec.md) | 示例视觉规范与项目边界 |
 
 [贡献指南](../AGENTS.md) · [更新记录](../CHANGELOG.md)

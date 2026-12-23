@@ -4,6 +4,22 @@
 
 **每日趋势回顾** — 大地色摘要联动日期，缺测保留断点并说明原因。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Missing readings look continuous · 连续图形隐藏缺测日期
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Oura · Missing readings look continuous](../../docs/gallery/oura-before.png) | ![Oura · Remove Wednesday](../../docs/gallery/oura-ui.png) | ![Oura · Wednesday missing](../../docs/gallery/oura-ux.png) |
+
+**Try · 试一试**　`Remove Wednesday` → `Wednesday missing`
+
+[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Cream and earth tones with a high-contrast serif support calm narrative summaries.

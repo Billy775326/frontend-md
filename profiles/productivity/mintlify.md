@@ -4,6 +4,22 @@
 
 **接口文档试用** — 密集文档并列参数与示例，切换语言时保留已填参数。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Playground loses custom parameters · 切换示例丢失自定义参数
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Mintlify · Playground loses custom parameters](../../docs/gallery/mintlify-before.png) | ![Mintlify · Python](../../docs/gallery/mintlify-ui.png) | ![Mintlify · client.list](../../docs/gallery/mintlify-ux.png) |
+
+**Try · 试一试**　`Python` → `client.list`
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-productivity)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 An atmospheric introduction transitions to dense technical documentation.

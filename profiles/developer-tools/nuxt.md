@@ -4,6 +4,22 @@
 
 **框架模块选择** — 暗色模块目录先显示兼容性，改变框架版本后解释不可用项并更新安装命令。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Compatibility is invisible · 列表看不到版本兼容性
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Nuxt · Compatibility is invisible](../../docs/gallery/nuxt-before.png) | ![Nuxt · Nuxt 4](../../docs/gallery/nuxt-ui.png) | ![Nuxt · Needs version 3](../../docs/gallery/nuxt-ux.png) |
+
+**Try · 试一试**　`Nuxt 4` → `Needs version 3`
+
+[UX.md · 03. Control selection](../../UX.md#03-control-selection) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-developer-tools)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Mint accents and fine outlines separate code windows from a dark module catalogue.

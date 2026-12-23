@@ -4,6 +4,22 @@
 
 **声音试听选型** — 浅色波形卡承载播放和进度，切换音色时沿用同一试读句，避免多段声音重叠。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Two players compete · 两路音频同时播放
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![ElevenLabs · Two players compete](../../docs/gallery/elevenlabs-before.png) | ![ElevenLabs · June](../../docs/gallery/elevenlabs-ui.png) | ![ElevenLabs · June · 00:08](../../docs/gallery/elevenlabs-ux.png) |
+
+**Try · 试一试**　`June` → `June · 00:08`
+
+[UX.md · 03. Control selection](../../UX.md#03-control-selection) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Soft photographic gradients distinguish voices on an off-white canvas. The waveform card provides a natural playback target.

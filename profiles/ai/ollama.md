@@ -4,6 +4,22 @@
 
 **本地安装验证** — 极简安装页将平台选择、复制命令和验证输出连在一起，区分已复制与已安装。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Download has no verification step · 下载后没有验证步骤
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Ollama · Download has no verification step](../../docs/gallery/ollama-before.png) | ![Ollama · Linux](../../docs/gallery/ollama-ui.png) | ![Ollama · Linux package](../../docs/gallery/ollama-ux.png) |
+
+**Try · 试一试**　`Linux` → `Linux package`
+
+[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 A sparse white page centers a black pill and terminal snippet with almost no decoration.

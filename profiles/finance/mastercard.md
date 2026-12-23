@@ -4,6 +4,22 @@
 
 **卡片权益查询** — 暖色分区突出权益，地区与卡种联动，适用条件和期限就近展示。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Eligibility is hidden behind imagery · 权益页面缺少地区条件
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Mastercard · Eligibility is hidden behind imagery](../../docs/gallery/mastercard-before.png) | ![Mastercard · Region B](../../docs/gallery/mastercard-ui.png) | ![Mastercard · Unavailable in Region B](../../docs/gallery/mastercard-ux.png) |
+
+**Try · 试一试**　`Region B` → `Unavailable in Region B`
+
+[UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-finance)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Warm stone and orange accents give long editorial descriptions clear entry points.

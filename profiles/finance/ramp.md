@@ -4,6 +4,22 @@
 
 **缺失凭据补交** — 亮色入口跟随当前费用，上传进度按记录显示，失败单独重试。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — One uploader for unrelated expenses · 上传区域无法区分费用归属
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Ramp · One uploader for unrelated expenses](../../docs/gallery/ramp-before.png) | ![Ramp · Retry hotel](../../docs/gallery/ramp-ui.png) | ![Ramp · Hotel receipt attached](../../docs/gallery/ramp-ux.png) |
+
+**Try · 试一试**　`Retry hotel` → `Hotel receipt attached`
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-finance)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Neutral stone surfaces and one acid-lime action give a queue a clear next step.

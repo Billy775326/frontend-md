@@ -4,6 +4,22 @@
 
 **研究发布归档** — 大图突出重点发布，其余按日期归档，从文章返回时恢复年份与筛选。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Images replace dates and types · 大图缺少日期与类型
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![OpenAI · Images replace dates and types](../../docs/gallery/openai-before.png) | ![OpenAI · Reports only](../../docs/gallery/openai-ui.png) | ![OpenAI · 1 report](../../docs/gallery/openai-ux.png) |
+
+**Try · 试一试**　`Reports only` → `1 report`
+
+[UX.md · 02. Navigation](../../UX.md#02-navigation) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Large imagery punctuates monochrome editorial pages. Pale utility surfaces keep secondary choices quiet.

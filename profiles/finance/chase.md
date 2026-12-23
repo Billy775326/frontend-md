@@ -4,6 +4,22 @@
 
 **账户方案比较** — 蓝色用于浏览，绿色申请入口跟随选择，提交前显示对应条件。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Repeated calls obscure conditions · 申请按钮掩盖适用条件
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Chase · Repeated calls obscure conditions](../../docs/gallery/chase-before.png) | ![Chase · Everyday Plus](../../docs/gallery/chase-ui.png) | ![Chase · Plus selected](../../docs/gallery/chase-ux.png) |
+
+**Try · 试一试**　`Everyday Plus` → `Plus selected`
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-finance)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Blue navigation and a distinct green account-opening action give browsing and commitment separate roles.

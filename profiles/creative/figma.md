@@ -4,6 +4,22 @@
 
 **设计稿批注审阅** — 黑白框架突出彩色画布，批注绑定元素，缩放后仍能定位。
 
+<!-- gallery:start -->
+
+## UI and UX example
+
+**Illustrative baseline · 模拟反例** — Detached comments have no anchor · 评论没有关联画布元素
+
+| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
+| --- | --- | --- |
+| ![Figma · Detached comments have no anchor](../../docs/gallery/figma-before.png) | ![Figma · Zoom to pin 3](../../docs/gallery/figma-ui.png) | ![Figma · 200% · Heading](../../docs/gallery/figma-ux.png) |
+
+**Try · 试一试**　`Zoom to pin 3` → `200% · Heading`
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-creative)
+
+<!-- gallery:end -->
+
 ## Visual evidence
 
 Black-and-white framing separates the interface from large irregular pastel regions.
