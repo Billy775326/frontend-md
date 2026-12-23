@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L517) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L51)
 
-[Task UX.md · 专属规范](../../ux/productivity/gitbook/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L61)
+[UX.md · 体验设计与取舍](../../ux/productivity/gitbook/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L61)
+
+A maintainer reading older documentation needs a valid ancestor when the selected topic is missing.
+
+**给参与者的任务**　你维护的旧版缺少当前章节。找到旧版最接近的可用说明，再回新版原主题。
+
+**试走路径**　切到旧版，打开导入概览，回到主题并恢复新版，核对原路径。
+
+Both images follow **Version 1**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L39)　`Version 1` → `Open Imports overview` → `Return to topic` → `Return to v2`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L797) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L24)
 
-[Task UX.md · 专属规范](../../ux/commerce/mydealz/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L42)
+[UX.md · 体验设计与取舍](../../ux/commerce/mydealz/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L42)
+
+A bargain hunter needs to distinguish community interest from a currently usable promotion.
+
+**给参与者的任务**　一条热门优惠已经过期。有很多人投票是否意味着你仍然能用兑换码？
+
+**试走路径**　先核对会员要求，让优惠过期，再回到有效状态复核可用性。
+
+Both images follow **Expire offer**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/commerce.js#L18)　`Check eligibility` → `Expire offer` → `View active offer`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

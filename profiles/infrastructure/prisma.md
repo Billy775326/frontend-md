@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L445) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L165)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/prisma/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L214)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/prisma/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L214)
+
+A developer following a self-referencing manager relation needs to return by record identity.
+
+**给参与者的任务**　沿经理关系再走一层。遇到相同的模型名时，怎样判断自己是否回到了同一个人？
+
+**试走路径**　展示记录编号，向上跟随一次，再回到 Kai，确认重复模型没有混淆层级。
+
+Both images follow **Follow manager**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L126)　`Trace record IDs` → `Follow manager` → `Back to Kai`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L957) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L164)
 
-[Task UX.md · 专属规范](../../ux/media/threads/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L201)
+[UX.md · 体验设计与取舍](../../ux/media/threads/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L201)
+
+A participant replying to Robin wants to read older contributions without retargeting the draft.
+
+**给参与者的任务**　给 Robin 起草回复，再读上方更早的两条发言。现在回复对象是谁？
+
+**试走路径**　起草给 Robin 的回复，展开前文再收起，核对草稿对象。
+
+Both images follow **Show earlier replies**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L119)　`Reply to Robin` → `Show earlier replies` → `Hide earlier replies`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

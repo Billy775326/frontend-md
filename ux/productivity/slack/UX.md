@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/slack/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/slack/DESIGN.md?plain=1#L320) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/slack/DESIGN.md?plain=1#L366)
 
-**频道内回复讨论串**　深紫区标明频道，回复框紧贴原消息，切换讨论串分别保留草稿，转发到频道需明确选择。
+**给参与者的任务**　分别给两个讨论写不同回复。其中一条考虑发到频道，切回另一条后说明谁会看到它。
 
-## Design fit
+## 频道内回复讨论串 · User decision
+
+A contributor drafting two replies must know whether a message will reach the thread or the entire channel.
+
+**体验目标**　深紫区标明频道，回复框紧贴原消息，切换讨论串分别保留草稿，转发到频道需明确选择。
+
+## Journey · 操作路径
+
+**试走路径**　预览第一条的频道分享，换到冲刺讨论，核对收件人，再回到发布计划。
+
+`Preview channel share` → `Sprint notes` → `Launch plan` → `Preview channel share`
+
+After **Sprint notes** look for `Thread 2` · After **Preview channel share** look for `Evan`.
+
+## Transfer and evaluation · 迁移与验证
+
+In group support chat keep draft and broadcast intent distinct. Ask who could read each message and count accidental audience switches.
+
+## Design preservation · 视觉保护
 
 Aubergine anchors the workspace, with pale lavender contrast and blue inline references.
 
@@ -26,10 +44,12 @@ Switch between two threads with unsent drafts. Each draft returns under the corr
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#slack`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#slack`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Sprint notes** and check for **Thread 2**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Preview channel share**. Look for **Evan → #product**.
 3. Use **Cancel preview** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-slack) · [Profile](../../../profiles/productivity/slack.md) · [All UX specs](../../README.md#productivity)
+
+[Interaction path](../../../examples/gallery/routes/productivity.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

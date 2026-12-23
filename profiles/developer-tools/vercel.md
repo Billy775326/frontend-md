@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L317) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L192)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/vercel/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L245)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/vercel/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L245)
+
+A deployer needs to inspect a prior preview without changing the live commit.
+
+**给参与者的任务**　想核对上一个导航修复，又不能影响访客。此刻访客看到的提交和你查看的是同一个吗？
+
+**试走路径**　打开之前的构建并核对环境差异，退出预览后确认线上提交未变。
+
+Both images follow **Inspect previous**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L159)　`Inspect previous` → `Compare environments` → `Close environment diff` → `Close preview`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

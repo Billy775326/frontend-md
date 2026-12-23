@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L101) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L107)
 
-[Task UX.md · 专属规范](../../ux/ai/minimax/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L178)
+[UX.md · 体验设计与取舍](../../ux/ai/minimax/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L178)
+
+A producer needs an uninterrupted twelve-second shot and cannot hide a shortfall with a cut.
+
+**给参与者的任务**　需要一段不能剪接的十二秒镜头。哪种模型可以交付，剩下的余量是多少？
+
+**试走路径**　设定十二秒连续镜头，核对两种模型的余量，清除限定后说明谁仍然不够。
+
+Both images follow **Require 12 seconds**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L99)　`Require 12 seconds` → `Check 12 s shot` → `Hide shot check` → `Clear duration`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L861) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L26)
 
-[Task UX.md · 专属规范](../../ux/media/dji/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L29)
+[UX.md · 体验设计与取舍](../../ux/media/dji/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L29)
+
+A videographer choosing a coastal shot needs the lens details that belong to that frame.
+
+**给参与者的任务**　同事想重拍海岸那一帧。告诉他对应的设备和镜头参数，避免拿到山顶照片的设置。
+
+**试走路径**　切到海岸画面，对照两台设备，回到山顶检查镜头和曝光值。
+
+Both images follow **Coast**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L19)　`Coast` → `Compare shots` → `Summit`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

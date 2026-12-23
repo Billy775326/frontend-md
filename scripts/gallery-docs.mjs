@@ -29,10 +29,11 @@ try {
       for (const tools of work.querySelectorAll('.workspace-tools, .person, [aria-hidden=true]')) tools.remove()
       for (const input of work.querySelectorAll('input[data-field]'))
         input.closest('label').textContent = input.dataset.field + ' · ' + input.value
+      for (const input of work.querySelectorAll('input[type=number]')) input.replaceWith(input.value)
       for (const row of work.querySelectorAll('[role=row]'))
         row.textContent = Array.from(row.children, cell => cell.textContent).join(' | ')
       scene.append(work)
-      const text = work.innerText.trim().replace(/\n{2,}/g, '\n')
+      const text = work.innerText.trim().replace(/[ \t]+$/gm, '').replace(/\n{2,}/g, '\n')
       work.remove()
       return text
     }
@@ -55,18 +56,18 @@ try {
         return readTask()
       }
       const designResult = primaryResult()
-      const route = journeys.get(item.id)
+      const custom = journeys.get(item.id)
+      const scenario = routes.get(item.id)
       state = fresh()
       draw()
-      const uxAtSameStep = route ? primaryResult() : ''
-      if (route) {
-        state = fresh()
-        draw()
-      }
+      const uxAtSameStep = primaryResult()
+      state = fresh()
+      draw()
       scene.querySelector('[data-alternate]').click()
       const uxResult = readTask()
-      const path = route ? route.journey + ' ' + route.journeyZh : ''
-      return { ...item, path, uxAtSameStep, title, brief, action, outcome, rule, reference, tryUX, undo, expected,
+      const path = custom ? custom.journey : scenario.goal
+      const steps = scenario?.steps.map(([label]) => '`' + label + '`').join(' → ')
+      return { ...item, path, steps, standalone: !!custom, trial: scenario?.exercise, uxAtSameStep, title, brief, action, outcome, rule, reference, tryUX, undo, expected,
         difference, change, designResult, uxResult }
     })
   })
@@ -90,6 +91,7 @@ function preview(item, prefix) {
     '| ' + screenshot(item, prefix, 'design') + ' | ' + screenshot(item, prefix, 'design-ux') + ' |',
   ].join('\n')
 }
+const link = (label, url) => `[${label}](${url})`
 const start = '<!-- gallery:start -->'
 const end = '<!-- gallery:end -->'
 const casePage = (id) => 'Example-' + id.replaceAll('.', '-')
@@ -109,13 +111,21 @@ function checkSpec(item) {
   const decision = spec.split(difference + '\n\n')[1]?.split('\n')[0]
   assert(decision && !decisions.has(decision), 'Missing or repeated design guidance for ' + id)
   decisions.add(decision)
-  if (item.path) {
-    item.goal = spec.split('**体验目标**　')[1]?.split('\n')[0]
-    item.exercise = spec.split('**试走路径**　')[1]?.split('\n')[0]
-    assert(item.goal && item.exercise && spec.includes('## Transfer and evaluation'), path + ' missing journey guidance')
+  item.prompt = spec.split('**给参与者的任务**　')[1]?.split('\n')[0]
+  assert(item.prompt && !decisions.has(item.prompt), path + ' missing or repeated participant task')
+  decisions.add(item.prompt)
+  item.goal = spec.split('**体验目标**　')[1]?.split('\n')[0]
+  item.exercise = spec.split('**试走路径**　')[1]?.split('\n')[0]
+  if (item.steps) {
+    assert(spec.includes(item.path) && spec.includes(item.steps), path + ' outdated task or steps')
+    assert.equal(item.exercise, item.trial, path + ' outdated walkthrough')
   }
+  item.study = spec.split('## Transfer and evaluation · 迁移与验证\n\n')[1]?.split('\n\n## ')[0].split('\n\n').at(-1)
+  assert(item.study && !decisions.has(item.study), path + ' missing or repeated evaluation')
+  decisions.add(item.study)
+  assert(item.goal && item.exercise && spec.includes('## Transfer and evaluation'), path + ' missing journey guidance')
   item.spec = repo + '/blob/main/ux/' + path
-  item.uxCode = item.path ? item.dataSource : sourceURL('examples/gallery/interactions/' + group + '.js', 'adapt', id)
+  item.uxCode = item.standalone ? item.dataSource : sourceURL('examples/gallery/interactions/' + group + '.js', 'adapt', id)
   item.caption = '**UX.md**　`' + tryUX + '` → `' + expected + '`　·　Undo / 返回　`' + undo + '`'
 }
 const category = (doc, group) =>
@@ -141,7 +151,8 @@ for (const sample of examples) {
   sample.visualSource = original.match(/\[DESIGN\.md\]\((https:\/\/github\.com\/[^)]+)\)/)?.[1]
   assert(sample.visualSource, file + ' missing visual reference')
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
-  sample.dataSource = sample.path ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+  sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
+  sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
     : id === 'character'
     ? repo + '/blob/main/examples/gallery/workspace.js#L' + (read('examples/gallery/workspace.js').split('\n').findIndex(line => line.startsWith('function travelPage(')) + 1)
     : sourceURL('examples/gallery/scenes/' + group + '.js', 'demo', id)
@@ -154,8 +165,12 @@ for (const sample of examples) {
     start,
     '## UI and UX example',
     'Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](' + sample.pageSource + ') · [Interaction · 交互](' + sample.dataSource + ')',
-    '[Task UX.md · 专属规范](../../ux/' + group + '/' + id + '/UX.md) · [UX code · 交互实现](' + sample.uxCode + ')',
-    ...(sample.path ? [sample.path, 'Both images follow **' + action + '**. 两版截图对应同一步操作。'] : []),
+    '[UX.md · 体验设计与取舍](../../ux/' + group + '/' + id + '/UX.md) · [UX code · 交互实现](' + sample.uxCode + ')',
+    sample.path,
+    '**给参与者的任务**　' + sample.prompt,
+    '**试走路径**　' + sample.exercise,
+    'Both images follow **' + action + '**. 两版截图对应同一步操作。',
+    ...(sample.steps ? [link('Journey code · 流程实现', sample.routeCode) + '　' + sample.steps] : []),
     preview(sample, '../../docs/gallery/'),
     sample.caption,
     sample.difference + ' ' + sample.change,
@@ -180,7 +195,6 @@ for (const sample of examples) {
 
 // Generate in memory on every check so navigation regressions fail before publication.
 const pages = new Map()
-const link = (label, url) => `[${label}](${url})`
 const ruleLink = (number) => {
   const heading = headings[number - 1].slice(3)
   return link(heading, repo + '/blob/main/UX.md#' + ruleAnchor(heading))
@@ -240,21 +254,21 @@ for (const [group, items] of groups) {
     disclosure(`Browse ${items.length} examples · 按任务选择示例（${items.length}）`, directory),
     ...specs.split('<a id="' + group + '"></a>')[1].trim().split('\n\n').slice(1, 3),
     ...recommendations,
-    'Both versions use the same visual reference and fictional records. Select an image for its full size.',
-    '两版使用同一视觉参考和虚构数据。完整流程样板在同一步截图，其余示例展示入口与专属操作结果。点图查看原图。',
+    'Both versions use the same visual reference, fictional records and primary action. Select an image for its full size.',
+    '两版使用同一视觉参考和虚构数据。两版都在同一步截图，其他操作见各自的试走路径。点图查看原图。',
   ]
   for (const [position, sample] of items.entries()) {
-    const { id, task, name, zh, action, outcome, summary, proposal, rule } = sample
+    const { id, task, name, zh, action, outcome, proposal, rule } = sample
     const profile = repo + '/blob/main/profiles/' + group + '/' + id + '.md'
     const step = '`' + action + '` → `' + outcome + '`'
     const designStep = '**Base example · 基础示例**　' + step
-    const path = sample.path ? ['**Journey · 完整流程**　' + sample.path,
+    const path = ['**User journey · 用户旅程**　' + sample.path,
       '**体验目标**　' + sample.goal,
-      'Both images show the result of **' + action + '**. 两版在同一步截图，下方另列可尝试的专属操作。'] : []
+      'Both images show the result of **' + action + '**. 两版在同一步截图，其他操作见下方试走路径。']
     const designFile = link('DESIGN.md · Full image / 整页截图', imageFile(sample, 'design'))
     const uxFile = link('DESIGN.md + UX.md · Full image / 整页截图', imageFile(sample, 'design-ux'))
-    const inspectZh = '每次切换版本后先点 **Reset**，再按对应步骤操作。打开 **' + sample.reference + '**，按 Esc 返回，核对操作结果是否保留。'
-    const specLink = link('UX.md · 专属规范', sample.spec)
+    const inspectZh = '每轮开始前点 **Reset**，同一路径的步骤连续操作。打开 **' + sample.reference + '**，按 Esc 返回，核对操作结果是否保留。'
+    const specLink = link('UX.md · 体验设计与取舍', sample.spec)
     const caseName = casePage(id)
     const previous = items[position - 1]
     const next = items[position + 1]
@@ -268,6 +282,7 @@ for (const [group, items] of groups) {
       [gallery, categoryLink].join(' / '),
       '# ' + name + ' · ' + zh,
       '**' + task + '**',
+      '**给参与者的任务**　' + sample.prompt,
       'Two local implementations, one visual reference and the same fictional data. 两版均由本项目实现，数据为虚构样例。点击图片查看原图。',
       ...path,
       '## DESIGN.md',
@@ -279,22 +294,24 @@ for (const [group, items] of groups) {
       '**Visual reference · 视觉参考**　' + sample.evidence,
       '## DESIGN.md + UX.md',
       sample.difference + ' ' + sample.change,
-      ...(sample.path ? ['**Same action · 同一步操作**　' + step, resultText(sample.uxAtSameStep)] :
-        [sample.caption, resultText(sample.uxResult)]),
+      '**Same action · 同一步操作**　' + step,
+      resultText(sample.uxAtSameStep),
       [uxFile, specLink, link('Code · 示例代码', sample.uxCode)].join(' · '),
       screenshot(sample, raw, 'design-ux'),
       '## Try both pages · 动手对照',
       guide + '　·　`index.html#' + id + '`',
-      'Choose a version and reset before each action. Open **' + sample.reference + '** and press Esc to verify the result is retained.',
+      'Reset before each trial. Keep the steps within a trial together. Open **' + sample.reference + '** and press Esc to verify the result is retained.',
       inspectZh,
-      ...(sample.path ? [sample.caption, resultText(sample.uxResult), '**试走路径**　' + sample.exercise] : []),
+      '**试走路径**　' + sample.exercise,
+      ...(sample.steps ? [sample.steps, link('Journey code · 流程实现', sample.routeCode)] : []),
+      '**Separate trial · 重置后另试**',
+      sample.caption, resultText(sample.uxResult),
       '## Review · 设计评审',
       proposal,
-      summary,
       '**Trade-off · 取舍**　' + sample.tradeOff,
       '**Check in your project · 项目验收**　' + sample.acceptance,
-      sample.path ? 'These are proposed interactions with fictional data. 以上是设计提案，尚未通过真实用户测试验证效果。'
-        : 'The example demonstrates one interaction. Usability requires separate testing. 以上是设计提案，尚未通过真实用户测试验证效果。',
+      '**Study prompt · 用户验证**　' + sample.study,
+      'These are proposed interactions with fictional data. 以上是设计提案，尚未通过真实用户测试验证效果。',
       [link('Profile and sources · 方案与来源', profile), link('Page data · 页面数据', sample.pageSource), ruleLink(rule)].join(' · '),
       '---',
       navigation,
@@ -302,13 +319,12 @@ for (const [group, items] of groups) {
     body.push(
       '## ' + name + ' · ' + zh,
       '**' + task + '**　·　' + specLink,
-      sample.summary,
       ...path,
       sample.difference,
       designStep + '　·　' + designFile,
-      sample.caption + '　·　' + uxFile,
+      '**Same action · 同一步操作**　' + step + '　·　' + uxFile,
       preview(sample, raw),
-      disclosure('Try both pages · 试一试　' + action, [inspectZh, link('UX code · 交互实现', sample.uxCode)].join('\n\n')),
+      disclosure('Try both pages · 试一试　' + action, [inspectZh, sample.exercise, sample.steps || sample.path, sample.caption, link('UX code · 交互实现', sample.uxCode)].join('\n\n')),
       link('Walkthrough · 大图与验收', exampleURL(sample)) + ' · ' + link('Data · 示例数据', sample.dataSource) + ' · ' + ruleLink(rule) + ' · [↑ Index · 目录](#user-content-examples)',
     )
   }
@@ -318,10 +334,10 @@ for (const [group, items] of groups) {
 pages.set('Gallery', [
   [topics, guide].join(' · '),
   '# Workflow gallery · 交互对照图库',
-  '## Start with a user journey · 从五套完整流程开始',
+  '## Five starting points · 五套精选',
   'Study a task, preserve the visual language and check recovery. 判断用户目标，保留视觉特色，验证完成和恢复路径。',
-  examples.filter(item => item.path).map(item => '- ' + link(item.name + ' · ' + item.zh, exampleURL(item)) + ' — ' + item.path).join('\n'),
-  link('134 task specifications · 专属 UX.md', repo + '/tree/main/ux'),
+  examples.filter(item => item.standalone).map(item => '- ' + link(item.name + ' · ' + item.zh, exampleURL(item)) + ' — ' + item.path).join('\n'),
+  link('134 task specifications · 体验设计与取舍', repo + '/tree/main/ux'),
   'Compare the two implementations in a category. Expand the instructions for a task, or select a screenshot for the original PNG.',
   '按分类比较 DESIGN.md 和 DESIGN.md + UX.md 两版页面，点图片查看原图。展开「试一试」查看操作步骤，点「大图与验收」连续阅读完整案例。',
   table('| Category | 分类 | Examples |', browse),
@@ -403,8 +419,7 @@ for (const sample of examples) {
   const sections = detail.split(/^## /m)
   for (const [i, version, action, outcome, result, stage] of [
     [1, 'DESIGN.md', sample.action, sample.outcome, sample.designResult, 'design'],
-    sample.path ? [2, 'DESIGN.md + UX.md', sample.action, sample.outcome, sample.uxAtSameStep, 'design-ux']
-      : [2, 'DESIGN.md + UX.md', sample.tryUX, sample.expected, sample.uxResult, 'design-ux'],
+    [2, 'DESIGN.md + UX.md', sample.action, sample.outcome, sample.uxAtSameStep, 'design-ux'],
   ]) {
     const file = 'docs/gallery/' + sample.id + '-' + stage + '.png'
     const png = readFileSync(file)

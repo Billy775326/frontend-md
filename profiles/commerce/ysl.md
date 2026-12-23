@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L813) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L49)
 
-[Task UX.md · 专属规范](../../ux/commerce/ysl/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L109)
+[UX.md · 体验设计与取舍](../../ux/commerce/ysl/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L109)
+
+A shopper wants to inspect the fabric of a saved jacket without losing size or finish.
+
+**给参与者的任务**　近看夹克的织纹，再返回整套造型。请指出刚才查看的颜色与尺码。
+
+**试走路径**　记住当前造型，进入面料细节，回到外套，核对颜色与尺码后取消记录。
+
+Both images follow **Inspect weave**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/commerce.js#L35)　`Remember this look` → `Inspect weave` → `Back to jacket` → `Forget look`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

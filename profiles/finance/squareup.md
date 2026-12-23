@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L757) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L131)
 
-[Task UX.md · 专属规范](../../ux/finance/squareup/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L181)
+[UX.md · 体验设计与取舍](../../ux/finance/squareup/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L181)
+
+A cashier changing the quantity needs the receipt preview to match the current basket.
+
+**给参与者的任务**　客人又加一杯咖啡。小票应有几件商品、几行明细、合计多少？
+
+**试走路径**　先预览小票，加一杯咖啡，核对数量与金额，再减回。
+
+Both images follow **Add one coffee**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L98)　`Print preview` → `Add one coffee` → `Remove extra coffee`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L309) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L183)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/tailwindcss/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L230)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/tailwindcss/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L230)
+
+A layout author wants to predict exactly when one column becomes three.
+
+**给参与者的任务**　组件从手机宽度拉到平板宽度后为什么多出两列？离切换点还有多远？
+
+**试走路径**　查看小屏离断点还有多远，转到宽屏，核对类名和断点差再缩回。
+
+Both images follow **Wide · 840 px**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L150)　`Measure breakpoint` → `Wide · 840 px` → `Small · 360 px`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

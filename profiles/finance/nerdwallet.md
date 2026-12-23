@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L725) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L80)
 
-[Task UX.md · 专属规范](../../ux/finance/nerdwallet/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L112)
+[UX.md · 体验设计与取舍](../../ux/finance/nerdwallet/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L112)
+
+A reader comparing sample plans needs to tell a monthly gap from a full-year difference.
+
+**给参与者的任务**　按同样的使用假设，两档方案全年相差多少？请说明它和单月差额的关系。
+
+**试走路径**　展开月差额，切换十二个月，核对年差额后回到单月。
+
+Both images follow **12 months**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L62)　`Calculate difference` → `12 months` → `1 month`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

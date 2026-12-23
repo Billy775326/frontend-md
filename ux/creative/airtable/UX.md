@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airtable/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airtable/DESIGN.md?plain=1#L370) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/airtable/DESIGN.md?plain=1#L420)
 
-**记录视图切换**　色块区分视图，表格和画廊共享记录，切换后保留修改与选中项。
+**给参与者的任务**　在表格里批准 Orbit，再换一种视图撤回。另一个作品的状态有没有一起变化？
 
-## Design fit
+## 记录视图切换 · User decision
+
+An editor moves between a grid and gallery while approving a single asset.
+
+**体验目标**　色块区分视图，表格和画廊共享记录，切换后保留修改与选中项。
+
+## Journey · 操作路径
+
+**试走路径**　批准 Orbit，切为画廊，撤回批准，再回表格核对记录编号。
+
+`Approve Orbit` → `Gallery` → `Undo approval` → `Grid`
+
+After **Gallery** look for `#31 · Approved`.
+
+## Transfer and evaluation · 迁移与验证
+
+In an asset library use an immutable ID across views. Check whether Valley ever inherits the approval.
+
+## Design preservation · 视觉保护
 
 White editorial space supports dense content while bold colored cards distinguish groups.
 
@@ -26,10 +44,12 @@ Edit a title in the gallery and open the grid. Verify the same identity and upda
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#airtable`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#airtable`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Gallery** and check for **Gallery view**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Approve Orbit**. Look for **Approved**.
 3. Use **Undo approval** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-airtable) · [Profile](../../../profiles/creative/airtable.md) · [All UX specs](../../README.md#creative)
+
+[Interaction path](../../../examples/gallery/routes/creative.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

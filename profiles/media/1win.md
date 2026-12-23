@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L837) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L1)
 
-[Task UX.md · 专属规范](../../ux/media/1win/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L1)
+[UX.md · 体验设计与取舍](../../ux/media/1win/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L1)
+
+A spectator following one pitch needs to stay on that fixture when another score changes.
+
+**给参与者的任务**　你在关注二号场地。其他场次比分变动后，如何确定你看的仍是原来的比赛？
+
+**试走路径**　刷新比分，锁定二号场地，重放开场数据，确认关注对象没有跟随名次移动。
+
+Both images follow **Refresh scores**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L1)　`Refresh scores` → `Follow pitch 02` → `Replay scores`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -9,8 +9,8 @@ function pageDifference(id) {
   return [why, zh]
 }
 function taskContent(id, state) {
-  const { step, ux, entry, alternate } = state
-  const base = demos.get(id).render(step, ux, entry)
+  const { step, ux, topic, alternate } = state
+  const base = demos.get(id).render(step, ux, topic)
   if (!ux) return base
   const { action, undo, render } = interactions.get(id)
   const control = '<button type="button" data-alternate>' + plain(alternate ? undo : action) + '</button>'

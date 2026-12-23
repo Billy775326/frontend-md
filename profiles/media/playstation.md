@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L917) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L104)
 
-[Task UX.md · 专属规范](../../ux/media/playstation/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L126)
+[UX.md · 体验设计与取舍](../../ux/media/playstation/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L126)
+
+A returning player wants to know whether a premium edition includes usable content on an older console.
+
+**给参与者的任务**　给上一代主机选版本。哪些内容能用，哪些即使选更贵的版本也无法使用？
+
+**试走路径**　只看版本差别，换成旧主机，核对扩展支持情况，再切回。
+
+Both images follow **Previous console**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L77)　`Edition differences` → `Previous console` → `Current console`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

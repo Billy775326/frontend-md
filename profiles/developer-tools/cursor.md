@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L205) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L11)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/cursor/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L16)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/cursor/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L16)
+
+A developer accepts a numeric cleanup but must keep relative units in a stylesheet.
+
+**给参与者的任务**　只接受数值整理，保留相对单位。撤销数值改动后，单位还受你刚才的选择控制吗？
+
+**试走路径**　拒绝单位修改，采纳数字修改，撤销数字后核对单位仍为 em。
+
+Both images follow **Accept first change**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L10)　`Reject unit change` → `Accept first change` → `Undo first change`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/perplexity/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/perplexity/DESIGN.md?plain=1#L574) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/perplexity/DESIGN.md?plain=1#L638)
 
-**回答引用核验**　细分隔线让正文优先，逐条主张绑定来源，收起证据后聚焦原引用。
+**给参与者的任务**　叶子变黄的解释来自哪份材料？请把支持色素变化的依据与日照变化的依据分开。
 
-## Design fit
+## 回答引用核验 · User decision
+
+A student writing about leaf color needs to distinguish the claim about light from the claim about pigments.
+
+**体验目标**　细分隔线让正文优先，逐条主张绑定来源，收起证据后聚焦原引用。
+
+## Journey · 操作路径
+
+**试走路径**　打开第二条证据，再核对第一条，收起后回到色素引用。
+
+`[2] Leaf pigments` → `[1] Daylight` → `Return to daylight` → `Return to citation`
+
+After **[1] Daylight** look for `Source 01`.
+
+## Transfer and evaluation · 迁移与验证
+
+For a fact check bind each source to the exact clause. Ask the student to identify which source supports yellow pigments.
+
+## Design preservation · 视觉保护
 
 Teal-black text, subtle translucent dividers and a quiet rail keep the answer in the foreground.
 
@@ -26,10 +44,12 @@ Open the second source of a claim and close it. Focus returns to that exact cita
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#perplexity`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#perplexity`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **[2] Leaf pigments** and check for **Source 02**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **[1] Daylight**. Look for **Source 01**.
 3. Use **Return to daylight** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-perplexity) · [Profile](../../../profiles/ai/perplexity.md) · [All UX specs](../../README.md#ai)
+
+[Interaction path](../../../examples/gallery/routes/ai.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

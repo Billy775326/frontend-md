@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L925) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L116)
 
-[Task UX.md · 专属规范](../../ux/media/spacex/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L140)
+[UX.md · 体验设计与取舍](../../ux/media/spacex/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L140)
+
+A viewer following a delayed launch needs to update a local reminder without resuming video.
+
+**给参与者的任务**　发射推迟后，北京的提醒应调到几点？保持视频暂停也能找到答案吗？
+
+**试走路径**　显示北京时间，模拟延后半小时，再查看原时间并核对两个时区。
+
+Both images follow **Delay 30 min**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L85)　`Add Beijing time` → `Delay 30 min` → `View original time`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

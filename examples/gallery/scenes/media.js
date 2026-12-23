@@ -26,7 +26,7 @@ demo('aljazeera', 'New rail line opens', 'Show 3 updates', '10:45', (s) =>
 demo('dji', 'Through the lens', 'Coast', '24 mm', (s) =>
   stack(
     tabs(s, 'Summit', 'Coast'),
-    art(s ? 'Atlantic coast' : 'Summit trail', s ? 2 : 0),
+    art(s ? 'Atlantic coast' : 'Summit trail', s ? 2 : 0, s ? 'coast' : 'ridge'),
     row(tag(s ? 'Air 2' : 'Studio 3'), label(s ? '24 mm · f/4 · ISO 100' : '70 mm · f/2.8 · ISO 400')),
   ),
 )
@@ -46,7 +46,7 @@ demo('hp', 'Device support', 'Studio 14', 'Driver 14B', (s) =>
   stack(
     tabs(s, 'Studio 13', 'Studio 14'),
     cols(
-      art(s ? '14' : '13', 1, 'device'),
+      art(s ? '14' : '13', 1, 'notebook'),
       box(
         label('System · Desktop OS 5'),
         heading(s ? 'Driver 14B' : 'Driver 13A'),
@@ -92,7 +92,7 @@ demo('oura', 'Your week', 'Remove Wednesday', 'Wednesday missing', (s) =>
 demo('pinterest', 'Weekend inspiration', 'Save to Travel', 'Saved to Travel', (s) =>
   cols(
     stack(
-      art('Harbor', 1),
+      art('Harbor', 1, 'port'),
       flip(s, 'Save to Travel', 'Undo save'),
       s ? tag('Saved to Travel') : label('Coastal walks'),
     ),
@@ -115,7 +115,7 @@ demo('playstation', 'Choose an edition', 'Previous console', 'Expansion unavaila
 
 demo('spacex', 'Mission 08', 'Delay 30 min', '14:30 UTC', (s) =>
   stack(
-    art('Polar orbit', 4, 'rings'),
+    art('Polar orbit', 4, 'satellite'),
     row(tag('Video paused'), label('June 14')),
     row(
       heading(s ? '14:30 UTC · Delayed' : '14:00 UTC · Scheduled'),
@@ -126,7 +126,7 @@ demo('spacex', 'Mission 08', 'Delay 30 min', '14:30 UTC', (s) =>
 
 demo('spotify', 'Up next', 'Move Echo to next', 'Next · Echo', (s) =>
   cols(
-    stack(art('Orbit', 2, 'rings'), heading('Orbit · 01:12'), meter(42)),
+    stack(art('Orbit', 2, 'vinyl'), heading('Orbit · 01:12'), meter(42)),
     box(
       label('Play queue'),
       heading(s ? 'Next · Echo' : 'Next · Iris'),
@@ -150,7 +150,7 @@ demo('suno', 'Alternate takes', 'Take B', 'Clamped to 00:24', (s) =>
 demo('theverge', 'The signal', 'Refresh lead', 'New lead', (s) =>
   stack(
     cols(
-      art(s ? 'New lead' : 'Orbit', s ? 3 : 2, 'rings'),
+      art(s ? 'New lead' : 'Orbit', s ? 3 : 2, 'cover'),
       box(
         label('LATE EDITION'),
         heading(s ? 'A tiny studio in the clouds' : 'A different view from orbit'),

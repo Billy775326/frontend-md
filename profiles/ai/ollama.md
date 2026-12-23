@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L117) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L135)
 
-[Task UX.md · 专属规范](../../ux/ai/ollama/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L216)
+[UX.md · 体验设计与取舍](../../ux/ai/ollama/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L216)
+
+A new Linux user needs to distinguish obtaining a package from verifying the installed version.
+
+**给参与者的任务**　你在 Linux 电脑上拿到了安装包。凭页面现在的内容能否断定已经安装成功？
+
+**试走路径**　先看示例输出，切换到 Linux，核对软件包和验证命令，再回到 macOS。
+
+Both images follow **Linux**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L117)　`Check sample output` → `Linux` → `Check sample output` → `Clear check` → `macOS`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

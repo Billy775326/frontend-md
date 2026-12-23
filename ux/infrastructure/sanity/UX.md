@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/sanity/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/sanity/DESIGN.md?plain=1#L210) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/sanity/DESIGN.md?plain=1#L98)
 
-**内容发布前预览**　深色面板标注预览修订，迟到响应不得覆盖新内容。
+**给参与者的任务**　早先的预览比新预览更晚返回。编辑现在应审阅哪一版，依据是什么？
 
-## Design fit
+## 内容发布前预览 · User decision
+
+An editor waiting for two previews needs to know which revision is safe to review.
+
+**体验目标**　深色面板标注预览修订，迟到响应不得覆盖新内容。
+
+## Journey · 操作路径
+
+**试走路径**　模拟旧预览迟到，查看请求记录，重放并确认新版标题不回退。
+
+`Receive late preview` → `Trace requests` → `Replay`
+
+After **Trace requests** look for `v18 → displayed`.
+
+## Transfer and evaluation · 迁移与验证
+
+In collaborative editing compare version tokens before paint. Ask for the version shown after the final network response.
+
+## Design preservation · 视觉保护
 
 A structured near-black working surface leaves room for visually independent content.
 
@@ -26,10 +44,12 @@ Delay preview rendering and type twice. An older response cannot replace the new
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#sanity`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#sanity`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Receive late preview** and check for **Older response ignored**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Trace requests**. Look for **v18 → displayed**.
 3. Use **Close trace** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-sanity) · [Profile](../../../profiles/infrastructure/sanity.md) · [All UX specs](../../README.md#infrastructure)
+
+[Interaction path](../../../examples/gallery/routes/infrastructure.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

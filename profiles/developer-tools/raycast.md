@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L261) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L102)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/raycast/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L127)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/raycast/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L127)
+
+A keyboard user searching for cal wants to disambiguate a utility from a calendar before launch.
+
+**给参与者的任务**　输入 cal 后想先算一个数，再去日历看安排。哪些动作真的打开了应用？
+
+**试走路径**　预览计算器，返回候选，打开日历，再回到原搜索。
+
+Both images follow **Open calendar**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L87)　`Preview calculator` → `Back to matches` → `Open calendar` → `Return to commands`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

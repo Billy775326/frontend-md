@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/sap/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/sap/DESIGN.md?plain=1#L434) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/sap/DESIGN.md?plain=1#L503)
 
-**采购审批**　灰白审批区集中申请人、金额和例外，超出权限时解释限制。
+**给参与者的任务**　这张采购申请是否在你的权限内？差额是多少，应由谁接手？
 
-## Design fit
+## 采购审批 · User decision
+
+A delegated approver needs to determine the authority gap before routing a purchase.
+
+**体验目标**　灰白审批区集中申请人、金额和例外，超出权限时解释限制。
+
+## Journey · 操作路径
+
+**试走路径**　进入申请，计算超出额度的部分，返回队列前说明由谁处理。
+
+`Review request` → `Check approval gap` → `Close calculation` → `Return to queue`
+
+After **Check approval gap** look for `$1,620`.
+
+## Transfer and evaluation · 迁移与验证
+
+For expense policies evaluate currency and role together. Ask who can act and reject any answer that treats review as approval.
+
+## Design preservation · 视觉保护
 
 Restrained white panels, gray chrome and a single blue accent favor structured review.
 
@@ -26,10 +44,12 @@ Open a request outside the reviewer's scope. Explain the restriction and verify 
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#sap`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#sap`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Review request** and check for **Outside your limit**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Check approval gap**. Look for **$1,620 over limit**.
 3. Use **Close calculation** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-sap) · [Profile](../../../profiles/productivity/sap.md) · [All UX specs](../../README.md#productivity)
+
+[Interaction path](../../../examples/gallery/routes/productivity.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

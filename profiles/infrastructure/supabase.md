@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L477) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L216)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/supabase/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L283)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/supabase/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L283)
+
+An administrator editing a city must keep the draft on its original row after the grid reverses.
+
+**给参与者的任务**　想把 Oslo 改成另一个城市。调整记录顺序后指出会写到哪个主键，哪些值依旧没保存。
+
+**试走路径**　检查第七行草稿，倒序排列再恢复，核对待保存的城市与主键。
+
+Both images follow **Reverse sort**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L175)　`Review row #7` → `Reverse sort` → `Ascending order`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -82,7 +82,7 @@ adapt(
     active
       ? stack(
           row(control, label('Fixed lighting · Side profile')),
-          cols(art('Solar gold', 5, 'car'), art('Glacier blue', 1, 'car')),
+          cols(art('Solar gold', 5, 'wedge'), art('Glacier blue', 1, 'wedge')),
           tabs(step, 'Solar gold', 'Glacier blue'),
           tag(step ? 'Blue selected' : 'Gold selected'),
         )

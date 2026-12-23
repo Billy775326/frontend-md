@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L221) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L34)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/github/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L55)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/github/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L55)
+
+A maintainer arriving through a link needs to understand what Jo verified in a resolved thread.
+
+**给参与者的任务**　有人分享了 Jo 的验证结果。她验证的是谁提出的问题，前一个回复做了什么修改？
+
+**试走路径**　展开回复，跳至 Jo，返回讨论并折叠，确认父问题仍在。
+
+Both images follow **Reveal 2 replies**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L32)　`Reveal 2 replies` → `Jump to Jo` → `Return to thread` → `Collapse resolved thread`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

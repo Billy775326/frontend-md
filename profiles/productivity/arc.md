@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L485) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L1)
 
-[Task UX.md · 专属规范](../../ux/productivity/arc/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L1)
+[UX.md · 体验设计与取舍](../../ux/productivity/arc/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L1)
+
+A subscriber reading a closure notice needs to find a deadline and leave with a usable export plan.
+
+**给参与者的任务**　读完迁移通知后，请告诉朋友最晚什么时候行动，以及从哪里开始导出资料。
+
+**试走路径**　跳到六月生效日，展开导出步骤，回到四月重读通知。
+
+Both images follow **Jump to June**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L1)　`Jump to June` → `Show export steps` → `Close steps` → `Back to April`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

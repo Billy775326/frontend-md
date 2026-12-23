@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L397) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L95)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/mixpanel/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L115)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/mixpanel/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L115)
+
+A growth analyst needs to compare abandonment across cohorts of unequal sizes.
+
+**给参与者的任务**　回访人群的完成率基于多少访客？请解释分母和时间窗，再对比新访客。
+
+**试走路径**　看流失人数，切换到回访用户，核对七天窗口和分母，再切回。
+
+Both images follow **Returning**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L67)　`Show drop-offs` → `Returning` → `New visitors`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -4,7 +4,7 @@
 
 ### Added
 
-- Explore five longer journeys in the gallery. Check a citation, review a paragraph, triage plans, compare batches or verify a configuration. Each has a recovery exercise and a proposed user study.
+- Follow a multi-step exercise for each of 134 templates. Each UX.md covers the user decision, visual constraints, recovery, adaptation and proposed participant checks.
 
 - Open a dedicated UX.md for each of the 134 visual references. Each specification identifies the design cues, task, edge cases, recovery and an acceptance scenario.
 
@@ -19,7 +19,7 @@
 
 ### Changed
 
-- Start with user decisions and visual continuity in the English and Chinese guides. The five journey comparisons now capture both versions immediately after the same action.
+- Start with user decisions and visual continuity in the English and Chinese guides. All 134 comparisons now capture both versions after the same action. Find UX.md under “体验设计与取舍” in the Wiki and profile pages.
 
 - The second gallery page now demonstrates a task-specific decision. Wiki images show the resulting state and include the control names to reproduce and reverse it.
 

@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/1win/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/1win/DESIGN.md?plain=1#L286) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/1win/DESIGN.md?plain=1#L348)
 
-**实时赛程跟踪**　深色密集赛程用文字配状态色，比分刷新后固定当前赛事与焦点。
+**给参与者的任务**　你在关注二号场地。其他场次比分变动后，如何确定你看的仍是原来的比赛？
 
-## Design fit
+## 实时赛程跟踪 · User decision
+
+A spectator following one pitch needs to stay on that fixture when another score changes.
+
+**体验目标**　深色密集赛程用文字配状态色，比分刷新后固定当前赛事与焦点。
+
+## Journey · 操作路径
+
+**试走路径**　刷新比分，锁定二号场地，重放开场数据，确认关注对象没有跟随名次移动。
+
+`Refresh scores` → `Follow pitch 02` → `Replay scores`
+
+After **Follow pitch 02** look for `Pitch 02`.
+
+## Transfer and evaluation · 迁移与验证
+
+For live tournament boards key selection by fixture. Ask which match changed and which the visitor followed.
+
+## Design preservation · 视觉保护
 
 Dense near-black rails use heavy type with green and blue signals.
 
@@ -26,10 +44,12 @@ Update three scores while one fixture has focus. Its position and focus stay sta
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#1win`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#1win`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Refresh scores** and check for **Orchard 2**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Follow pitch 02**. Look for **Pitch 02 · 63′**.
 3. Use **All fixtures** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-1win) · [Profile](../../../profiles/media/1win.md) · [All UX specs](../../README.md#media)
+
+[Interaction path](../../../examples/gallery/routes/media.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

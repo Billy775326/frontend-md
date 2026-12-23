@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L709) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L53)
 
-[Task UX.md · 专属规范](../../ux/finance/mastercard/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L74)
+[UX.md · 体验设计与取舍](../../ux/finance/mastercard/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L74)
+
+A traveler wants to check whether the same sample benefit applies in a different region.
+
+**给参与者的任务**　旅客换地区后还能使用休息室吗？这能说明整张卡都失效了吗？
+
+**试走路径**　切换到 B 区，查看地区差别，回到 A 区确认适用条件。
+
+Both images follow **Region B**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L40)　`Region B` → `Compare regions` → `Region A`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

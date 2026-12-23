@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1045) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L48)
 
-[Task UX.md · 专属规范](../../ux/automotive/lamborghini/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L74)
+[UX.md · 体验设计与取舍](../../ux/automotive/lamborghini/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L74)
+
+A buyer needs to isolate paint color from lighting or angle changes.
+
+**给参与者的任务**　在同一角度和光照下看两种涂装。结束对照后车身最终选的是哪一种？
+
+**试走路径**　选冰川蓝，打开同角度对照，返回金色检查光照条件。
+
+Both images follow **Glacier blue**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/automotive.js#L37)　`Glacier blue` → `Compare paints` → `Solar gold` → `Single car`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

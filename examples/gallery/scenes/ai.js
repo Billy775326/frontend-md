@@ -108,7 +108,7 @@ demo('minimax', 'Choose a video model', 'Require 12 seconds', 'Limit exceeded', 
   stack(
     row(tag('Video'), flip(s, 'Require 12 seconds', 'Clear duration')),
     cols(
-      note(art('Motion XL', 3, 'rings'), '15 s maximum · MP4', tag('Available')),
+      note(art('Motion XL', 3, 'sequence'), '15 s maximum · MP4', tag('Available')),
       box(
         art('Motion S', 0, 'rings'),
         '8 s maximum · MP4',
@@ -147,7 +147,7 @@ demo('openai', 'Research archive', 'Reports only', '1 report', (s) =>
   stack(
     row(tag('2025'), flip(s, 'Reports only', 'All formats')),
     cols(
-      art('Research', 4, 'rings'),
+      art('Research', 4, 'river'),
       stack(
         heading('Water and cities'),
         label('Report · April 2025'),

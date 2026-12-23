@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L789) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L13)
 
-[Task UX.md · 专属规范](../../ux/commerce/meta/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L19)
+[UX.md · 体验设计与取舍](../../ux/commerce/meta/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L19)
+
+A customer with an existing dock needs to check a second-generation device before choosing an accessory.
+
+**给参与者的任务**　老底座配新一代设备还能直接用吗？把两代接口条件分别说清楚。
+
+**试走路径**　对照接口再切第二代，找出转接需求，切回第一代复核。
+
+Both images follow **Generation 2**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/commerce.js#L10)　`Compare connectors` → `Generation 2` → `Generation 1`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

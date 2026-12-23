@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L765) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L146)
 
-[Task UX.md · 专属规范](../../ux/finance/stripe/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L206)
+[UX.md · 体验设计与取舍](../../ux/finance/stripe/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L206)
+
+An integrator needs to retry a single failed webhook without redelivering an accepted endpoint.
+
+**给参与者的任务**　一个事件发往两个端点。只补发失败的那一路，说明各路目前的状态和次数。
+
+**试走路径**　核对重发范围，只重试账单端点，检查订单端点次数，再重放。
+
+Both images follow **Retry /billing**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L107)　`Review retry scope` → `Retry /billing` → `Replay failure`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

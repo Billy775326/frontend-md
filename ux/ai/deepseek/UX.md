@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/deepseek/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/deepseek/DESIGN.md?plain=1#L444) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/deepseek/DESIGN.md?plain=1#L505)
 
-**首次提问**　浅蓝背景突出单一输入框，中文选词不触发发送，失败保留问题。
+**给参与者的任务**　通勤时网络中断了。把问题换个说法再试一次，说明现在有几份问题、分别在哪里。
 
-## Design fit
+## 首次提问 · User decision
+
+A commuter on intermittent Wi-Fi needs to revise a question after losing the connection without sending it twice.
+
+**体验目标**　浅蓝背景突出单一输入框，中文选词不触发发送，失败保留问题。
+
+## Journey · 操作路径
+
+**试走路径**　保存初稿，尝试发送，离线时改写再重试，分清本地排队和已收到回答。
+
+`Save a draft here` → `Send question` → `Retry`
+
+After **Retry** look for `Queued locally`.
+
+## Transfer and evaluation · 迁移与验证
+
+In a support form separate the outbox from delivery. Ask how many messages reached the agent and watch for repeat submissions.
+
+## Design preservation · 视觉保护
 
 The translucent composer dominates a pale sky. Thin headings leave cobalt to signal submission.
 
@@ -26,10 +44,12 @@ With a Chinese input method, confirm a candidate without submitting. Then send o
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#deepseek`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#deepseek`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Send question** and check for **Offline**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Save a draft here**. Look for **Saved in this preview**.
 3. Use **Remove saved copy** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-deepseek) · [Profile](../../../profiles/ai/deepseek.md) · [All UX specs](../../README.md#ai)
+
+[Interaction path](../../../examples/gallery/routes/ai.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

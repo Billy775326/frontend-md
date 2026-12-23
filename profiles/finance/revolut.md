@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L749) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L117)
 
-[Task UX.md · 专属规范](../../ux/finance/revolut/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L171)
+[UX.md · 体验设计与取舍](../../ux/finance/revolut/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L171)
+
+A traveler sharing a screen needs to switch accounts without disclosing balances or line amounts.
+
+**给参与者的任务**　正在共享屏幕，请换到旅行账户但别露出任何金额。如何确认没有进错账户？
+
+**试走路径**　隐藏金额，切换欧元旅行账户，回到英镑账户再显示金额。
+
+Both images follow **Travel · EUR**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L88)　`Hide amounts` → `Travel · EUR` → `Daily · GBP` → `Reveal amounts`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

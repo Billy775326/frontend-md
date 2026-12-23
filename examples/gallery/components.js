@@ -99,20 +99,6 @@ function art(title, tone = 0, type = 'ridge') {
         (i * 9 + tone * 15) +
         ' 240 126)"/>',
     ).join(''),
-    car:
-      '<ellipse cx="241" cy="188" rx="195" ry="13" fill="#1116"/><path d="M42 159 55 129 124 117Q214 47 306 99L357 126 427 141 441 161 428 174H51Z" fill="' +
-      sky +
-      '" stroke="#fff" stroke-width="3"/><path d="M143 116Q210 64 295 101L335 124Z" fill="#172435"/><path d="M240 80 253 122M75 139 388 148" stroke="#fff9" stroke-width="3"/>' +
-      [126, 365]
-        .map(
-          (x) =>
-            '<circle cx="' +
-            x +
-            '" cy="164" r="35" fill="#121721"/><circle cx="' +
-            x +
-            '" cy="164" r="21" fill="#b8bfcc" stroke="#454e62" stroke-width="7"/>',
-        )
-        .join(''),
     shoe:
       '<g transform="rotate(-10 240 130)"><path d="M52 145 80 67Q106 134 197 54L275 125Q308 153 389 151L432 179Q302 223 54 175Z" fill="#fff8e8"/><path d="M51 162Q330 213 430 170L436 196Q310 228 47 182Z" fill="#162338"/><path d="m159 96 68-19m-49 39 69-20m-48 39 63-19" stroke="' +
       sea +
@@ -129,7 +115,7 @@ function art(title, tone = 0, type = 'ridge') {
       '" stroke="white" stroke-width="5"/>',
   }
   return (
-    '<div class="art" style="--sky:' +
+    '<div class="art" data-drawing="' + type + '" style="--sky:' +
     sky +
     ';--sea:' +
     sea +
@@ -137,7 +123,7 @@ function art(title, tone = 0, type = 'ridge') {
     (type === 'poster'
       ? '<div class="print">' + title + '</div>'
       : '<svg aria-hidden="true" viewBox="0 0 480 260">' +
-        paths[type] +
+        (paths[type] ?? illustration(type, sky, sea)) +
         '</svg><strong>' +
         title +
         '</strong>') +

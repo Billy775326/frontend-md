@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L405) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L107)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/mongodb/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L134)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/mongodb/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L134)
+
+A developer needs to identify the second shipping item without accidentally addressing the first object.
+
+**给参与者的任务**　取第二个订单项目中的城市。换一种路径写法后怎样证明仍指向同一个值？
+
+**试走路径**　展开第二项，切为 JSON Pointer，收起再展开，核对数组下标和城市。
+
+Both images follow **Expand item 1**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L75)　`Expand item 1` → `Use JSON Pointer` → `Use dot path` → `Collapse` → `Expand item 1`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

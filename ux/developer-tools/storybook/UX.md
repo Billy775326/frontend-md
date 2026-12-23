@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/storybook/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/storybook/DESIGN.md?plain=1#L533) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/storybook/DESIGN.md?plain=1#L591)
 
-**组件状态审阅**　浅色目录与独立画布并排，分享链接保留组件变体和视口。
+**给参与者的任务**　把上传失败时的窄屏画面交给同事复现。如何确认切换宽度后链接仍指向失败状态？
 
-## Design fit
+## 组件状态审阅 · User decision
+
+A designer reporting an upload bug must share the failing state at the correct preview width.
+
+**体验目标**　浅色目录与独立画布并排，分享链接保留组件变体和视口。
+
+## Journey · 操作路径
+
+**试走路径**　扩大画布，选错误变体，缩回窄屏，核对链接中仍然是错误状态。
+
+`Use 640 px canvas` → `Error variant` → `Use 360 px canvas`
+
+After **Error variant** look for `state=error&w=640` · After **Use 360 px canvas** look for `w=360`.
+
+## Transfer and evaluation · 迁移与验证
+
+For an email preview encode client and locale too. Give the link to a second person and compare the reproduced state.
+
+## Design preservation · 视觉保护
 
 The dark introduction gives way to a bright catalog with thin separators and documentation navigation.
 
@@ -26,10 +44,12 @@ Open a copied link in a fresh window and verify the same variant, width and inte
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#storybook`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#storybook`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Error variant** and check for **Retry upload**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Use 640 px canvas**. Look for **w=640**.
 3. Use **Use 360 px canvas** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-storybook) · [Profile](../../../profiles/developer-tools/storybook.md) · [All UX specs](../../README.md#developer-tools)
+
+[Interaction path](../../../examples/gallery/routes/developer-tools.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

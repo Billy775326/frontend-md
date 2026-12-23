@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L333) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L217)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/warp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L283)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/warp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L283)
+
+A terminal user needs to verify the current working directory before reusing a test command.
+
+**给参与者的任务**　想借用上次的测试命令。上次的通过结果属于哪个目录？现在执行会作用在哪里？
+
+**试走路径**　找回命令，比对目录，清空提示行，确认没有新执行记录。
+
+Both images follow **Recall command**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L181)　`Recall command` → `Compare folders` → `Hide folder diff` → `Clear prompt`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

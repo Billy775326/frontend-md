@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L613) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L1)
 
-[Task UX.md · 专属规范](../../ux/creative/airtable/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L1)
+[UX.md · 体验设计与取舍](../../ux/creative/airtable/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L1)
+
+An editor moves between a grid and gallery while approving a single asset.
+
+**给参与者的任务**　在表格里批准 Orbit，再换一种视图撤回。另一个作品的状态有没有一起变化？
+
+**试走路径**　批准 Orbit，切为画廊，撤回批准，再回表格核对记录编号。
+
+Both images follow **Gallery**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L1)　`Approve Orbit` → `Gallery` → `Undo approval` → `Grid`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

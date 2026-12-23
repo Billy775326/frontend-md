@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L197) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L1)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/bitbucket/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L1)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/bitbucket/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L1)
+
+A reviewer needs to know whether an approval still covers a changed timeout.
+
+**给参与者的任务**　同事昨天同意了一个超时值。今天又推了一次提交，这份同意还覆盖当前值吗？
+
+**试走路径**　载入新修订，对照已批的 45，再回到修订七确认批准边界。
+
+Both images follow **Load new revision**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L1)　`Load new revision` → `Compare approved value` → `Compare revision 7`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

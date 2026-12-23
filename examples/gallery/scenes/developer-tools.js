@@ -21,7 +21,7 @@ demo('cursor', 'Review suggested edits', 'Accept first change', '1 remaining', (
 
 demo('expo', 'Share a test build', 'Android', 'Build A-28', (s) =>
   cols(
-    art('Beta 3.4', s ? 2 : 1, 'device'),
+    art('Beta 3.4', s ? 2 : 1, 'mobile'),
     stack(
       tabs(s, 'iOS', 'Android'),
       heading(s ? 'Build A-28' : 'Build I-12'),

@@ -64,7 +64,7 @@ adapt(
     stack(
       row(control, label('Desktop reference · 800 px')),
       active &&
-        stat('Requested width', step ? '78% of desktop · −176 px' : '100% of desktop', step ? 78 : 100),
+        widthRuler(step ? state.flow.width ?? 624 : 800),
       base,
     ),
 )

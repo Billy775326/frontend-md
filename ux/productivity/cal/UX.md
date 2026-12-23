@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/cal/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/cal/DESIGN.md?plain=1#L360) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/cal/DESIGN.md?plain=1#L412)
 
-**会议时段预约**　白底时段旁显示时区，跨日切换后确认页保留同一时刻。
+**给参与者的任务**　伦敦的同事把会议定在晚上。东京同事应该在哪一天几点加入？请证明是同一场预约。
 
-## Design fit
+## 会议时段预约 · User decision
+
+A coordinator in London scheduling with Tokyo needs to communicate the correct date across midnight.
+
+**体验目标**　白底时段旁显示时区，跨日切换后确认页保留同一时刻。
+
+## Journey · 操作路径
+
+**试走路径**　切换东京，核对两个日期，再回伦敦确认预约时刻没有改变。
+
+`Tokyo` → `Check both dates` → `London`
+
+After **Check both dates** look for `Next day`.
+
+## Transfer and evaluation · 迁移与验证
+
+For remote interviews show local dates in invitations. Ask each attendee for the start day in their own zone.
+
+## Design preservation · 视觉保护
 
 White space, rounded controls and one black action suit a sequential selection.
 
@@ -26,10 +44,12 @@ Change zones across a day boundary and verify the confirmation reflects the same
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#cal`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#cal`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Tokyo** and check for **May 06**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Check both dates**. Look for **Next day · 07:30**.
 3. Use **Single timezone** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-cal) · [Profile](../../../profiles/productivity/cal.md) · [All UX specs](../../README.md#productivity)
+
+[Interaction path](../../../examples/gallery/routes/productivity.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L229) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L50)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/gitlab/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L75)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/gitlab/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L75)
+
+A release engineer wants to retry one broken test without rerunning a successful build.
+
+**给参与者的任务**　表单测试失败后，哪几项工作会重跑，哪项可以复用？先确认范围再取消。
+
+**试走路径**　跟踪阻塞依赖，预览重跑范围，再取消并核对失败状态。
+
+Both images follow **Preview retry**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L46)　`Trace blockers` → `Preview retry` → `Cancel retry`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

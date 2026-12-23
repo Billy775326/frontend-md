@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1029) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L26)
 
-[Task UX.md · 专属规范](../../ux/automotive/bugatti/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L34)
+[UX.md · 体验设计与取舍](../../ux/automotive/bugatti/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L34)
+
+A collector inspecting an alloy detail wants to return to the same side view and marker.
+
+**给参与者的任务**　放大前轮花纹，再回到侧面。哪一个视角和标记能把你带回同一处细节？
+
+**试走路径**　显示部件索引，检查前轮花纹，回侧视图核对相机编号。
+
+Both images follow **Inspect wheel**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/automotive.js#L19)　`Show inspection key` → `Inspect wheel` → `Return to side profile`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

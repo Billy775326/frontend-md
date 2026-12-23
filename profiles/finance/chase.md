@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L685) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L16)
 
-[Task UX.md · 专属规范](../../ux/finance/chase/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L12)
+[UX.md · 体验设计与取舍](../../ux/finance/chase/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L12)
+
+A visitor comparing fictional accounts wants to check the selected minimum before proceeding.
+
+**给参与者的任务**　同一组样例里，哪种账户有余额门槛？切换选择后你看到的条件属于哪一种？
+
+**试走路径**　查看基础账户门槛，切到 Plus，核对条件，再切回无需最低额的选项。
+
+Both images follow **Everyday Plus**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L10)　`Review account minimum` → `Everyday Plus` → `Everyday`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

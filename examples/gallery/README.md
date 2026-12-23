@@ -6,22 +6,22 @@
 
 下载仓库并解压，打开 `examples/gallery/index.html`。按名称、中文任务或分类选择示例。也可以在文件地址末尾添加 `#slack` 直接定位。页面可离线使用，操作控件使用英文，任务和取舍说明提供中文。
 
-## Five journeys · 五套完整流程
+## Five starting points · 五套精选
 
-Select **5 journeys** and open **Full page**. Try to establish what a study covers (Anthropic), retain the writer’s voice (Claude), review two plans (Linear), compare remaining work (IBM) or verify a configuration (Apple). [Each brief](../../FRONTEND.md#five-user-journeys) includes a recovery exercise. Both screenshots and their text alternatives show the same primary action. Try the additional UX action separately after reset.
+Select **5 highlights** and open **Full page**. Try to establish what a study covers (Anthropic), retain the writer’s voice (Claude), review two plans (Linear), compare remaining work (IBM) or verify a configuration (Apple). [Each brief](../../FRONTEND.md#five-user-journeys) includes a recovery exercise. Both screenshots and their text alternatives show the same primary action. Try the additional UX action separately after reset.
 
-点 **5 journeys · 完整流程**，选中一套后点 **整页查看**。按[流程说明](../../docs/FRONTEND.zh-CN.md#五套完整流程)完成任务，再试一次中断和恢复。两版截图和对应文字都展示同一步操作。重置后可另试 UX 版的专属操作。
+点 **5 highlights · 精选**，选中一套后点 **整页查看**。按[流程说明](../../docs/FRONTEND.zh-CN.md#五套完整流程)完成任务，再试一次中断和恢复。两版截图和对应文字都展示同一步操作。重置后可另试 UX 版的专属操作。
 
 ## Compare the same page · 同一页面的两种实现
 
 | Version | What to inspect | 观察重点 |
 | --- | --- | --- |
-| DESIGN.md | The visual reference informs the page. Try the main action and open the supporting section. | 根据视觉规范实现常规页面，主任务可以操作，补充资料在下方。 |
+| DESIGN.md | The visual reference informs the page. Try the main action and open the supporting section. | 根据视觉规范实现常规页面，主任务可以操作，可从页首查看补充资料。 |
 | DESIGN.md + UX.md | The same data and task with contextual controls and navigation. | 使用相同数据，按任务组织上下文、焦点、核对和返回路径。 |
 
-Open the [task UX.md index](../../ux/README.md) for the visual basis, decision and recovery requirements. For the other 129 examples the first screenshot shows the base task. The second shows the named UX action after a reset. For example, in **Cohere** select **Compare recall**, then **Support tickets**. The comparison disappears because run B has no matching score.
+Open the [task UX.md index](../../ux/README.md) for the visual basis, decision and recovery requirements. All 134 pairs show the same primary action. Start a new trial for the sequence shown below the demo. Keep the steps together without resetting. For example, in **Cohere** select **Compare recall**, then **Support tickets**. The comparison disappears because run B has no matching score.
 
-[专属 UX.md 目录](../../ux/README.md)记录视觉依据、设计决策和异常恢复。其余 129 套的第一张图展示基础任务，第二张图展示重置后触发专属操作的结果。以 Cohere 为例，先选 **Compare recall**，再选 **Support tickets**。由于 B 缺测，原先的分差会消失。
+[体验设计与取舍目录](../../ux/README.md)记录视觉依据、设计决策和异常恢复。134 套的每组图都在同一步截图。另开一轮按页面下方的路径连续操作，中途不用重置。以 Cohere 为例，先选 **Compare recall**，再选 **Support tickets**。由于 B 缺测，原先的分差会消失。
 
 In a Wiki walkthrough, each version includes its own action and expected result. Expand **Text version after the action** to read what the offline demo displays, or use **Full image** to open the screenshot in the repository.
 
@@ -38,7 +38,7 @@ In a Wiki walkthrough, each version includes its own action and expected result.
 
 ## Where the examples come from · 示例来源
 
-The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [individual interactions](interactions) or [multi-step journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
+The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
 
 上游 DESIGN.md 提供视觉参考，页面结构、交互方案和数据由本项目编写。两版都是单页演示，控件用英文，导览提供中英文。京都对话、金额、账号和统计值为虚构示例，未采集真实对话或用户行为。媒体播放、交易和服务返回均在本地模拟。可用性结论需要用户验证。完整编辑、重试和回收站恢复见[监测示例](../queue/index.html)。
 
@@ -49,6 +49,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 | Command | Effect |
 | --- | --- |
 | `npm run gallery:offline` | Bundle CSS, scripts and the project license into `dist/frontend-md.html` for offline use. |
+| `node tests/routes.mjs` | Exercise 129 paths at 1280, 901, 899 and 320 px. Add `--offline` to test the single file. |
 | `node tests/journeys.mjs` | Test the five journeys at 1280, 701, 700 and 320 px. Add `--offline` after bundling to check the single HTML file. |
 | `npm run gallery:check` | Check profile text, check PNG signatures and end markers, verify both Wiki sections and exercise all examples with pointer and keyboard at two viewport widths. |
 | `npm run gallery:refresh` | Replace the two PNGs per profile, refresh the marked blocks in profile Markdown and stage Wiki Markdown in `wiki-preview/`. Review changes before publishing. |

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L389) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L87)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/hashicorp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L100)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/hashicorp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L100)
+
+An operator needs to isolate destructive plan entries while retaining the total scope of a staging change.
+
+**给参与者的任务**　这批变更里哪一项会删掉资源，影响哪个环境？只看这一项时还能说出整批规模吗？
+
+**试走路径**　只看删除项，确认资源所属环境，再回到完整计划清点三类变更。
+
+Both images follow **Removals only**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L58)　`Removals only` → `Review removal` → `All changes`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

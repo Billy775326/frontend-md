@@ -1,10 +1,10 @@
-# UX.md by task · 专属交互规范
+# UX.md by task · 体验设计与取舍
 
 Choose one task and read its UX.md with the linked DESIGN.md. Adapt the decisions and run the acceptance case with real users. All examples use fictional data.
 
 按业务选择一套，配合其中链接的 DESIGN.md 使用。原型以虚构数据演示，接入真实业务后还需验证异常路径和可用性。
 
-[Five end-to-end journeys](../FRONTEND.md#five-user-journeys) · [五套完整流程](../docs/FRONTEND.zh-CN.md#五套完整流程) · The other 129 examples focus on a specific interaction. 其余 129 套示例聚焦单项交互。
+[Five starting points](../FRONTEND.md#five-user-journeys) · [五套精选](../docs/FRONTEND.zh-CN.md#五套完整流程) · [Review process](../FRONTEND.md#review-a-template) · [逐套评审方法](../docs/FRONTEND.zh-CN.md#逐套评审)
 
 [Interaction defaults](../UX.md) · [中文通用规范](../docs/UX.zh-CN.md) · [Gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery)
 

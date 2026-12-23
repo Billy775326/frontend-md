@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L469) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L208)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/snowflake/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L262)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/snowflake/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L262)
+
+A warehouse analyst reconciling overnight usage needs to place a spike on the right local day.
+
+**给参与者的任务**　这次导入跨了午夜。东八区的同事要查哪天、几点的记录？用量会改变吗？
+
+**试走路径**　展开跨日峰值，切到东八区再切回，核对时间变动和用量不变。
+
+Both images follow **Inspect spike**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L153)　`Inspect spike` → `Use UTC+08` → `Return to UTC`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L997) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/enterprise.js#L17)
 
-[Task UX.md · 专属规范](../../ux/enterprise/mckinsey/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/enterprise.js#L11)
+[UX.md · 体验设计与取舍](../../ux/enterprise/mckinsey/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/enterprise.js#L11)
+
+An executive needs to verify a percentage in a quarterly report against the sample size.
+
+**给参与者的任务**　把季度报告中的混合办公比例换成团队数。你依据的样本有多大？
+
+**试走路径**　显示团队数，打开图表数据，回到图表检查报告季度。
+
+Both images follow **View exhibit data**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/enterprise.js#L10)　`Show team counts` → `View exhibit data` → `Return to chart`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

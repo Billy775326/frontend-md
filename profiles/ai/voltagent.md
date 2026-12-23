@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L181) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L235)
 
-[Task UX.md · 专属规范](../../ux/ai/voltagent/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L358)
+[UX.md · 体验设计与取舍](../../ux/ai/voltagent/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L358)
+
+An on-call engineer needs to read one timeout while the event stream continues.
+
+**给参与者的任务**　你正在读一次超时，后面还有日志到达。读完怎样追上最新事件，期间漏了几条？
+
+**试走路径**　暂停定位超时，只看失败，取消筛选再恢复跟随。
+
+Both images follow **Pause and inspect**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L203)　`Pause and inspect` → `Failures only` → `All events` → `3 newer events · Resume`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L773) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L163)
 
-[Task UX.md · 专属规范](../../ux/finance/wise/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L226)
+[UX.md · 体验设计与取舍](../../ux/finance/wise/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L226)
+
+A sender reviewing a fictional quote wants to identify why a refresh changes the recipient amount.
+
+**给参与者的任务**　原报价失效后收款额变了。请解释变动来自哪里，以及是否已经转出资金。
+
+**试走路径**　核对过期报价的算式，刷新后检查费用与到账额，再查看原报价。
+
+Both images follow **Refresh expired quote**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L116)　`Show conversion math` → `Refresh expired quote` → `View expired quote`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

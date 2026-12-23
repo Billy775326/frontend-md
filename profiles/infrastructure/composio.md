@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L365) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L49)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/composio/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L47)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/composio/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L47)
+
+A workspace owner wants to back out of a calendar authorization without granting even partial access.
+
+**给参与者的任务**　想看日历连接会索取哪些权限，但暂时不授予。退出后对方能读到什么？
+
+**试走路径**　检查读取范围，取消授权，重新查看账号，核对实际授权状态。
+
+Both images follow **Cancel authorization**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L28)　`Review permission scope` → `Cancel authorization` → `Review access`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

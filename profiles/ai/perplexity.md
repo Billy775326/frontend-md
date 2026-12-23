@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L141) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L171)
 
-[Task UX.md · 专属规范](../../ux/ai/perplexity/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L259)
+[UX.md · 体验设计与取舍](../../ux/ai/perplexity/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L259)
+
+A student writing about leaf color needs to distinguish the claim about light from the claim about pigments.
+
+**给参与者的任务**　叶子变黄的解释来自哪份材料？请把支持色素变化的依据与日照变化的依据分开。
+
+**试走路径**　打开第二条证据，再核对第一条，收起后回到色素引用。
+
+Both images follow **[2] Leaf pigments**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L155)　`[2] Leaf pigments` → `[1] Daylight` → `Return to daylight` → `Return to citation`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

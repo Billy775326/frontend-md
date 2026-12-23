@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/suno/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/suno/DESIGN.md?plain=1#L639) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/suno/DESIGN.md?plain=1#L703)
 
-**生成歌曲多版本试听**　深色试听区按提示词归组，切换短版本时校正进度并停止旧音频。
+**给参与者的任务**　把试听从长版本换成短版本。刚才的位置还有效吗？从头听过后能回到哪里？
 
-## Design fit
+## 生成歌曲多版本试听 · User decision
+
+A songwriter switching takes needs a valid time inside the shorter recording.
+
+**体验目标**　深色试听区按提示词归组，切换短版本时校正进度并停止旧音频。
+
+## Journey · 操作路径
+
+**试走路径**　切到短版本，核对播放头截断位置，从头试听，再恢复进度。
+
+`Take B` → `Audition from start` → `Restore playhead`
+
+After **Audition from start** look for `00:00 / 00:24` · After **Restore playhead** look for `Clamped`.
+
+## Transfer and evaluation · 迁移与验证
+
+For video alternates bound each seek to the clip. Ask whether the previous time was valid and listen for overlapping playback in a live player.
+
+## Design preservation · 视觉保护
 
 Ivory pills sit on a dark listening surface with expressive cover art.
 
@@ -26,10 +44,12 @@ Switch to a shorter take beyond its end. Show the adjusted position and stop the
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#suno`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#suno`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Take B** and check for **Clamped to 00:24**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Audition from start**. Look for **00:00 / 01:00**.
 3. Use **Restore playhead** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-suno) · [Profile](../../../profiles/media/suno.md) · [All UX specs](../../README.md#media)
+
+[Interaction path](../../../examples/gallery/routes/media.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

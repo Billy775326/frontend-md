@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1053) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L56)
 
-[Task UX.md · 专属规范](../../ux/automotive/renault/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L92)
+[UX.md · 体验设计与取舍](../../ux/automotive/renault/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L92)
+
+A configurator user needs to understand what the touring package would replace before committing.
+
+**给参与者的任务**　想试旅行套件，但暂不更换现有轮组。取消这次尝试后车上装的是哪套？
+
+**试走路径**　选择旅行套件，比较轮组，取消替换后检查运动轮组仍在。
+
+Both images follow **Choose touring**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/automotive.js#L46)　`Choose touring` → `Compare wheel sets` → `Cancel replacement`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

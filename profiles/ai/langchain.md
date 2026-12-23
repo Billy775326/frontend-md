@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L85) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L79)
 
-[Task UX.md · 专属规范](../../ux/ai/langchain/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L137)
+[UX.md · 体验设计与取舍](../../ux/ai/langchain/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L137)
+
+An agent maintainer needs the slow invocation among three searches with the same display name.
+
+**给参与者的任务**　三次同名搜索里，哪次拖慢了这轮规划？给出能让同事定位到同一次调用的信息。
+
+**试走路径**　展开计时，定位第二次搜索，换到第三次再回来，核对调用标识和父级。
+
+Both images follow **Search 02**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L75)　`Plot call times` → `Search 02` → `Search 03` → `Search 02`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

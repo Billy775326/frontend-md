@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L93) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L97)
 
-[Task UX.md · 专属规范](../../ux/ai/midjourney/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L160)
+[UX.md · 体验设计与取舍](../../ux/ai/midjourney/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L160)
+
+An art director must judge a horizon against the same reference crop while switching between two candidates.
+
+**给参与者的任务**　对比候选图的地平线位置。请说明你如何保证换图时参考画面和观察比例一致。
+
+**试走路径**　放大成对画面，换到候选 B，再缩回全图，核对参考图与两侧种子。
+
+Both images follow **Candidate B**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L84)　`Zoom pair` → `Candidate B` → `Fit pair`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/threads/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/threads/DESIGN.md?plain=1#L309) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/threads/DESIGN.md?plain=1#L370)
 
-**社交回复链阅读**　细线分隔回复，保留父帖，展开上方分支不改变当前阅读锚点。
+**给参与者的任务**　给 Robin 起草回复，再读上方更早的两条发言。现在回复对象是谁？
 
-## Design fit
+## 社交回复链阅读 · User decision
+
+A participant replying to Robin wants to read older contributions without retargeting the draft.
+
+**体验目标**　细线分隔回复，保留父帖，展开上方分支不改变当前阅读锚点。
+
+## Journey · 操作路径
+
+**试走路径**　起草给 Robin 的回复，展开前文再收起，核对草稿对象。
+
+`Reply to Robin` → `Show earlier replies` → `Hide earlier replies`
+
+After **Show earlier replies** look for `Draft for Robin` · After **Hide earlier replies** look for `Draft for Robin`.
+
+## Transfer and evaluation · 迁移与验证
+
+For threaded case notes pin the recipient instead of the row index. Ask who would receive the reply after insertion.
+
+## Design preservation · 视觉保护
 
 System typography and hairline divisions make the post the dominant element.
 
@@ -26,10 +44,12 @@ Expand a hidden branch above the current reply and verify the same parent and re
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#threads`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#threads`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Show earlier replies** and check for **Nora replied**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Reply to Robin**. Look for **Draft for Robin**.
 3. Use **Hide reply** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-threads) · [Profile](../../../profiles/media/threads.md) · [All UX specs](../../README.md#media)
+
+[Interaction path](../../../examples/gallery/routes/media.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

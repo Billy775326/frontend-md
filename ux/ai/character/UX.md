@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/character/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/character/DESIGN.md?plain=1#L377) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/character/DESIGN.md?plain=1#L433)
 
-**角色试聊**　浅灰底突出试聊内容，保存时再引导登录，关闭后保留所选角色和对话。
+**给参与者的任务**　想在京都找个歇脚喝茶的地方，又暂时不想注册。问到建议后离开保存流程，还能接着聊吗？
 
-## Design fit
+## 角色试聊 · User decision
+
+A curious visitor wants a local tea recommendation before deciding whether the conversation merits an account.
+
+**体验目标**　浅灰底突出试聊内容，保存时再引导登录，关闭后保留所选角色和对话。
+
+## Journey · 操作路径
+
+**试走路径**　选吃喝话题，追问后尝试保存，取消登录，换到清晨再回来看追问。
+
+`Local flavors` → `Ask Mika for a tip` → `Keep conversation` → `Keep exploring` → `Morning walks` → `Local flavors`
+
+After **Local flavors** look for `Mika suggests`.
+
+## Transfer and evaluation · 迁移与验证
+
+In a guest tour keep saved places separate from trial history. Ask which advice survived and whether an account now exists.
+
+## Design preservation · 视觉保护
 
 A pale zinc shell recedes behind a white sign-up card and one near-black pill.
 
@@ -26,10 +44,12 @@ Dismiss sign-in and verify the sample, selected persona and scroll position rema
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#character`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#character`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Keep conversation** and check for **Sign in to keep this chat**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Ask Mika for a tip**. Look for **Mika suggests**.
 3. Use **Hide follow-up** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-character) · [Profile](../../../profiles/ai/character.md) · [All UX specs](../../README.md#ai)
+
+[Interaction path](../../../examples/gallery/routes/ai.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

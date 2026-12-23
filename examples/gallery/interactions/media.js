@@ -39,7 +39,7 @@ adapt(
           row(control, tabs(step, 'Summit', 'Coast')),
           cols(
             stack(art('Summit · Studio 3', 0), '70 mm · f/2.8 · ISO 400'),
-            stack(art('Coast · Air 2', 2), '24 mm · f/4 · ISO 100'),
+            stack(art('Coast · Air 2', 2, 'coast'), '24 mm · f/4 · ISO 100'),
           ),
           tag(step ? 'Current · Coast' : 'Current · Summit'),
         )

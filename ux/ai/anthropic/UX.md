@@ -2,6 +2,8 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/anthropic/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/anthropic/DESIGN.md?plain=1#L466) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/anthropic/DESIGN.md?plain=1#L524)
 
+**给参与者的任务**　你准备在简报里写“手机读者也能轻松回到原文”。这句话有证据吗？请指出依据，再接着读刚才的段落。
+
 **研究简报审阅**　象牙色长文靠粗体引句定位结论，引用跳转后回到原句，避免卡片切断论证。
 
 ## Reader and purpose · 读者与目的
@@ -44,6 +46,10 @@ Anchor the study limits to Finding 03. Keep the passage on screen so readers can
 Reconnect a footnote by finding ID after text reflows. If the appendix is unavailable, leave the claim readable and retry the citation in place. On a phone, expand beneath the clause and restore the link on collapse.
 
 **交互取舍**　在引句旁就能核对样本范围，展开附录时仍看得见论点。
+
+## Access and trust · 可访问性与信任
+
+Ask a screen reader user to identify which sentence owns Appendix C. On return, announce the citation number and restore focus even if the paragraph has wrapped.
 
 ## Acceptance
 

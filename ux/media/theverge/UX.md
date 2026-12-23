@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/theverge/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/theverge/DESIGN.md?plain=1#L201) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/theverge/DESIGN.md?plain=1#L99)
 
-**科技资讯速览**　粗重标题突出头条，时间流紧凑排列，头条更新不打断旧文返回。
+**给参与者的任务**　收藏上午九点十八分的旧闻。头条更换后，怎样确定收藏没有被新头条替代？
 
-## Design fit
+## 科技资讯速览 · User decision
+
+A reader saving a morning story wants to find it after the lead changes.
+
+**体验目标**　粗重标题突出头条，时间流紧凑排列，头条更新不打断旧文返回。
+
+## Journey · 操作路径
+
+**试走路径**　收藏九点十八分文章，刷新头条，找回收藏并还原旧版头条。
+
+`Save 09:18 story` → `Refresh lead` → `Older lead`
+
+After **Refresh lead** look for `Saved · 09:18`.
+
+## Transfer and evaluation · 迁移与验证
+
+For a daily digest use story IDs independent of rank. Ask whether the saved story became the new headline.
+
+## Design preservation · 视觉保护
 
 Heavy display lettering and an almost black canvas make headline scale a strong signal.
 
@@ -26,10 +44,12 @@ Return from an older item after the lead story changes. Restore the same feed en
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#theverge`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#theverge`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Refresh lead** and check for **New lead**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Save 09:18 story**. Look for **Saved · 09:18**.
 3. Use **Remove saved story** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-theverge) · [Profile](../../../profiles/media/theverge.md) · [All UX specs](../../README.md#media)
+
+[Interaction path](../../../examples/gallery/routes/media.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

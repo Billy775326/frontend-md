@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L621) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L20)
 
-[Task UX.md · 专属规范](../../ux/creative/clay/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L12)
+[UX.md · 体验设计与取舍](../../ux/creative/clay/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L12)
+
+A data steward wants to retain a trusted city while accepting new company information.
+
+**给参与者的任务**　供应商给出了不同城市和新的团队规模。只留下可信的两项信息，说明各自来自哪里。
+
+**试走路径**　只看冲突，保留原城市，再次审阅，核对团队规模没有被丢弃。
+
+Both images follow **Keep original city**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L10)　`Conflicts only` → `Keep original city` → `Review again`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

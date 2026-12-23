@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/nintendo-2001/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/nintendo-2001/DESIGN.md?plain=1#L421) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/nintendo-2001/DESIGN.md?plain=1#L489)
 
-**复古媒体库浏览**　金属面板配琥珀色选中态和文字标识，减少动效时仍能用键盘切换。
+**给参与者的任务**　只使用键盘找到控制器设置说明。它有几页？切换到短片后如何确认所在栏目？
 
-## Design fit
+## 复古媒体库浏览 · User decision
+
+A visitor using a keyboard wants to locate the controller manual without playing a clip.
+
+**体验目标**　金属面板配琥珀色选中态和文字标识，减少动效时仍能用键盘切换。
+
+## Journey · 操作路径
+
+**试走路径**　打开文字菜单，切到手册，核对第七份说明的页数，再回到短片。
+
+`Text menu` → `Manuals` → `Clips`
+
+After **Manuals** look for `Selected · Manuals` · After **Clips** look for `Selected · Clips`.
+
+## Transfer and evaluation · 迁移与验证
+
+For an archive kiosk keep the selected category legible without animation. Ask for the page count using keys alone.
+
+## Design preservation · 视觉保护
 
 Beveled periwinkle panels and amber active markers evoke console navigation.
 
@@ -26,10 +44,12 @@ Enable reduced motion and switch categories by keyboard. The active label and co
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#nintendo-2001`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#nintendo-2001`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Manuals** and check for **Guide 07**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Text menu**. Look for **Selected · Clips**.
 3. Use **Show artwork** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-nintendo-2001) · [Profile](../../../profiles/retro/nintendo-2001.md) · [All UX specs](../../README.md#retro)
+
+[Interaction path](../../../examples/gallery/routes/retro.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

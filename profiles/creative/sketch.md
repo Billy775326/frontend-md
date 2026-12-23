@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L661) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L92)
 
-[Task UX.md · 专属规范](../../ux/creative/sketch/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L86)
+[UX.md · 体验设计与取舍](../../ux/creative/sketch/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L86)
+
+A component designer needs to reset copy while preserving an intentional icon override.
+
+**给参与者的任务**　让标签跟随母版，但保留自己的图标。改动间距后，哪些覆盖项仍然有效？
+
+**试走路径**　恢复标签，再单独重置间距，恢复间距后确认图标与标签。
+
+Both images follow **Reset label**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L73)　`Reset label` → `Reset padding` → `Restore padding` → `Restore label override`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

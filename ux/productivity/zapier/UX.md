@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/zapier/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/zapier/DESIGN.md?plain=1#L369) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/zapier/DESIGN.md?plain=1#L418)
 
-**自动化步骤验证**　暖色步骤区展示输入、映射与结果，上游修改后标出待重测的下游步骤。
+**给参与者的任务**　表单改用工作邮箱后，哪些结果还能信任？在通知发出前需要重新测试哪一段？
 
-## Design fit
+## 自动化步骤验证 · User decision
+
+An automation owner changes an input field and needs to know which downstream checks are stale.
+
+**体验目标**　暖色步骤区展示输入、映射与结果，上游修改后标出待重测的下游步骤。
+
+## Journey · 操作路径
+
+**试走路径**　显示依赖，替换来源字段，找出暂停步骤，恢复测试过的映射。
+
+`Trace dependencies` → `Change source field` → `Restore tested mapping`
+
+After **Change source field** look for `stale` · After **Restore tested mapping** look for `Email → Map`.
+
+## Transfer and evaluation · 迁移与验证
+
+For ETL invalidate only dependent stages. Ask which step can safely run and which mapping requires a fresh sample.
+
+## Design preservation · 视觉保护
 
 Warm cream sections and coffee-colored text make a sequence easy to divide into readable steps.
 
@@ -26,10 +44,12 @@ Change an upstream field and verify affected steps require a fresh test before a
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#zapier`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#zapier`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Change source field** and check for **Retest required**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Trace dependencies**. Look for **Email → Map**.
 3. Use **Hide dependency path** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-zapier) · [Profile](../../../profiles/productivity/zapier.md) · [All UX specs](../../README.md#productivity)
+
+[Interaction path](../../../examples/gallery/routes/productivity.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

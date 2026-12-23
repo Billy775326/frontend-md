@@ -54,7 +54,7 @@ demo('mastercard', 'Travel benefits', 'Region B', 'Unavailable in Region B', (s)
   stack(
     tabs(s, 'Region A', 'Region B'),
     cols(
-      art('Studio Gold', 0, 'rings'),
+      art('Studio Gold', 0, 'pass'),
       stack(
         heading('Lounge access'),
         s ? note('Unavailable in Region B · Local partners excluded.') : tag('Eligible until June 30'),
@@ -118,7 +118,7 @@ demo('revolut', 'My accounts', 'Travel · EUR', '€820.00', (s) =>
   stack(
     tabs(s, 'Daily · GBP', 'Travel · EUR'),
     cols(
-      art(s ? 'Travel' : 'Daily', s ? 3 : 1, 'rings'),
+      art(s ? 'Travel' : 'Daily', s ? 3 : 1, 'wallet'),
       box(
         label(s ? 'Travel · EUR' : 'Daily · GBP'),
         heading(s ? '€820.00' : '£310.00'),

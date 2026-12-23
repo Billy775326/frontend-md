@@ -80,7 +80,7 @@ demo('intercom', 'Case #418 · Delivery', 'Cancel transfer', 'Transfer canceled'
 demo('loom', 'Walkthrough feedback', 'Seek to 01:10', 'Player · 01:10', (s) =>
   cols(
     stack(
-      art('Walkthrough 01', 1, 'rings'),
+      art('Walkthrough 01', 1, 'clip'),
       meter(s ? 78 : 18),
       label(s ? 'Player · 01:10' : 'Player · 00:16'),
     ),

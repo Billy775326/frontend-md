@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L669) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L105)
 
-[Task UX.md · 专属规范](../../ux/creative/webflow/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L105)
+[UX.md · 体验设计与取舍](../../ux/creative/webflow/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L105)
+
+A publisher needs to fix the title while keeping separate caption and footer problems visible.
+
+**给参与者的任务**　正在写图片说明时先解决标题问题。回来说明还剩哪些发布障碍，图注是否还在。
+
+**试走路径**　先定位图注问题，修复标题，确认仍有两个阻塞项，再关掉图注编辑。
+
+Both images follow **Fix missing title**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L86)　`Inspect image 01` → `Fix missing title` → `Close image field`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

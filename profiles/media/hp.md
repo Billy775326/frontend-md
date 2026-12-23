@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L877) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L45)
 
-[Task UX.md · 专属规范](../../ux/media/hp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L69)
+[UX.md · 体验设计与取舍](../../ux/media/hp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L69)
+
+A technician needs the driver for a visually similar laptop with a different model number.
+
+**给参与者的任务**　同一系列的两台电脑需要不同驱动。为十四代机器找对软件包并核对系统。
+
+**试走路径**　核对十三代驱动，改选十四代，确认系统和包编号，切回检查旧值。
+
+Both images follow **Studio 14**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L36)　`Verify package` → `Studio 14` → `Studio 13`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

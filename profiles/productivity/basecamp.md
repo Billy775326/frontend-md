@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L493) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L14)
 
-[Task UX.md · 专属规范](../../ux/productivity/basecamp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L16)
+[UX.md · 体验设计与取舍](../../ux/productivity/basecamp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L16)
+
+A teammate answering an overdue check-in needs to keep this week’s response private.
+
+**给参与者的任务**　上周漏答了问题，这周只想先打草稿。补答并反悔一次，说明哪一期的内容仍然可见。
+
+**试走路径**　先写本期草稿，再补答五月一日，撤销旧回复，核对五月八日草稿。
+
+Both images follow **Reply to May 1**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L10)　`Draft May 8 reply` → `Reply to May 1` → `Undo reply`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

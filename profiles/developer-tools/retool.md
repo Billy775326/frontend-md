@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L277) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L123)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/retool/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L163)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/retool/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L163)
+
+An operations builder wants to preview the scope of replacing a home address mapping with a billing field.
+
+**给参与者的任务**　假设把地址来源改成开票地址，两位客户各会显示哪个城市？原数据已经改变了吗？
+
+**试走路径**　切到开票城市，比较两行映射，再切回家庭城市核对原值。
+
+Both images follow **Billing city**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L109)　`Billing city` → `Compare city fields` → `Home city`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

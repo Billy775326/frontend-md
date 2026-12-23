@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L949) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L150)
 
-[Task UX.md · 专属规范](../../ux/media/theverge/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L190)
+[UX.md · 体验设计与取舍](../../ux/media/theverge/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L190)
+
+A reader saving a morning story wants to find it after the lead changes.
+
+**给参与者的任务**　收藏上午九点十八分的旧闻。头条更换后，怎样确定收藏没有被新头条替代？
+
+**试走路径**　收藏九点十八分文章，刷新头条，找回收藏并还原旧版头条。
+
+Both images follow **Refresh lead**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L110)　`Save 09:18 story` → `Refresh lead` → `Older lead`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

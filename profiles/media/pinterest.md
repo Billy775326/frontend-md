@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L909) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L92)
 
-[Task UX.md · 专属规范](../../ux/media/pinterest/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L115)
+[UX.md · 体验设计与取舍](../../ux/media/pinterest/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L115)
+
+A traveler collecting inspiration needs to verify that Harbor reached the intended board.
+
+**给参与者的任务**　把海港图收进旅行画板，再确认是否存对地方。撤销后它还在哪里？
+
+**试走路径**　查看旅行画板，返回保存海港图，再次查看，撤销后确认画板内容。
+
+Both images follow **Save to Travel**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L62)　`Preview Travel board` → `Close board` → `Save to Travel` → `Preview Travel board` → `Undo save`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

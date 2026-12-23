@@ -2,6 +2,8 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md?plain=1#L349) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md?plain=1#L409)
 
+**给参与者的任务**　审阅客服计划，再只查还在执行的工作。现在回去撤销那次审阅，哪条计划仍在运行？
+
 **连续审阅监测计划**　深灰列表配常驻详情，连续审阅时切换选中项，过滤后同步更新计划。
 
 ## Reviewer and purpose · 连续审阅
@@ -44,6 +46,10 @@ Move between the two selected plans without leaving the split view. Recalculate 
 Arrow navigation should follow visible tasks by ID. If filtering removes the current match, clear its plan and choose the next visible task explicitly. Restore the row on return from detail on a phone.
 
 **交互取舍**　在常驻详情中核对剩余问题，切换任务时更新对应计划和题数，保留移动端范围。
+
+## Access and trust · 可访问性与信任
+
+When the queue narrows, announce the replacement task and its review state together. Moving the active plan must never mark it reviewed. Test with two identically named tasks.
 
 ## Acceptance
 

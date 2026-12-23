@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/figma/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/figma/DESIGN.md?plain=1#L359) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/figma/DESIGN.md?plain=1#L419)
 
-**设计稿批注审阅**　黑白框架突出彩色画布，批注绑定元素，缩放后仍能定位。
+**给参与者的任务**　处理标题上的第三条批注。缩小画布后又想讨论，能否找到同一条意见？
 
-## Design fit
+## 设计稿批注审阅 · User decision
+
+A collaborator needs to resolve one comment on a heading at high zoom and find it again.
+
+**体验目标**　黑白框架突出彩色画布，批注绑定元素，缩放后仍能定位。
+
+## Journey · 操作路径
+
+**试走路径**　放大到第三条批注，解决后缩回画板，再打开同一条。
+
+`Zoom to pin 3` → `Resolve pin 03` → `Fit artboard` → `Reopen pin 03`
+
+After **Resolve pin 03** look for `03 ✓`.
+
+## Transfer and evaluation · 迁移与验证
+
+In a PDF review use page-relative coordinates. Check whether the resolved pin still points to the heading after scaling.
+
+## Design preservation · 视觉保护
 
 Black-and-white framing separates the interface from large irregular pastel regions.
 
@@ -26,10 +44,12 @@ Zoom, pan and resize. Selecting the third comment still reveals its intended ele
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#figma`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#figma`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Zoom to pin 3** and check for **200% · Heading**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Resolve pin 03**. Look for **03 ✓**.
 3. Use **Reopen pin 03** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-figma) · [Profile](../../../profiles/creative/figma.md) · [All UX specs](../../README.md#creative)
+
+[Interaction path](../../../examples/gallery/routes/creative.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

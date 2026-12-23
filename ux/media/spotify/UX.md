@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/spotify/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/spotify/DESIGN.md?plain=1#L143) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/spotify/DESIGN.md?plain=1#L85)
 
-**播放队列排序**　深色队列固定当前播放栏，调整下一首不打断播放进度。
+**给参与者的任务**　保持当前曲目播放，把 Echo 放到下一首。还原队列后播放进度变了吗？
 
-## Design fit
+## 播放队列排序 · User decision
+
+A listener wants Echo next without restarting Orbit.
+
+**体验目标**　深色队列固定当前播放栏，调整下一首不打断播放进度。
+
+## Journey · 操作路径
+
+**试走路径**　缩起播放器，把 Echo 提到下一首，撤销后检查播放位置。
+
+`Compact player` → `Move Echo to next` → `Undo move`
+
+After **Move Echo to next** look for `01:12` · After **Undo move** look for `01:12`.
+
+## Transfer and evaluation · 迁移与验证
+
+For podcast queues store playback independently of queue position. Ask what plays now and what comes next.
+
+## Design preservation · 视觉保护
 
 Album artwork supplies color within layered near-black surfaces.
 
@@ -26,10 +44,12 @@ Move the last item to next and verify the current track and playhead continue un
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#spotify`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#spotify`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Move Echo to next** and check for **Next · Echo**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Compact player**. Look for **Now playing · Orbit**.
 3. Use **Expand cover** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-spotify) · [Profile](../../../profiles/media/spotify.md) · [All UX specs](../../README.md#media)
+
+[Interaction path](../../../examples/gallery/routes/media.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

@@ -10,9 +10,13 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L29) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/claude.js#L1)
 
-[Task UX.md · 专属规范](../../ux/ai/claude/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/claude.js#L1)
+[UX.md · 体验设计与取舍](../../ux/ai/claude/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/claude.js#L1)
 
-Read the draft, accept the first edit and decline the second. Undo just the second decision, then check the proposed wording in the reading preview. 通读改稿，采纳第一处，拒绝第二处。只撤销第二次决定，核对预览里的文字。
+Read the draft, accept the first edit and decline the second. Undo just the second decision, then check the proposed wording in the reading preview.
+
+**给参与者的任务**　把渡海那句写短一些，但让叙述者始终是“我们”。如果对第二处反悔，第一处会怎样？
+
+**试走路径**　通读预览后返回，确认尚未采纳。接受第一条、保留第二条原文，再撤销第二次决定。整个过程不应改变首尾句。
 
 Both images follow **Accept revision**. 两版截图对应同一步操作。
 

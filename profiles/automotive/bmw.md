@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1013) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L1)
 
-[Task UX.md · 专属规范](../../ux/automotive/bmw/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L1)
+[UX.md · 体验设计与取舍](../../ux/automotive/bmw/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L1)
+
+A shopper comparing two electric trims wants only differing equipment in a familiar unit.
+
+**给参与者的任务**　只看两种电动车配置的差别，再用毫米核对。哪些共同配置仍然保留？
+
+**试走路径**　切换毫米，筛到差异项，回到全表后核对动力选择。
+
+Both images follow **Differences only**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/automotive.js#L1)　`Use millimetres` → `Differences only` → `Show all equipment`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/dji/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/dji/DESIGN.md?plain=1#L612) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/dji/DESIGN.md?plain=1#L682)
 
-**摄影设备选型**　方形样片紧邻拍摄参数，切换场景后设备与镜头同步变化。
+**给参与者的任务**　同事想重拍海岸那一帧。告诉他对应的设备和镜头参数，避免拿到山顶照片的设置。
 
-## Design fit
+## 摄影设备选型 · User decision
+
+A videographer choosing a coastal shot needs the lens details that belong to that frame.
+
+**体验目标**　方形样片紧邻拍摄参数，切换场景后设备与镜头同步变化。
+
+## Journey · 操作路径
+
+**试走路径**　切到海岸画面，对照两台设备，回到山顶检查镜头和曝光值。
+
+`Coast` → `Compare shots` → `Summit`
+
+After **Compare shots** look for `Coast · Air 2`.
+
+## Transfer and evaluation · 迁移与验证
+
+For stock imagery bind metadata to the actual asset. Ask for the camera and focal length together.
+
+## Design preservation · 视觉保护
 
 Square photographic tiles with clear gutters separate hardware families while rounded actions invite inspection.
 
@@ -26,10 +44,12 @@ Switch sample scenes and verify the device, lens and settings follow the selecte
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#dji`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#dji`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Coast** and check for **24 mm**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Compare shots**. Look for **Coast · Air 2**.
 3. Use **Single frame** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-dji) · [Profile](../../../profiles/media/dji.md) · [All UX specs](../../README.md#media)
+
+[Interaction path](../../../examples/gallery/routes/media.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

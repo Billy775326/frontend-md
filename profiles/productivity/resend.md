@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L573) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L133)
 
-[Task UX.md · 专属规范](../../ux/productivity/resend/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L160)
+[UX.md · 体验设计与取舍](../../ux/productivity/resend/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L160)
+
+A sender must retry a failed address without sending a duplicate to the successful recipient.
+
+**给参与者的任务**　两位收件人中只有一位需要重发。现在他已经收到邮件了吗？另一位经历了几次投递？
+
+**试走路径**　先预览重试名单，再重试失败地址，重放后核对成功地址的次数。
+
+Both images follow **Retry failed recipient**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L102)　`Preview retry list` → `Retry failed recipient` → `Replay delivery`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

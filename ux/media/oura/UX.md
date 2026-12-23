@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/oura/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/oura/DESIGN.md?plain=1#L418) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/oura/DESIGN.md?plain=1#L488)
 
-**每日趋势回顾**　大地色摘要联动日期，缺测保留断点并说明原因。
+**给参与者的任务**　周中有一天没有记录。你会把它解释为数值很低吗？说说这周覆盖了几天。
 
-## Design fit
+## 每日趋势回顾 · User decision
+
+A wearer reviewing a week wants to tell a missing recording from a measured low point.
+
+**体验目标**　大地色摘要联动日期，缺测保留断点并说明原因。
+
+## Journey · 操作路径
+
+**试走路径**　移除周三记录，查覆盖天数，恢复后检查空缺已填。
+
+`Remove Wednesday` → `Check coverage` → `Restore reading`
+
+After **Check coverage** look for `6 of 7` · After **Restore reading** look for `7 of 7`.
+
+## Transfer and evaluation · 迁移与验证
+
+For sensor uptime preserve gaps on the time axis. Ask whether Wednesday had a measured value or no sample.
+
+## Design preservation · 视觉保护
 
 Cream and earth tones with a high-contrast serif support calm narrative summaries.
 
@@ -26,10 +44,12 @@ Remove one day from the fixture. The graph and text summary both identify the mi
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#oura`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#oura`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Remove Wednesday** and check for **Wednesday missing**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Check coverage**. Look for **7 of 7 days**.
 3. Use **Close coverage** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-oura) · [Profile](../../../profiles/media/oura.md) · [All UX specs](../../README.md#media)
+
+[Interaction path](../../../examples/gallery/routes/media.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

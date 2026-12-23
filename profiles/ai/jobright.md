@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L77) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L65)
 
-[Task UX.md · 专属规范](../../ux/ai/jobright/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L117)
+[UX.md · 体验设计与取舍](../../ux/ai/jobright/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L117)
+
+A candidate screening hybrid roles wants to reconsider a dismissal after checking evidence from a portfolio.
+
+**给参与者的任务**　有个混合办公的职位想再考虑一下。找回它并指出作品集中哪项经验能证明匹配。
+
+**试走路径**　检查无障碍作品匹配项，忽略职位，再撤销并确认匹配依据仍在。
+
+Both images follow **Dismiss**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L66)　`Check portfolio fit` → `Dismiss` → `Undo dismissal`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

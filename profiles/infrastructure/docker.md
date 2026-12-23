@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L381) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L73)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/docker/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L85)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/docker/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L85)
+
+A developer pulling a sample image for an ARM laptop needs its matching immutable digest.
+
+**给参与者的任务**　换到 ARM 设备后要重新准备镜像。你怎样确认当前命令和摘要对应这台设备？
+
+**试走路径**　先核对目标架构，切到 ARM64，再回 AMD64，检查摘要和命令始终对应。
+
+Both images follow **ARM64**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L49)　`Inspect target` → `ARM64` → `AMD64`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

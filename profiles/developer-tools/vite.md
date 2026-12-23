@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L325) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L209)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/vite/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L260)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/vite/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L260)
+
+A performance engineer must identify the dominant plugin by share and verify its absolute cost.
+
+**给参与者的任务**　要优化构建用时，先查哪个插件？说明它花了多少毫秒，约占全程多少。
+
+**试走路径**　切换耗时占比，查看转换插件，再换回毫秒核对真实耗时。
+
+Both images follow **Inspect transform**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L173)　`Show time shares` → `Inspect transform` → `Use durations`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

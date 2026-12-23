@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L109) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L121)
 
-[Task UX.md · 专属规范](../../ux/ai/mistral.ai/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L198)
+[UX.md · 体验设计与取舍](../../ux/ai/mistral.ai/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L198)
+
+An infrastructure buyer needs to identify who provisions hardware before choosing a hosting path.
+
+**给参与者的任务**　如果把服务迁回自己的机房，团队要多负责哪些准备工作？交给托管平台后还有哪些选择？
+
+**试走路径**　切换自托管，核对内存和磁盘，再选托管，确认清单改为区域要求。
+
+Both images follow **Self-managed**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L108)　`Self-managed` → `Review requirements` → `Hosted`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

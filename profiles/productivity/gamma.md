@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L509) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L39)
 
-[Task UX.md · 专属规范](../../ux/productivity/gamma/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L50)
+[UX.md · 体验设计与取舍](../../ux/productivity/gamma/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L50)
+
+A presenter moving a section needs its Timeline slide to remain second inside that section.
+
+**给参与者的任务**　把发布章节提前，同时让时间线仍在该章第二页。恢复原顺序后它在哪里？
+
+**试走路径**　先定位时间线，再上移整章并还原，观察章序改变而页序不变。
+
+Both images follow **Move section up**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L27)　`Locate Timeline` → `Move section up` → `Move section down`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

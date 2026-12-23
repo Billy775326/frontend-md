@@ -2,6 +2,8 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/ibm/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/ibm/DESIGN.md?plain=1#L352) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/ibm/DESIGN.md?plain=1#L410)
 
+**给参与者的任务**　哪批采样还没结束？试着给已经完成的任务换个名字，先不要保存。返回时你还在看哪批任务？
+
 **跨行比较监测批次**　平面表格对齐批次与时间，任务名进入详情，避免重复入口挤占数据列。
 
 ## Operator and purpose · 跨行比较
@@ -44,6 +46,10 @@ Keep task names as the row entry and compare planned versus remaining work by mo
 Use the task name as the single detail entry. Keep last run, time zone and batch totals aligned. Put editing and removal in detail with permission checks. A failed refresh keeps the last known run labeled with its timestamp.
 
 **交互取舍**　用任务名进入详情，在表格原位切换剩余题数。运行中不放编辑和删除入口。
+
+## Access and trust · 可访问性与信任
+
+During rename keep a single editable row identity. Test a long title and a duplicate, then cancel. Announce a cleared search if saving a new name removes its only match.
 
 ## Acceptance
 

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L565) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L120)
 
-[Task UX.md · 专属规范](../../ux/productivity/notion/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L145)
+[UX.md · 体验设计与取舍](../../ux/productivity/notion/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L145)
+
+A document owner nesting a launch plan needs to move its children as one subtree.
+
+**给参与者的任务**　将发布计划放到规划之下，再移回来。哪两项内容应该始终跟着发布计划？
+
+**试走路径**　先预览层级，缩进发布计划，再撤销，核对子项顺序。
+
+Both images follow **Indent launch**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L93)　`Preview hierarchy` → `Indent launch` → `Undo indent`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

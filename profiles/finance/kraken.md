@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L701) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L42)
 
-[Task UX.md · 专属规范](../../ux/finance/kraken/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L54)
+[UX.md · 体验设计与取舍](../../ux/finance/kraken/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L54)
+
+A user drafting a simulated price alert needs to understand strict inequality at the threshold.
+
+**给参与者的任务**　只想在价格严格跌破阈值时收到提醒。刚好等于阈值会怎样？
+
+**试走路径**　切成低于条件，测试临界值，再切成高于，核对等于阈值时的结果。
+
+Both images follow **Below**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L32)　`Below` → `Test threshold` → `Above`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

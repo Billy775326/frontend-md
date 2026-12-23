@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L293) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L155)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/superhuman/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L204)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/superhuman/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L204)
+
+A bookkeeper archives the last invoice and needs to know where it went before undoing.
+
+**给参与者的任务**　归档最后一封发票后列表空了。说明发票去了哪里，再把它放回原处。
+
+**试走路径**　归档最后一封账单，在全部邮件确认位置，撤销并检查发件人。
+
+Both images follow **Archive**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L128)　`Archive` → `Check All mail` → `Undo archive`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

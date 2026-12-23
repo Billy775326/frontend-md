@@ -1,6 +1,6 @@
 # UX.md 中文版
 
-[按任务选择专属 UX.md](https://github.com/Billy775326/frontend-md/tree/main/ux) · [134 套交互对照](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [查看失败重试和回收站恢复示例](https://github.com/Billy775326/frontend-md/wiki/UX-zh-CN)
+[按任务选择 UX.md](https://github.com/Billy775326/frontend-md/tree/main/ux) · [134 套交互对照](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [查看失败重试和回收站恢复示例](https://github.com/Billy775326/frontend-md/wiki/UX-zh-CN)
 
 [English](https://github.com/Billy775326/frontend-md/blob/main/UX.md)
 

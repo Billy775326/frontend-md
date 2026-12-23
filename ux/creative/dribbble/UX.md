@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/dribbble/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/dribbble/DESIGN.md?plain=1#L552) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/dribbble/DESIGN.md?plain=1#L615)
 
-**设计作品初选**　白底画廊保留收藏入口，查看作者后回到原作品与选择。
+**给参与者的任务**　再收藏一件作品，看看作者的其他设计，回来后只撤销刚才那次收藏。
 
-## Design fit
+## 设计作品初选 · User decision
+
+A curator building a shortlist wants to check the author without losing a second saved design.
+
+**体验目标**　白底画廊保留收藏入口，查看作者后回到原作品与选择。
+
+## Journey · 操作路径
+
+**试走路径**　收藏 Orbit，查看 Arun 的作品集，再返回并取消这次收藏。
+
+`Save Orbit` → `View Arun` → `Back to results` → `Remove Orbit`
+
+After **View Arun** look for `2 saved`.
+
+## Transfer and evaluation · 迁移与验证
+
+Transfer to mood boards with persistent selection. Ask which items were saved before visiting the author.
+
+## Design preservation · 视觉保护
 
 A white gallery keeps art prominent. Pink directs attention to search and dark pills carry actions.
 
@@ -26,10 +44,12 @@ Save two works with a keyboard, inspect one and return to its position with both
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#dribbble`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#dribbble`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Save Orbit** and check for **2 saved**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **View Arun**. Look for **Arun · Identity portfolio**.
 3. Use **Back to results** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-dribbble) · [Profile](../../../profiles/creative/dribbble.md) · [All UX specs](../../README.md#creative)
+
+[Interaction path](../../../examples/gallery/routes/creative.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

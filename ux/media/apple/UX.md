@@ -2,6 +2,8 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/apple/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/apple/DESIGN.md?plain=1#L373) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/apple/DESIGN.md?plain=1#L428)
 
+**给参与者的任务**　选一台容量为基础款两倍的设备，检查背面再复核。回到展台后选项还在吗？发生了购买吗？
+
 **产品配置选择**　交替明暗展台保留悬浮配置摘要，对比时优先显示差异规格。
 
 ## Shopper and purpose · 配置决策
@@ -44,6 +46,10 @@ Compare storage without repeating shared finishes and screen specifications. Kee
 Keep shared specifications together and pin the current configuration on a phone. If a capacity becomes unavailable retain the finish and ask for a new capacity.
 
 **交互取舍**　仅对比存储容量，屏幕和银色外观合并为共同项，选择变化时更新高亮。
+
+## Access and trust · 可访问性与信任
+
+Use the keyboard to change capacity, review and return. The selected control should expose its pressed state. Check whether the review is understood as a reversible readback before any order.
 
 ## Acceptance
 

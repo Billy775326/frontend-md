@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L605) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L192)
 
-[Task UX.md · 专属规范](../../ux/productivity/zapier/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L237)
+[UX.md · 体验设计与取舍](../../ux/productivity/zapier/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L237)
+
+An automation owner changes an input field and needs to know which downstream checks are stale.
+
+**给参与者的任务**　表单改用工作邮箱后，哪些结果还能信任？在通知发出前需要重新测试哪一段？
+
+**试走路径**　显示依赖，替换来源字段，找出暂停步骤，恢复测试过的映射。
+
+Both images follow **Change source field**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L142)　`Trace dependencies` → `Change source field` → `Restore tested mapping`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

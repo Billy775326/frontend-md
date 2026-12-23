@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L37) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L3)
 
-[Task UX.md · 专属规范](../../ux/ai/cohere/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L20)
+[UX.md · 体验设计与取舍](../../ux/ai/cohere/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L20)
+
+A retrieval lead must decide whether a win on manuals warrants switching the support index.
+
+**给参与者的任务**　团队想用手册检索的获胜方案处理客服工单。根据现有实验，你会怎么建议？
+
+**试走路径**　比较手册召回率，切到工单，解释为什么没有赢家，再切回核对分差。
+
+Both images follow **Support tickets**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L17)　`Compare recall` → `Support tickets` → `Product manuals`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L629) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L36)
 
-[Task UX.md · 专属规范](../../ux/creative/dribbble/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L26)
+[UX.md · 体验设计与取舍](../../ux/creative/dribbble/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L26)
+
+A curator building a shortlist wants to check the author without losing a second saved design.
+
+**给参与者的任务**　再收藏一件作品，看看作者的其他设计，回来后只撤销刚才那次收藏。
+
+**试走路径**　收藏 Orbit，查看 Arun 的作品集，再返回并取消这次收藏。
+
+Both images follow **Save Orbit**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L19)　`Save Orbit` → `View Arun` → `Back to results` → `Remove Orbit`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

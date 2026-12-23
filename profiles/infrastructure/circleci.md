@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L349) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L17)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/circleci/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L17)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/circleci/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L17)
+
+A CI maintainer needs to decide whether a passing retry erased evidence of a flaky checkout test.
+
+**给参与者的任务**　这次测试通过是否能证明开发者刚刚修过代码？请对照两次尝试给出理由。
+
+**试走路径**　固定首轮日志，重跑同一提交，确认两次结果共存，回到第一次。
+
+Both images follow **Run again**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L10)　`Pin first log` → `Run again` → `View first attempt`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

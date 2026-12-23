@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/nvidia/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/nvidia/DESIGN.md?plain=1#L401) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/nvidia/DESIGN.md?plain=1#L456)
 
-**性能基准对比**　黑色标题下用白底对齐性能条，测试条件不同先标差异再比较。
+**给参与者的任务**　现在可以用帧率直接判断哪台设备更快吗？请找出需要对齐的测试条件。
 
-## Design fit
+## 性能基准对比 · User decision
+
+A workstation buyer wants to compare frame rates without rewarding a lower resolution.
+
+**体验目标**　黑色标题下用白底对齐性能条，测试条件不同先标差异再比较。
+
+## Journey · 操作路径
+
+**试走路径**　先算差距，切换到不同分辨率，确认排名暂停，再恢复相同条件。
+
+`Calculate FPS gap` → `Compare 4K` → `Match resolution`
+
+After **Compare 4K** look for `Different resolutions` · After **Match resolution** look for `9 fps`.
+
+## Transfer and evaluation · 迁移与验证
+
+For rendering benchmarks require equal quality presets. Count attempted rankings under unmatched conditions.
+
+## Design preservation · 视觉保护
 
 Black chapter headings introduce white detail areas with a sharp green accent.
 
@@ -26,10 +44,12 @@ Choose two incompatible setups and verify the view flags mismatches before ranki
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#nvidia`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#nvidia`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Compare 4K** and check for **Different resolutions**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Calculate FPS gap**. Look for **9 fps**.
 3. Use **Hide gap** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-nvidia) · [Profile](../../../profiles/media/nvidia.md) · [All UX specs](../../README.md#media)
+
+[Interaction path](../../../examples/gallery/routes/media.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

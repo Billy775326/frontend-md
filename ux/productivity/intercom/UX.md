@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/intercom/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/intercom/DESIGN.md?plain=1#L351) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/intercom/DESIGN.md?plain=1#L408)
 
-**客服会话转接**　暖白对话区旁预览接收方与转交摘要，取消时分别保留内外草稿。
+**给参与者的任务**　先写一段内部交接信息和一段给客户的回复。放弃交接后，哪些内容可能让客户看到？
 
-## Design fit
+## 客服会话转接 · User decision
+
+A support agent reconsidering a handoff must keep the private summary separate from the customer reply.
+
+**体验目标**　暖白对话区旁预览接收方与转交摘要，取消时分别保留内外草稿。
+
+## Journey · 操作路径
+
+**试走路径**　取消转交，预览客户会看到的内容，再回到转交界面核对草稿。
+
+`Cancel transfer` → `Preview customer message` → `Back to handoff` → `Review transfer`
+
+After **Preview customer message** look for `Unsent`.
+
+## Transfer and evaluation · 迁移与验证
+
+For internal case notes separate audience and delivery state. Any disclosure of the private summary fails the test.
+
+## Design preservation · 视觉保护
 
 Soft cream, charcoal text and vivid orange give the main decision clear priority.
 
@@ -26,10 +44,12 @@ Cancel a transfer and verify the draft summary and unsent customer reply remain 
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#intercom`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#intercom`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Cancel transfer** and check for **Transfer canceled**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Preview customer message**. Look for **Customer preview**.
 3. Use **Back to handoff** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-intercom) · [Profile](../../../profiles/productivity/intercom.md) · [All UX specs](../../README.md#productivity)
+
+[Interaction path](../../../examples/gallery/routes/productivity.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

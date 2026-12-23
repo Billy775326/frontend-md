@@ -7,7 +7,7 @@
   },
   "scripts": {
     "check": "node tests/docs.mjs && node tests/profiles.mjs",
-    "test": "npm run check && node tests/queue.mjs && node tests/journeys.mjs && npm run gallery:check",
+    "test": "npm run check && node tests/queue.mjs && node tests/journeys.mjs && node tests/routes.mjs && npm run gallery:check",
     "check:sources": "node tests/profiles.mjs",
     "gallery:check": "node scripts/gallery-docs.mjs && node tests/gallery.mjs",
     "gallery:refresh": "node tests/gallery.mjs --capture && node scripts/gallery-docs.mjs --write",

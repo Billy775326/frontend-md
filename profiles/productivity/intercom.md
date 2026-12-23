@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L525) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L65)
 
-[Task UX.md · 专属规范](../../ux/productivity/intercom/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L79)
+[UX.md · 体验设计与取舍](../../ux/productivity/intercom/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L79)
+
+A support agent reconsidering a handoff must keep the private summary separate from the customer reply.
+
+**给参与者的任务**　先写一段内部交接信息和一段给客户的回复。放弃交接后，哪些内容可能让客户看到？
+
+**试走路径**　取消转交，预览客户会看到的内容，再回到转交界面核对草稿。
+
+Both images follow **Cancel transfer**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L48)　`Cancel transfer` → `Preview customer message` → `Back to handoff` → `Review transfer`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

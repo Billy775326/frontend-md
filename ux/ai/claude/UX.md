@@ -2,6 +2,8 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/claude/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/claude/DESIGN.md?plain=1#L396) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/claude/DESIGN.md?plain=1#L455)
 
+**给参与者的任务**　把渡海那句写短一些，但让叙述者始终是“我们”。如果对第二处反悔，第一处会怎样？
+
 **长文协作修改**　暖白正文保留阅读节奏，选中段落再比较修改，珊瑚色只强调采纳。
 
 ## Author and purpose · 作者与目的
@@ -46,6 +48,10 @@ Give the editor a clean reading pass between reviewing the diff and accepting it
 Show original and proposed wording in reading order, with explicit deletion and insertion labels for assistive technology. If the passage changed during generation, require a new comparison. On a narrow page keep Accept and Undo adjacent to the affected paragraph.
 
 **交互取舍**　在原段落里切换修订标记和连读预览。通读不等于采纳，采纳后仍可撤回。
+
+## Access and trust · 可访问性与信任
+
+Read the old and proposed phrases with explicit labels. The author must be able to reject a voice change without relying on coral emphasis or strikethrough alone.
 
 ## Acceptance
 

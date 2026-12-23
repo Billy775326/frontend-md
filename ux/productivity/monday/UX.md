@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/monday/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/monday/DESIGN.md?plain=1#L455) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/monday/DESIGN.md?plain=1#L530)
 
-**工作状态快速更新**　多色状态格直接切换并显示文字，保存失败只还原对应行。
+**给参与者的任务**　把预览任务标成就绪，但这次保存没成功。谁需要重试，文案任务有变化吗？
 
-## Design fit
+## 工作状态快速更新 · User decision
+
+A project lead needs to distinguish a locally chosen status from a confirmed update.
+
+**体验目标**　多色状态格直接切换并显示文字，保存失败只还原对应行。
+
+## Journey · 操作路径
+
+**试走路径**　标记就绪，模拟保存失败，重回编辑，检查另一行状态未变化。
+
+`Mark ready` → `Simulate save failure` → `Retry editing`
+
+After **Simulate save failure** look for `Save failed` · After **Retry editing** look for `Ready`.
+
+## Transfer and evaluation · 迁移与验证
+
+For production boards confirm each update by row ID. Ask which owner needs to retry and check unrelated rows.
+
+## Design preservation · 视觉保护
 
 Multiple status colors coexist with a distinct indigo action accent.
 
@@ -26,10 +44,12 @@ Change two rows and reject the second. Only its previous status returns.
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#monday`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#monday`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Mark ready** and check for **Preview · Ready**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Simulate save failure**. Look for **Preview unchanged**.
 3. Use **Retry editing** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-monday) · [Profile](../../../profiles/productivity/monday.md) · [All UX specs](../../README.md#productivity)
+
+[Interaction path](../../../examples/gallery/routes/productivity.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

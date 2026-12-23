@@ -1,16 +1,16 @@
 # frontend-md
 
-[134 套专属 UX.md](../ux/README.md) · [English](../README.md) · [中文 Wiki](https://github.com/Billy775326/frontend-md/wiki/Home-zh-CN) · [快速入门](https://github.com/Billy775326/frontend-md/wiki/Getting-Started-zh-CN) · [按交互问题查找](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [134 套效果对照](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [六个设计问题](FRONTEND.zh-CN.md) · [中文交互规范](UX.zh-CN.md)
+[134 套体验设计与取舍](../ux/README.md) · [English](../README.md) · [中文 Wiki](https://github.com/Billy775326/frontend-md/wiki/Home-zh-CN) · [快速入门](https://github.com/Billy775326/frontend-md/wiki/Getting-Started-zh-CN) · [按交互问题查找](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [134 套效果对照](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [六个设计问题](FRONTEND.zh-CN.md) · [中文交互规范](UX.zh-CN.md)
 
 **面向 AI 辅助前端开发的设计决策指南。** 从用户要完成的事出发，辨认产品应保留的视觉语言，选择交互方式，验证用户能否完成任务、发现错误并恢复。
 
-先看[五套完整流程](FRONTEND.zh-CN.md#五套完整流程)，体验读者查证、作者审稿、值班人员审阅与比较、消费者复核配置。两版在同一操作后截图。其余 129 套聚焦单项交互。示例使用虚构数据，设计假设仍需真实用户验证。
+每份 UX.md 都说明用户目标、连续操作、恢复方式和验证问题。两版使用同一批虚构数据，在同一步截图。可以先看[五套精选](FRONTEND.zh-CN.md#五套完整流程)，也可以从 [11 个分类](https://github.com/Billy775326/frontend-md/wiki/Gallery)选择业务场景。设计假设仍需真实用户验证。
 
 **编辑入口放在哪里？** [高频状态更新](../profiles/productivity/monday.md)可以直接放在单元格里。[采购审批](../profiles/productivity/sap.md)需要先核对金额和例外。监测列表要跨行对比数据，低频修改可以放到详情。同一个动作在不同任务里有不同安排。
 
 ## 按业务任务选型
 
-[完整目录](catalog.zh-CN.md)覆盖固定版本中的全部 134 套视觉参考。根目录 UX.md 负责通用规则。按任务挑一份[专属 UX.md](../ux/README.md)，配对文首的 DESIGN.md，再按自己的业务调整验收条件。
+[完整目录](catalog.zh-CN.md)覆盖固定版本中的全部 134 套视觉参考。根目录 UX.md 负责通用规则。按任务挑一份[体验设计与取舍](../ux/README.md)，配对文首的 DESIGN.md，再按自己的业务调整验收条件。
 
 同属 [AI](../ux/README.md#ai)，[Claude](../ux/ai/claude/UX.md) 在采纳前提供段落连读，[Gemini](../ux/ai/gemini/UX.md) 允许单独重试一个失败附件，[Midjourney](../ux/ai/midjourney/UX.md) 让参考图和候选图同步缩放。每套包含中文场景摘要、英文分析、设计来源、建议交互、取舍理由和验收用例。每套均提供[两版整页对照](https://github.com/Billy775326/frontend-md/wiki/Gallery)和[本地可操作示例](../examples/gallery/README.md)。两套监测布局另有完整编辑与恢复流程。
 
@@ -74,7 +74,7 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
-运行 `npm run check` 可检查本地链接、双语目录覆盖范围和方案结构。[图库检查](../tests/gallery.mjs)在桌面和手机宽度下逐套验证一个典型操作和重置。[五套流程测试](../tests/journeys.mjs)在四个宽度下检查焦点、恢复和视觉特征。[监测测试](../tests/queue.mjs)另外覆盖完整编辑与恢复流程。服务端保护和真实用户偏好需要另行验证。
+运行 `npm run check` 检查本地链接、双语目录和方案结构。[图库检查](../tests/gallery.mjs)对照全部 134 套的两种版本。[任务路径](../tests/routes.mjs)与[独立流程](../tests/journeys.mjs)在额外宽度下验证连续操作、状态保持与恢复。[监测测试](../tests/queue.mjs)另行覆盖完整管理示例。服务端保障和真实偏好需要另行验证。
 
 核对上游时，把示例路径替换为包含 `990a5dc` 提交的 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 本地 Git 仓库。检查只读取 Git 对象，保留两边工作区。
 

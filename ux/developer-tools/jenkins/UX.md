@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/jenkins/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/jenkins/DESIGN.md?plain=1#L425) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/jenkins/DESIGN.md?plain=1#L487)
 
-**构建日志诊断**　目录按阶段跳转错误行，日志继续追加时保留原阅读位置。
+**给参与者的任务**　构建日志还在增长。找到最初缺少的文件，读完最新输出后再回到那一行。
 
-## Design fit
+## 构建日志诊断 · User decision
+
+A build owner wants a stable failure line while a log continues to grow.
+
+**体验目标**　目录按阶段跳转错误行，日志继续追加时保留原阅读位置。
+
+## Journey · 操作路径
+
+**试走路径**　定位第 82 行并固定，返回最新日志，再用阶段入口核对文件名。
+
+`Jump to error` → `Pin failure` → `Back to latest` → `Jump to error`
+
+After **Back to latest** look for `082 · missing`.
+
+## Transfer and evaluation · 迁移与验证
+
+Use the same anchor in long import logs with a run ID. Check whether readers return to the first cause or a later symptom.
+
+## Design preservation · 视觉保护
 
 Document-like white pages pair a dark header with a contents list and code listings.
 
@@ -26,10 +44,12 @@ Append output while reading an error. Its line anchor and scroll position stay f
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#jenkins`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#jenkins`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Jump to error** and check for **Line 082**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Pin failure**. Look for **082 · missing sample.csv**.
 3. Use **Remove bookmark** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-jenkins) · [Profile](../../../profiles/developer-tools/jenkins.md) · [All UX specs](../../README.md#developer-tools)
+
+[Interaction path](../../../examples/gallery/routes/developer-tools.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

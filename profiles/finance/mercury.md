@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L717) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L67)
 
-[Task UX.md · 专属规范](../../ux/finance/mercury/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L97)
+[UX.md · 体验设计与取舍](../../ux/finance/mercury/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L97)
+
+A bookkeeper comparing an OCR result to an invoice needs to fix just the first character.
+
+**给参与者的任务**　扫描件和识别结果在首字符上有出入。校正后指出哪些数据改变，原件是否保留。
+
+**试走路径**　放大首字符，更正编号，再撤销并核对扫描件保持原样。
+
+Both images follow **Correct reference**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L49)　`Magnify first character` → `Correct reference` → `Undo correction`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

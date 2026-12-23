@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L501) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L27)
 
-[Task UX.md · 专属规范](../../ux/productivity/cal/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L27)
+[UX.md · 体验设计与取舍](../../ux/productivity/cal/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L27)
+
+A coordinator in London scheduling with Tokyo needs to communicate the correct date across midnight.
+
+**给参与者的任务**　伦敦的同事把会议定在晚上。东京同事应该在哪一天几点加入？请证明是同一场预约。
+
+**试走路径**　切换东京，核对两个日期，再回伦敦确认预约时刻没有改变。
+
+Both images follow **Tokyo**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L18)　`Tokyo` → `Check both dates` → `London`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

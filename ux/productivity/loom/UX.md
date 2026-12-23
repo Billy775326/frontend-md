@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/loom/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/loom/DESIGN.md?plain=1#L403) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/loom/DESIGN.md?plain=1#L469)
 
-**录屏时间点评论**　蓝色操作贴近视频，评论绑定起草时刻，拖动进度后时间锚点不漂移。
+**给参与者的任务**　在一个演示画面写下意见，再去看后半段。别人打开这条评论会落到哪里？
 
-## Design fit
+## 录屏时间点评论 · User decision
+
+A teammate writing a comment wants to inspect a later frame without moving the original annotation.
+
+**体验目标**　蓝色操作贴近视频，评论绑定起草时刻，拖动进度后时间锚点不漂移。
+
+## Journey · 操作路径
+
+**试走路径**　固定十六秒评论，跳到一分十秒，再回到评论时刻。
+
+`Pin comment time` → `Seek to 01:10` → `Return to comment`
+
+After **Seek to 01:10** look for `Pinned · 00:16`.
+
+## Transfer and evaluation · 迁移与验证
+
+For recorded demos store the frame at draft creation. Ask where another viewer will land when opening the comment.
+
+## Design preservation · 视觉保护
 
 Cobalt actions and generous rounded media surfaces make the video the primary object.
 
@@ -26,10 +44,12 @@ Start a comment, seek elsewhere and verify the draft keeps its original timestam
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#loom`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#loom`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Seek to 01:10** and check for **Player · 01:10**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Pin comment time**. Look for **Pinned · 00:16**.
 3. Use **Unpin time** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-loom) · [Profile](../../../profiles/productivity/loom.md) · [All UX specs](../../README.md#productivity)
+
+[Interaction path](../../../examples/gallery/routes/productivity.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

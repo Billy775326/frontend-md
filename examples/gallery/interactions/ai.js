@@ -9,10 +9,10 @@ adapt(
     travelPage(
       step,
       true,
-      state.entry,
+      state.topic,
       stack(
         control,
-        active && quote(label('Mika suggests'), pageSpecs.get('character').entries[state.entry].content),
+        active && quote(label('Mika suggests'), pageSpecs.get('character').entries[state.topic].content),
       ),
     ),
 )

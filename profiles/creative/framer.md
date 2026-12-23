@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L645) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L63)
 
-[Task UX.md · 专属规范](../../ux/creative/framer/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L56)
+[UX.md · 体验设计与取舍](../../ux/creative/framer/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L56)
+
+A designer investigating an intermediate layout needs a reference width and the difference in pixels.
+
+**给参与者的任务**　想看画板处于两个预设之间的效果。试试 712 像素，说明比桌面基准窄了多少。
+
+**试走路径**　打开桌面对照，选 624 像素，再恢复 800，核对比例。
+
+Both images follow **Set 624 px**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L44)　`Compare to desktop` → `Set 624 px` → `Use 800 px`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/docker/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/docker/DESIGN.md?plain=1#L584) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/docker/DESIGN.md?plain=1#L646)
 
-**容器镜像选择**　深色命令区联动平台和标签，切换架构后核对复制的摘要。
+**给参与者的任务**　换到 ARM 设备后要重新准备镜像。你怎样确认当前命令和摘要对应这台设备？
 
-## Design fit
+## 容器镜像选择 · User decision
+
+A developer pulling a sample image for an ARM laptop needs its matching immutable digest.
+
+**体验目标**　深色命令区联动平台和标签，切换架构后核对复制的摘要。
+
+## Journey · 操作路径
+
+**试走路径**　先核对目标架构，切到 ARM64，再回 AMD64，检查摘要和命令始终对应。
+
+`Inspect target` → `ARM64` → `AMD64`
+
+After **ARM64** look for `1f9d` · After **AMD64** look for `7c23`.
+
+## Transfer and evaluation · 迁移与验证
+
+For binary downloads include the OS ABI. Compare the copied digest to the selected platform and count stale commands.
+
+## Design preservation · 视觉保护
 
 Off-white surfaces frame contrasting dark bands and mono technical text.
 
@@ -26,10 +44,12 @@ Switch from one architecture to another and verify the displayed and copied dige
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#docker`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#docker`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **ARM64** and check for **sha256:1f9d**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Inspect target**. Look for **amd64 · 7c23**.
 3. Use **Close target** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-docker) · [Profile](../../../profiles/infrastructure/docker.md) · [All UX specs](../../README.md#infrastructure)
+
+[Interaction path](../../../examples/gallery/routes/infrastructure.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

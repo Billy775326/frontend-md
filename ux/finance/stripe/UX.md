@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/stripe/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/stripe/DESIGN.md?plain=1#L332) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/stripe/DESIGN.md?plain=1#L376)
 
-**事件投递排查**　靛色重试入口绑定具体端点，成功目标不重复投递。
+**给参与者的任务**　一个事件发往两个端点。只补发失败的那一路，说明各路目前的状态和次数。
 
-## Design fit
+## 事件投递排查 · User decision
+
+An integrator needs to retry a single failed webhook without redelivering an accepted endpoint.
+
+**体验目标**　靛色重试入口绑定具体端点，成功目标不重复投递。
+
+## Journey · 操作路径
+
+**试走路径**　核对重发范围，只重试账单端点，检查订单端点次数，再重放。
+
+`Review retry scope` → `Retry /billing` → `Replay failure`
+
+After **Retry /billing** look for `Billing retry queued`.
+
+## Transfer and evaluation · 迁移与验证
+
+For fan-out events distinguish queue acceptance from endpoint acknowledgment. Count duplicate deliveries by event and destination.
+
+## Design preservation · 视觉保护
 
 Navy text and indigo actions provide technical contrast beneath an expressive gradient header.
 
@@ -26,10 +44,12 @@ Fail one of two endpoints and retry it. The successful endpoint receives no dupl
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#stripe`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#stripe`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Retry /billing** and check for **Billing retry queued**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Review retry scope**. Look for **Excluded · /orders**.
 3. Use **Close scope** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-stripe) · [Profile](../../../profiles/finance/stripe.md) · [All UX specs](../../README.md#finance)
+
+[Interaction path](../../../examples/gallery/routes/finance.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

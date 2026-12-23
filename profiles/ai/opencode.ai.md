@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L133) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L160)
 
-[Task UX.md · 专属规范](../../ux/ai/opencode.ai/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L245)
+[UX.md · 体验设计与取舍](../../ux/ai/opencode.ai/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L245)
+
+A terminal novice wants to paste an inspection command without its prompt or the sample output.
+
+**给参与者的任务**　同事只需要可粘贴的一行命令。指出哪些文字应保留，以及 JSON 在这里控制什么。
+
+**试走路径**　查看格式参数，只保留命令一行，恢复记录，核对输出没有混入命令。
+
+Both images follow **Show command only**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L146)　`Explain --format` → `Show command only` → `Show transcript`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

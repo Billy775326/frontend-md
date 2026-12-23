@@ -10,9 +10,13 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L13) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/anthropic.js#L1)
 
-[Task UX.md · 专属规范](../../ux/ai/anthropic/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/anthropic.js#L1)
+[UX.md · 体验设计与取舍](../../ux/ai/anthropic/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/anthropic.js#L1)
 
-Read the third finding, check who was studied and return to the same sentence. Open the second citation to try a failed lookup. 从第三条结论核实样本范围，再回到原句。第二条引用可体验失败重试。
+Read the third finding, check who was studied and return to the same sentence. Open the second citation to try a failed lookup.
+
+**给参与者的任务**　你准备在简报里写“手机读者也能轻松回到原文”。这句话有证据吗？请指出依据，再接着读刚才的段落。
+
+**试走路径**　先问“这项观察适用于手机吗”，再查看第三条引证、回答问题并返回原句。打开第二条引证，重试后核对来源仍是 B。
 
 Both images follow **Evidence [3]**. 两版截图对应同一步操作。
 

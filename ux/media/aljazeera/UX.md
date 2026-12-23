@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/aljazeera/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/aljazeera/DESIGN.md?plain=1#L397) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/aljazeera/DESIGN.md?plain=1#L469)
 
-**突发事件跟进**　橙色栏目条标出直播更新，阅读旧消息时先提示条数，主动加载后再插入。
+**给参与者的任务**　先读十点半的报道，再补看后来的三条消息。回来后从哪条继续？
 
-## Design fit
+## 突发事件跟进 · User decision
+
+A commuter reading an earlier dispatch wants to see what happened next without losing the update they were reading.
+
+**体验目标**　橙色栏目条标出直播更新，阅读旧消息时先提示条数，主动加载后再插入。
+
+## Journey · 操作路径
+
+**试走路径**　标记十点半消息，载入三条更新，找回标记并收起新增内容。
+
+`Mark 10:30` → `Show 3 updates` → `Hide new entries`
+
+After **Show 3 updates** look for `Marked · 10:30` · After **Hide new entries** look for `Marked`.
+
+## Transfer and evaluation · 迁移与验证
+
+For live incident notes hold the reader’s anchor until they request fresh items. Count lost positions after insertion.
+
+## Design preservation · 视觉保护
 
 Dense Roboto headlines sit on white with a single orange section marker.
 
@@ -26,10 +44,12 @@ Receive three updates while reading an older entry. They appear above it only on
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#aljazeera`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#aljazeera`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Show 3 updates** and check for **10:45**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Mark 10:30**. Look for **Marked · 10:30**.
 3. Use **Remove marker** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-aljazeera) · [Profile](../../../profiles/media/aljazeera.md) · [All UX specs](../../README.md#media)
+
+[Interaction path](../../../examples/gallery/routes/media.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

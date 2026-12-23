@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L61) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L41)
 
-[Task UX.md · 专属规范](../../ux/ai/gemini/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L82)
+[UX.md · 体验设计与取舍](../../ux/ai/gemini/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L82)
+
+A researcher can proceed with the report alone but needs to distinguish omitting a chart from fixing its upload.
+
+**给参与者的任务**　先弄清没有图表时能提交哪些材料，再设法把图表也带上。报告和问题还需要重填吗？
+
+**试走路径**　移除失败图表，检查报告仍在，再恢复附件并只重试图表。
+
+Both images follow **Remove chart.png**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L48)　`Remove chart.png` → `Restore failed attachment` → `Retry chart.png`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

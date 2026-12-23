@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L45) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L17)
 
-[Task UX.md · 专属规范](../../ux/ai/deepseek/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L41)
+[UX.md · 体验设计与取舍](../../ux/ai/deepseek/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L41)
+
+A commuter on intermittent Wi-Fi needs to revise a question after losing the connection without sending it twice.
+
+**给参与者的任务**　通勤时网络中断了。把问题换个说法再试一次，说明现在有几份问题、分别在哪里。
+
+**试走路径**　保存初稿，尝试发送，离线时改写再重试，分清本地排队和已收到回答。
+
+Both images follow **Send question**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L30)　`Save a draft here` → `Send question` → `Retry`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

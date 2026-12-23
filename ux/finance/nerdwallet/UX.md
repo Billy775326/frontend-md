@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/nerdwallet/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/nerdwallet/DESIGN.md?plain=1#L461) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/nerdwallet/DESIGN.md?plain=1#L543)
 
-**费用方案比较**　薄荷色分区共享假设，调整周期后统一重算并展示明细。
+**给参与者的任务**　按同样的使用假设，两档方案全年相差多少？请说明它和单月差额的关系。
 
-## Design fit
+## 费用方案比较 · User decision
+
+A reader comparing sample plans needs to tell a monthly gap from a full-year difference.
+
+**体验目标**　薄荷色分区共享假设，调整周期后统一重算并展示明细。
+
+## Journey · 操作路径
+
+**试走路径**　展开月差额，切换十二个月，核对年差额后回到单月。
+
+`Calculate difference` → `12 months` → `1 month`
+
+After **12 months** look for `$48` · After **1 month** look for `$4`.
+
+## Transfer and evaluation · 迁移与验证
+
+For utility estimates fix usage and period together. Ask the reader to calculate the annual difference independently.
+
+## Design preservation · 视觉保护
 
 A green hierarchy and mint sections support a transition from explanation to comparison.
 
@@ -26,10 +44,12 @@ Change the period and verify all displayed totals use the same interval and unit
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#nerdwallet`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#nerdwallet`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **12 months** and check for **12-month totals**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Calculate difference**. Look for **1 × $4 = $4**.
 3. Use **Hide calculation** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-nerdwallet) · [Profile](../../../profiles/finance/nerdwallet.md) · [All UX specs](../../README.md#finance)
+
+[Interaction path](../../../examples/gallery/routes/finance.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

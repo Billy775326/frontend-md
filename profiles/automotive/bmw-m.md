@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1021) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L14)
 
-[Task UX.md · 专属规范](../../ux/automotive/bmw-m/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L15)
+[UX.md · 体验设计与取舍](../../ux/automotive/bmw-m/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L15)
+
+A circuit analyst wants the second sector duration without confusing elapsed lap time with split time.
+
+**给参与者的任务**　查看第四圈的第二段。该段实际用了多长时间，为什么和结束时刻不同？
+
+**试走路径**　定位第二段，显示分段计时，切回第一段核对边界。
+
+Both images follow **Sector 2**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/automotive.js#L11)　`Sector 2` → `Show splits` → `Sector 1`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

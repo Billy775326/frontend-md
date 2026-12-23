@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L301) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L169)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/svelte/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L219)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/svelte/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L219)
+
+A learner wants to reset the counter example without resetting a separate greeting experiment.
+
+**给参与者的任务**　把计数示例恢复到起点，但保留自己写的问候语。你能说明两段练习各自处于什么状态吗？
+
+**试走路径**　恢复计数器初值，预览问候语默认值，再找回自己的问候语和计数。
+
+Both images follow **Reset counter**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L136)　`Reset counter` → `Preview default greeting` → `Recover my greeting` → `Restore local edits`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

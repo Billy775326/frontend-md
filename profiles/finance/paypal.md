@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L733) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L91)
 
-[Task UX.md · 专属规范](../../ux/finance/paypal/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L127)
+[UX.md · 体验设计与取舍](../../ux/finance/paypal/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L127)
+
+A recipient has two equal requests and must find the one for train tickets by requester and ID.
+
+**给参与者的任务**　两个请求金额相同。找出那笔车票请求，核对请求人和编号，先不付款。
+
+**试走路径**　先核对 91 的请求人，切到 92 找出车票，再回到原请求。
+
+Both images follow **Request 92**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L71)　`Verify requester` → `Request 92` → `Request 91`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

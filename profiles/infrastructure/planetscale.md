@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L429) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L148)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/planetscale/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L173)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/planetscale/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L173)
+
+A schema reviewer needs to catch a change that becomes destructive when branch direction reverses.
+
+**给参与者的任务**　调换两条分支的比较方向，哪个方向可能丢失已有地区数据？
+
+**试走路径**　查看两侧字段，交换源与目标，解释删除风险，再恢复方向。
+
+Both images follow **Swap branches**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L108)　`Compare schemas` → `Swap branches` → `Reset branches`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

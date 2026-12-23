@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/arc/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/arc/DESIGN.md?plain=1#L384) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/arc/DESIGN.md?plain=1#L446)
 
-**产品迁移公告**　署名信配时间轴，迁移入口紧邻生效日期，窄屏可直接定位。
+**给参与者的任务**　读完迁移通知后，请告诉朋友最晚什么时候行动，以及从哪里开始导出资料。
 
-## Design fit
+## 产品迁移公告 · User decision
+
+A subscriber reading a closure notice needs to find a deadline and leave with a usable export plan.
+
+**体验目标**　署名信配时间轴，迁移入口紧邻生效日期，窄屏可直接定位。
+
+## Journey · 操作路径
+
+**试走路径**　跳到六月生效日，展开导出步骤，回到四月重读通知。
+
+`Jump to June` → `Show export steps` → `Close steps` → `Back to April`
+
+After **Show export steps** look for `Open Settings`.
+
+## Transfer and evaluation · 迁移与验证
+
+In a service migration separate the notice date from cutover. Ask when access ends and where export starts.
+
+## Design preservation · 视觉保护
 
 A signature band and scalloped transition introduce a serif letter and timeline.
 
@@ -26,10 +44,12 @@ Jump to a milestone on mobile and locate the next action without rereading the i
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#arc`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#arc`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Jump to June** and check for **June 30**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Show export steps**. Look for **1 · Open Settings**.
 3. Use **Close steps** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-arc) · [Profile](../../../profiles/productivity/arc.md) · [All UX specs](../../README.md#productivity)
+
+[Interaction path](../../../examples/gallery/routes/productivity.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

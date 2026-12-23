@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L421) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L133)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/oracle/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L159)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/oracle/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L159)
+
+An accounts clerk wants to reconcile a cable invoice with the quantity actually received.
+
+**给参与者的任务**　账单数量能否由收货凭证支持？请指出有争议的物品、数量和对应凭证。
+
+**试走路径**　只看例外，查看收货凭证，再关闭凭证核对缺口是否仍有四件。
+
+Both images follow **Inspect mismatch**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L99)　`Only exceptions` → `Inspect mismatch` → `Close receipt`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L165) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L204)
 
-[Task UX.md · 专属规范](../../ux/ai/together.ai/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L316)
+[UX.md · 体验设计与取舍](../../ux/ai/together.ai/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L316)
+
+A capacity planner wants to compare two concurrency levels without confusing minute and hour rates.
+
+**给参与者的任务**　负责人问增加并发后每小时能多处理多少请求。请说明你使用的基准和单位。
+
+**试走路径**　加倍并发，切为小时吞吐量，再重置场景并观察基线。
+
+Both images follow **Double concurrency**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L182)　`Double concurrency` → `Use hourly rates` → `Reset scenario`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

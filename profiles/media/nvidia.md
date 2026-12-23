@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L893) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L59)
 
-[Task UX.md · 专属规范](../../ux/media/nvidia/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L84)
+[UX.md · 体验设计与取舍](../../ux/media/nvidia/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L84)
+
+A workstation buyer wants to compare frame rates without rewarding a lower resolution.
+
+**给参与者的任务**　现在可以用帧率直接判断哪台设备更快吗？请找出需要对齐的测试条件。
+
+**试走路径**　先算差距，切换到不同分辨率，确认排名暂停，再恢复相同条件。
+
+Both images follow **Compare 4K**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L45)　`Calculate FPS gap` → `Compare 4K` → `Match resolution`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

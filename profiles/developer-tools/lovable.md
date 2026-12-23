@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L245) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L76)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/lovable/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L96)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/lovable/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L96)
+
+A first-time builder needs an example of a good brief without sacrificing a half-written idea.
+
+**给参与者的任务**　想借一个园艺示例了解生成结果，但最后仍做自己的项目。怎样确认样例没有混进原方案？
+
+**试走路径**　试用园艺样例并查看提纲，回到自己的需求，核对提纲随之恢复。
+
+Both images follow **Try a sample**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L63)　`Try a sample` → `Review outline` → `Return to editing` → `Back to my brief` → `Review outline`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L845) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L16)
 
-[Task UX.md · 专属规范](../../ux/media/aljazeera/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L18)
+[UX.md · 体验设计与取舍](../../ux/media/aljazeera/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L18)
+
+A commuter reading an earlier dispatch wants to see what happened next without losing the update they were reading.
+
+**给参与者的任务**　先读十点半的报道，再补看后来的三条消息。回来后从哪条继续？
+
+**试走路径**　标记十点半消息，载入三条更新，找回标记并收起新增内容。
+
+Both images follow **Show 3 updates**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L10)　`Mark 10:30` → `Show 3 updates` → `Hide new entries`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

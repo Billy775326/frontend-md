@@ -8,7 +8,7 @@ demo('deloitte', 'Find a specialist', 'Start inquiry', 'Inquiry draft', (s) =>
           back('Back to matches'),
         )
       : cols(
-          art('North', 2),
+          art('North', 2, 'skyline'),
           box(heading('Regional operations team'), label('North office'), button('Start inquiry')),
         ),
   ),

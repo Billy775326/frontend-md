@@ -10,9 +10,13 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L853) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/apple.js#L1)
 
-[Task UX.md · 专属规范](../../ux/media/apple/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/apple.js#L1)
+[UX.md · 体验设计与取舍](../../ux/media/apple/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/apple.js#L1)
 
-Choose 512 GB, inspect the finish, open the review and return to the gallery. Verify the storage and finish together. 选择 512 GB，查看银色外观，进入配置复核后返回展台。确认容量、外观仍是原选择。
+Choose 512 GB, inspect the finish, open the review and return to the gallery. Verify the storage and finish together.
+
+**给参与者的任务**　选一台容量为基础款两倍的设备，检查背面再复核。回到展台后选项还在吗？发生了购买吗？
+
+**试走路径**　选 512 GB，查看两档的差异，切到背面后复核配置。返回时验证机身角度、银色和容量都保留。
 
 Both images follow **512 GB**. 两版截图对应同一步操作。
 

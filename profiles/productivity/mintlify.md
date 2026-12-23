@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L549) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L95)
 
-[Task UX.md · 专属规范](../../ux/productivity/mintlify/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L108)
+[UX.md · 体验设计与取舍](../../ux/productivity/mintlify/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L108)
+
+An integrator porting a request to Python needs the same result limit in both snippets.
+
+**给参与者的任务**　把一个限定返回数量的请求改写为 Python。怎样确认两种语言请求的记录数相同？
+
+**试走路径**　限制为十条，切到 Python，回 JavaScript，核对参数后恢复默认。
+
+Both images follow **Python**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L71)　`Limit to 10` → `Python` → `JavaScript` → `Restore 25`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

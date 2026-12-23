@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/basecamp/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/basecamp/DESIGN.md?plain=1#L496) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/basecamp/DESIGN.md?plain=1#L590)
 
-**项目进度汇报**　彩纸式分组按日期归档，黄色标记待答问题，补答旧问题不影响本期。
+**给参与者的任务**　上周漏答了问题，这周只想先打草稿。补答并反悔一次，说明哪一期的内容仍然可见。
 
-## Design fit
+## 项目进度汇报 · User decision
+
+A teammate answering an overdue check-in needs to keep this week’s response private.
+
+**体验目标**　彩纸式分组按日期归档，黄色标记待答问题，补答旧问题不影响本期。
+
+## Journey · 操作路径
+
+**试走路径**　先写本期草稿，再补答五月一日，撤销旧回复，核对五月八日草稿。
+
+`Draft May 8 reply` → `Reply to May 1` → `Undo reply`
+
+After **Reply to May 1** look for `May 8 draft` · After **Undo reply** look for `May 8 draft`.
+
+## Transfer and evaluation · 迁移与验证
+
+For recurring attendance bind answers to an occurrence. Ask which week still awaits a response.
+
+## Design preservation · 视觉保护
 
 Pastel paper, blue actions and marker-like yellow highlights give updates a document rhythm.
 
@@ -26,10 +44,12 @@ Reply to an older prompt and verify the latest prompt remains unanswered.
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#basecamp`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#basecamp`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Reply to May 1** and check for **May 1 · Answered**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Draft May 8 reply**. Look for **May 8 draft**.
 3. Use **Hide May 8 draft** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-basecamp) · [Profile](../../../profiles/productivity/basecamp.md) · [All UX specs](../../README.md#productivity)
+
+[Interaction path](../../../examples/gallery/routes/productivity.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

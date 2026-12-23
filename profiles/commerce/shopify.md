@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L821) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L65)
 
-[Task UX.md · 专属规范](../../ux/commerce/shopify/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L72)
+[UX.md · 体验设计与取舍](../../ux/commerce/shopify/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L72)
+
+A merchant wants to see a long title on a phone while trying a theme that is still unpublished.
+
+**给参与者的任务**　用另一个主题在手机上检查长商品名。离开后顾客看到哪个主题？
+
+**试走路径**　试装 Studio，切到手机宽度检查长标题，离开预览核对线上主题。
+
+Both images follow **Try Studio**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/commerce.js#L49)　`Try Studio` → `Preview phone` → `Fit storefront` → `Leave preview`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

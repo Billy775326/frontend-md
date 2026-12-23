@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L597) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L182)
 
-[Task UX.md · 专属规范](../../ux/productivity/todoist/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L219)
+[UX.md · 体验设计与取舍](../../ux/productivity/todoist/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L219)
+
+A writer uses Friday in the title of a recurring report without intending to set a due date.
+
+**给参与者的任务**　标题写的是周五简报，但你还没定截止日。怎样保留这几个字并取消日程安排？
+
+**试走路径**　去掉自动日期，预览任务，恢复建议后核对标题中的 Friday 没有丢。
+
+Both images follow **Remove date**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L134)　`Remove date` → `Preview task` → `Edit task` → `Restore suggestion`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

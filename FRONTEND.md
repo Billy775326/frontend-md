@@ -15,9 +15,28 @@ Use these six decisions when building or reviewing a front end. Record the ones 
 5. **Pick controls by intent.** State the object, scope, frequency and consequence. A [status update](profiles/productivity/monday.md) may belong in a cell. A [purchase approval](profiles/productivity/sap.md) needs context. Check supported CRUD operations only after placing actions.
 6. **Prove the outcome.** Test the main path and an interruption with representative data. Check focus, narrow layouts and recovery. Assert what must be absent as well as what must work. Identify server guarantees that need integration tests and ease-of-use claims that need user observation.
 
+## Review a template
+
+Use the six decisions above throughout these eight steps. Write the task before looking at the previous example. A recurring problem may justify a shared control. A familiar control alone gives no evidence that the problem recurs.
+
+| Step | Evidence to leave for the next reviewer |
+| --- | --- |
+| 1. Inspect the original | Link to layout and component sections in the pinned DESIGN.md. Identify the cues that orient the user and must survive in both versions. |
+| 2. Select a business situation | Start with the [category](ux/README.md). Choose one decision the visual hierarchy supports and a situation in which it would fail. |
+| 3. Describe the person | State the role, immediate need and costly misunderstanding. Mark assumed motivations as hypotheses. |
+| 4. Walk through the task | Follow entry, decision, visible result and interruption. Identify the object and state to restore on return. |
+| 5. Place controls | Decide what needs comparison, what belongs in sequence, what can wait and what to omit. Check available actions for the actual role. |
+| 6. Write UX.md | Explain the trade-off, preservation rules, accessibility, failure handling and transfer limits. Give a participant a task with no hints. |
+| 7. Implement both pages | Share the reference, records and primary action. Keep a working baseline. Capture the same moment and document any additional interactions separately. |
+| 8. Challenge the proposal | Test the sequence by keyboard and at narrow widths. Check a neighboring example for copied assumptions. Decide what observation would send you back to step four. |
+
+**Fourteen review questions** cover the intended experience, user, need, journey, information hierarchy, state transitions, decision principles, cognitive burden, feedback and recovery, access, trust, visual continuity, transfer and evaluation. Use them as prompts. An article might earn trust through evidence, a draft through non-destructive editing, and a retry through a precise recipient list.
+
+For example, [Cohere](ux/ai/cohere/UX.md) needs paired scores before showing a difference. [Oura](ux/media/oura/UX.md) needs a visible gap where a reading is missing. Both deal with missing data. A shared zero fallback would invalidate both decisions.
+
 ## Five user journeys
 
-Open the [gallery](examples/gallery/README.md) and select **5 journeys**. Read a linked UX.md for the actor, uncertainties, choices, failure paths and a task to give a participant. Each links to its visual source.
+Open the [gallery](examples/gallery/README.md) and select **5 highlights**. Read a linked UX.md for the actor, uncertainties, choices, failure paths and a task to give a participant. Each links to its visual source.
 
 | Task | What stays recognizable | What to observe |
 | --- | --- | --- |

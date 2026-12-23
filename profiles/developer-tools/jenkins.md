@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L237) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L61)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/jenkins/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L86)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/jenkins/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L86)
+
+A build owner wants a stable failure line while a log continues to grow.
+
+**给参与者的任务**　构建日志还在增长。找到最初缺少的文件，读完最新输出后再回到那一行。
+
+**试走路径**　定位第 82 行并固定，返回最新日志，再用阶段入口核对文件名。
+
+Both images follow **Jump to error**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L54)　`Jump to error` → `Pin failure` → `Back to latest` → `Jump to error`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

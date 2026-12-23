@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/elevenlabs/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/elevenlabs/DESIGN.md?plain=1#L347) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/elevenlabs/DESIGN.md?plain=1#L394)
 
-**声音试听选型**　浅色波形卡承载播放和进度，切换音色时沿用同一试读句，避免多段声音重叠。
+**给参与者的任务**　导演只想比较两位旁白对尾句停顿的处理。怎样确保听到的是同一句？
 
-## Design fit
+## 声音试听选型 · User decision
+
+A producer is casting two narrators against the same final phrase and needs the voices aligned in time.
+
+**体验目标**　浅色波形卡承载播放和进度，切换音色时沿用同一试读句，避免多段声音重叠。
+
+## Journey · 操作路径
+
+**试走路径**　跳到尾句，交替试听 June 与 Rowan，核对切换前后时间，再回到第八秒。
+
+`Jump to final phrase` → `June` → `Rowan` → `Return to 00:08`
+
+After **Rowan** look for `Rowan · 00:16` · After **Return to 00:08** look for `00:08`.
+
+## Transfer and evaluation · 迁移与验证
+
+For language lessons synchronize translations by phrase if durations differ. Measure unnecessary seeks after switching speaker.
+
+## Design preservation · 视觉保护
 
 Soft photographic gradients distinguish voices on an off-white canvas. The waveform card provides a natural playback target.
 
@@ -26,10 +44,12 @@ Switch voices midway. Only one sample plays and its place in the sentence is rec
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#elevenlabs`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#elevenlabs`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **June** and check for **June · 00:08**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Jump to final phrase**. Look for **00:16**.
 3. Use **Return to 00:08** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-elevenlabs) · [Profile](../../../profiles/ai/elevenlabs.md) · [All UX specs](../../README.md#ai)
+
+[Interaction path](../../../examples/gallery/routes/ai.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

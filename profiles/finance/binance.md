@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L677) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L1)
 
-[Task UX.md · 专属规范](../../ux/finance/binance/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L1)
+[UX.md · 体验设计与取舍](../../ux/finance/binance/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L1)
+
+An observer needs to identify which of two simulated quotes is stale without losing the selected row.
+
+**给参与者的任务**　当前选择的报价与另一行是否同样新鲜？指出落后的时间，恢复更新后再查一次。
+
+**试走路径**　暂停更新，对照两行时间，再恢复并核对延迟标志。
+
+Both images follow **Pause updates**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L1)　`Pause updates` → `Compare timestamps` → `Resume feed`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

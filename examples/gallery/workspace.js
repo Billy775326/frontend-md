@@ -60,7 +60,7 @@ function travelPage(step, ux, entry, followUp = '') {
   ) + '</div>'
   const topicsNav = row(...pageSpecs.get('character').entries.map(({title}, i) =>
     '<button data-entry="' + i + '" aria-pressed="' + (i === entry) + '">' + title + '</button>'))
-  return cols(art, ux ? stack(topicsNav, conversation) : conversation)
+  return cols(art, ux ? stack(topicsNav, conversation) : stack(conversation, topicsNav))
 }
 function renderWorkspace(item, state) {
   const sample = demos.get(item.id)
@@ -86,7 +86,7 @@ function renderWorkspace(item, state) {
   const foot = '<div class="pagefoot"><span>' + plain(item.name) + '　/　' + plain(area) +
     '</span><button data-top>Back to top ↑</button></div>'
   const layout = showInfo ? '<div class="info-view">' + context + notes + '</div>' :
-    '<div class="page-layout">' + body + (ux ? '' : context) + '</div>'
+    '<div class="page-layout">' + body + '</div>'
   return mast + '<div class="body">' + title + layout + '</div>' + foot
 }
 

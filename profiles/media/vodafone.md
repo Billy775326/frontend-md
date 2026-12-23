@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L973) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L187)
 
-[Task UX.md · 专属规范](../../ux/media/vodafone/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L229)
+[UX.md · 体验设计与取舍](../../ux/media/vodafone/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L229)
+
+A subscriber comparing cycles wants to distinguish remaining roaming data from domestic allowance.
+
+**给参与者的任务**　查五月可用的漫游流量。它与本地流量、通话额度各用什么单位，何时重置？
+
+**试走路径**　切到五月，查看两期差异，再回四月核对变化方向和单位。
+
+Both images follow **May cycle**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L141)　`May cycle` → `Compare cycles` → `April cycle`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

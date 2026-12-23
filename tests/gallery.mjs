@@ -162,11 +162,16 @@ try {
         for (const mode of ['design', 'ux']) {
           await page.locator(mode === 'design' ? '#before' : '#after').dispatchEvent('click')
           assert.equal(await scene.getAttribute('data-mode'), mode)
-          assert.equal(await scene.locator('.entry').count(), journey || mode === 'ux' ? 0 : 3)
+          assert.equal(await scene.locator('.entry').count(), 0)
           assert.equal(await alternate.count(), mode === 'ux' ? 1 : 0)
-          const heading = await scene.locator('h2').innerText()
+          const heading = await scene.evaluate(root => {
+            const title = root.querySelector('h2')
+            const type = getComputedStyle(title)
+            const brand = getComputedStyle(root.querySelector('.brandbar, .imprint'))
+            return [title.innerText, type.fontFamily, type.fontWeight, type.fontSize, type.color, brand.backgroundColor, root.dataset.format]
+          })
           if (mode === 'design') title = heading
-          else assert.equal(title, heading)
+          else assert.deepEqual(title, heading, 'Visual identity changed')
           const work = scene.locator('.work')
           const initial = await work.innerText()
           assert(!initial.includes(outcome), 'Outcome already present')
@@ -181,22 +186,25 @@ try {
             assert.equal(await alternate.innerText(), undo)
             assert(await alternate.evaluate(el => el === document.activeElement))
             await checkWidth(id)
-            if (width === 1280 && !journey) await shoot(id, 'design-ux')
             await alternate.press('Enter')
             assert.equal(await work.innerText(), initial, 'UX reversal failed')
-          } else if (width === 1280 && !journey) await shoot(id, 'design')
+          }
           const control = work.getByRole('button', { name: action, exact: true })
           if (width === 1280) await control.click()
           else await control.press('Enter')
-          if (width === 1280 && journey) await shoot(id, mode === 'ux' ? 'design-ux' : 'design')
+          if (width === 1280) await shoot(id, mode === 'ux' ? 'design-ux' : 'design')
           const after = await work.innerText()
           assert.notEqual(after, initial, 'No visible change')
           assert(after.includes(outcome), 'Missing ' + outcome)
           assert(!after.includes('undefined'))
           await checkWidth(id)
+          if (!journey && mode === 'ux') {
+            assert(await work.locator('.facts, .decision-note, .trail, .reading, .revision, .scale, .decision, .ledger, .frame-size, pre').count(), id + ' missing checkpoint')
+          }
           await scene.locator('[data-view=info]').dispatchEvent('click')
           if (mode === 'ux') await scene.locator('[data-expand]').dispatchEvent('click')
           assert.equal(await scene.locator('.entry p').count(), 3)
+          await checkWidth(id)
           await scene.locator('[data-entry="1"]').dispatchEvent('click')
           assert.equal(await scene.locator('.reader h3').innerText(), await scene.locator('[data-entry="1"]').evaluate(b => b.lastChild.textContent))
           await page.keyboard.press('Escape')

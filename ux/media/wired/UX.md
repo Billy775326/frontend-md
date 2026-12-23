@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/wired/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/wired/DESIGN.md?plain=1#L330) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/wired/DESIGN.md?plain=1#L391)
 
-**长篇专题阅读**　黑白杂志标题配章节锚点，放大插图后回到引用段落。
+**给参与者的任务**　作者说北部线路增长最快。用原始数值验证，再接着读引用该图的段落。
 
-## Design fit
+## 长篇专题阅读 · User decision
+
+A reader checking a magazine claim needs to return to the paragraph after consulting raw values.
+
+**体验目标**　黑白杂志标题配章节锚点，放大插图后回到引用段落。
+
+## Journey · 操作路径
+
+**试走路径**　打开图三，核对北区增长，再回到引文段落。
+
+`Open exhibit 3` → `Compare growth` → `Hide growth` → `Return to paragraph`
+
+After **Compare growth** look for `North +13`.
+
+## Transfer and evaluation · 迁移与验证
+
+For a data story keep source units next to the prose. Ask the reader to justify the headline with a value from the exhibit.
+
+## Design preservation · 视觉保护
 
 A stark black masthead and narrow display type create a magazine hierarchy on white.
 
@@ -26,10 +44,12 @@ Open a figure from the middle of an article, dismiss it and resume at the refere
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#wired`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#wired`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Open exhibit 3** and check for **Exhibit 3 · Source values**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Compare growth**. Look for **North +13**.
 3. Use **Hide growth** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-wired) · [Profile](../../../profiles/media/wired.md) · [All UX specs](../../README.md#media)
+
+[Interaction path](../../../examples/gallery/routes/media.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

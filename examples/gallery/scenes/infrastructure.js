@@ -155,7 +155,7 @@ demo('planetscale', 'Schema comparison', 'Swap branches', 'DROP COLUMN', (s) =>
 
 demo('posthog', 'Session replay', 'Inspect error', '00:42 paused', (s) =>
   stack(
-    art('Checkout', s ? 0 : 2, 'rings'),
+    art('Checkout', s ? 0 : 2, 'checkout'),
     meter(s ? 70 : 10),
     row(flip(s, 'Inspect error', 'Return to start'), tag(s ? '00:42 paused' : '00:06 playing')),
     s ? note('Validation error · Postal code missing') : label('00:42 · One recorded error'),
@@ -176,7 +176,7 @@ demo('sanity', 'Editorial preview', 'Receive late preview', 'Older response igno
   cols(
     box(heading('Draft 18'), lead('A guide to Seoul'), flip(s, 'Receive late preview', 'Replay')),
     stack(
-      art('Seoul', 3),
+      art('Seoul', 3, 'skyline'),
       tag('Preview 18'),
       label(s ? 'Older response ignored · v17' : 'Waiting for earlier request'),
     ),
@@ -231,6 +231,6 @@ demo('supabase', 'Row editor', 'Reverse sort', 'Descending', (s) =>
       ],
       s ? 2 : 1,
     ),
-    note(row(tag('Editing #7'), label('Oslo → Bergen')), field('City · draft', 'Bergen')),
+    note(row(tag('Editing #7'), label('Stored city · Oslo')), field('City · draft', 'Bergen')),
   ),
 )

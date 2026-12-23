@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1077) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/retro.js#L14)
 
-[Task UX.md · 专属规范](../../ux/retro/nintendo-2001/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/retro.js#L15)
+[UX.md · 体验设计与取舍](../../ux/retro/nintendo-2001/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/retro.js#L15)
+
+A visitor using a keyboard wants to locate the controller manual without playing a clip.
+
+**给参与者的任务**　只使用键盘找到控制器设置说明。它有几页？切换到短片后如何确认所在栏目？
+
+**试走路径**　打开文字菜单，切到手册，核对第七份说明的页数，再回到短片。
+
+Both images follow **Manuals**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/retro.js#L13)　`Text menu` → `Manuals` → `Clips`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

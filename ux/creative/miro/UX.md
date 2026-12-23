@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/miro/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/miro/DESIGN.md?plain=1#L535) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/miro/DESIGN.md?plain=1#L591)
 
-**白板投票主持**　亮黄会话栏显示余票，投票绑定白板对象，移动后票数不变。
+**给参与者的任务**　给想法 B 一票，再把它移到首位。收回一票以后，A 和 B 各有几票？
 
-## Design fit
+## 白板投票主持 · User decision
+
+A workshop host needs a vote to follow an idea even after cards trade places.
+
+**体验目标**　亮黄会话栏显示余票，投票绑定白板对象，移动后票数不变。
+
+## Journey · 操作路径
+
+**试走路径**　投给 B，移到第一格，撤回一票再还原布局，核对票没有留在位置上。
+
+`Vote for B` → `Move idea B` → `Withdraw vote` → `Undo move`
+
+After **Move idea B** look for `B · 5 votes` · After **Withdraw vote** look for `B · 4 votes`.
+
+## Transfer and evaluation · 迁移与验证
+
+For priority boards identify the proposal separately from its rank. Count votes assigned to A by mistake.
+
+## Design preservation · 视觉保护
 
 Canary yellow stands out naturally from the open white workspace.
 
@@ -26,10 +44,12 @@ Move an object during voting. Its tally follows it and remaining votes stay accu
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#miro`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#miro`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Move idea B** and check for **now in slot 1**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Vote for B**. Look for **B · 5 votes**.
 3. Use **Withdraw vote** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-miro) · [Profile](../../../profiles/creative/miro.md) · [All UX specs](../../README.md#creative)
+
+[Interaction path](../../../examples/gallery/routes/creative.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

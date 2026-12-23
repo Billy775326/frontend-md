@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L373) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L62)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/databricks/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L67)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/databricks/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L67)
+
+A steward investigating a sales discrepancy needs the exact raw ancestor of a cleaned table.
+
+**给参与者的任务**　从清洗好的订单表追溯到原始记录。哪次作业连接两个版本，回来时在哪个版本？
+
+**试走路径**　追到原始订单，查看两段作业，再回到清洗表第四版核对路径。
+
+Both images follow **Trace upstream**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L36)　`Trace upstream` → `Show job path` → `Back to clean_orders · v4`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

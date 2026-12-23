@@ -13,7 +13,7 @@ demo('bmw', 'Compare trims', 'Differences only', '1 difference', (s) =>
 
 demo('bmw-m', 'Circuit analysis', 'Sector 2', '00:34 — 01:02', (s) =>
   cols(
-    art('Sector ' + (s + 1), 4, 'route'),
+    art('Sector ' + (s + 1), 4, s ? 'sector2' : 'sector1'),
     stack(
       tabs(s, 'Sector 1', 'Sector 2'),
       heading(s ? '00:34 — 01:02' : '00:00 — 00:34'),
@@ -25,7 +25,7 @@ demo('bmw-m', 'Circuit analysis', 'Sector 2', '00:34 — 01:02', (s) =>
 
 demo('bugatti', 'Exterior details', 'Inspect wheel', 'Detail 01', (s) =>
   stack(
-    art(s ? 'Detail 01' : 'Side profile', 4, s ? 'rings' : 'car'),
+    art(s ? 'Detail 01' : 'Side profile', 4, s ? 'alloy' : 'coupe'),
     row(
       flip(s, 'Inspect wheel', 'Return to side profile'),
       label(s ? 'Alloy pattern · Front wheel' : 'Camera 2 · Driver side'),
@@ -35,7 +35,7 @@ demo('bugatti', 'Exterior details', 'Inspect wheel', 'Detail 01', (s) =>
 
 demo('ferrari', 'Racing archive', '1984 season', 'Monza · 1984', (s) =>
   cols(
-    art('Heritage', 0, 'car'),
+    art('Heritage', 0, 'heritage'),
     stack(
       tabs(s, '1983 season', '1984 season'),
       label('Video paused'),
@@ -47,7 +47,7 @@ demo('ferrari', 'Racing archive', '1984 season', 'Monza · 1984', (s) =>
 
 demo('lamborghini', 'Exterior finish', 'Glacier blue', 'Blue selected', (s) =>
   stack(
-    art('', s ? 1 : 5, 'car'),
+    art('', s ? 1 : 5, 'wedge'),
     row(tabs(s, 'Solar gold', 'Glacier blue'), tag(s ? 'Blue selected' : 'Gold selected')),
     label('Locked camera · Side profile · Studio light'),
   ),
@@ -55,7 +55,7 @@ demo('lamborghini', 'Exterior finish', 'Glacier blue', 'Blue selected', (s) =>
 
 demo('renault', 'Build your package', 'Choose touring', 'Replace sport wheels?', (s) =>
   cols(
-    art('City edition', 5, 'car'),
+    art('City edition', 5, 'compact'),
     stack(
       tag('Current · Sport'),
       label('19 in sport wheels'),
@@ -68,7 +68,7 @@ demo('renault', 'Build your package', 'Choose touring', 'Replace sport wheels?',
 
 demo('tesla', 'Review your build', 'Edit finish', 'Finish options', (s) =>
   stack(
-    art('Touring', s === 2 ? 0 : 4, 'car'),
+    art('Touring', s === 2 ? 0 : 4, 'touring'),
     row(tag('Long range'), tag('Five seats'), label(s === 2 ? 'Red' : 'Graphite')),
     s === 1
       ? stack(heading('Finish options'), row(button('Use red', 2), back('Keep graphite')))

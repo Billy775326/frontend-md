@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L189) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L247)
 
-[Task UX.md · 专属规范](../../ux/ai/x.ai/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L372)
+[UX.md · 体验设计与取舍](../../ux/ai/x.ai/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L372)
+
+A client maintainer needs to know whether a string parser can survive an API upgrade.
+
+**给参与者的任务**　现有客户端只接受字符串。能否原样升级？请用返回内容解释判断。
+
+**试走路径**　在旧版试跑字符串客户端，切换新版核对结构化返回，再切回旧版。
+
+Both images follow **v2.1**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L212)　`Test string client` → `v2.1` → `v2.0`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

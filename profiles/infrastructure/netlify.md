@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L413) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L120)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/netlify/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L148)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/netlify/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L148)
+
+A reviewer writing feedback must keep the preview attached to the build originally inspected.
+
+**给参与者的任务**　正在给预览提意见时新构建完成了。你刚写的批注会交给哪一版？
+
+**试走路径**　先在 41 上写批注，再让 42 完成，确认原预览和批注归属后重放。
+
+Both images follow **Finish newer build**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L90)　`Annotate build 41` → `Finish newer build` → `Replay build`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

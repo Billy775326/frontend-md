@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/minimax/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/minimax/DESIGN.md?plain=1#L464) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/minimax/DESIGN.md?plain=1#L520)
 
-**多模态模型选型**　渐变卡区分输出类型，进入同类后按时长和格式对齐比较，解释不兼容项。
+**给参与者的任务**　需要一段不能剪接的十二秒镜头。哪种模型可以交付，剩下的余量是多少？
 
-## Design fit
+## 多模态模型选型 · User decision
+
+A producer needs an uninterrupted twelve-second shot and cannot hide a shortfall with a cut.
+
+**体验目标**　渐变卡区分输出类型，进入同类后按时长和格式对齐比较，解释不兼容项。
+
+## Journey · 操作路径
+
+**试走路径**　设定十二秒连续镜头，核对两种模型的余量，清除限定后说明谁仍然不够。
+
+`Require 12 seconds` → `Check 12 s shot` → `Hide shot check` → `Clear duration`
+
+After **Check 12 s shot** look for `3 s spare`.
+
+## Transfer and evaluation · 迁移与验证
+
+For an audio render distinguish one-take limits from a stitched total. Ask which model can deliver without an edit.
+
+## Design preservation · 视觉保护
 
 Colored gradient cards differentiate model families. A white comparison matrix can hold exact capability values.
 
@@ -26,10 +44,12 @@ Choose video, then require a duration only one option supports. Explain each exc
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#minimax`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#minimax`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Require 12 seconds** and check for **Limit exceeded**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Check 12 s shot**. Look for **4 s short**.
 3. Use **Hide shot check** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-minimax) · [Profile](../../../profiles/ai/minimax.md) · [All UX specs](../../README.md#ai)
+
+[Interaction path](../../../examples/gallery/routes/ai.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

@@ -5,13 +5,16 @@ const category = find('header select')
 const list = find('nav')
 let current
 const drafts = new Map()
-const fresh = () => ({ ux: true, flow: {}, step: 0, entry: 0, view: 'main', alternate: false, tips: new Set(), expanded: false, query: '', zoom: false })
+const fresh = () => ({ ux: true, flow: {}, step: 0, topic: 0, entry: 0, view: 'main', alternate: false, tips: new Set(), expanded: false, query: '', zoom: false })
 let state = fresh()
 function updateHint() {
   const page = pageSpecs.get(current.id)
   const sample = demos.get(current.id)
   const interaction = interactions.get(current.id)
-  const action = state.ux && (!journeys.has(current.id) || scene.querySelector('[data-alternate]')) ? (state.alternate ? interaction.undo : interaction.action) : sample.action
+  const suggested = state.ux && scene.querySelector('[data-alternate]')
+  const primary = scene.querySelector('.work [data-to]')
+  const action = suggested ? (state.alternate ? interaction.undo : interaction.action)
+    : primary && state.step ? primary.textContent : sample.action
   find('#why').textContent = (state.ux ? 'DESIGN.md + UX.md' : 'DESIGN.md') +
     '　/　' + (state.view === 'info' ? page.reference : 'Try · 试一试　' + action)
 }
@@ -25,6 +28,8 @@ function draw(origin) {
   const example = journeys.get(current.id)
   const dedicated = Boolean(example)
   scene.toggleAttribute('data-journey', dedicated)
+  if (dedicated) delete scene.dataset.format
+  else scene.dataset.format = routes.get(current.id).format
   if (dedicated) {
     scene.innerHTML = renderJourney(example, state)
     if (state.view === 'info') {
@@ -43,6 +48,7 @@ function draw(origin) {
     }
   } else {
     scene.innerHTML = renderWorkspace(current, state)
+    if (state.view === 'main') showCheckpoint(scene.querySelector('.task-surface'), current, state)
     prepareTools(scene, state)
   }
   updateHint()
@@ -52,7 +58,7 @@ function draw(origin) {
   if (origin && !dedicated) {
     const buttons = [...scene.querySelectorAll('button')]
     const target = buttons.find((node) => node.textContent === origin) ||
-      scene.querySelector('.work button, .reader button') || scene.querySelector('h2')
+      scene.querySelector('.work [data-to], .reader button') || scene.querySelector('.work button') || scene.querySelector('h2')
     if (target.tagName === 'H2') target.tabIndex = -1
     target.focus({ preventScroll: true })
     const rect = target.getBoundingClientRect()
@@ -98,11 +104,11 @@ function openExample() {
     '/' +
     current.id +
     '/UX.md'
-  find('#profile').textContent = current.name + ' · UX.md ↗'
+  find('#profile').textContent = current.name + ' · UX.md · 体验设计与取舍 ↗'
   document.title = current.name + ' · frontend-md'
   find('#task').textContent = current.task + ' · ' + current.zh
   const route = journeys.get(current.id)
-  find('#step').textContent = route ? route.journey + ' ' + route.journeyZh : sample.action + ' → ' + sample.outcome
+  find('#step').textContent = route ? route.journey + ' ' + route.journeyZh : routes.get(current.id).exercise + '　' + routes.get(current.id).steps.map(([action]) => action).join(' → ')
   const page = pageSpecs.get(current.id)
   find('#issue').textContent = pageDifference(current.id).join(' ')
   find('#rule').textContent = 'UX.md · ' + String(page.rule).padStart(2, '0')
@@ -150,6 +156,10 @@ scene.oninput = (e) => {
   if (runJourneyEvent('input', e)) return
   if (!e.target.dataset.field) return
   drafts.set(e.target.dataset.field, e.target.value)
+  if (current.id === 'supabase') {
+    const pending = scene.querySelector('.revision ins')
+    if (pending) pending.textContent = e.target.value || 'Empty city'
+  }
   if (state.alternate && ['slack','supabase'].includes(current.id)) {
     state.alternate = false
     scene.querySelector('[data-preview]')?.remove()
@@ -179,8 +189,8 @@ scene.onclick = (e) => {
     if (current.id === 'deepseek') state.snapshot = state.alternate ? '' : scene.querySelector('[data-field]').value
     state.alternate = !state.alternate
     if (current.id === 'character') {
-      if (state.alternate) state.tips.add(state.entry)
-      else state.tips.delete(state.entry)
+      if (state.alternate) state.tips.add(state.topic)
+      else state.tips.delete(state.topic)
     }
     draw()
     scene.querySelector('[data-alternate]').focus()
@@ -189,15 +199,20 @@ scene.onclick = (e) => {
   if (view) {
     state.view = view
   } else if (entry !== undefined) {
-    state.entry = Number(entry)
-    if (current.id === 'character') state.alternate = state.tips.has(state.entry)
-    if (!state.ux && current.id !== 'character') state.view = 'info'
+    if (state.view === 'main' && current.id === 'character') {
+      state.topic = Number(entry)
+      state.alternate = state.tips.has(state.topic)
+    } else {
+      state.entry = Number(entry)
+      state.view = 'info'
+    }
   } else if (expand !== undefined) {
     state.expanded = !state.expanded
     draw()
     scene.querySelector('[data-expand]').focus({preventScroll: true})
     return
   } else if (to !== undefined) {
+    if (current.id === 'framer' && Number(to) === 0) delete state.flow.width
     if (current.id === 'ollama' && state.step !== Number(to)) state.alternate = false
     if (['gemini','slack'].includes(current.id)) state.alternate = false
     state.step = Number(to)
@@ -205,7 +220,7 @@ scene.onclick = (e) => {
   draw(control.textContent)
   if (to !== undefined && state.ux && ['character','perplexity'].includes(current.id))
     scene.querySelector('.work [data-to]')?.focus()
-  if (entry !== undefined && journeys.has(current.id)) scene.querySelector('[data-entry="'+entry+'"]').focus()
+  if (entry !== undefined) scene.querySelector('[data-entry="'+entry+'"]').focus()
   if (view === 'info') scene.querySelector('.reader button').focus()
   if (view === 'main') scene.querySelector(journeys.has(current.id) ? '[data-view=info]' : '[data-view=main]').focus()
 }

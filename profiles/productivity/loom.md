@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L541) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L80)
 
-[Task UX.md · 专属规范](../../ux/productivity/loom/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L97)
+[UX.md · 体验设计与取舍](../../ux/productivity/loom/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L97)
+
+A teammate writing a comment wants to inspect a later frame without moving the original annotation.
+
+**给参与者的任务**　在一个演示画面写下意见，再去看后半段。别人打开这条评论会落到哪里？
+
+**试走路径**　固定十六秒评论，跳到一分十秒，再回到评论时刻。
+
+Both images follow **Seek to 01:10**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L62)　`Pin comment time` → `Seek to 01:10` → `Return to comment`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

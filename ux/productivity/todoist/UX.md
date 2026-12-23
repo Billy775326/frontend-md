@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/todoist/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/todoist/DESIGN.md?plain=1#L508) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/todoist/DESIGN.md?plain=1#L569)
 
-**快速记录待办**　暖白底单一红色入口优先记录标题，移除识别出的日期不破坏原文。
+**给参与者的任务**　标题写的是周五简报，但你还没定截止日。怎样保留这几个字并取消日程安排？
 
-## Design fit
+## 快速记录待办 · User decision
+
+A writer uses Friday in the title of a recurring report without intending to set a due date.
+
+**体验目标**　暖白底单一红色入口优先记录标题，移除识别出的日期不破坏原文。
+
+## Journey · 操作路径
+
+**试走路径**　去掉自动日期，预览任务，恢复建议后核对标题中的 Friday 没有丢。
+
+`Remove date` → `Preview task` → `Edit task` → `Restore suggestion`
+
+After **Preview task** look for `No due date`.
+
+## Transfer and evaluation · 迁移与验证
+
+For travel notes keep extracted destinations independent of prose. Ask which calendar date would actually be set.
+
+## Design preservation · 视觉保护
 
 A single tactile red action stands out on warm neutral surfaces and pastel tiles.
 
@@ -26,10 +44,12 @@ Remove an inferred date before saving and verify the unmodified title survives.
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#todoist`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#todoist`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Remove date** and check for **No due date**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Preview task**. Look for **Due · Friday**.
 3. Use **Edit task** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-todoist) · [Profile](../../../profiles/productivity/todoist.md) · [All UX specs](../../README.md#productivity)
+
+[Interaction path](../../../examples/gallery/routes/productivity.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

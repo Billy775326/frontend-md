@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L157) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L196)
 
-[Task UX.md · 专属规范](../../ux/ai/runwayml/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L300)
+[UX.md · 体验设计与取舍](../../ux/ai/runwayml/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L300)
+
+A film editor must check that a six-second loop ends before the next shot.
+
+**给参与者的任务**　需要保留原片第四秒到第十秒的画面。交付片段有多长？如果撤回这次剪辑会怎样？
+
+**试走路径**　裁到四至十秒，预览循环，退出后恢复完整片段。
+
+Both images follow **Trim to selection**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L173)　`Trim to selection` → `Preview range` → `Exit range preview` → `Restore full clip`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

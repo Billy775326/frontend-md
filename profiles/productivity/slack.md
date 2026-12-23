@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L589) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L170)
 
-[Task UX.md · 专属规范](../../ux/productivity/slack/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L194)
+[UX.md · 体验设计与取舍](../../ux/productivity/slack/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L194)
+
+A contributor drafting two replies must know whether a message will reach the thread or the entire channel.
+
+**给参与者的任务**　分别给两个讨论写不同回复。其中一条考虑发到频道，切回另一条后说明谁会看到它。
+
+**试走路径**　预览第一条的频道分享，换到冲刺讨论，核对收件人，再回到发布计划。
+
+Both images follow **Sprint notes**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L120)　`Preview channel share` → `Sprint notes` → `Launch plan` → `Preview channel share`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L637) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L47)
 
-[Task UX.md · 专属规范](../../ux/creative/figma/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L42)
+[UX.md · 体验设计与取舍](../../ux/creative/figma/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L42)
+
+A collaborator needs to resolve one comment on a heading at high zoom and find it again.
+
+**给参与者的任务**　处理标题上的第三条批注。缩小画布后又想讨论，能否找到同一条意见？
+
+**试走路径**　放大到第三条批注，解决后缩回画板，再打开同一条。
+
+Both images follow **Zoom to pin 3**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L28)　`Zoom to pin 3` → `Resolve pin 03` → `Fit artboard` → `Reopen pin 03`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

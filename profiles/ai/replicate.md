@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L149) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L184)
 
-[Task UX.md · 专属规范](../../ux/ai/replicate/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L285)
+[UX.md · 体验设计与取舍](../../ux/ai/replicate/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L285)
+
+A designer tweaking a seed wants to send a colleague the parameters that produced the saved image.
+
+**给参与者的任务**　你改了下次实验的种子，但同事想重现已经保存的那幅山景。该把哪套参数发给他？
+
+**试走路径**　改变种子，对比快照与草稿，再还原并确认没有差异。
+
+Both images follow **Change seed to 92**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L164)　`Change seed to 92` → `Diff parameters` → `Revert to 41`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

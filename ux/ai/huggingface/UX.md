@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/huggingface/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/huggingface/DESIGN.md?plain=1#L678) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/huggingface/DESIGN.md?plain=1#L738)
 
-**模型仓库选型**　等宽仓库名连同所有者和版本展示，复制时保留完整标识，防止同名误选。
+**给参与者的任务**　同事只说要 atlas。把 field 维护的那一版交给他，他能否准确复现你的选择？
 
-## Design fit
+## 模型仓库选型 · User decision
+
+An ML engineer needs a reproducible import for one of two identically named classification models.
+
+**体验目标**　等宽仓库名连同所有者和版本展示，复制时保留完整标识，防止同名误选。
+
+## Journey · 操作路径
+
+**试走路径**　预览导入，切换到 field 所有者，核对修订，再切回原仓库。
+
+`Preview pinned import` → `field/atlas` → `studio/atlas`
+
+After **field/atlas** look for `b22` · After **studio/atlas** look for `a19`.
+
+## Transfer and evaluation · 迁移与验证
+
+Pin a package registry entry to namespace and digest. A correct model name with the wrong owner still fails the handoff.
+
+## Design preservation · 视觉保护
 
 Monospaced repository names, compact gray hierarchy and strong black controls favor precise scanning.
 
@@ -26,10 +44,12 @@ Choose two repositories with the same short name and verify the copied reference
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#huggingface`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#huggingface`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **field/atlas** and check for **field/atlas@b22**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Preview pinned import**. Look for **revision="a19"**.
 3. Use **Close import** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-huggingface) · [Profile](../../../profiles/ai/huggingface.md) · [All UX specs](../../README.md#ai)
+
+[Interaction path](../../../examples/gallery/routes/ai.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

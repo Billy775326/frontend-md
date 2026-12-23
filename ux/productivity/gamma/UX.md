@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/gamma/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/gamma/DESIGN.md?plain=1#L568) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/gamma/DESIGN.md?plain=1#L631)
 
-**演示内容编排**　渐变章节配大纲和预览，键盘整体移动章节时保留子页顺序。
+**给参与者的任务**　把发布章节提前，同时让时间线仍在该章第二页。恢复原顺序后它在哪里？
 
-## Design fit
+## 演示内容编排 · User decision
+
+A presenter moving a section needs its Timeline slide to remain second inside that section.
+
+**体验目标**　渐变章节配大纲和预览，键盘整体移动章节时保留子页顺序。
+
+## Journey · 操作路径
+
+**试走路径**　先定位时间线，再上移整章并还原，观察章序改变而页序不变。
+
+`Locate Timeline` → `Move section up` → `Move section down`
+
+After **Move section up** look for `01 / Launch / 02` · After **Move section down** look for `02 / Launch / 02`.
+
+## Transfer and evaluation · 迁移与验证
+
+For course modules preserve lesson order when moving units. Ask where the learner will find Timeline after the move.
+
+## Design preservation · 视觉保护
 
 A progression of sky gradients and rounded headings reinforces a sequence of sections.
 
@@ -26,10 +44,12 @@ Move a three-slide section and verify its internal order and selected slide rema
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#gamma`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#gamma`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Move section up** and check for **02 · Market**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Locate Timeline**. Look for **02 / Launch / 02**.
 3. Use **Hide location** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-gamma) · [Profile](../../../profiles/productivity/gamma.md) · [All UX specs](../../README.md#productivity)
+
+[Interaction path](../../../examples/gallery/routes/productivity.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L869) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L34)
 
-[Task UX.md · 专属规范](../../ux/media/ghost/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L49)
+[UX.md · 体验设计与取舍](../../ux/media/ghost/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L49)
+
+An editor testing a newsletter needs confirmation that subscribers have yet to receive it.
+
+**给参与者的任务**　正式发给订阅者之前先给编辑看一封。现在分别有多少人收到了邮件？
+
+**试走路径**　发送测试邮件，核对正式受众计数，再重置测试。
+
+Both images follow **Send test**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L28)　`Send test` → `Audit recipients` → `Close audit` → `Reset test`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L437) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L156)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/posthog/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L200)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/posthog/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L200)
+
+A researcher needs to inspect a checkout error without moving an earlier bookmark.
+
+**给参与者的任务**　六秒处有个值得回看的动作。先查结账失败原因，再找回最初的位置。
+
+**试走路径**　标记六秒处，定位四十二秒的错误，返回后核对标记仍属原时刻。
+
+Both images follow **Inspect error**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L117)　`Bookmark 00:06` → `Inspect error` → `Return to start`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

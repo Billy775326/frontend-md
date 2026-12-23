@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L741) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L103)
 
-[Task UX.md · 专属规范](../../ux/finance/ramp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L148)
+[UX.md · 体验设计与取舍](../../ux/finance/ramp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L148)
+
+A traveler wants to retry one failed upload without touching receipts that already succeeded.
+
+**给参与者的任务**　火车票已上传，酒店凭据失败。再次处理后为什么失败列表空了？
+
+**试走路径**　筛选失败收据，重试酒店发票，查看空结果，再还原失败场景。
+
+Both images follow **Retry hotel**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L80)　`Failed receipts only` → `Retry hotel` → `Replay upload`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L941) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L139)
 
-[Task UX.md · 专属规范](../../ux/media/suno/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L169)
+[UX.md · 体验设计与取舍](../../ux/media/suno/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L169)
+
+A songwriter switching takes needs a valid time inside the shorter recording.
+
+**给参与者的任务**　把试听从长版本换成短版本。刚才的位置还有效吗？从头听过后能回到哪里？
+
+**试走路径**　切到短版本，核对播放头截断位置，从头试听，再恢复进度。
+
+Both images follow **Take B**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L102)　`Take B` → `Audition from start` → `Restore playhead`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

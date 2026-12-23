@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1005) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/enterprise.js#L33)
 
-[Task UX.md · 专属规范](../../ux/enterprise/palantir/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/enterprise.js#L26)
+[UX.md · 体验设计与取舍](../../ux/enterprise/palantir/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/enterprise.js#L26)
+
+An intake analyst needs to transfer an inventory discrepancy with its evidence attached.
+
+**给参与者的任务**　把库存差异交给运营。接手的人要查哪两条证据？移交是否意味着数量已对上？
+
+**试走路径**　准备交接，分派给运营，再退回受理，检查案例编号和差额。
+
+Both images follow **Assign to operations**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/enterprise.js#L19)　`Prepare handoff` → `Assign to operations` → `Return to intake`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

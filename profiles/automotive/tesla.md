@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1061) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L69)
 
-[Task UX.md · 专属规范](../../ux/automotive/tesla/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L115)
+[UX.md · 体验设计与取舍](../../ux/automotive/tesla/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L115)
+
+A shopper revisiting paint wants to retain the compatible cabin and range choices.
+
+**给参与者的任务**　改成红色车漆，保留原先的座位和续航选择。哪些后续步骤需要重选？
+
+**试走路径**　回到外观步骤，查看配置单，选红色，再核对座位和续航版本。
+
+Both images follow **Edit finish**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/automotive.js#L55)　`Edit finish` → `Review selections` → `Use red`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

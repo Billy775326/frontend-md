@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L69) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L53)
 
-[Task UX.md · 专属规范](../../ux/ai/huggingface/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L102)
+[UX.md · 体验设计与取舍](../../ux/ai/huggingface/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L102)
+
+An ML engineer needs a reproducible import for one of two identically named classification models.
+
+**给参与者的任务**　同事只说要 atlas。把 field 维护的那一版交给他，他能否准确复现你的选择？
+
+**试走路径**　预览导入，切换到 field 所有者，核对修订，再切回原仓库。
+
+Both images follow **field/atlas**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L57)　`Preview pinned import` → `field/atlas` → `studio/atlas`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

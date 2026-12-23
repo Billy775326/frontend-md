@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L829) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L79)
 
-[Task UX.md · 专属规范](../../ux/commerce/starbucks/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L90)
+[UX.md · 体验设计与取舍](../../ux/commerce/starbucks/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L90)
+
+A commuter changing pickup stores wants to retain the drink details while identifying the unavailable ingredient.
+
+**给参与者的任务**　到另一家门店取同一杯饮料。哪些要求还能沿用，哪项要重新向顾客确认？
+
+**试走路径**　打开饮品摘要，更换到车站门店，核对规格与冰量，返回原店。
+
+Both images follow **Central station**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/commerce.js#L58)　`Review drink` → `Central station` → `West end`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L357) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L27)
 
-[Task UX.md · 专属规范](../../ux/infrastructure/clickhouse/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L32)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/clickhouse/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L32)
+
+A query analyst needs to separate elapsed time from scan volume without switching the query under inspection.
+
+**给参与者的任务**　最大扫描量对应的查询也最慢吗？改变排序后说明详情所属的查询。
+
+**试走路径**　按扫描量重排，对比 q93 与 q71，再按耗时还原，核对选中项。
+
+Both images follow **Sort by rows**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L19)　`Sort by rows` → `Compare with q93` → `Sort by time`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

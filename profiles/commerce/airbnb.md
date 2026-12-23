@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L781) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L1)
 
-[Task UX.md · 专属规范](../../ux/commerce/airbnb/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L1)
+[UX.md · 体验设计与取舍](../../ux/commerce/airbnb/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L1)
+
+Two guests comparing a short stay need to match a map pin to the total for their dates.
+
+**给参与者的任务**　两人住两晚。请从地图回到刚才的房源，并分清每晚均价和整次住宿费用。
+
+**试走路径**　展开每晚均价，切地图找 12 号房源，再回列表核对人数与两晚总价。
+
+Both images follow **Map view**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/commerce.js#L1)　`Show nightly average` → `Map view` → `Return to list`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

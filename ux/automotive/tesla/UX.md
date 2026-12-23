@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/tesla/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/tesla/DESIGN.md?plain=1#L160) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/tesla/DESIGN.md?plain=1#L83)
 
-**车辆配置续选**　全屏展台固定简短摘要，回到首步修改后保留兼容的后续选择。
+**给参与者的任务**　改成红色车漆，保留原先的座位和续航选择。哪些后续步骤需要重选？
 
-## Design fit
+## 车辆配置续选 · User decision
+
+A shopper revisiting paint wants to retain the compatible cabin and range choices.
+
+**体验目标**　全屏展台固定简短摘要，回到首步修改后保留兼容的后续选择。
+
+## Journey · 操作路径
+
+**试走路径**　回到外观步骤，查看配置单，选红色，再核对座位和续航版本。
+
+`Edit finish` → `Review selections` → `Use red`
+
+After **Review selections** look for `Cabin · Five seats` · After **Use red** look for `Five seats`.
+
+## Transfer and evaluation · 迁移与验证
+
+For custom hardware retain compatible options when a finish changes. Check which subsequent selections were lost.
+
+## Design preservation · 视觉保护
 
 A full-viewport showroom image and sparse interface keep focus on one configuration step.
 
@@ -26,10 +44,12 @@ Return to the first choice from review, change it and verify compatible later op
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#tesla`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#tesla`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Edit finish** and check for **Finish options**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Review selections**. Look for **Cabin · Five seats**.
 3. Use **Close receipt** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-tesla) · [Profile](../../../profiles/automotive/tesla.md) · [All UX specs](../../README.md#automotive)
+
+[Interaction path](../../../examples/gallery/routes/automotive.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

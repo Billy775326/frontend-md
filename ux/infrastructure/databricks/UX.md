@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/databricks/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/databricks/DESIGN.md?plain=1#L550) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/databricks/DESIGN.md?plain=1#L611)
 
-**数据血缘追溯**　暖灰分区固定数据集，等宽路径逐层追溯，返回时保留版本。
+**给参与者的任务**　从清洗好的订单表追溯到原始记录。哪次作业连接两个版本，回来时在哪个版本？
 
-## Design fit
+## 数据血缘追溯 · User decision
+
+A steward investigating a sales discrepancy needs the exact raw ancestor of a cleaned table.
+
+**体验目标**　暖灰分区固定数据集，等宽路径逐层追溯，返回时保留版本。
+
+## Journey · 操作路径
+
+**试走路径**　追到原始订单，查看两段作业，再回到清洗表第四版核对路径。
+
+`Trace upstream` → `Show job path` → `Back to clean_orders · v4`
+
+After **Show job path** look for `orders_raw@v2` · After **Back to clean_orders · v4** look for `clean_orders`.
+
+## Transfer and evaluation · 迁移与验证
+
+In report lineage pair each source with a revision. Record whether a user attributes a transformation to the adjacent job.
+
+## Design preservation · 视觉保护
 
 Warm stone sections alternate with navy teal. Mono labels distinguish technical names.
 
@@ -26,10 +44,12 @@ Follow two ancestors, then step back to the same version of the intermediate dat
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#databricks`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#databricks`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Trace upstream** and check for **orders_raw**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Show job path**. Look for **28 → sales_daily**.
 3. Use **Hide job path** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-databricks) · [Profile](../../../profiles/infrastructure/databricks.md) · [All UX specs](../../README.md#infrastructure)
+
+[Interaction path](../../../examples/gallery/routes/infrastructure.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

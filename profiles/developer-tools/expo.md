@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L213) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L22)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/expo/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L35)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/expo/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L35)
+
+A tester preparing a device handoff needs the link to match the selected platform and internal channel.
+
+**给参与者的任务**　测试员临时换成 Android 手机。把适用于新设备的内测信息整理好，核对构建号和链接。
+
+**试走路径**　先准备 iOS 测试信息，切到 Android，核对构建号和链接，再切回。
+
+Both images follow **Android**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L23)　`Prepare tester note` → `Android` → `iOS`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

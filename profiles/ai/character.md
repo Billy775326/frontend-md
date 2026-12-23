@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L21) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/workspace.js#L45)
 
-[Task UX.md · 专属规范](../../ux/ai/character/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L1)
+[UX.md · 体验设计与取舍](../../ux/ai/character/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L1)
+
+A curious visitor wants a local tea recommendation before deciding whether the conversation merits an account.
+
+**给参与者的任务**　想在京都找个歇脚喝茶的地方，又暂时不想注册。问到建议后离开保存流程，还能接着聊吗？
+
+**试走路径**　选吃喝话题，追问后尝试保存，取消登录，换到清晨再回来看追问。
+
+Both images follow **Keep conversation**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L1)　`Local flavors` → `Ask Mika for a tip` → `Keep conversation` → `Keep exploring` → `Morning walks` → `Local flavors`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

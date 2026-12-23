@@ -2,9 +2,27 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/snowflake/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/snowflake/DESIGN.md?plain=1#L604) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/snowflake/DESIGN.md?plain=1#L669)
 
-**计算用量核对**　冷灰分区按时间对齐用量，跨日峰值展开时标明日期和时区。
+**给参与者的任务**　这次导入跨了午夜。东八区的同事要查哪天、几点的记录？用量会改变吗？
 
-## Design fit
+## 计算用量核对 · User decision
+
+A warehouse analyst reconciling overnight usage needs to place a spike on the right local day.
+
+**体验目标**　冷灰分区按时间对齐用量，跨日峰值展开时标明日期和时区。
+
+## Journey · 操作路径
+
+**试走路径**　展开跨日峰值，切到东八区再切回，核对时间变动和用量不变。
+
+`Inspect spike` → `Use UTC+08` → `Return to UTC`
+
+After **Use UTC+08** look for `07:45` · After **Return to UTC** look for `May 03`.
+
+## Transfer and evaluation · 迁移与验证
+
+For shift logs preserve the underlying instant. Ask which reporting day receives the peak in each zone.
+
+## Design preservation · 视觉保护
 
 Sky-blue actions on white and cool gray bands keep section boundaries clear.
 
@@ -26,10 +44,12 @@ Select a spike across midnight and verify both dates and the time zone in detail
 
 ### Try the prototype · 本地验证
 
-Open the [gallery](../../../examples/gallery/README.md) at `index.html#snowflake`. The two pages use the same fictional records. The prototype illustrates the interactions below. Verify the broader requirements above in the adopting product.
+Open the [gallery](../../../examples/gallery/README.md) at `index.html#snowflake`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **Inspect spike** and check for **May 03**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Use UTC+08**. Look for **06:00**.
 3. Use **Return to UTC** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-snowflake) · [Profile](../../../profiles/infrastructure/snowflake.md) · [All UX specs](../../README.md#infrastructure)
+
+[Interaction path](../../../examples/gallery/routes/infrastructure.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

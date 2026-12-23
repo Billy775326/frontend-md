@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L981) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L199)
 
-[Task UX.md · 专属规范](../../ux/media/wired/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L248)
+[UX.md · 体验设计与取舍](../../ux/media/wired/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L248)
+
+A reader checking a magazine claim needs to return to the paragraph after consulting raw values.
+
+**给参与者的任务**　作者说北部线路增长最快。用原始数值验证，再接着读引用该图的段落。
+
+**试走路径**　打开图三，核对北区增长，再回到引文段落。
+
+Both images follow **Open exhibit 3**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L149)　`Open exhibit 3` → `Compare growth` → `Hide growth` → `Return to paragraph`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

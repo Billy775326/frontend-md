@@ -62,9 +62,9 @@ demo('figma', 'Landing page annotations', 'Zoom to pin 3', '200% · Heading', (s
 
 demo('framer', 'Canvas width', 'Set 624 px', '624 px · Custom', (s) =>
   stack(
-    row(flip(s, 'Set 624 px', 'Use 800 px'), tag(s ? '624 px · Custom' : '800 px · Desktop')),
+    row(flip(s, 'Set 624 px', 'Use 800 px'), tag(s ? (state.flow.width ?? 624) + ' px · Custom' : '800 px · Desktop')),
     '<div style="width:' +
-      (s ? '624' : '800') +
+      (s ? (state.flow.width ?? 624) : 800) +
       'px;max-width:100%;margin:auto">' +
       art('North journal', 4) +
       '</div>',
@@ -104,7 +104,7 @@ demo('sketch', 'Symbol overrides', 'Reset label', 'Label restored', (s) =>
 
 demo('webflow', 'Preflight review', 'Fix missing title', '2 blockers left', (s) =>
   cols(
-    art(s ? 'Open house' : 'Untitled', 2),
+    art(s ? 'Open house' : 'Untitled', 2, 'listing'),
     stack(
       heading(s ? '2 blockers left' : '3 publication blockers'),
       label('01 · Missing image caption'),

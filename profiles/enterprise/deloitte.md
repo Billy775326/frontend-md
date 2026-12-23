@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L989) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/enterprise.js#L1)
 
-[Task UX.md · 专属规范](../../ux/enterprise/deloitte/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/enterprise.js#L1)
+[UX.md · 体验设计与取舍](../../ux/enterprise/deloitte/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/enterprise.js#L1)
+
+An energy client wants to route an inquiry to the right regional team without re-entering the service.
+
+**给参与者的任务**　北部能源客户想咨询运营业务。开始填表再返回，哪些条件决定它会转给谁？
+
+**试走路径**　确认路由，开始咨询，返回匹配页复核行业、地区和服务。
+
+Both images follow **Start inquiry**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/enterprise.js#L1)　`Check routing` → `Start inquiry` → `Back to matches`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

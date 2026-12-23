@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L581) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L150)
 
-[Task UX.md · 专属规范](../../ux/productivity/sap/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L179)
+[UX.md · 体验设计与取舍](../../ux/productivity/sap/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L179)
+
+A delegated approver needs to determine the authority gap before routing a purchase.
+
+**给参与者的任务**　这张采购申请是否在你的权限内？差额是多少，应由谁接手？
+
+**试走路径**　进入申请，计算超出额度的部分，返回队列前说明由谁处理。
+
+Both images follow **Review request**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L111)　`Review request` → `Check approval gap` → `Close calculation` → `Return to queue`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

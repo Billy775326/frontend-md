@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L965) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L175)
 
-[Task UX.md · 专属规范](../../ux/media/uber/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L211)
+[UX.md · 体验设计与取舍](../../ux/media/uber/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L211)
+
+A rider at a station needs a pickup gate identifiable from words as well as the map.
+
+**给参与者的任务**　不依赖地图颜色，为东门接车写一句能找到乘客的说明。换回西门后还能照用吗？
+
+**试走路径**　切到东门，预览接车说明，再切到西门确认路标和地址。
+
+Both images follow **East entrance**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L132)　`East entrance` → `Preview pickup note` → `West entrance`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

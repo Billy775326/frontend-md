@@ -10,7 +10,17 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L253) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L89)
 
-[Task UX.md · 专属规范](../../ux/developer-tools/nuxt/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L116)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/nuxt/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L116)
+
+A maintainer upgrading a site must omit incompatible modules from the install command.
+
+**给参与者的任务**　项目要升级到第四版。哪些模块能一起安装，哪个需要暂缓？给出可以交给维护者的命令。
+
+**试走路径**　整理可安装模块，换到第四版，核对旧图表为何缺席，再退回。
+
+Both images follow **Nuxt 4**. 两版截图对应同一步操作。
+
+[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L78)　`Prepare compatible install` → `Nuxt 4` → `Nuxt 3`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
