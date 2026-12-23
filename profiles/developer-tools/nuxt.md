@@ -1,0 +1,23 @@
+# Nuxt · Choose a framework module
+
+[All profiles](../README.md#developer-tools) · [中文选型](../../docs/catalog.zh-CN.md#developer-tools) · [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/nuxt/DESIGN.md)
+
+**框架模块选择** — 暗色模块目录先显示兼容性，改变框架版本后解释不可用项并更新安装命令。
+
+## Visual evidence
+
+Mint accents and fine outlines separate code windows from a dark module catalogue.
+
+[Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/nuxt/DESIGN.md?plain=1#L645) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/nuxt/DESIGN.md?plain=1#L702)
+
+## Proposed interaction
+
+Expose version compatibility and maintenance status on each result. Put setup commands in the selected module panel.
+
+## Trade-off
+
+A logo wall alone makes unsupported modules appear interchangeable.
+
+## Acceptance case
+
+Change the framework version. Incompatible choices lose their install action and explain why.

@@ -1,0 +1,23 @@
+# PayPal · Check a payment request
+
+[All profiles](../README.md#finance) · [中文选型](../../docs/catalog.zh-CN.md#finance) · [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/paypal/DESIGN.md)
+
+**收款请求核对** — 大号金额紧邻币种和请求方，同额请求在窄屏也能区分。
+
+## Visual evidence
+
+Bold black type on white makes a single amount prominent against occasional colored sections.
+
+[Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/paypal/DESIGN.md?plain=1#L376) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/paypal/DESIGN.md?plain=1#L442)
+
+## Proposed interaction
+
+Keep requester identity, currency and purpose adjacent to the amount. Separate declining from continuing.
+
+## Trade-off
+
+An oversize amount alone can hide a mistaken recipient.
+
+## Acceptance case
+
+Review two requests for the same amount. Their identities and references remain distinguishable at mobile width.

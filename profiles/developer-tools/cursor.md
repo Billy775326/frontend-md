@@ -1,0 +1,23 @@
+# Cursor · Review a suggested patch
+
+[All profiles](../README.md#developer-tools) · [中文选型](../../docs/catalog.zh-CN.md#developer-tools) · [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/cursor/DESIGN.md)
+
+**代码补丁审查** — 暖白背景弱化未改行，按差异块采纳或拒绝，避免整文件替换。
+
+## Visual evidence
+
+Warm cream and soft near-black type leave contrast available for code changes.
+
+[Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/cursor/DESIGN.md?plain=1#L369) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/cursor/DESIGN.md?plain=1#L415)
+
+## Proposed interaction
+
+Keep unchanged lines quiet. Let the reviewer accept a hunk in place and inspect the remaining diff.
+
+## Trade-off
+
+A single full-file replacement hides unrelated edits.
+
+## Acceptance case
+
+Reject one of two hunks and verify that only the accepted lines change.

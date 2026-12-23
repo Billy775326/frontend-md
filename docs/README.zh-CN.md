@@ -1,15 +1,35 @@
-# UX.md
+# frontend-md
 
-[English](../README.md) · [中文规范](UX.zh-CN.md) · [英文规范](../UX.md)
+[English](../README.md) · [134 套选型目录](catalog.zh-CN.md) · [六个设计问题](FRONTEND.zh-CN.md) · [中文交互规范](UX.zh-CN.md)
 
-先确定用户要完成的任务，再结合项目的 DESIGN.md 选择交互方式。把选择依据写进业务流程，用浏览器验证结果。
+面向开发者和 AI 编程助手的前端设计决策与验收指南。先看用户要完成的任务，再结合 DESIGN.md 决定信息层级、控件与操作位置，最后验证结果和失败恢复。
+
+**编辑入口放在哪里？** [高频状态更新](../profiles/productivity/monday.md)可以直接放在单元格里。[采购审批](../profiles/productivity/sap.md)需要先核对金额和例外。监测列表要跨行对比数据，低频修改可以放到详情。同一个动作在不同任务里有不同安排。
+
+## 按业务任务选型
+
+[完整目录](catalog.zh-CN.md)覆盖固定版本中的全部 134 套视觉参考。每套包含中文场景摘要、英文分析、设计来源、建议交互、取舍理由和验收用例。下文的两种监测布局提供可运行实现。
+
+| 分类 | 数量 | 业务场景示例 |
+| --- | ---: | --- |
+| [AI 与大模型平台](catalog.zh-CN.md#ai) | 23 | [Perplexity](../profiles/ai/perplexity.md) · 回答引用核验 |
+| [开发工具与 IDE](catalog.zh-CN.md#developer-tools) | 18 | [Raycast](../profiles/developer-tools/raycast.md) · 键盘命令启动 |
+| [后端、数据库与运维](catalog.zh-CN.md#infrastructure) | 18 | [Supabase](../profiles/infrastructure/supabase.md) · 数据库单行编辑 |
+| [生产力与 SaaS](catalog.zh-CN.md#productivity) | 16 | [Slack](../profiles/productivity/slack.md) · 频道内回复讨论串 |
+| [设计与创意工具](catalog.zh-CN.md#creative) | 8 | [Figma](../profiles/creative/figma.md) · 设计稿批注审阅 |
+| [金融与加密货币](catalog.zh-CN.md#finance) | 13 | [Stripe](../profiles/finance/stripe.md) · 事件投递排查 |
+| [电商与零售](catalog.zh-CN.md#commerce) | 7 | [Airbnb](../profiles/commerce/airbnb.md) · 住宿候选比较 |
+| [媒体与消费科技](catalog.zh-CN.md#media) | 19 | [IBM](../profiles/media/ibm.md) · 跨行比较监测批次 |
+| [企业与咨询](catalog.zh-CN.md#enterprise) | 3 | [McKinsey](../profiles/enterprise/mckinsey.md) · 研究图表核验 |
+| [汽车](catalog.zh-CN.md#automotive) | 7 | [BMW](../profiles/automotive/bmw.md) · 车型配置级别对比 |
+| [复古网页](catalog.zh-CN.md#retro) | 2 | [Dell (1996)](../profiles/retro/dell-1996.md) · 复古产品目录导航 |
 
 ## 同一批数据，两种任务
 
 | 跨行比较最近批次 | 连续审阅监测计划 |
 | --- | --- |
-| [![按列对齐的监测表格](table.png)](../profiles/ibm.md) | [![列表和常驻详情面板](split.png)](../profiles/linear.md) |
-| [IBM 风格表格](../profiles/ibm.md)让完成数对齐，点任务名查看详情。 | [Linear 风格队列](../profiles/linear.md)保留详情区，切换选中项即可继续审阅。 |
+| [![按列对齐的监测表格](table.png)](../profiles/media/ibm.md) | [![列表和常驻详情面板](split.png)](../profiles/productivity/linear.app.md) |
+| [IBM 风格表格](../profiles/media/ibm.md)让完成数对齐，点任务名查看详情。 | [Linear 风格队列](../profiles/productivity/linear.app.md)保留详情区，切换选中项即可继续审阅。 |
 
 任务名已经能打开结果，重复的“进入任务”会挤占比较空间。示例把重命名和移至回收站放在详情里。若用户的主要任务变成连续修改多条记录，应验证行内编辑是否更顺手。增删查改放在规范附录，最后检查遗漏。
 
@@ -35,12 +55,27 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
-仅检查本地链接和双语规则结构可执行 `npm run check`。完整测试还会运行[浏览器场景](../tests/queue.mjs)。示例使用模拟数据，服务端保护与真实用户体验需另行验证。
+运行 `npm run check` 可检查本地链接、双语目录覆盖范围和方案结构。[浏览器测试](../tests/queue.mjs)使用模拟监测数据。服务端保护和真实用户偏好需要另行验证。
 
-[视觉规范](../DESIGN.md) · [架构边界](spec.md) · [贡献指南](../AGENTS.md) · [更新记录](../CHANGELOG.md)
+核对上游时，把示例路径替换为包含 `990a5dc` 提交的 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 本地 Git 仓库。检查只读取 Git 对象，保留两边工作区。
 
-## 致谢与许可
+```sh
+npm run check:sources -- ../awesome-design-md
+```
 
-感谢 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 提供设计参考。两套方案分别链接了原始视觉分析文档。交互提案和示例流程由本项目独立设计，与相关品牌无隶属关系。
+## 目录导航
 
-[MIT 许可证](../LICENSE) © 2026 Billy775326。
+| 路径 | 用途 |
+| --- | --- |
+| [FRONTEND.md](FRONTEND.zh-CN.md) | 从设计依据到验收的六个问题 |
+| [UX.md](UX.zh-CN.md) | 可独立使用的交互规则 |
+| [profiles/](catalog.zh-CN.md) | 按 11 类检索具体业务场景 |
+| [templates/](../templates) | 业务流程与编程助手接入模板 |
+| [examples/](../examples/queue) 和 [tests/](../tests) | 双布局示例及验证 |
+| [DESIGN.md](../DESIGN.md) 和 [docs/](spec.md) | 示例视觉规范与项目边界 |
+
+[贡献指南](../AGENTS.md) · [更新记录](../CHANGELOG.md)
+
+## 开源许可与致谢
+
+原创内容采用 [MIT 许可证](../LICENSE)，版权归 Billy775326（2026）所有。感谢 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 及贡献者提供视觉参考。[第三方声明](../THIRD_PARTY_NOTICES.md)保留了上游版本、原始版权与 MIT 许可全文。交互方案由本项目独立设计，与涉及的品牌无隶属关系。

@@ -55,7 +55,7 @@ function labels() {
   profile.options[0].text = t('IBM · Compare', 'IBM · 对比')
   profile.options[1].text = t('Linear · Review', 'Linear · 审阅')
   title.textContent = bin ? t('Trash', '回收站') : t('Monitoring tasks', '监测任务')
-  document.title = 'UX.md · ' + title.textContent
+  document.title = 'frontend-md · ' + title.textContent
   create.hidden = bin
   create.textContent = t('+ New task', '＋ 新建任务')
   query.placeholder = t('Search by task name', '搜索任务名称')

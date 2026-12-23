@@ -1,11 +1,16 @@
 {
-  "name": "ux-md",
+  "name": "frontend-md",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
-  "scripts": {
-    "check": "node tests/docs.mjs",
-    "test": "npm run check && node tests/queue.mjs"
+  "engines": {
+    "node": ">=22"
   },
-  "devDependencies": { "playwright": "1.64.0" }
+  "scripts": {
+    "check": "node tests/docs.mjs && node tests/profiles.mjs",
+    "test": "npm run check && node tests/queue.mjs",
+    "check:sources": "node tests/profiles.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.64.0"
+  }
 }

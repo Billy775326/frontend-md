@@ -1,0 +1,23 @@
+# Loom · Comment on a recording
+
+[All profiles](../README.md#productivity) · [中文选型](../../docs/catalog.zh-CN.md#productivity) · [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/loom/DESIGN.md)
+
+**录屏时间点评论** — 蓝色操作贴近视频，评论绑定起草时刻，拖动进度后时间锚点不漂移。
+
+## Visual evidence
+
+Cobalt actions and generous rounded media surfaces make the video the primary object.
+
+[Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/loom/DESIGN.md?plain=1#L403) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/loom/DESIGN.md?plain=1#L469)
+
+## Proposed interaction
+
+Anchor comments to playback time. Pause when drafting and offer a link back to the exact frame.
+
+## Trade-off
+
+A general discussion below the video forces people to describe positions manually.
+
+## Acceptance case
+
+Start a comment, seek elsewhere and verify the draft keeps its original timestamp.

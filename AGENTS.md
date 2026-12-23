@@ -1,4 +1,4 @@
-# Contributing to UX.md
+# Contributing to frontend-md
 
 Read README.md, UX.md and the affected profile. For the demo, read DESIGN.md and docs/ui.md before editing. The adoption snippet lives in templates/AGENTS.md.
 
@@ -6,3 +6,7 @@ Read README.md, UX.md and the affected profile. For the demo, read DESIGN.md and
 - Keep English and Simplified Chinese rule numbers and coverage aligned. Use synthetic examples and credit sources.
 - For a new profile, name the task, cite the visual reference, explain a rejected layout and give an observable acceptance case. Avoid assigning a universal interaction to a brand.
 - Run npm run check for documentation and npm test for demo changes after the setup in README.md. Review rendered results when changing layout. No build is needed.
+
+## Catalog changes
+
+Read [FRONTEND.md](FRONTEND.md) before editing a workflow. Keep the upstream folder name as the filename under the appropriate category in profiles. Link the matching version of DESIGN.md and the exact layout and component sections. Update both catalogs and README counts. Preserve older public links on moves. Run the [source comparison](README.md#verification) when changing the reference set.

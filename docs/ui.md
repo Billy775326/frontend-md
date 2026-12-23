@@ -4,7 +4,7 @@ One operator reviews synthetic tasks during a single page visit. A task has a st
 
 ## Choose the surface
 
-A person comparing completion counts benefits from [aligned fields](../profiles/ibm.md). A person reading several plans benefits from a [persistent inspector](../profiles/linear.md). Both layouts share data. The selector lets reviewers test the two hypotheses. A production screen should choose based on the real task.
+A person comparing completion counts benefits from [aligned fields](../profiles/media/ibm.md). A person reading several plans benefits from a [persistent inspector](../profiles/productivity/linear.app.md). Both layouts share data. The selector lets reviewers test the two hypotheses. A production screen should choose based on the real task.
 
 ## Action map
 

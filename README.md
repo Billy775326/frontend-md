@@ -1,15 +1,35 @@
-# UX.md
+# frontend-md
 
-[简体中文](docs/README.zh-CN.md) · [English rules](UX.md) · [中文规范](docs/UX.zh-CN.md)
+[简体中文](docs/README.zh-CN.md) · [Browse 134 workflows](profiles/README.md) · [Six design decisions](FRONTEND.md) · [UX.md](UX.md)
 
-Design interactions around the task someone is doing. Pair your existing DESIGN.md with a short workflow decision and a browser check. The rules work with any front-end stack or coding agent.
+A front-end design guide for developers and AI coding agents. Start with the user's task, turn a DESIGN.md reference into a layout and controls, then verify that people can finish the work and recover from mistakes.
+
+**Where should an edit action go?** Put a frequent [status change](profiles/productivity/monday.md) in its cell. Show the amount and exceptions before a [purchase approval](profiles/productivity/sap.md). In a comparison table, give the space to data and move infrequent edits into detail. The same operation can need different controls.
+
+## Browse by task
+
+The [catalog](profiles/README.md) covers all 134 visual references in the pinned collection. Each profile cites the source, proposes an interaction, explains a trade-off and gives a testable scenario. These are design proposals. The two monitoring layouts below have a runnable implementation.
+
+| Collection | Profiles | Example task |
+| --- | ---: | --- |
+| [AI & LLM Platforms](profiles/README.md#ai) | 23 | [Perplexity](profiles/ai/perplexity.md) · Check answer citations |
+| [Developer Tools & IDEs](profiles/README.md#developer-tools) | 18 | [Raycast](profiles/developer-tools/raycast.md) · Launch a keyboard command |
+| [Backend, Database & DevOps](profiles/README.md#infrastructure) | 18 | [Supabase](profiles/infrastructure/supabase.md) · Edit a database row |
+| [Productivity & SaaS](profiles/README.md#productivity) | 16 | [Slack](profiles/productivity/slack.md) · Reply inside a channel thread |
+| [Design & Creative Tools](profiles/README.md#creative) | 8 | [Figma](profiles/creative/figma.md) · Review spatial annotations |
+| [Fintech & Crypto](profiles/README.md#finance) | 13 | [Stripe](profiles/finance/stripe.md) · Investigate webhook delivery |
+| [E-commerce & Retail](profiles/README.md#commerce) | 7 | [Airbnb](profiles/commerce/airbnb.md) · Shortlist accommodation |
+| [Media & Consumer Tech](profiles/README.md#media) | 19 | [IBM](profiles/media/ibm.md) · Compare monitoring runs |
+| [Enterprise & Consulting](profiles/README.md#enterprise) | 3 | [McKinsey](profiles/enterprise/mckinsey.md) · Inspect a research exhibit |
+| [Automotive](profiles/README.md#automotive) | 7 | [BMW](profiles/automotive/bmw.md) · Compare vehicle trims |
+| [Retro Web](profiles/README.md#retro) | 2 | [Dell (1996)](profiles/retro/dell-1996.md) · Navigate an archival catalogue |
 
 ## Same records, two workflows
 
 | Compare run totals | Review plans in sequence |
 | --- | --- |
-| [![Flat comparison table with one task link per row](docs/table.png)](profiles/ibm.md) | [![Compact queue with a persistent inspector](docs/split.png)](profiles/linear.md) |
-| [IBM-inspired table](profiles/ibm.md) keeps counts aligned. Select the name for detail. | [Linear-inspired queue](profiles/linear.md) keeps one plan open while the selection changes. |
+| [![Flat comparison table with one task link per row](docs/table.png)](profiles/media/ibm.md) | [![Compact queue with a persistent inspector](docs/split.png)](profiles/productivity/linear.app.md) |
+| [IBM-inspired table](profiles/media/ibm.md) keeps counts aligned. Select the name for detail. | [Linear-inspired queue](profiles/productivity/linear.app.md) keeps one plan open while the selection changes. |
 
 The task name already opens the run. A duplicate entry link would take space from the information people compare. Rename and Move to trash belong to the inspected task in this example. If frequent inline changes are the main job, test an inline editor. Use the CRUD appendix to check coverage after choosing the interaction.
 
@@ -27,7 +47,9 @@ Example request for a coding agent
 
 Download the repository and open [examples/queue/index.html](examples/queue/index.html) from disk. No build or server is required. Change layouts, search for Mobile, inspect a record, simulate a failed save and restore a removed task. Reload resets all sample data.
 
-For contributors, use Node.js 22 or newer with npm at the repository root. The browser checks need Playwright Chromium and its system libraries.
+## Verification
+
+Use Node.js 22 or newer and npm from the repository root. The example has no build step. Browser tests require Chromium and its system libraries.
 
 ```sh
 npm ci
@@ -35,12 +57,27 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
-Run `npm run check` for local links and bilingual rule structure alone. The full suite also runs [browser scenarios](tests/queue.mjs). The example uses synthetic data and cannot establish server protections or usability outcomes.
+Run `npm run check` for local links, bilingual coverage and profile structure. The [browser tests](tests/queue.mjs) cover the synthetic monitoring example. Server guarantees and actual user preferences need separate verification.
 
-[Design](DESIGN.md) · [Architecture](docs/spec.md) · [Contributing](AGENTS.md) · [Changes](CHANGELOG.md)
+To compare against the original collection, replace the example path with a local Git checkout of [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) containing commit `990a5dc`. The check reads Git objects and leaves both working trees untouched.
 
-## Acknowledgments and license
+```sh
+npm run check:sources -- ../awesome-design-md
+```
 
-Thanks to [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) for the DESIGN.md collection that inspired the paired examples. The profiles link to the visual references. The interaction proposals and sample workflows are independent work. This project is unaffiliated with the referenced brands.
+## Repository guide
 
-[MIT license](LICENSE) © 2026 Billy775326.
+| Path | Purpose |
+| --- | --- |
+| [FRONTEND.md](FRONTEND.md) | Make six decisions from evidence through acceptance. |
+| [UX.md](UX.md) | Reuse interaction rules independently of the catalog. |
+| [profiles/](profiles/README.md) | Select by task across 11 categories. |
+| [templates/](templates) | Adapt workflow notes and agent instructions to a product. |
+| [examples/](examples/queue) and [tests/](tests) | Try the two layouts and inspect their checks. |
+| [DESIGN.md](DESIGN.md) and [docs/](docs/spec.md) | Understand the sample design and project boundaries. |
+
+[Contributing](AGENTS.md) · [Changes](CHANGELOG.md)
+
+## License and acknowledgments
+
+Original work is available under the [MIT License](LICENSE) © 2026 Billy775326. Thanks to [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) and its contributors for the visual references. See [third-party notices](THIRD_PARTY_NOTICES.md) for the pinned source, original copyright and full MIT terms. The proposed workflows are independent of the referenced brands.

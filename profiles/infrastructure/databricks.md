@@ -1,0 +1,23 @@
+# Databricks · Trace a dataset upstream
+
+[All profiles](../README.md#infrastructure) · [中文选型](../../docs/catalog.zh-CN.md#infrastructure) · [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/databricks/DESIGN.md)
+
+**数据血缘追溯** — 暖灰分区固定数据集，等宽路径逐层追溯，返回时保留版本。
+
+## Visual evidence
+
+Warm stone sections alternate with navy teal. Mono labels distinguish technical names.
+
+[Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/databricks/DESIGN.md?plain=1#L550) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/databricks/DESIGN.md?plain=1#L611)
+
+## Proposed interaction
+
+Keep the selected dataset in a fixed header and let people step through upstream jobs with a path back.
+
+## Trade-off
+
+An expanded graph of all branches overwhelms a single investigation.
+
+## Acceptance case
+
+Follow two ancestors, then step back to the same version of the intermediate dataset.

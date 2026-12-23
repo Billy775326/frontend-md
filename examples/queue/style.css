@@ -88,3 +88,7 @@ footer input { width:18px; height:18px; accent-color:var(--accent) }
   dialog { padding:20px }
   .actions button { padding-inline:10px }
 }
+@media (max-width:420px) {
+  .wordmark { width:100% }
+  .bar select { flex:1 }
+}
