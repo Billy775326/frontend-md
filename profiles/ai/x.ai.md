@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Release pages have no comparison path · 版本介绍缺少切换入口
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L189) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L278)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![xAI · Release pages have no comparison path](../../docs/gallery/x.ai-before.png) | ![xAI · v2.1](../../docs/gallery/x.ai-ui.png) | ![xAI · March 18](../../docs/gallery/x.ai-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![xAI · DESIGN.md](../../docs/gallery/x.ai-design.png)](../../docs/gallery/x.ai-design.png) | [![xAI · DESIGN.md + UX.md](../../docs/gallery/x.ai-design-ux.png)](../../docs/gallery/x.ai-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`v2.1` → `March 18`
 

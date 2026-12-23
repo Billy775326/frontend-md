@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Copy includes output and prompt · 复制范围包含提示符和输出
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L133) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L191)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![OpenCode AI · Copy includes output and prompt](../../docs/gallery/opencode.ai-before.png) | ![OpenCode AI · Show command only](../../docs/gallery/opencode.ai-ui.png) | ![OpenCode AI · Ready to copy](../../docs/gallery/opencode.ai-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![OpenCode AI · DESIGN.md](../../docs/gallery/opencode.ai-design.png)](../../docs/gallery/opencode.ai-design.png) | [![OpenCode AI · DESIGN.md + UX.md](../../docs/gallery/opencode.ai-design-ux.png)](../../docs/gallery/opencode.ai-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`Show command only` → `Ready to copy`
 

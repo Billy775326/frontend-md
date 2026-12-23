@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — One save for the entire grid · 整表保存可能误改其他行
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L477) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L216)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Supabase · One save for the entire grid](../../docs/gallery/supabase-before.png) | ![Supabase · Reverse sort](../../docs/gallery/supabase-ui.png) | ![Supabase · Descending](../../docs/gallery/supabase-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Supabase · DESIGN.md](../../docs/gallery/supabase-design.png)](../../docs/gallery/supabase-design.png) | [![Supabase · DESIGN.md + UX.md](../../docs/gallery/supabase-design-ux.png)](../../docs/gallery/supabase-design-ux.png) |
+
+Filter rows while keeping Table schema nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Table schema。无匹配时可清除条件，恢复原列表。
 
 **Try · 试一试**　`Reverse sort` → `Descending`
 

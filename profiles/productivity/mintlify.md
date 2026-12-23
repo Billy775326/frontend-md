@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Playground loses custom parameters · 切换示例丢失自定义参数
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L549) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L107)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Mintlify · Playground loses custom parameters](../../docs/gallery/mintlify-before.png) | ![Mintlify · Python](../../docs/gallery/mintlify-ui.png) | ![Mintlify · client.list](../../docs/gallery/mintlify-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Mintlify · DESIGN.md](../../docs/gallery/mintlify-design.png)](../../docs/gallery/mintlify-design.png) | [![Mintlify · DESIGN.md + UX.md](../../docs/gallery/mintlify-design-ux.png)](../../docs/gallery/mintlify-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`Python` → `client.list`
 

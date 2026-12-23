@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Tools displace the shot · 工具栏占据取景空间
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L157) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L227)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Runway · Tools displace the shot](../../docs/gallery/runwayml-before.png) | ![Runway · Trim to selection](../../docs/gallery/runwayml-ui.png) | ![Runway · Clip duration · 6 s](../../docs/gallery/runwayml-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Runway · DESIGN.md](../../docs/gallery/runwayml-design.png)](../../docs/gallery/runwayml-design.png) | [![Runway · DESIGN.md + UX.md](../../docs/gallery/runwayml-design-ux.png)](../../docs/gallery/runwayml-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Trim to selection` → `Clip duration · 6 s`
 

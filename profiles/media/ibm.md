@@ -10,11 +10,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Duplicate links and competing row actions · 入口重复，低频操作挤占信息列
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L885) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L71)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![IBM · Duplicate links and competing row actions](../../docs/gallery/ibm-before.png) | ![IBM · Search visibility](../../docs/gallery/ibm-ui.png) | ![IBM · Task #2](../../docs/gallery/ibm-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![IBM · DESIGN.md](../../docs/gallery/ibm-design.png)](../../docs/gallery/ibm-design.png) | [![IBM · DESIGN.md + UX.md](../../docs/gallery/ibm-design-ux.png)](../../docs/gallery/ibm-design-ux.png) |
+
+Filter by Orion and inspect its run with the sampling plan still available. Clear an unmatched filter to recover the list. 按 Orion 筛选，打开任务核对进度和采样计划。输入无匹配的条件，再清除筛选恢复列表。
 
 **Try · 试一试**　`Search visibility` → `Task #2`
 

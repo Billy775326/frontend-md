@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Actions lack an environment · 预览与上线目标混淆
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L317) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L192)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Vercel · Actions lack an environment](../../docs/gallery/vercel-before.png) | ![Vercel · Inspect previous](../../docs/gallery/vercel-ui.png) | ![Vercel · Commit 71cb](../../docs/gallery/vercel-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Vercel · DESIGN.md](../../docs/gallery/vercel-design.png)](../../docs/gallery/vercel-design.png) | [![Vercel · DESIGN.md + UX.md](../../docs/gallery/vercel-design-ux.png)](../../docs/gallery/vercel-design-ux.png) |
+
+Filter rows while keeping Project details nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Project details。无匹配时可清除条件，恢复原列表。
 
 **Try · 试一试**　`Inspect previous` → `Commit 71cb`
 

@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Conflicting data gets overwritten · 冲突字段只能批量覆盖
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L621) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L20)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Clay · Conflicting data gets overwritten](../../docs/gallery/clay-before.png) | ![Clay · Keep original city](../../docs/gallery/clay-ui.png) | ![Clay · City preserved](../../docs/gallery/clay-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Clay · DESIGN.md](../../docs/gallery/clay-design.png)](../../docs/gallery/clay-design.png) | [![Clay · DESIGN.md + UX.md](../../docs/gallery/clay-design-ux.png)](../../docs/gallery/clay-design-ux.png) |
+
+Filter rows while keeping Merge policy nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Merge policy。无匹配时可清除条件，恢复原列表。
 
 **Try · 试一试**　`Keep original city` → `City preserved`
 

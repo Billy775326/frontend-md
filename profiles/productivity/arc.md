@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Deadlines hidden in a carousel · 迁移期限藏在轮播中
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L485) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L1)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Arc · Deadlines hidden in a carousel](../../docs/gallery/arc-before.png) | ![Arc · Jump to June](../../docs/gallery/arc-ui.png) | ![Arc · June 30](../../docs/gallery/arc-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Arc · DESIGN.md](../../docs/gallery/arc-design.png)](../../docs/gallery/arc-design.png) | [![Arc · DESIGN.md + UX.md](../../docs/gallery/arc-design-ux.png)](../../docs/gallery/arc-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`Jump to June` → `June 30`
 

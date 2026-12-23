@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — View copies hide record identity · 各视图副本缺少统一记录标识
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L613) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L1)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Airtable · View copies hide record identity](../../docs/gallery/airtable-before.png) | ![Airtable · Gallery](../../docs/gallery/airtable-ui.png) | ![Airtable · Gallery view](../../docs/gallery/airtable-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Airtable · DESIGN.md](../../docs/gallery/airtable-design.png)](../../docs/gallery/airtable-design.png) | [![Airtable · DESIGN.md + UX.md](../../docs/gallery/airtable-design-ux.png)](../../docs/gallery/airtable-design-ux.png) |
+
+Filter rows while keeping Publication notes nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Publication notes。无匹配时可清除条件，恢复原列表。
 
 **Try · 试一试**　`Gallery` → `Gallery view`
 

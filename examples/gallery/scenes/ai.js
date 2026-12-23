@@ -14,16 +14,7 @@ demo('anthropic', 'Can readers trace a claim?', 'Evidence [3]', 'Appendix C', (s
   ),
 )
 
-demo('character', 'A walk through Kyoto', 'Keep conversation', 'Sign in to keep this chat', (s) =>
-  inset(
-    row(tag('Guide · Mika'), label('Sample conversation')),
-    box('What should we see before the crowds?'),
-    note('Start at the river. The first bakery opens at six.'),
-    s
-      ? box(heading('Sign in to keep this chat'), 'Your sample is still here.', back('Keep exploring'))
-      : button('Keep conversation'),
-  ),
-)
+demo('character', 'A walk through Kyoto', 'Keep conversation', 'Sign in to keep this chat', travelPage)
 
 demo('claude', 'Letters from the coast', 'Accept revision', 'Revision accepted', (s) =>
   inset(

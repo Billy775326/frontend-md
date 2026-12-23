@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Requirements appear after selection · 选择前看不到部署条件
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L109) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L152)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Mistral AI · Requirements appear after selection](../../docs/gallery/mistral.ai-before.png) | ![Mistral AI · Self-managed](../../docs/gallery/mistral.ai-ui.png) | ![Mistral AI · Local prerequisites](../../docs/gallery/mistral.ai-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Mistral AI · DESIGN.md](../../docs/gallery/mistral.ai-design.png)](../../docs/gallery/mistral.ai-design.png) | [![Mistral AI · DESIGN.md + UX.md](../../docs/gallery/mistral.ai-design-ux.png)](../../docs/gallery/mistral.ai-design-ux.png) |
+
+Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
 
 **Try · 试一试**　`Self-managed` → `Local prerequisites`
 

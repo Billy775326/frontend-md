@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Download has no verification step · 下载后没有验证步骤
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L117) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L166)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Ollama · Download has no verification step](../../docs/gallery/ollama-before.png) | ![Ollama · Linux](../../docs/gallery/ollama-ui.png) | ![Ollama · Linux package](../../docs/gallery/ollama-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Ollama · DESIGN.md](../../docs/gallery/ollama-design.png)](../../docs/gallery/ollama-design.png) | [![Ollama · DESIGN.md + UX.md](../../docs/gallery/ollama-design-ux.png)](../../docs/gallery/ollama-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`Linux` → `Linux package`
 

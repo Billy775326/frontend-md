@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Scores hide the reason · 只有分数看不出匹配原因
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L77) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L96)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Jobright · Scores hide the reason](../../docs/gallery/jobright-before.png) | ![Jobright · Dismiss](../../docs/gallery/jobright-ui.png) | ![Jobright · 1 job hidden](../../docs/gallery/jobright-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Jobright · DESIGN.md](../../docs/gallery/jobright-design.png)](../../docs/gallery/jobright-design.png) | [![Jobright · DESIGN.md + UX.md](../../docs/gallery/jobright-design-ux.png)](../../docs/gallery/jobright-design-ux.png) |
+
+Keep the current configuration visible while comparing specifications. Return without reselecting options. 比较规格时保留当前配置，返回时无需重新选择。
 
 **Try · 试一试**　`Dismiss` → `1 job hidden`
 

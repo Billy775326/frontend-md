@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Only device presets are available · 只能选择预设设备
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L645) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L63)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Framer · Only device presets are available](../../docs/gallery/framer-before.png) | ![Framer · Set 624 px](../../docs/gallery/framer-ui.png) | ![Framer · 624 px · Custom](../../docs/gallery/framer-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Framer · DESIGN.md](../../docs/gallery/framer-design.png)](../../docs/gallery/framer-design.png) | [![Framer · DESIGN.md + UX.md](../../docs/gallery/framer-design-ux.png)](../../docs/gallery/framer-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Set 624 px` → `624 px · Custom`
 

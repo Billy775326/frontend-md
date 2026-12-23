@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Reply destination is ambiguous · 回复框未标明接收范围
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L589) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L182)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Slack · Reply destination is ambiguous](../../docs/gallery/slack-before.png) | ![Slack · Sprint notes](../../docs/gallery/slack-ui.png) | ![Slack · Thread 2](../../docs/gallery/slack-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Slack · DESIGN.md](../../docs/gallery/slack-design.png)](../../docs/gallery/slack-design.png) | [![Slack · DESIGN.md + UX.md](../../docs/gallery/slack-design-ux.png)](../../docs/gallery/slack-design-ux.png) |
+
+The wide layout places the channel, two threads and the active reply together. Check the recipient and draft when switching threads. 宽屏并列频道、讨论和回复。切换两条讨论，核对收件人和各自的草稿。
 
 **Try · 试一试**　`Sprint notes` → `Thread 2`
 

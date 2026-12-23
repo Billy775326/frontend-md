@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Video has no sector markers · 视频缺少分段定位
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1021) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L14)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![BMW M · Video has no sector markers](../../docs/gallery/bmw-m-before.png) | ![BMW M · Sector 2](../../docs/gallery/bmw-m-ui.png) | ![BMW M · 00:34 — 01:02](../../docs/gallery/bmw-m-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![BMW M · DESIGN.md](../../docs/gallery/bmw-m-design.png)](../../docs/gallery/bmw-m-design.png) | [![BMW M · DESIGN.md + UX.md](../../docs/gallery/bmw-m-design-ux.png)](../../docs/gallery/bmw-m-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Sector 2` → `00:34 — 01:02`
 

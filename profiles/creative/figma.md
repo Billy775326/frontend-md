@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Detached comments have no anchor · 评论没有关联画布元素
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L637) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L47)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Figma · Detached comments have no anchor](../../docs/gallery/figma-before.png) | ![Figma · Zoom to pin 3](../../docs/gallery/figma-ui.png) | ![Figma · 200% · Heading](../../docs/gallery/figma-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Figma · DESIGN.md](../../docs/gallery/figma-design.png)](../../docs/gallery/figma-design.png) | [![Figma · DESIGN.md + UX.md](../../docs/gallery/figma-design-ux.png)](../../docs/gallery/figma-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Zoom to pin 3` → `200% · Heading`
 

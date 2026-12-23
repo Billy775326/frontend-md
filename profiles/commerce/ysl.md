@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Detail view loses the selected size · 细节页不保留尺码
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L813) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L49)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Saint Laurent · Detail view loses the selected size](../../docs/gallery/ysl-before.png) | ![Saint Laurent · Inspect weave](../../docs/gallery/ysl-ui.png) | ![Saint Laurent · Linen detail](../../docs/gallery/ysl-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Saint Laurent · DESIGN.md](../../docs/gallery/ysl-design.png)](../../docs/gallery/ysl-design.png) | [![Saint Laurent · DESIGN.md + UX.md](../../docs/gallery/ysl-design-ux.png)](../../docs/gallery/ysl-design-ux.png) |
+
+Keep the current configuration visible while comparing specifications. Return without reselecting options. 比较规格时保留当前配置，返回时无需重新选择。
 
 **Try · 试一试**　`Inspect weave` → `Linen detail`
 

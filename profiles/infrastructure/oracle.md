@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Values are split across tabs · 不同单据需要来回切换
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L421) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L133)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Oracle · Values are split across tabs](../../docs/gallery/oracle-before.png) | ![Oracle · Inspect mismatch](../../docs/gallery/oracle-ui.png) | ![Oracle · Receipt R-12](../../docs/gallery/oracle-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Oracle · DESIGN.md](../../docs/gallery/oracle-design.png)](../../docs/gallery/oracle-design.png) | [![Oracle · DESIGN.md + UX.md](../../docs/gallery/oracle-design-ux.png)](../../docs/gallery/oracle-design-ux.png) |
+
+Filter rows while keeping Source documents nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Source documents。无匹配时可清除条件，恢复原列表。
 
 **Try · 试一试**　`Inspect mismatch` → `Receipt R-12`
 

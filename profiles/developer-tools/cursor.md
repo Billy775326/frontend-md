@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — All edits share one decision · 两处修改只能一起采纳
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L205) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L11)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Cursor · All edits share one decision](../../docs/gallery/cursor-before.png) | ![Cursor · Accept first change](../../docs/gallery/cursor-ui.png) | ![Cursor · 1 remaining](../../docs/gallery/cursor-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Cursor · DESIGN.md](../../docs/gallery/cursor-design.png)](../../docs/gallery/cursor-design.png) | [![Cursor · DESIGN.md + UX.md](../../docs/gallery/cursor-design-ux.png)](../../docs/gallery/cursor-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Accept first change` → `1 remaining`
 

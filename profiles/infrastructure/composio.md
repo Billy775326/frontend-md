@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — No account or scope review · 授权前看不到账号与范围
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L365) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L49)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Composio · No account or scope review](../../docs/gallery/composio-before.png) | ![Composio · Cancel authorization](../../docs/gallery/composio-ui.png) | ![Composio · Disconnected](../../docs/gallery/composio-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Composio · DESIGN.md](../../docs/gallery/composio-design.png)](../../docs/gallery/composio-design.png) | [![Composio · DESIGN.md + UX.md](../../docs/gallery/composio-design-ux.png)](../../docs/gallery/composio-design-ux.png) |
+
+Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
 
 **Try · 试一试**　`Cancel authorization` → `Disconnected`
 

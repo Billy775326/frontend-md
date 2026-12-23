@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — No direct access to a season · 连续放映缺少年份入口
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1037) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L36)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Ferrari · No direct access to a season](../../docs/gallery/ferrari-before.png) | ![Ferrari · 1984 season](../../docs/gallery/ferrari-ui.png) | ![Ferrari · Monza · 1984](../../docs/gallery/ferrari-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Ferrari · DESIGN.md](../../docs/gallery/ferrari-design.png)](../../docs/gallery/ferrari-design.png) | [![Ferrari · DESIGN.md + UX.md](../../docs/gallery/ferrari-design-ux.png)](../../docs/gallery/ferrari-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`1984 season` → `Monza · 1984`
 

@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Figure opens away from the paragraph · 图表与引用段落分开
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L981) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L235)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![WIRED · Figure opens away from the paragraph](../../docs/gallery/wired-before.png) | ![WIRED · Open exhibit 3](../../docs/gallery/wired-ui.png) | ![WIRED · Exhibit 3 · Source values](../../docs/gallery/wired-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![WIRED · DESIGN.md](../../docs/gallery/wired-design.png)](../../docs/gallery/wired-design.png) | [![WIRED · DESIGN.md + UX.md](../../docs/gallery/wired-design-ux.png)](../../docs/gallery/wired-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`Open exhibit 3` → `Exhibit 3 · Source values`
 

@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Repeated calls obscure conditions · 申请按钮掩盖适用条件
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L685) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L16)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Chase · Repeated calls obscure conditions](../../docs/gallery/chase-before.png) | ![Chase · Everyday Plus](../../docs/gallery/chase-ui.png) | ![Chase · Plus selected](../../docs/gallery/chase-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Chase · DESIGN.md](../../docs/gallery/chase-design.png)](../../docs/gallery/chase-design.png) | [![Chase · DESIGN.md + UX.md](../../docs/gallery/chase-design-ux.png)](../../docs/gallery/chase-design-ux.png) |
+
+Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
 
 **Try · 试一试**　`Everyday Plus` → `Plus selected`
 

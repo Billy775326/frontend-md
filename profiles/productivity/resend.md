@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Resend includes delivered mail · 失败重发包含成功收件人
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L573) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L145)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Resend · Resend includes delivered mail](../../docs/gallery/resend-before.png) | ![Resend · Retry failed recipient](../../docs/gallery/resend-ui.png) | ![Resend · Attempt 2 queued](../../docs/gallery/resend-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Resend · DESIGN.md](../../docs/gallery/resend-design.png)](../../docs/gallery/resend-design.png) | [![Resend · DESIGN.md + UX.md](../../docs/gallery/resend-design-ux.png)](../../docs/gallery/resend-design-ux.png) |
+
+Filter rows while keeping Message details nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Message details。无匹配时可清除条件，恢复原列表。
 
 **Try · 试一试**　`Retry failed recipient` → `Attempt 2 queued`
 

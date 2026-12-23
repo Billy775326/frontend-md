@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Test and full delivery look alike · 测试和正式发送入口容易混淆
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L869) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L46)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Ghost · Test and full delivery look alike](../../docs/gallery/ghost-before.png) | ![Ghost · Send test](../../docs/gallery/ghost-ui.png) | ![Ghost · Preview sent to editor](../../docs/gallery/ghost-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Ghost · DESIGN.md](../../docs/gallery/ghost-design.png)](../../docs/gallery/ghost-design.png) | [![Ghost · DESIGN.md + UX.md](../../docs/gallery/ghost-design-ux.png)](../../docs/gallery/ghost-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`Send test` → `Preview sent to editor`
 

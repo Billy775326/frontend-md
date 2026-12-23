@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — No build or platform identity · 安装入口缺少平台和版本
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L213) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L22)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Expo · No build or platform identity](../../docs/gallery/expo-before.png) | ![Expo · Android](../../docs/gallery/expo-ui.png) | ![Expo · Build A-28](../../docs/gallery/expo-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Expo · DESIGN.md](../../docs/gallery/expo-design.png)](../../docs/gallery/expo-design.png) | [![Expo · DESIGN.md + UX.md](../../docs/gallery/expo-design-ux.png)](../../docs/gallery/expo-design-ux.png) |
+
+Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
 
 **Try · 试一试**　`Android` → `Build A-28`
 

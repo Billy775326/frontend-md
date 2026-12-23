@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Pending and settled are combined · 待入账金额混入余额
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L693) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L27)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Coinbase · Pending and settled are combined](../../docs/gallery/coinbase-before.png) | ![Coinbase · Complete transfer](../../docs/gallery/coinbase-ui.png) | ![Coinbase · Settled balance · 8](../../docs/gallery/coinbase-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Coinbase · DESIGN.md](../../docs/gallery/coinbase-design.png)](../../docs/gallery/coinbase-design.png) | [![Coinbase · DESIGN.md + UX.md](../../docs/gallery/coinbase-design-ux.png)](../../docs/gallery/coinbase-design-ux.png) |
+
+Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
 
 **Try · 试一试**　`Complete transfer` → `Settled balance · 8`
 

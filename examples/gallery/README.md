@@ -6,22 +6,27 @@
 
 下载仓库并解压，打开 `examples/gallery/index.html`。按名称、中文任务或分类选择示例。也可以在文件地址末尾添加 `#slack` 直接定位。页面可离线使用，操作控件使用英文，任务和取舍说明提供中文。
 
-| View | What to inspect | 观察重点 |
+## Compare the same page · 同一页面的两种实现
+
+| Version | What to inspect | 观察重点 |
 | --- | --- | --- |
-| Before | A noninteractive counterexample reconstructed from the trade-off | 优化前为静态反例，展示原先的交互问题。 |
-| With UX.md | The same task with a proposed layout and controls | 优化后可以点击场景内的控件，观察入口与信息层级。 |
-| Show result | Runs the highlighted example action from the initial layout | 查看结果会从初始界面执行指定操作，显示操作反馈。 |
-| Reset | Clears local drafts and starts the example again | 重置清空当前草稿，重新开始。 |
+| DESIGN.md | The visual reference informs the page. Try the main action and open the supporting section. | 根据视觉规范实现常规页面，主任务可以操作，补充资料在下方。 |
+| DESIGN.md + UX.md | The same data and task with contextual controls and navigation. | 使用相同数据，按任务组织上下文、焦点、核对和返回路径。 |
 
-## Compare one decision
+**Full page** hides the catalog. Use **Esc** to close an open preview or return from details before exiting full page. **Reset** clears local changes. Switching versions keeps the current task step and drafts.
 
-Try [Slack](../../profiles/productivity/slack.md). A generic composer leaves the destination unclear. In the proposed layout, type a draft under **Launch plan**, switch to **Sprint notes**, then switch back. The reply stays with its thread. Compare [IBM](../../profiles/media/ibm.md) and [monday.com](../../profiles/productivity/monday.md) to see when a row action helps and when it takes space away from comparison.
+点击“整页查看”隐藏图库目录。按 Esc 依次退出图片预览、资料详情或整页模式。切换版本会保留任务进度和草稿，“重置”清空本页修改。
 
-以 [Slack](../../profiles/productivity/slack.md) 为例。先看反例中模糊的接收范围，再在优化后的 **Launch plan** 里输入草稿，切换到 **Sprint notes** 后返回。检查两条讨论是否分别保留输入。对照 [IBM](../../profiles/media/ibm.md) 与 [monday.com](../../profiles/productivity/monday.md) 还可以比较何时适合保留行内操作。
+- [Character.AI](../../profiles/ai/character.md) — Select **Local flavors** and choose **Keep conversation**. Dismiss the sign-in prompt with **Keep exploring**. The selected topic stays visible. 切换京都话题，关闭登录提示后检查对话是否保留。
+- [IBM](../../profiles/media/ibm.md) — In the second version filter for `Orion`, open the task, then inspect **Monitoring plan** and return. Try an unmatched query and clear it. 在第二版筛选模型，查看计划后返回，再检查无匹配时如何恢复。
+- [Slack](../../profiles/productivity/slack.md) — Edit the draft under **Launch plan**, switch to **Sprint notes** and back, then switch versions. 检查每个讨论串是否保留自己的草稿。
+- [Nike](../../profiles/commerce/nike.md) — In the second version select **Sunset**, enlarge the shoe and press Esc. Check the size and keyboard focus. 切换配色，打开大图再退出，核对尺码和焦点。
 
-The examples isolate one decision per profile. Before frames are fictional, not historical screenshots. The diagrams, amounts, dates, accounts and measurements are illustrative. Media, execution, transactions, delivery and service responses are simulated locally. A scenario does not implement the referenced product or establish a usability improvement. For a longer editable workflow, use the [monitoring demo](../queue/index.html).
+## Where the examples come from · 示例来源
 
-各示例只演示一个交互决策。反例不是品牌历史页面。图形、数值、账号和日期为示意，媒体、执行、交易、投递与服务返回均为本地模拟。是否更好用需要真实用户验证。完整的编辑、失败重试与回收站恢复请查看[监测示例](../queue/index.html)。
+The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the initial page in each version. No original product history, user analytics or A/B test results are implied.
+
+上游 DESIGN.md 提供视觉参考，页面结构、交互方案和数据由本项目编写。两版都是单页演示，控件用英文，导览提供中英文。京都对话、金额、账号和统计值为虚构示例，未采集真实对话或用户行为。媒体播放、交易和服务返回均在本地模拟。可用性结论需要用户验证。完整编辑、重试和回收站恢复见[监测示例](../queue/index.html)。
 
 ## Maintain the gallery
 
@@ -31,8 +36,8 @@ After [browser setup](../../README.md#verification), run from the repository roo
 | --- | --- |
 | `npm run gallery:offline` | Bundle CSS, scripts and the project license into `dist/frontend-md.html` for offline use. |
 | `npm run gallery:check` | Check profile text and exercise all examples with pointer and keyboard at two viewport widths. |
-| `npm run gallery:refresh` | Replace the three PNGs per profile, refresh the marked blocks in profile Markdown and stage Wiki Markdown in `wiki-preview/`. Review changes before publishing. |
+| `npm run gallery:refresh` | Replace the two PNGs per profile, refresh the marked blocks in profile Markdown and stage Wiki Markdown in `wiki-preview/`. Review changes before publishing. |
 
-The refresh command only writes local files. It leaves the remote Wiki untouched. The [gallery styles](gallery.css), [shared renderers](components.js), [counterexamples](before.js), [catalog](catalog.js) and [category scenarios](scenes) are plain browser files. The markup helpers accept only repository-authored text. User drafts are restored as input values.
+The refresh command only writes local files. It leaves the remote Wiki untouched. The [gallery styles](gallery.css), [shared renderers](components.js), [catalog](catalog.js) and [category scenarios](scenes) are plain browser files. The markup helpers accept only repository-authored text. User drafts are restored as input values.
 
 To refresh only the Markdown after editing navigation, run `node scripts/gallery-docs.mjs --write` from the repository root with Chromium installed. Review the changes to the profiles and the staged `Gallery*.md`, `Example-*.md` and `UX-Questions.md` pages. Keep the Wiki home pages, tutorials, sidebar and footer under manual control. Preserve the `Example-` page names when editing headings so profile links keep working.

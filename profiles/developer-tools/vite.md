@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Total hides the slow stage · 总时长无法说明慢在哪一步
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L325) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L209)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Vite · Total hides the slow stage](../../docs/gallery/vite-before.png) | ![Vite · Inspect transform](../../docs/gallery/vite-ui.png) | ![Vite · plugin: styles](../../docs/gallery/vite-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Vite · DESIGN.md](../../docs/gallery/vite-design.png)](../../docs/gallery/vite-design.png) | [![Vite · DESIGN.md + UX.md](../../docs/gallery/vite-design-ux.png)](../../docs/gallery/vite-design-ux.png) |
+
+Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
 
 **Try · 试一试**　`Inspect transform` → `plugin: styles`
 

@@ -5,7 +5,7 @@
 ### Added
 
 - Find Wiki examples through 16 UX questions or open a dedicated walkthrough from each of the 134 profiles. English and Chinese guides walk through a draft switch and a failed save.
-- Compare an illustrative baseline, a proposed layout and a real browser state for every profile. Try all 134 guided interactions offline in the searchable gallery.
+- Compare two working pages for each of the 134 profiles. Switch between DESIGN.md and DESIGN.md + UX.md with the same data, selection and draft. Open Full page for a wider view.
 
 - English and Simplified Chinese UX guidance with an optional record-operation review.
 - Two monitoring workflow profiles, a project worksheet and coding-agent instructions.
@@ -15,4 +15,5 @@
 
 ### Changed
 
+- Compare two pages side by side in the Wiki, expand the interaction instructions and open any screenshot as a full-size PNG. Each walkthrough links to its visual reference and sample data.
 - The project now uses the name frontend-md. UX.md remains the standalone interaction guide. IBM and Linear moved into category folders with links at their previous paths.

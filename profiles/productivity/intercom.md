@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Handoff hides what gets shared · 转接前看不到共享范围
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L525) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L65)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Intercom · Handoff hides what gets shared](../../docs/gallery/intercom-before.png) | ![Intercom · Cancel transfer](../../docs/gallery/intercom-ui.png) | ![Intercom · Transfer canceled](../../docs/gallery/intercom-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Intercom · DESIGN.md](../../docs/gallery/intercom-design.png)](../../docs/gallery/intercom-design.png) | [![Intercom · DESIGN.md + UX.md](../../docs/gallery/intercom-design-ux.png)](../../docs/gallery/intercom-design-ux.png) |
+
+Keep context beside the conversation. Return from details without replacing the active draft. 会话旁保留相关资料，查看后回来仍能继续当前对话。
 
 **Try · 试一试**　`Cancel transfer` → `Transfer canceled`
 

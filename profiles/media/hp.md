@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Different models share one list · 下载清单未区分机型
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L877) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L57)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![HP · Different models share one list](../../docs/gallery/hp-before.png) | ![HP · Studio 14](../../docs/gallery/hp-ui.png) | ![HP · Driver 14B](../../docs/gallery/hp-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![HP · DESIGN.md](../../docs/gallery/hp-design.png)](../../docs/gallery/hp-design.png) | [![HP · DESIGN.md + UX.md](../../docs/gallery/hp-design-ux.png)](../../docs/gallery/hp-design-ux.png) |
+
+Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
 
 **Try · 试一试**　`Studio 14` → `Driver 14B`
 

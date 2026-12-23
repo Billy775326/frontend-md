@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Files are hidden away from the question · 附件失败原因藏在侧栏
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L61) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L72)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Gemini · Files are hidden away from the question](../../docs/gallery/gemini-before.png) | ![Gemini · Remove chart.png](../../docs/gallery/gemini-ui.png) | ![Gemini · Ready to send](../../docs/gallery/gemini-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Gemini · DESIGN.md](../../docs/gallery/gemini-design.png)](../../docs/gallery/gemini-design.png) | [![Gemini · DESIGN.md + UX.md](../../docs/gallery/gemini-design-ux.png)](../../docs/gallery/gemini-design-ux.png) |
+
+Keep context beside the conversation. Return from details without replacing the active draft. 会话旁保留相关资料，查看后回来仍能继续当前对话。
 
 **Try · 试一试**　`Remove chart.png` → `Ready to send`
 

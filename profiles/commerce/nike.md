@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Stock ignores size and finish · 库存未关联配色和尺码
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L805) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L37)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Nike · Stock ignores size and finish](../../docs/gallery/nike-before.png) | ![Nike · Sunset](../../docs/gallery/nike-ui.png) | ![Nike · Size 42 unavailable](../../docs/gallery/nike-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Nike · DESIGN.md](../../docs/gallery/nike-design.png)](../../docs/gallery/nike-design.png) | [![Nike · DESIGN.md + UX.md](../../docs/gallery/nike-design-ux.png)](../../docs/gallery/nike-design-ux.png) |
+
+Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
 
 **Try · 试一试**　`Sunset` → `Size 42 unavailable`
 

@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Color alone distinguishes accounts · 账户仅靠颜色区分
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L749) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L117)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Revolut · Color alone distinguishes accounts](../../docs/gallery/revolut-before.png) | ![Revolut · Travel · EUR](../../docs/gallery/revolut-ui.png) | ![Revolut · €820.00](../../docs/gallery/revolut-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Revolut · DESIGN.md](../../docs/gallery/revolut-design.png)](../../docs/gallery/revolut-design.png) | [![Revolut · DESIGN.md + UX.md](../../docs/gallery/revolut-design-ux.png)](../../docs/gallery/revolut-design-ux.png) |
+
+Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
 
 **Try · 试一试**　`Travel · EUR` → `€820.00`
 

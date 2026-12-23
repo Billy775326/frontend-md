@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Toolbars compete with subject lines · 操作条挤占邮件主题空间
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L293) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L155)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Superhuman · Toolbars compete with subject lines](../../docs/gallery/superhuman-before.png) | ![Superhuman · Archive](../../docs/gallery/superhuman-ui.png) | ![Superhuman · No invoices left](../../docs/gallery/superhuman-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Superhuman · DESIGN.md](../../docs/gallery/superhuman-design.png)](../../docs/gallery/superhuman-design.png) | [![Superhuman · DESIGN.md + UX.md](../../docs/gallery/superhuman-design-ux.png)](../../docs/gallery/superhuman-design-ux.png) |
+
+Keep context beside the conversation. Return from details without replacing the active draft. 会话旁保留相关资料，查看后回来仍能继续当前对话。
 
 **Try · 试一试**　`Archive` → `No invoices left`
 

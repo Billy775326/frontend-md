@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Preview and live theme look alike · 试装与线上主题缺少区分
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L821) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L65)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Shopify · Preview and live theme look alike](../../docs/gallery/shopify-before.png) | ![Shopify · Try Studio](../../docs/gallery/shopify-ui.png) | ![Shopify · Unpublished draft](../../docs/gallery/shopify-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Shopify · DESIGN.md](../../docs/gallery/shopify-design.png)](../../docs/gallery/shopify-design.png) | [![Shopify · DESIGN.md + UX.md](../../docs/gallery/shopify-design-ux.png)](../../docs/gallery/shopify-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Try Studio` → `Unpublished draft`
 

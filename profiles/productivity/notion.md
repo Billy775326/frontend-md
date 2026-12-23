@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Every block carries a toolbar · 每个段落都重复工具栏
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L565) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L132)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Notion · Every block carries a toolbar](../../docs/gallery/notion-before.png) | ![Notion · Indent launch](../../docs/gallery/notion-ui.png) | ![Notion · Nested under planning](../../docs/gallery/notion-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Notion · DESIGN.md](../../docs/gallery/notion-design.png)](../../docs/gallery/notion-design.png) | [![Notion · DESIGN.md + UX.md](../../docs/gallery/notion-design-ux.png)](../../docs/gallery/notion-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`Indent launch` → `Nested under planning`
 

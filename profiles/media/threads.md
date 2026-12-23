@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Replies lack their parent · 回复被平铺，缺少父帖关系
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L957) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L200)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Threads · Replies lack their parent](../../docs/gallery/threads-before.png) | ![Threads · Show earlier replies](../../docs/gallery/threads-ui.png) | ![Threads · Nora replied](../../docs/gallery/threads-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Threads · DESIGN.md](../../docs/gallery/threads-design.png)](../../docs/gallery/threads-design.png) | [![Threads · DESIGN.md + UX.md](../../docs/gallery/threads-design-ux.png)](../../docs/gallery/threads-design-ux.png) |
+
+Keep context beside the conversation. Return from details without replacing the active draft. 会话旁保留相关资料，查看后回来仍能继续当前对话。
 
 **Try · 试一试**　`Show earlier replies` → `Nora replied`
 

@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Threshold direction is missing · 阈值缺少触发方向
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L701) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L42)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Kraken · Threshold direction is missing](../../docs/gallery/kraken-before.png) | ![Kraken · Below](../../docs/gallery/kraken-ui.png) | ![Kraken · falls below](../../docs/gallery/kraken-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Kraken · DESIGN.md](../../docs/gallery/kraken-design.png)](../../docs/gallery/kraken-design.png) | [![Kraken · DESIGN.md + UX.md](../../docs/gallery/kraken-design-ux.png)](../../docs/gallery/kraken-design-ux.png) |
+
+Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
 
 **Try · 试一试**　`Below` → `falls below`
 

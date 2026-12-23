@@ -8,6 +8,13 @@ const wiki = repo + '/wiki'
 const raw = 'https://raw.githubusercontent.com/Billy775326/frontend-md/main/docs/gallery/'
 const read = (file) => readFileSync(file, 'utf8')
 const groups = new Map()
+const exampleSource = new Map()
+function sourceURL(file, call, id) {
+  if (!exampleSource.has(file)) exampleSource.set(file, read(file).split('\n'))
+  const line = exampleSource.get(file).findIndex((text) => text.startsWith(call + "('" + id + "',"))
+  assert(line >= 0, 'Missing ' + id + ' in ' + file)
+  return repo + '/blob/main/' + file + '#L' + (line + 1)
+}
 const browser = await chromium.launch()
 let examples
 try {
@@ -15,12 +22,10 @@ try {
   await page.goto(new URL('../examples/gallery/index.html', import.meta.url).href)
   examples = await page.evaluate(() =>
     catalog.map((item) => {
-      const {
-        action,
-        outcome,
-        baseline: { rule, issue, zh: problem },
-      } = demos.get(item.id)
-      return { ...item, action, outcome, rule, issue, problem }
+      const { action, outcome } = demos.get(item.id)
+      const { rule, reference, entries } = pageSpecs.get(item.id)
+      const [difference, change] = pageDifference(item.id)
+      return { ...item, action, outcome, rule, reference, first: entries[0].title, difference, change }
     }),
   )
 } finally {
@@ -30,23 +35,17 @@ const headings = read('UX.md').match(/^## \d\d\. .+$/gm)
 function ruleAnchor(heading) {
   return heading.toLowerCase().replace(/[^a-z0-9 ]/g, '').replaceAll(' ', '-')
 }
+function screenshot(item, prefix, mode) {
+  const alt = item.name + ' · ' + (mode === 'design' ? 'DESIGN.md' : 'DESIGN.md + UX.md')
+  const url = prefix + item.id + '-' + mode + '.png'
+  return `[![${alt}](${url})](${url})`
+}
+
 function preview(item, prefix) {
-  const { id, name, issue, action, outcome } = item
-  const image = (state, alt) =>
-    '![' +
-    name +
-    ' · ' +
-    alt.replaceAll('[', '(').replaceAll(']', ')') +
-    '](' +
-    prefix +
-    id +
-    '-' +
-    state +
-    '.png)'
   return [
-    '| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |',
-    '| --- | --- | --- |',
-    '| ' + image('before', issue) + ' | ' + image('ui', action) + ' | ' + image('ux', outcome) + ' |',
+    '| DESIGN.md | DESIGN.md + UX.md |',
+    '| --- | --- |',
+    '| ' + screenshot(item, prefix, 'design') + ' | ' + screenshot(item, prefix, 'design-ux') + ' |',
   ].join('\n')
 }
 const start = '<!-- gallery:start -->'
@@ -61,7 +60,7 @@ const category = (doc, group) =>
     .split('## ')[1]
     .split('\n')[0]
 for (const sample of examples) {
-  const { group, id, name, task, zh, summary, rule, issue, problem, action, outcome } = sample
+  const { group, id, name, task, zh, summary, rule, action, outcome } = sample
   if (!groups.has(group)) groups.set(group, [])
   groups.get(group).push(sample)
   const file = 'profiles/' + group + '/' + id + '.md'
@@ -75,6 +74,12 @@ for (const sample of examples) {
     assert(value && !value.startsWith('#'), file + ' missing ' + section)
     return value
   }
+  sample.visualSource = original.match(/\[DESIGN\.md\]\((https:\/\/github\.com\/[^)]+)\)/)?.[1]
+  assert(sample.visualSource, file + ' missing visual reference')
+  sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
+  sample.dataSource = id === 'character'
+    ? repo + '/blob/main/examples/gallery/workspace.js#L' + (read('examples/gallery/workspace.js').split('\n').findIndex(line => line.startsWith('function travelPage(')) + 1)
+    : sourceURL('examples/gallery/scenes/' + group + '.js', 'demo', id)
   sample.proposal = firstLine('Proposed interaction')
   sample.evidence = firstLine('Visual evidence')
   sample.tradeOff = firstLine('Trade-off')
@@ -82,8 +87,9 @@ for (const sample of examples) {
   const section = [
     start,
     '## UI and UX example',
-    '**Illustrative baseline · 模拟反例** — ' + issue + ' · ' + problem,
+    'Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](' + sample.pageSource + ') · [Interaction · 交互](' + sample.dataSource + ')',
     preview(sample, '../../docs/gallery/'),
+    sample.difference + ' ' + sample.change,
     '**Try · 试一试**　`' + action + '` → `' + outcome + '`',
     '[UX.md · ' +
       heading +
@@ -115,54 +121,79 @@ const gallery = link('Categories · 分类', wiki + '/Gallery')
 const topics = link('UX questions · 按问题查找', wiki + '/UX-Questions')
 const guide = link('Try it offline', wiki + '/Getting-Started') + ' · ' + link('离线体验', wiki + '/Getting-Started-zh-CN')
 const table = (title, rows) => [title, title.replace(/[^|]+/g, ' --- '), ...rows].join('\n')
+function disclosure(label, contents) {
+  const escaped = label.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  return `<details>\n<summary>${escaped}</summary>\n\n${contents}\n\n</details>`
+}
+
 const browse = []
 for (const [group, items] of groups) {
   const page = 'Gallery-' + group
   const en = category(index, group).replace(/ \(\d+\)$/, '')
   const zhCategory = category(chinese, group).replace(/（\d+）$/, '')
+  const categoryLink = link(en + ' · ' + zhCategory, wiki + '/' + page)
   browse.push(`| ${link(en, wiki + '/' + page)} | ${link(zhCategory, wiki + '/' + page)} | ${items.length} |`)
+  const directory = table('| Example · 示例 | Task · 任务 |', items.map((item) =>
+    `| ${link(item.name, exampleURL(item))} | ${item.task} · ${item.zh} |`))
   const body = [
     [gallery, topics, guide].join(' · '),
     '# ' + en + ' · ' + zhCategory,
     marker('examples'),
-    table('| Example · 示例 | Task · 任务 |', items.map(({id, name, task, zh}) =>
-      `| ${link(name, exampleURL({ id }))} | ${task} · ${zh} |`)),
-    'The first frame illustrates a fictional problem. Open any image to enlarge it. 首图是模拟反例，点击图片可放大。',
+    disclosure(`Browse ${items.length} examples · 按任务选择示例（${items.length}）`, directory),
+    'Both pages use the same visual reference and fictional data. Select a screenshot for its full size or expand the task instructions.',
+    '两版使用相同的视觉参考与演示数据。点图查看原图，展开「试一试」查看操作步骤。',
   ]
-  for (const sample of items) {
-    const { id, task, name, zh, problem, issue, action, outcome, summary, proposal, rule } = sample
+  for (const [position, sample] of items.entries()) {
+    const { id, task, name, zh, action, outcome, summary, proposal, rule } = sample
     const profile = repo + '/blob/main/profiles/' + group + '/' + id + '.md'
-    const image = (state, alt) => '!' + link(name + ' · ' + alt.replaceAll('[', '(').replaceAll(']', ')'), raw + id + '-' + state + '.png')
+    const step = '`' + action + '` → `' + outcome + '`'
+    const inspect = 'Open **' + sample.reference + '** and press Esc to return. In the UX version, inspect **' +
+      sample.first + '** alongside your work. Try **Focus** to hide the panel.'
+    const inspectZh = '打开 **' + sample.reference + '**，按 Esc 返回。切到第二版，可在工作区旁核对 **' +
+      sample.first + '**，再点 **Focus** 收起资料区。'
     const caseName = casePage(id)
+    const previous = items[position - 1]
+    const next = items[position + 1]
+    const navigation = [
+      previous && link('← ' + previous.name, exampleURL(previous)),
+      categoryLink,
+      next && link(next.name + ' →', exampleURL(next)),
+    ].filter(Boolean).join(' · ')
     assert(!pages.has(caseName), 'Duplicate example page ' + caseName)
     pages.set(caseName, [
-      [link(en + ' · ' + zhCategory, wiki + '/' + page), topics, guide].join(' · '),
+      [gallery, categoryLink].join(' / '),
       '# ' + name + ' · ' + zh,
       '**' + task + '**',
-      summary,
-      '## 1. Before · 模拟反例',
-      issue + ' · ' + problem,
-      image('before', issue),
-      '## 2. Layout · 界面设计',
-      sample.evidence,
-      proposal,
-      image('ui', action),
-      '## 3. Interaction · 操作结果',
-      '**Try · 试一试**　`' + action + '` → `' + outcome + '`',
-      image('ux', outcome),
+      'Two local implementations, one visual reference and the same fictional data. 两版均由本项目实现，数据为虚构样例。点击图片查看原图。',
+      [link('Visual source · 视觉来源', sample.visualSource), link('Page data · 页面数据', sample.pageSource), link('Interaction · 交互代码', sample.dataSource)].join(' · '),
+      '## DESIGN.md',
+      '**Visual reference · 视觉参考**　' + sample.evidence,
+      'The main task comes first. **' + sample.reference + '** follows below. 主任务在上，相关资料在页面下方。' ,
+      screenshot(sample, raw, 'design'),
+      '## DESIGN.md + UX.md',
+      sample.difference + ' ' + sample.change,
+      screenshot(sample, raw, 'design-ux'),
+      '## Try both pages · 动手对照',
+      guide + '　·　`index.html#' + id + '`',
+      step,
+      inspect,
+      inspectZh,
       '## Review · 设计评审',
+      proposal,
+      summary,
       '**Trade-off · 取舍**　' + sample.tradeOff,
       '**Check in your project · 项目验收**　' + sample.acceptance,
-      'The first image illustrates a fictional problem. The demo shows one interaction with sample data. 首图为模拟反例。请在自己的项目中另行验证完整验收条件。',
-      [link('Profile and sources · 方案与来源', profile), ruleLink(rule), gallery].join(' · '),
+      'The example demonstrates one interaction. Usability requires separate testing. 以上是设计提案，尚未通过真实用户测试验证效果。',
+      [link('Profile and sources · 方案与来源', profile), ruleLink(rule)].join(' · '),
+      '---',
+      navigation,
     ].join('\n\n'))
-    body.push(      '## ' + name + ' · ' + zh,
-      '**' + task + '**\n\n' + issue + ' · ' + problem,
+    body.push(
+      '## ' + name + ' · ' + zh,
+      '**' + task + '**',
       preview(sample, raw),
-      '**Try · 试一试**　`' + action + '` → `' + outcome + '`',
-      proposal,
-      summary,
-      link('Full walkthrough · 查看大图与验收', exampleURL(sample)) + ' · ' + ruleLink(rule) + ' · [↑ Index · 目录](#user-content-examples)',
+      disclosure('Try both pages · 试一试　' + action, [step, inspect, inspectZh].join('\n\n')),
+      link('Walkthrough · 大图与验收', exampleURL(sample)) + ' · ' + link('Data · 示例数据', sample.dataSource) + ' · ' + ruleLink(rule) + ' · [↑ Index · 目录](#user-content-examples)',
     )
   }
   body.push(gallery + ' · ' + topics)
@@ -171,8 +202,8 @@ for (const [group, items] of groups) {
 pages.set('Gallery', [
   [topics, guide].join(' · '),
   '# Workflow gallery · 交互对照图库',
-  'Choose a category, then a name. Each example shows a fictional problem, a proposed layout and the visible result of one action.',
-  '选分类，再点名称直达示例。每组三张图依次展示模拟反例、调整后的界面和一次操作的结果。按交互问题选型可查看上方的问题索引。',
+  'Compare the two layouts in a category. Expand the instructions for a task, or select a screenshot for the original PNG.',
+  '按分类比较 DESIGN.md 和 DESIGN.md + UX.md 两版页面，点图片查看原图。展开「试一试」查看操作步骤，点「大图与验收」连续阅读完整案例。',
   table('| Category | 分类 | Examples |', browse),
   '## One list, three decisions · 表格里该放什么操作？',
   [
@@ -183,8 +214,10 @@ pages.set('Gallery', [
     const sample = examples.find((item) => item.id === id)
     return '- ' + link(sample.name + ' · ' + task, exampleURL(sample)) + ' — ' + zh
   }).join('\n'),
-  'All examples use simulated data. The first frames illustrate design risks. They do not document earlier product versions or establish usability gains.',
-  '图中数据均为模拟。首图用于说明设计风险，不代表品牌历史界面。实际效果需要用户验证。',
+  '## Sources · 示例从哪里来？',
+  'Each page links to an upstream visual reference, the shared page data and the example interaction. Screenshots come from the local demo.',
+  '上游 DESIGN.md 提供视觉参考。场景、交互提案和数据由本项目编写，截图来自本地演示。示例没有使用品牌历史截图、真实用户数据或 A/B 测试结果。',
+  link('How examples are made · 制作方法', repo + '/blob/main/examples/gallery/README.md'),
 ].join('\n\n'))
 
 const questions = [
@@ -212,7 +245,7 @@ const contents = questions.map((question, i) => {
   const id = 'rule-' + number
   const items = examples.filter((item) => item.rule === i + 1)
   const rows = items.map((item) =>
-    `| ${link(item.name, exampleURL(item))} | ${item.issue} · ${item.problem} |`)
+    `| ${link(item.name, exampleURL(item))} | ${item.task} · ${item.zh} |`)
   // The queue walkthrough covers dialog focus and end-to-end acceptance.
   if ([7, 16].includes(i + 1)) {
     const page = i + 1 === 7 ? 'UI' : 'UX'
@@ -220,7 +253,7 @@ const contents = questions.map((question, i) => {
     rows.push(`| ${link('Queue', wiki + '/' + page)} · ${link('监测任务', wiki + '/' + page + '-zh-CN')} | ${task} |`)
   }
   assert(rows.length, question)
-  sections.push(marker(id), '## ' + question, table('| Example · 示例 | What to look for · 观察重点 |', rows),
+  sections.push(marker(id), '## ' + question, table('| Example · 示例 | Task · 业务任务 |', rows),
     ruleLink(i + 1) + ' · [↑ Questions · 问题目录](#user-content-questions)')
   return '- ' + link(number + ' · ' + question, '#user-content-' + id)
 })
@@ -246,6 +279,13 @@ for (const [name, body] of pages) {
 }
 for (const sample of examples) {
   assert(pages.has(casePage(sample.id)))
+  for (const name of [casePage(sample.id), 'Gallery-' + sample.group]) {
+    const body = pages.get(name)
+    for (const stage of ['design', 'design-ux']) {
+      const url = raw + sample.id + '-' + stage + '.png'
+      assert(body.includes('](' + url + ')](' + url + ')'), name + ' missing original image link ' + url)
+    }
+  }
   for (const page of ['UX-Questions', 'Gallery-' + sample.group]) {
     assert(pages.get(page).includes('(' + exampleURL(sample) + ')'), page + ' missing ' + sample.id)
   }

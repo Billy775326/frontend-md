@@ -499,18 +499,12 @@ small {
   font-size: 14px;
   margin: 12px 0 16px;
 }
-#scene[inert] {
-  user-select: none;
-}
 #scene button {
   text-align: center;
 }
 #scene [role='cell'] button {
   font-size: 14px;
   padding: 8px 10px;
-}
-#scene[data-state='-1'] .line {
-  align-items: start;
 }
 #scene .stack > button {
   justify-self: start;
@@ -694,4 +688,169 @@ small {
 }
 #scene[data-profile='nintendo-2001'] button[aria-pressed='true'] {
   color: #ffcd66;
+}
+
+/* The comparison controls stay outside each product page. */
+.full header, .full nav, .full .guide, .full .notes, .full footer, .full #why { display: none }
+.full .shell { display: block; max-width: none }
+.full main { max-width: none; padding: 0 }
+.full .compare { background: #fff; padding: 8px 2%; border-bottom: 1px solid #ddd }
+.full #scene { border-radius: 0; box-shadow: none }
+#scene .brandbar { padding: 14px 4%; gap: 14px; flex-wrap: wrap }
+#scene .identity { font-size: 20px; letter-spacing: -.035em }
+#scene .location { font-size: 13px; font-weight: 500; opacity: .9 }
+#scene .worknav { display: flex; flex-wrap: wrap; margin-left: auto; gap: 4px }
+#scene .worknav button {
+  color: inherit; background: transparent; border: 0; min-height: 38px; font-size: 14px;
+  padding: 7px 12px; font-weight: 500; outline-color: currentColor;
+}
+#scene .worknav button[aria-pressed=true] {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  text-decoration: underline; text-underline-offset: .34em;
+}
+#scene .worknav button:hover { box-shadow: inset 0 0 0 1px currentColor }
+#scene .body { padding: 0 5% 5%; min-height: 570px }
+#scene .intro { padding: clamp(24px,4cqw,56px) 0 clamp(22px,3cqw,38px) }
+#scene .intro h2 { margin: .25em 0 .32em; text-wrap: balance }
+#scene .intro p { color: var(--muted); max-width: 64ch; font-size: clamp(16px,1.6cqw,20px); line-height: 1.5 }
+#scene .eyebrow, #scene .section-label {
+  font: 650 12px/1.5 system-ui,sans-serif; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .13em;
+}
+#scene .work, #scene .context, #scene .reader, #scene .task-surface { min-width: 0 }
+#scene .task-surface { display: grid; grid-template-columns: minmax(0,1fr); align-content: start; gap: 16px }
+#scene .mini { width: 100%; max-width: 700px }
+#scene .page-layout, #scene .info-view { display: grid; gap: clamp(20px,3cqw,44px); grid-template-columns: minmax(0,1fr); align-items: start }
+#scene .context { border-top: 1px solid var(--line); padding-top: 22px }
+#scene .entries { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; margin-top: 14px }
+#scene button[data-entry] {
+  display: flex; align-items: center; gap: 10px; padding: 7px 0;
+  border: none; text-align: left; color: var(--ink); background: transparent;
+}
+#scene .serial { font: 12px monospace; color: var(--muted); letter-spacing: .04em }
+#scene .entry p { color: var(--muted); font-size: 15px; line-height: 1.6; margin-top: 4px }
+#scene .pagefoot {
+  display: flex; justify-content: space-between; gap: 12px; padding: 20px 5%;
+  font-size: 13px; border-top: 1px solid var(--line); color: var(--muted);
+}
+#scene .pagefoot span:last-child { font-weight: 700 }
+#scene .reader { padding: 4% 7%; background: var(--soft); border-radius: var(--radius) }
+#scene .reader h3 { margin: 20px 0 }
+#scene .reader p { margin-bottom: 40px; font-size: 20px }
+#scene .selected-info {
+  display: flex; gap: 8px; padding: 14px 18px; background: var(--tint); font-size: 15px;
+  border-inline-start: 3px solid var(--accent); flex-wrap: wrap;
+}
+
+#scene .selected-info { margin-bottom: 22px }
+#scene .expand { margin-top: 20px; font-size: 14px; padding: 9px 13px; min-height: 40px }
+#scene[data-mode=ux] .context, #scene .info-view .context {
+  padding: clamp(16px,2cqw,26px); background: var(--soft); border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+#scene[data-mode=ux] .entries, #scene .info-view .entries { grid-template-columns: 1fr; gap: 2px }
+#scene[data-mode=ux] .entry, #scene .info-view .entry { border-top: 1px solid var(--line); padding: 5px 0 }
+#scene[data-mode=ux] .entry p { padding: 0 0 12px 26px }
+#scene[data-mode=ux] button[data-entry], #scene .info-view button[data-entry] { width: 100% }
+#scene[data-mode=ux] button[data-entry][aria-pressed=true] .serial,
+#scene .info-view button[data-entry][aria-pressed=true] .serial {
+  background: var(--accent); color: var(--on); border-radius: 3px; padding: 3px;
+}
+#scene[data-mode=ux] .task-surface .mini { max-width: none }
+#scene[data-kind=read] .body { max-width: 1180px; margin: auto }
+#scene[data-kind=read] .intro { border-bottom: 1px solid var(--ink); margin-bottom: 30px }
+#scene[data-kind=read] .intro h2 { font-size: clamp(32px,5cqw,64px); max-width: 20ch }
+#scene[data-kind=read] .work { max-width: 76ch; margin-inline: auto; width: 100% }
+#scene[data-kind=read] .lead { line-height: 1.5 }
+#scene[data-kind=desk] .intro h2, #scene[data-kind=studio] .intro h2 { font-size: clamp(26px,3.3cqw,42px) }
+#scene[data-kind=desk] .task-surface [role=table] { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden }
+#scene[data-kind=studio] .task-surface {
+  padding: clamp(12px,2.2cqw,30px); border: 1px solid var(--line); border-radius: var(--radius);
+  background: radial-gradient(var(--line) .8px, transparent .9px) 0 0/18px 18px, var(--paper)
+}
+#scene[data-kind=studio] pre { border-radius: 5px }
+#scene[data-kind=market] .art { min-height: clamp(160px,23cqw,320px) }
+#scene[data-kind=market][data-mode=design] .intro { text-align: center }
+#scene[data-kind=market][data-mode=design] .intro p { margin: auto }
+#scene[data-kind=flow] .work { padding: 3%; border: 1px solid var(--line); background: var(--paper); border-radius: var(--radius) }
+#scene .destination { position: relative; overflow: hidden; border-radius: 22px; min-height: 190px }
+#scene .kyoto { position: absolute; width: 100%; height: 100%; inset: 0 }
+#scene .destination span { position: absolute; bottom: 20px; left: 22px; font: 400 32px Georgia,serif; color: white; text-shadow: 0 1px 4px #17152a }
+#scene .conversation { background: white; border-radius: 22px; padding: clamp(16px,2.4cqw,32px) }
+#scene .person { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 100%; background: #fbd6c3; font: 25px Georgia }
+#scene p.bubble { max-width: 80%; background: #f4f4f5; border-radius: 16px 16px 16px 2px; padding: 12px 16px }
+#scene p.visitor { justify-self: end; background: #eae8f7; border-radius: 16px 16px 2px }
+#scene[data-profile=character][data-mode=ux] .context { background: #fff }
+@container (min-width: 765px) {
+  #scene[data-mode=ux]:not([data-view=focus]) .page-layout, #scene .info-view {
+    grid-template-columns: minmax(0,1fr) minmax(218px,25%);
+  }
+  #scene[data-mode=ux]:is([data-kind=chat],[data-kind=studio],[data-kind=flow]):not([data-view=focus]) .page-layout,
+  #scene .info-view { grid-template-columns: minmax(204px,24%) minmax(0,1fr) }
+  #scene[data-mode=ux]:is([data-kind=chat],[data-kind=studio],[data-kind=flow]) .context { grid-area: 1 / 1 }
+  #scene[data-kind=desk][data-mode=ux] .context { border-radius: 0; background: transparent; border-width: 0 0 0 1px; padding-block: 0 }
+  #scene[data-mode=ux][data-kind=read] .context { background: transparent; border-width: 2px 0 0; padding-inline: 0; border-radius: 0 }
+  #scene[data-mode=ux][data-kind=market] .work .columns { grid-template-columns: 1.15fr 1fr }
+  #scene[data-mode=ux][data-kind=market] .context { background: transparent; padding: 0; border: 0 }
+}
+@container (max-width: 950px) {
+  #scene .location { display:none }
+  #scene[data-mode=ux] .columns { grid-template-columns: 1fr }
+  #scene .entries { gap: 12px }
+}
+@container (max-width: 765px) {
+  #scene .worknav { margin: auto 0; gap: 1px }
+  #scene .worknav button { padding: 8px; font-size: 13px; min-height: 40px }
+  #scene .entries { grid-template-columns: 1fr }
+  #scene .brandbar { gap: 6px }
+  #scene .body { padding-block-end: 25px }
+  #scene[data-mode=ux] .intro p { font-size: 15px }
+  #scene[data-mode=ux] .context { padding: 16px }
+  #scene[data-mode=ux] .entry { padding-block: 0 }
+}
+#scene { scroll-margin-top: 80px }
+.full #scene { scroll-margin-top: 0; min-height: min(760px, 100dvh); display: flex; flex-direction: column }
+.full .body { flex: 1 }
+#scene .pagefoot { align-items: center }
+#scene .pagefoot button { min-height: 36px; font-size: 13px; padding: 6px; background: transparent; color: var(--muted); border: 0 }
+#scene .row > .meter { flex: 1 0 120px }
+#scene[data-mode=ux] .work button.primary { min-height: 46px }
+#scene[data-mode=ux] .line.hot { box-shadow: inset 3px 0 var(--accent) }
+#scene[data-mode=ux][data-kind=read] .work { font-size: 18px; line-height: 1.7 }
+#scene[data-mode=ux][data-kind=studio] .context { border-radius: 5px }
+#scene[data-mode=ux][data-kind=chat] .context { background: var(--tint) }
+#scene[data-mode=ux][data-profile=character] .destination { min-height: clamp(185px,22cqw,325px) }
+#scene[data-mode=ux][data-profile=slack] .context { background: #4a154b; color: white; --muted: #ebddee; --ink: white; --line: #ffffff40 }
+#scene[data-mode=ux][data-profile=slack] .expand { background: transparent }
+#scene[data-mode=ux][data-profile=slack] .context .serial { color: #f3cedf; background: transparent }
+#scene[data-mode=ux][data-profile=slack] .context [aria-pressed=true] { text-decoration: underline; text-underline-offset: 4px }
+@container (max-width: 764px) {
+  #scene[data-mode=ux] .page-layout .context { grid-row: 2 }
+  #scene[data-mode=ux] .page-layout .work { grid-row: 1 }
+  #scene[data-mode=ux] .work button { min-height: 44px }
+}
+#scene .workspace-tools { display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:14px }
+#scene .workspace-tools input { max-width: 280px; flex: 1 1 145px; padding: 10px 14px; border:1px solid var(--line) }
+#scene .workspace-tools button { font-size:14px; min-height:38px; padding:8px 15px }
+#scene .line[hidden] { display:none }
+#scene[data-kind=read] .workspace-tools { justify-content:end }
+#scene .magnified { font-size: 21px }
+#scene .magnified :is(.lead,h3) { font-size:clamp(26px,3.5cqw,42px) }
+#scene .magnified :is(small,pre,.pill,input) { font-size:18px }
+#scene .magnified .art { min-height: min(52cqw,500px) }
+#scene .magnified .art svg { max-height: 470px }
+#scene .art[role=button] { cursor: zoom-in }
+#scene .zoom-mark { position:absolute; right:12px; top:12px; display:grid; place-items:center; background:#171724cc; color:white; font:24px/1 system-ui; width:38px; height:38px; border-radius:50% }
+#scene .lightbox { width:min(90vw,1100px); padding:14px; border:none; color:var(--ink); background:var(--paper); border-radius:var(--radius) }
+#scene .lightbox::backdrop { background:#0f101bcc }
+#scene .lightbox .art { min-height: min(65vh,540px); margin-bottom: 12px }
+#scene .lightbox .art svg { max-height: 65vh }
+#scene .lightbox .zoom-mark { display:none }
+#scene .lightbox button { float:right }
+@container (min-width: 765px) {
+  #scene[data-mode=ux][data-kind=flow]:not([data-view=focus]) .page-layout { grid-template-columns:minmax(0,1fr); max-width: 920px; margin: auto }
+  #scene[data-mode=ux][data-kind=flow] .context { padding:0; border:0; background: transparent }
+  #scene[data-mode=ux][data-kind=flow] .entries { grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px }
+  #scene[data-mode=ux][data-kind=flow] .context .expand { margin-top:4px }
+  #scene[data-mode=ux][data-kind=flow] .selected-info { display:none }
 }

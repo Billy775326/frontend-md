@@ -8,13 +8,13 @@ A front-end design guide for developers and AI coding agents. Start with the use
 
 ## Browse by task
 
-The [catalog](profiles/README.md) covers all 134 visual references in the pinned collection. Each profile cites the source, proposes an interaction, explains a trade-off and gives a testable scenario. Each has a [three-frame comparison](https://github.com/Billy775326/frontend-md/wiki/Gallery) and a [local interactive example](examples/gallery/README.md). The two monitoring layouts below also have a longer workflow with editing and recovery.
+The [catalog](profiles/README.md) covers all 134 visual references in the pinned collection. Each profile cites the source, proposes an interaction, explains a trade-off and gives a testable scenario. Each has a [full-page comparison](https://github.com/Billy775326/frontend-md/wiki/Gallery) and a [local interactive example](examples/gallery/README.md). The two monitoring layouts below also have a longer workflow with editing and recovery.
 
-| Before · reconstructed example | Layout with UX.md | Result after selecting a task |
-| --- | --- | --- |
-| ![Repeated links crowd the task list](docs/gallery/ibm-before.png) | ![Task names open detail directly](docs/gallery/ibm-ui.png) | ![The selected running task explains when editing becomes available](docs/gallery/ibm-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![IBM · DESIGN.md](docs/gallery/ibm-design.png)](docs/gallery/ibm-design.png) | [![IBM · DESIGN.md + UX.md](docs/gallery/ibm-design-ux.png)](docs/gallery/ibm-design-ux.png) |
 
-The first frame illustrates a potential problem. These examples use simulated data. They do not claim measured gains or reproduce historical brand interfaces.
+Both pages use the same reference, task and fictional data. The second adds row filtering, recovery from an empty result and an adjacent plan. Select a screenshot to inspect it or switch versions offline.
 
 | Collection | Profiles | Example task |
 | --- | ---: | --- |

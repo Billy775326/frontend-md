@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Two players compete · 两路音频同时播放
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L53) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L61)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![ElevenLabs · Two players compete](../../docs/gallery/elevenlabs-before.png) | ![ElevenLabs · June](../../docs/gallery/elevenlabs-ui.png) | ![ElevenLabs · June · 00:08](../../docs/gallery/elevenlabs-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![ElevenLabs · DESIGN.md](../../docs/gallery/elevenlabs-design.png)](../../docs/gallery/elevenlabs-design.png) | [![ElevenLabs · DESIGN.md + UX.md](../../docs/gallery/elevenlabs-design-ux.png)](../../docs/gallery/elevenlabs-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`June` → `June · 00:08`
 

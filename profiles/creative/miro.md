@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Voting list loses board positions · 投票列表缺少白板位置
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L653) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L74)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Miro · Voting list loses board positions](../../docs/gallery/miro-before.png) | ![Miro · Move idea B](../../docs/gallery/miro-ui.png) | ![Miro · now in slot 1](../../docs/gallery/miro-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Miro · DESIGN.md](../../docs/gallery/miro-design.png)](../../docs/gallery/miro-design.png) | [![Miro · DESIGN.md + UX.md](../../docs/gallery/miro-design-ux.png)](../../docs/gallery/miro-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Move idea B` → `now in slot 1`
 

@@ -5,36 +5,27 @@ const category = find('header select')
 const list = find('nav')
 let current
 const drafts = new Map()
-function draw(next, origin) {
+const fresh = () => ({ ux: true, step: 0, entry: 0, view: 'main', expanded: false, query: '', zoom: false })
+let state = fresh()
+function draw(origin) {
   const sample = demos.get(current.id)
-  const old = next === -1
-  find('#before').setAttribute('aria-pressed', String(old))
-  find('#after').setAttribute('aria-pressed', String(!old))
-  find('#why').textContent = old
-    ? 'Illustrative counterexample · 模拟反例  /  ' + sample.baseline.issue + ' · ' + sample.baseline.zh
-    : next === 0
-      ? 'Try · 试一试  /  ' + sample.action
-      : 'Current state · 操作后  /  ' + current.task
-  scene.toggleAttribute('inert', old)
-  scene.dataset.state = String(next)
-  scene.innerHTML =
-    '<div class="brandbar">' +
-    current.name +
-    '<small>' +
-    current.task +
-    '</small></div>' +
-    '<div class="body"><h2>' +
-    sample.title +
-    '</h2>' +
-    stack(old ? sample.baseline.render() : sample.render(next)) +
-    '</div>'
+  const page = pageSpecs.get(current.id)
+  find('#before').setAttribute('aria-pressed', String(!state.ux))
+  find('#after').setAttribute('aria-pressed', String(state.ux))
+  find('#why').textContent = (state.ux ? 'DESIGN.md + UX.md' : 'DESIGN.md') +
+    '　/　' + (state.view === 'info' ? page.reference : 'Try · 试一试　' + sample.action)
+  scene.dataset.mode = state.ux ? 'ux' : 'design'
+  scene.dataset.kind = page.kind
+  scene.dataset.view = state.view
+  scene.innerHTML = renderWorkspace(current, state)
+  prepareTools(scene, state)
   for (const input of scene.querySelectorAll('[data-field]')) {
     if (drafts.has(input.dataset.field)) input.value = drafts.get(input.dataset.field)
   }
   if (origin) {
     const buttons = [...scene.querySelectorAll('button')]
-    const target =
-      buttons.find((node) => node.textContent === origin) || buttons[0] || scene.querySelector('h2')
+    const target = buttons.find((node) => node.textContent === origin) ||
+      scene.querySelector('.work button, .reader button') || scene.querySelector('h2')
     if (target.tagName === 'H2') target.tabIndex = -1
     target.focus({ preventScroll: true })
     const rect = target.getBoundingClientRect()
@@ -83,11 +74,13 @@ function openExample() {
   document.title = current.name + ' · frontend-md'
   find('#task').textContent = current.task + ' · ' + current.zh
   find('#step').textContent = sample.action + ' → ' + sample.outcome
-  find('#issue').textContent = sample.baseline.issue + ' · ' + sample.baseline.zh
-  find('#rule').textContent = 'UX.md · ' + String(sample.baseline.rule).padStart(2, '0')
+  const page = pageSpecs.get(current.id)
+  find('#issue').textContent = pageDifference(current.id).join(' ')
+  find('#rule').textContent = 'UX.md · ' + String(page.rule).padStart(2, '0')
   find('#decision').textContent = current.summary
   drafts.clear()
-  draw(0)
+  state = { ...fresh(), ux: state.ux }
+  draw()
   filter()
   const link = list.querySelector('[aria-current]')
   if (link) link.scrollIntoView({ block: 'nearest', inline: 'nearest' })
@@ -96,25 +89,65 @@ function openExample() {
 category.add(new Option('All · 全部', ''))
 for (const group of new Set(catalog.map((item) => item.group))) category.add(new Option(group, group))
 category.onchange = search.oninput = filter
-find('#before').onclick = () => draw(-1)
-find('#after').onclick = () => draw(0)
-find('#result').onclick = () => {
-  draw(0)
-  const control = [...scene.querySelectorAll('button')].find(
-    (node) => node.textContent === demos.get(current.id).action,
-  )
-  control.click()
+function switchMode(ux) {
+  state.ux = ux
+  if (!ux && state.view === 'focus') state.view = 'main'
+  draw()
 }
+find('#before').onclick = () => switchMode(false)
+find('#after').onclick = () => switchMode(true)
+function fullPage(active) {
+  document.body.classList.toggle('full', active)
+  find('#result').textContent = active ? 'Exit · 返回目录' : 'Full page · 整页查看'
+  window.scrollTo(0, 0)
+}
+find('#result').onclick = () => fullPage(!document.body.classList.contains('full'))
 find('#reset').onclick = () => {
   drafts.clear()
-  draw(0)
+  state = { ...fresh(), ux: state.ux }
+  draw()
 }
 scene.oninput = (e) => {
   if (e.target.dataset.field) drafts.set(e.target.dataset.field, e.target.value)
 }
 scene.onclick = (e) => {
-  const control = e.target.closest('button[data-to]')
-  if (control) draw(Number(control.dataset.to), control.textContent)
+  const control = e.target.closest('button')
+  if (!control) return
+  const { to, view, entry, expand } = control.dataset
+  if (control.hasAttribute('data-top')) {
+    scene.querySelector('button').focus()
+    scene.scrollIntoView({block: 'start'})
+    return
+  }
+  if (view) {
+    state.view = view === 'focus' && state.view === 'focus' ? 'main' : view
+  } else if (entry !== undefined) {
+    state.entry = Number(entry)
+    if (!state.ux && current.id !== 'character') state.view = 'info'
+  } else if (expand !== undefined) {
+    state.expanded = !state.expanded
+    draw()
+    scene.querySelector('[data-expand]').focus({preventScroll: true})
+    return
+  } else if (to !== undefined) {
+    state.step = Number(to)
+  } else return
+  draw(control.textContent)
+  if (view === 'info') scene.querySelector('.reader button').focus()
+  if (view === 'focus') scene.querySelector('[data-view=focus]').focus()
+  if (view === 'main') scene.querySelector('[data-view=main]').focus()
 }
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || e.defaultPrevented || scene.querySelector('dialog[open]')) return
+  if (state.view !== 'main') {
+    const view = state.view
+    state.view = 'main'
+    draw()
+    scene.querySelector('[data-view="' + view + '"]').focus()
+  } else if (document.body.classList.contains('full')) {
+    fullPage(false)
+    find('#result').focus()
+  }
+})
 window.onhashchange = openExample
 openExample()

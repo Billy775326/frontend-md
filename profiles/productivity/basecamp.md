@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — The unanswered date is unclear · 汇报总数无法定位未答日期
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L493) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L14)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Basecamp · The unanswered date is unclear](../../docs/gallery/basecamp-before.png) | ![Basecamp · Reply to May 1](../../docs/gallery/basecamp-ui.png) | ![Basecamp · May 1 · Answered](../../docs/gallery/basecamp-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Basecamp · DESIGN.md](../../docs/gallery/basecamp-design.png)](../../docs/gallery/basecamp-design.png) | [![Basecamp · DESIGN.md + UX.md](../../docs/gallery/basecamp-design-ux.png)](../../docs/gallery/basecamp-design-ux.png) |
+
+Keep context beside the conversation. Return from details without replacing the active draft. 会话旁保留相关资料，查看后回来仍能继续当前对话。
 
 **Try · 试一试**　`Reply to May 1` → `May 1 · Answered`
 

@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Only the last result survives · 只显示重试后的结果
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L349) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L17)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![CircleCI · Only the last result survives](../../docs/gallery/circleci-before.png) | ![CircleCI · Run again](../../docs/gallery/circleci-ui.png) | ![CircleCI · Attempt 2 passed](../../docs/gallery/circleci-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![CircleCI · DESIGN.md](../../docs/gallery/circleci-design.png)](../../docs/gallery/circleci-design.png) | [![CircleCI · DESIGN.md + UX.md](../../docs/gallery/circleci-design-ux.png)](../../docs/gallery/circleci-design-ux.png) |
+
+Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
 
 **Try · 试一试**　`Run again` → `Attempt 2 passed`
 

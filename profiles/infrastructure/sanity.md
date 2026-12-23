@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Preview has no revision label · 预览未标注修订版本
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L453) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L175)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Sanity · Preview has no revision label](../../docs/gallery/sanity-before.png) | ![Sanity · Receive late preview](../../docs/gallery/sanity-ui.png) | ![Sanity · Older response ignored](../../docs/gallery/sanity-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Sanity · DESIGN.md](../../docs/gallery/sanity-design.png)](../../docs/gallery/sanity-design.png) | [![Sanity · DESIGN.md + UX.md](../../docs/gallery/sanity-design-ux.png)](../../docs/gallery/sanity-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Receive late preview` → `Older response ignored`
 

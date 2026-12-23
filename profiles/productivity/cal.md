@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Time without date or zone · 预约时刻缺少日期和时区
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L501) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L27)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Cal.com · Time without date or zone](../../docs/gallery/cal-before.png) | ![Cal.com · Tokyo](../../docs/gallery/cal-ui.png) | ![Cal.com · May 06](../../docs/gallery/cal-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Cal.com · DESIGN.md](../../docs/gallery/cal-design.png)](../../docs/gallery/cal-design.png) | [![Cal.com · DESIGN.md + UX.md](../../docs/gallery/cal-design-ux.png)](../../docs/gallery/cal-design-ux.png) |
+
+Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
 
 **Try · 试一试**　`Tokyo` → `May 06`
 

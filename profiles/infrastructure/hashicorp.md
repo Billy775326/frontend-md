@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Counts conceal affected resources · 总数掩盖移除对象
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L389) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L87)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![HashiCorp · Counts conceal affected resources](../../docs/gallery/hashicorp-before.png) | ![HashiCorp · Removals only](../../docs/gallery/hashicorp-ui.png) | ![HashiCorp · 1 of 3 changes](../../docs/gallery/hashicorp-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![HashiCorp · DESIGN.md](../../docs/gallery/hashicorp-design.png)](../../docs/gallery/hashicorp-design.png) | [![HashiCorp · DESIGN.md + UX.md](../../docs/gallery/hashicorp-design-ux.png)](../../docs/gallery/hashicorp-design-ux.png) |
+
+Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
 
 **Try · 试一试**　`Removals only` → `1 of 3 changes`
 

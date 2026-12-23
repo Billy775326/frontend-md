@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Changing perspective obscures the finish · 比较涂装时视角不一致
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1045) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L48)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Lamborghini · Changing perspective obscures the finish](../../docs/gallery/lamborghini-before.png) | ![Lamborghini · Glacier blue](../../docs/gallery/lamborghini-ui.png) | ![Lamborghini · Blue selected](../../docs/gallery/lamborghini-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Lamborghini · DESIGN.md](../../docs/gallery/lamborghini-design.png)](../../docs/gallery/lamborghini-design.png) | [![Lamborghini · DESIGN.md + UX.md](../../docs/gallery/lamborghini-design-ux.png)](../../docs/gallery/lamborghini-design-ux.png) |
+
+Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
 
 **Try · 试一试**　`Glacier blue` → `Blue selected`
 

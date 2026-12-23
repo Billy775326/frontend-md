@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Setup precedes the brief · 先配环境再写需求
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L245) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L76)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Lovable · Setup precedes the brief](../../docs/gallery/lovable-before.png) | ![Lovable · Try a sample](../../docs/gallery/lovable-ui.png) | ![Lovable · Sample outline](../../docs/gallery/lovable-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Lovable · DESIGN.md](../../docs/gallery/lovable-design.png)](../../docs/gallery/lovable-design.png) | [![Lovable · DESIGN.md + UX.md](../../docs/gallery/lovable-design-ux.png)](../../docs/gallery/lovable-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Try a sample` → `Sample outline`
 

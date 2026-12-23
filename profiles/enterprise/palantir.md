@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Equal counters hide the exception · 平铺数值没有指出异常对象
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1005) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/enterprise.js#L33)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Palantir · Equal counters hide the exception](../../docs/gallery/palantir-before.png) | ![Palantir · Assign to operations](../../docs/gallery/palantir-ui.png) | ![Palantir · Owner · Operations](../../docs/gallery/palantir-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Palantir · DESIGN.md](../../docs/gallery/palantir-design.png)](../../docs/gallery/palantir-design.png) | [![Palantir · DESIGN.md + UX.md](../../docs/gallery/palantir-design-ux.png)](../../docs/gallery/palantir-design-ux.png) |
+
+Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
 
 **Try · 试一试**　`Assign to operations` → `Owner · Operations`
 

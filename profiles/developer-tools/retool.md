@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Field binding lacks a preview · 配置字段时看不到结果
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L277) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L123)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Retool · Field binding lacks a preview](../../docs/gallery/retool-before.png) | ![Retool · Billing city](../../docs/gallery/retool-ui.png) | ![Retool · Lyon](../../docs/gallery/retool-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Retool · DESIGN.md](../../docs/gallery/retool-design.png)](../../docs/gallery/retool-design.png) | [![Retool · DESIGN.md + UX.md](../../docs/gallery/retool-design-ux.png)](../../docs/gallery/retool-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Billing city` → `Lyon`
 

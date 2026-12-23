@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Contact actions overwhelm the work · 联系表单挤占作品空间
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L629) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L36)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Dribbble · Contact actions overwhelm the work](../../docs/gallery/dribbble-before.png) | ![Dribbble · Save Orbit](../../docs/gallery/dribbble-ui.png) | ![Dribbble · 2 saved](../../docs/gallery/dribbble-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Dribbble · DESIGN.md](../../docs/gallery/dribbble-design.png)](../../docs/gallery/dribbble-design.png) | [![Dribbble · DESIGN.md + UX.md](../../docs/gallery/dribbble-design-ux.png)](../../docs/gallery/dribbble-design-ux.png) |
+
+Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
 
 **Try · 试一试**　`Save Orbit` → `2 saved`
 

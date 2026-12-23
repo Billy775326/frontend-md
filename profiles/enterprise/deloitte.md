@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Inquiry repeats earlier choices · 咨询表要求重填筛选条件
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L989) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/enterprise.js#L1)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Deloitte · Inquiry repeats earlier choices](../../docs/gallery/deloitte-before.png) | ![Deloitte · Start inquiry](../../docs/gallery/deloitte-ui.png) | ![Deloitte · Inquiry draft](../../docs/gallery/deloitte-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Deloitte · DESIGN.md](../../docs/gallery/deloitte-design.png)](../../docs/gallery/deloitte-design.png) | [![Deloitte · DESIGN.md + UX.md](../../docs/gallery/deloitte-design-ux.png)](../../docs/gallery/deloitte-design-ux.png) |
+
+Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
 
 **Try · 试一试**　`Start inquiry` → `Inquiry draft`
 

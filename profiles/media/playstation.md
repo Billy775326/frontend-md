@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Editions lack a feature comparison · 不同版本缺少内容对照
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L917) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L140)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![PlayStation · Editions lack a feature comparison](../../docs/gallery/playstation-before.png) | ![PlayStation · Previous console](../../docs/gallery/playstation-ui.png) | ![PlayStation · Expansion unavailable](../../docs/gallery/playstation-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![PlayStation · DESIGN.md](../../docs/gallery/playstation-design.png)](../../docs/gallery/playstation-design.png) | [![PlayStation · DESIGN.md + UX.md](../../docs/gallery/playstation-design-ux.png)](../../docs/gallery/playstation-design-ux.png) |
+
+Keep the current configuration visible while comparing specifications. Return without reselecting options. 比较规格时保留当前配置，返回时无需重新选择。
 
 **Try · 试一试**　`Previous console` → `Expansion unavailable`
 

@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Labels compete with the finish · 常驻说明抢占外观视野
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1029) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L26)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Bugatti · Labels compete with the finish](../../docs/gallery/bugatti-before.png) | ![Bugatti · Inspect wheel](../../docs/gallery/bugatti-ui.png) | ![Bugatti · Detail 01](../../docs/gallery/bugatti-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Bugatti · DESIGN.md](../../docs/gallery/bugatti-design.png)](../../docs/gallery/bugatti-design.png) | [![Bugatti · DESIGN.md + UX.md](../../docs/gallery/bugatti-design-ux.png)](../../docs/gallery/bugatti-design-ux.png) |
+
+Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
 
 **Try · 试一试**　`Inspect wheel` → `Detail 01`
 

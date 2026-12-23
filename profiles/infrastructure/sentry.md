@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Event count hides user impact · 事件数无法代表受影响人数
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L461) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L186)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Sentry · Event count hides user impact](../../docs/gallery/sentry-before.png) | ![Sentry · Sort by users](../../docs/gallery/sentry-ui.png) | ![Sentry · Most users first](../../docs/gallery/sentry-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Sentry · DESIGN.md](../../docs/gallery/sentry-design.png)](../../docs/gallery/sentry-design.png) | [![Sentry · DESIGN.md + UX.md](../../docs/gallery/sentry-design-ux.png)](../../docs/gallery/sentry-design-ux.png) |
+
+Filter rows while keeping Tracking window nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Tracking window。无匹配时可清除条件，恢复原列表。
 
 **Try · 试一试**　`Sort by users` → `Most users first`
 

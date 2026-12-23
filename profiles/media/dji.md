@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Photos omit capture settings · 样片缺少设备和拍摄参数
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L861) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L38)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![DJI · Photos omit capture settings](../../docs/gallery/dji-before.png) | ![DJI · Coast](../../docs/gallery/dji-ui.png) | ![DJI · 24 mm](../../docs/gallery/dji-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![DJI · DESIGN.md](../../docs/gallery/dji-design.png)](../../docs/gallery/dji-design.png) | [![DJI · DESIGN.md + UX.md](../../docs/gallery/dji-design-ux.png)](../../docs/gallery/dji-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Coast` → `24 mm`
 

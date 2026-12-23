@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — A map hides trip totals · 地图缺少入住范围与总价
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L781) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L1)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Airbnb · A map hides trip totals](../../docs/gallery/airbnb-before.png) | ![Airbnb · Map view](../../docs/gallery/airbnb-ui.png) | ![Airbnb · Pin 12 selected](../../docs/gallery/airbnb-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Airbnb · DESIGN.md](../../docs/gallery/airbnb-design.png)](../../docs/gallery/airbnb-design.png) | [![Airbnb · DESIGN.md + UX.md](../../docs/gallery/airbnb-design-ux.png)](../../docs/gallery/airbnb-design-ux.png) |
+
+Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
 
 **Try · 试一试**　`Map view` → `Pin 12 selected`
 

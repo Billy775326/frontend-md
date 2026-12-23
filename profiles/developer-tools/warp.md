@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — History runs immediately · 历史命令未检查目录就执行
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L333) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L217)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Warp · History runs immediately](../../docs/gallery/warp-before.png) | ![Warp · Recall command](../../docs/gallery/warp-ui.png) | ![Warp · Awaiting review](../../docs/gallery/warp-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Warp · DESIGN.md](../../docs/gallery/warp-design.png)](../../docs/gallery/warp-design.png) | [![Warp · DESIGN.md + UX.md](../../docs/gallery/warp-design-ux.png)](../../docs/gallery/warp-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Recall command` → `Awaiting review`
 

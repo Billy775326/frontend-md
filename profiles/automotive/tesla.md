@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Corrections require restarting · 修改配置需要重新开始
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1061) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L69)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Tesla · Corrections require restarting](../../docs/gallery/tesla-before.png) | ![Tesla · Edit finish](../../docs/gallery/tesla-ui.png) | ![Tesla · Finish options](../../docs/gallery/tesla-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Tesla · DESIGN.md](../../docs/gallery/tesla-design.png)](../../docs/gallery/tesla-design.png) | [![Tesla · DESIGN.md + UX.md](../../docs/gallery/tesla-design-ux.png)](../../docs/gallery/tesla-design-ux.png) |
+
+Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
 
 **Try · 试一试**　`Edit finish` → `Finish options`
 

@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Evidence detached from the claim · 引用与结论分离
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L13) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L1)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Anthropic · Evidence detached from the claim](../../docs/gallery/anthropic-before.png) | ![Anthropic · Evidence (3)](../../docs/gallery/anthropic-ui.png) | ![Anthropic · Appendix C](../../docs/gallery/anthropic-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Anthropic · DESIGN.md](../../docs/gallery/anthropic-design.png)](../../docs/gallery/anthropic-design.png) | [![Anthropic · DESIGN.md + UX.md](../../docs/gallery/anthropic-design-ux.png)](../../docs/gallery/anthropic-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`Evidence [3]` → `Appendix C`
 

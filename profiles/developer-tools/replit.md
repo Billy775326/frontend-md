@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Workspace and run share one status · 工作区就绪掩盖运行失败
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L269) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L113)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Replit · Workspace and run share one status](../../docs/gallery/replit-before.png) | ![Replit · Retry first run](../../docs/gallery/replit-ui.png) | ![Replit · Running on port 3000](../../docs/gallery/replit-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Replit · DESIGN.md](../../docs/gallery/replit-design.png)](../../docs/gallery/replit-design.png) | [![Replit · DESIGN.md + UX.md](../../docs/gallery/replit-design-ux.png)](../../docs/gallery/replit-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Retry first run` → `Running on port 3000`
 

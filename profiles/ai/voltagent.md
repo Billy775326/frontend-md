@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Live updates displace the failure · 实时滚动挤走错误行
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L181) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L266)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![VoltAgent · Live updates displace the failure](../../docs/gallery/voltagent-before.png) | ![VoltAgent · Pause and inspect](../../docs/gallery/voltagent-ui.png) | ![VoltAgent · 3 newer events](../../docs/gallery/voltagent-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![VoltAgent · DESIGN.md](../../docs/gallery/voltagent-design.png)](../../docs/gallery/voltagent-design.png) | [![VoltAgent · DESIGN.md + UX.md](../../docs/gallery/voltagent-design-ux.png)](../../docs/gallery/voltagent-design-ux.png) |
+
+Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
 
 **Try · 试一试**　`Pause and inspect` → `3 newer events`
 

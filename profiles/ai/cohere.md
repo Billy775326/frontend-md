@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — The dataset is missing · 分数缺少数据集范围
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L37) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L34)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Cohere · The dataset is missing](../../docs/gallery/cohere-before.png) | ![Cohere · Support tickets](../../docs/gallery/cohere-ui.png) | ![Cohere · Run B unavailable](../../docs/gallery/cohere-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Cohere · DESIGN.md](../../docs/gallery/cohere-design.png)](../../docs/gallery/cohere-design.png) | [![Cohere · DESIGN.md + UX.md](../../docs/gallery/cohere-design-ux.png)](../../docs/gallery/cohere-design-ux.png) |
+
+Filter rows while keeping Evaluation setup nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Evaluation setup。无匹配时可清除条件，恢复原列表。
 
 **Try · 试一试**　`Support tickets` → `Run B unavailable`
 

@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — A single ranking hides movement · 单一排序看不到排名变化
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L341) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L1)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Algolia · A single ranking hides movement](../../docs/gallery/algolia-before.png) | ![Algolia · Boost title](../../docs/gallery/algolia-ui.png) | ![Algolia · Moved up 2](../../docs/gallery/algolia-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Algolia · DESIGN.md](../../docs/gallery/algolia-design.png)](../../docs/gallery/algolia-design.png) | [![Algolia · DESIGN.md + UX.md](../../docs/gallery/algolia-design-ux.png)](../../docs/gallery/algolia-design-ux.png) |
+
+Filter rows while keeping Query settings nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Query settings。无匹配时可清除条件，恢复原列表。
 
 **Try · 试一试**　`Boost title` → `Moved up 2`
 

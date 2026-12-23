@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Independent players obscure the playhead · 各版本进度相互独立
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L941) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L175)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Suno · Independent players obscure the playhead](../../docs/gallery/suno-before.png) | ![Suno · Take B](../../docs/gallery/suno-ui.png) | ![Suno · Clamped to 00:24](../../docs/gallery/suno-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Suno · DESIGN.md](../../docs/gallery/suno-design.png)](../../docs/gallery/suno-design.png) | [![Suno · DESIGN.md + UX.md](../../docs/gallery/suno-design-ux.png)](../../docs/gallery/suno-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Take B` → `Clamped to 00:24`
 

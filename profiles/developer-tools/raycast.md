@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Commands sit behind nested menus · 高频命令藏在多级菜单
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L261) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L102)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Raycast · Commands sit behind nested menus](../../docs/gallery/raycast-before.png) | ![Raycast · Open calendar](../../docs/gallery/raycast-ui.png) | ![Raycast · Calendar opened](../../docs/gallery/raycast-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Raycast · DESIGN.md](../../docs/gallery/raycast-design.png)](../../docs/gallery/raycast-design.png) | [![Raycast · DESIGN.md + UX.md](../../docs/gallery/raycast-design-ux.png)](../../docs/gallery/raycast-design-ux.png) |
+
+Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
 
 **Try · 试一试**　`Open calendar` → `Calendar opened`
 

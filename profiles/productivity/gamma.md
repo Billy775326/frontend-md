@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Thumbnails lack section boundaries · 缩略图没有章节归属
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L509) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L39)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Gamma · Thumbnails lack section boundaries](../../docs/gallery/gamma-before.png) | ![Gamma · Move section up](../../docs/gallery/gamma-ui.png) | ![Gamma · 02 · Market](../../docs/gallery/gamma-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Gamma · DESIGN.md](../../docs/gallery/gamma-design.png)](../../docs/gallery/gamma-design.png) | [![Gamma · DESIGN.md + UX.md](../../docs/gallery/gamma-design-ux.png)](../../docs/gallery/gamma-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Move section up` → `02 · Market`
 

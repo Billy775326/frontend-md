@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Metadata blocks quick capture · 填写附加信息打断记录
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L597) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L194)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Todoist · Metadata blocks quick capture](../../docs/gallery/todoist-before.png) | ![Todoist · Remove date](../../docs/gallery/todoist-ui.png) | ![Todoist · No due date](../../docs/gallery/todoist-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Todoist · DESIGN.md](../../docs/gallery/todoist-design.png)](../../docs/gallery/todoist-design.png) | [![Todoist · DESIGN.md + UX.md](../../docs/gallery/todoist-design-ux.png)](../../docs/gallery/todoist-design-ux.png) |
+
+Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
 
 **Try · 试一试**　`Remove date` → `No due date`
 

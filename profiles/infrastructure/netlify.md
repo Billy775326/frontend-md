@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Preview tracks the newest build · 预览被新构建替换
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L413) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L120)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Netlify · Preview tracks the newest build](../../docs/gallery/netlify-before.png) | ![Netlify · Finish newer build](../../docs/gallery/netlify-ui.png) | ![Netlify · Build 42 ready](../../docs/gallery/netlify-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Netlify · DESIGN.md](../../docs/gallery/netlify-design.png)](../../docs/gallery/netlify-design.png) | [![Netlify · DESIGN.md + UX.md](../../docs/gallery/netlify-design-ux.png)](../../docs/gallery/netlify-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Finish newer build` → `Build 42 ready`
 

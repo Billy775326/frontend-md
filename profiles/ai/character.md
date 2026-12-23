@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Registration blocks the sample · 注册遮住试聊内容
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L21) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/workspace.js#L52)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Character.AI · Registration blocks the sample](../../docs/gallery/character-before.png) | ![Character.AI · Keep conversation](../../docs/gallery/character-ui.png) | ![Character.AI · Sign in to keep this chat](../../docs/gallery/character-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Character.AI · DESIGN.md](../../docs/gallery/character-design.png)](../../docs/gallery/character-design.png) | [![Character.AI · DESIGN.md + UX.md](../../docs/gallery/character-design-ux.png)](../../docs/gallery/character-design-ux.png) |
+
+Move the topics beside the chat. Choose Local flavors, open the save prompt and dismiss it. The tea conversation stays selected. 把话题移到对话旁。选 Local flavors，打开保存提示后关闭，核对茶馆话题是否保留。
 
 **Try · 试一试**　`Keep conversation` → `Sign in to keep this chat`
 

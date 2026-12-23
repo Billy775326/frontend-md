@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Command ignores platform · 复制命令没有目标架构
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L381) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L73)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Docker · Command ignores platform](../../docs/gallery/docker-before.png) | ![Docker · ARM64](../../docs/gallery/docker-ui.png) | ![Docker · sha256:1f9d](../../docs/gallery/docker-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Docker · DESIGN.md](../../docs/gallery/docker-design.png)](../../docs/gallery/docker-design.png) | [![Docker · DESIGN.md + UX.md](../../docs/gallery/docker-design-ux.png)](../../docs/gallery/docker-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`ARM64` → `sha256:1f9d`
 

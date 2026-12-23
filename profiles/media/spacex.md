@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Status depends on video playback · 时间依赖视频播放
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L925) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L152)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![SpaceX · Status depends on video playback](../../docs/gallery/spacex-before.png) | ![SpaceX · Delay 30 min](../../docs/gallery/spacex-ui.png) | ![SpaceX · 14:30 UTC](../../docs/gallery/spacex-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![SpaceX · DESIGN.md](../../docs/gallery/spacex-design.png)](../../docs/gallery/spacex-design.png) | [![SpaceX · DESIGN.md + UX.md](../../docs/gallery/spacex-design-ux.png)](../../docs/gallery/spacex-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`Delay 30 min` → `14:30 UTC`
 

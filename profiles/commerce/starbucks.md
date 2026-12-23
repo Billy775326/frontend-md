@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Store choice hides substitutions · 更换门店时看不到已选配料
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L829) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L79)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Starbucks · Store choice hides substitutions](../../docs/gallery/starbucks-before.png) | ![Starbucks · Central station](../../docs/gallery/starbucks-ui.png) | ![Starbucks · Oat drink unavailable](../../docs/gallery/starbucks-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Starbucks · DESIGN.md](../../docs/gallery/starbucks-design.png)](../../docs/gallery/starbucks-design.png) | [![Starbucks · DESIGN.md + UX.md](../../docs/gallery/starbucks-design-ux.png)](../../docs/gallery/starbucks-design-ux.png) |
+
+Keep the current configuration visible while comparing specifications. Return without reselecting options. 比较规格时保留当前配置，返回时无需重新选择。
 
 **Try · 试一试**　`Central station` → `Oat drink unavailable`
 

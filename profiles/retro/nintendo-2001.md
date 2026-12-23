@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Navigation depends on hover · 导航只能悬停触发
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1077) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/retro.js#L14)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Nintendo.com (2001) · Navigation depends on hover](../../docs/gallery/nintendo-2001-before.png) | ![Nintendo.com (2001) · Manuals](../../docs/gallery/nintendo-2001-ui.png) | ![Nintendo.com (2001) · Guide 07](../../docs/gallery/nintendo-2001-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Nintendo.com (2001) · DESIGN.md](../../docs/gallery/nintendo-2001-design.png)](../../docs/gallery/nintendo-2001-design.png) | [![Nintendo.com (2001) · DESIGN.md + UX.md](../../docs/gallery/nintendo-2001-design-ux.png)](../../docs/gallery/nintendo-2001-design-ux.png) |
+
+Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
 
 **Try · 试一试**　`Manuals` → `Guide 07`
 

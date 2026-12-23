@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Live edits obscure saved inputs · 当前输入与生成参数混在一起
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L149) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L215)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Replicate · Live edits obscure saved inputs](../../docs/gallery/replicate-before.png) | ![Replicate · Change seed to 92](../../docs/gallery/replicate-ui.png) | ![Replicate · Unsaved seed 92](../../docs/gallery/replicate-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Replicate · DESIGN.md](../../docs/gallery/replicate-design.png)](../../docs/gallery/replicate-design.png) | [![Replicate · DESIGN.md + UX.md](../../docs/gallery/replicate-design-ux.png)](../../docs/gallery/replicate-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Change seed to 92` → `Unsaved seed 92`
 

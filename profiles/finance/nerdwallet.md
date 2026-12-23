@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Different periods share one comparison · 费用比较缺少统一周期
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L725) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L80)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![NerdWallet · Different periods share one comparison](../../docs/gallery/nerdwallet-before.png) | ![NerdWallet · 12 months](../../docs/gallery/nerdwallet-ui.png) | ![NerdWallet · 12-month totals](../../docs/gallery/nerdwallet-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![NerdWallet · DESIGN.md](../../docs/gallery/nerdwallet-design.png)](../../docs/gallery/nerdwallet-design.png) | [![NerdWallet · DESIGN.md + UX.md](../../docs/gallery/nerdwallet-design-ux.png)](../../docs/gallery/nerdwallet-design-ux.png) |
+
+Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
 
 **Try · 试一试**　`12 months` → `12-month totals`
 

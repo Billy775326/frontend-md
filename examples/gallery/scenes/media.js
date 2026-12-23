@@ -68,8 +68,9 @@ demo('hp', 'Device support', 'Studio 14', 'Driver 14B', (s) =>
   ),
 )
 
-demo('ibm', 'Monitoring tasks', 'Search visibility', 'Task #2', (s) =>
+demo('ibm', 'Monitoring tasks', 'Search visibility', 'Task #2', (s, ux) =>
   stack(
+    ux ? row(tag('Mobile'), label('2 tasks · 1 running · 1 complete')) : '',
     grid(
       [
         ['Task', 'Model', 'Latest batch', 'Last run'],
@@ -81,12 +82,13 @@ demo('ibm', 'Monitoring tasks', 'Search visibility', 'Task #2', (s) =>
     s
       ? note(
           heading(s === 1 ? 'Task #2 · Search visibility' : 'Task #3 · Support answers'),
+          ux ? row(tag(s === 1 ? 'Orion' : 'Atlas'), s === 1 ? '4 of 12 · Running' : '8 of 8 · Complete', meter(s === 1 ? 33 : 100)) : '',
           s === 1
             ? '12 questions · Editing available after completion.'
             : '8 questions · Completed successfully.',
           back('Close detail'),
         )
-      : label('2 tasks · Mobile'),
+      : ux ? label('Select a task to check its plan and run status.') : label('2 tasks · Mobile'),
   ),
 )
 

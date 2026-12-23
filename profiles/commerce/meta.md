@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — No generation compatibility · 展示设备却未注明适配代际
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L789) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L13)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Meta · No generation compatibility](../../docs/gallery/meta-before.png) | ![Meta · Generation 2](../../docs/gallery/meta-ui.png) | ![Meta · Adapter required](../../docs/gallery/meta-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Meta · DESIGN.md](../../docs/gallery/meta-design.png)](../../docs/gallery/meta-design.png) | [![Meta · DESIGN.md + UX.md](../../docs/gallery/meta-design-ux.png)](../../docs/gallery/meta-design-ux.png) |
+
+Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
 
 **Try · 试一试**　`Generation 2` → `Adapter required`
 

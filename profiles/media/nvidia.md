@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — No setup behind a result · 结果未注明测试配置
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L893) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L95)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![NVIDIA · No setup behind a result](../../docs/gallery/nvidia-before.png) | ![NVIDIA · Compare 4K](../../docs/gallery/nvidia-ui.png) | ![NVIDIA · Different resolutions](../../docs/gallery/nvidia-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![NVIDIA · DESIGN.md](../../docs/gallery/nvidia-design.png)](../../docs/gallery/nvidia-design.png) | [![NVIDIA · DESIGN.md + UX.md](../../docs/gallery/nvidia-design-ux.png)](../../docs/gallery/nvidia-design-ux.png) |
+
+Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
 
 **Try · 试一试**　`Compare 4K` → `Different resolutions`
 

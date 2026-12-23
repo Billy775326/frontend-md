@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Price has no freshness indicator · 行情没有更新时间
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L677) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L1)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Binance · Price has no freshness indicator](../../docs/gallery/binance-before.png) | ![Binance · Pause updates](../../docs/gallery/binance-ui.png) | ![Binance · Delayed](../../docs/gallery/binance-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Binance · DESIGN.md](../../docs/gallery/binance-design.png)](../../docs/gallery/binance-design.png) | [![Binance · DESIGN.md + UX.md](../../docs/gallery/binance-design-ux.png)](../../docs/gallery/binance-design-ux.png) |
+
+Filter rows while keeping Feed settings nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Feed settings。无匹配时可清除条件，恢复原列表。
 
 **Try · 试一试**　`Pause updates` → `Delayed`
 

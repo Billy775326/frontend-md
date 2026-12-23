@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Images replace dates and types · 大图缺少日期与类型
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L125) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L177)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![OpenAI · Images replace dates and types](../../docs/gallery/openai-before.png) | ![OpenAI · Reports only](../../docs/gallery/openai-ui.png) | ![OpenAI · 1 report](../../docs/gallery/openai-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![OpenAI · DESIGN.md](../../docs/gallery/openai-design.png)](../../docs/gallery/openai-design.png) | [![OpenAI · DESIGN.md + UX.md](../../docs/gallery/openai-design-ux.png)](../../docs/gallery/openai-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`Reports only` → `1 report`
 

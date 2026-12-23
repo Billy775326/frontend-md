@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — References lack claim anchors · 文末来源没有主张锚点
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L141) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L202)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Perplexity · References lack claim anchors](../../docs/gallery/perplexity-before.png) | ![Perplexity · (2) Leaf pigments](../../docs/gallery/perplexity-ui.png) | ![Perplexity · Source 02](../../docs/gallery/perplexity-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Perplexity · DESIGN.md](../../docs/gallery/perplexity-design.png)](../../docs/gallery/perplexity-design.png) | [![Perplexity · DESIGN.md + UX.md](../../docs/gallery/perplexity-design-ux.png)](../../docs/gallery/perplexity-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`[2] Leaf pigments` → `Source 02`
 

@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Version change loses the topic · 切换版本后丢失章节
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L517) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L51)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![GitBook · Version change loses the topic](../../docs/gallery/gitbook-before.png) | ![GitBook · Version 1](../../docs/gallery/gitbook-ui.png) | ![GitBook · Unavailable in v1](../../docs/gallery/gitbook-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![GitBook · DESIGN.md](../../docs/gallery/gitbook-design.png)](../../docs/gallery/gitbook-design.png) | [![GitBook · DESIGN.md + UX.md](../../docs/gallery/gitbook-design-ux.png)](../../docs/gallery/gitbook-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`Version 1` → `Unavailable in v1`
 

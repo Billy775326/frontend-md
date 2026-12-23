@@ -8,13 +8,13 @@
 
 ## 按业务任务选型
 
-[完整目录](catalog.zh-CN.md)覆盖固定版本中的全部 134 套视觉参考。每套包含中文场景摘要、英文分析、设计来源、建议交互、取舍理由和验收用例。每套均提供[三图对照](https://github.com/Billy775326/frontend-md/wiki/Gallery)和[本地可操作示例](../examples/gallery/README.md)。两套监测布局另有完整编辑与恢复流程。
+[完整目录](catalog.zh-CN.md)覆盖固定版本中的全部 134 套视觉参考。每套包含中文场景摘要、英文分析、设计来源、建议交互、取舍理由和验收用例。每套均提供[两版整页对照](https://github.com/Billy775326/frontend-md/wiki/Gallery)和[本地可操作示例](../examples/gallery/README.md)。两套监测布局另有完整编辑与恢复流程。
 
-| 优化前 · 模拟反例 | 应用 UX.md 后 | 选择任务后的结果 |
-| --- | --- | --- |
-| ![重复操作占据数据列](gallery/ibm-before.png) | ![任务名称直接打开详情](gallery/ibm-ui.png) | ![选中执行中的任务后说明何时可编辑](gallery/ibm-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![IBM · DESIGN.md](gallery/ibm-design.png)](gallery/ibm-design.png) | [![IBM · DESIGN.md + UX.md](gallery/ibm-design-ux.png)](gallery/ibm-design-ux.png) |
 
-左图按设计问题重建。所有示例均使用模拟数据，未复刻品牌历史页面或测量真实用户体验提升。
+两版都由本项目实现，共用上游视觉参考、业务任务与虚构数据。第二版增加列表筛选、无结果恢复和计划核对。点击图片查看大图，下载后可在同一页面切换版本。
 
 | 分类 | 数量 | 业务场景示例 |
 | --- | ---: | --- |

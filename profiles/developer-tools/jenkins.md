@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Latest output hides the first error · 日志末尾无法定位首个错误
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L237) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L61)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Jenkins · Latest output hides the first error](../../docs/gallery/jenkins-before.png) | ![Jenkins · Jump to error](../../docs/gallery/jenkins-ui.png) | ![Jenkins · Line 082](../../docs/gallery/jenkins-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Jenkins · DESIGN.md](../../docs/gallery/jenkins-design.png)](../../docs/gallery/jenkins-design.png) | [![Jenkins · DESIGN.md + UX.md](../../docs/gallery/jenkins-design-ux.png)](../../docs/gallery/jenkins-design-ux.png) |
+
+Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
 
 **Try · 试一试**　`Jump to error` → `Line 082`
 

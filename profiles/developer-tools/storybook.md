@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Thumbnails lose state and width · 缩略图缺少具体变体和宽度
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L285) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L140)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Storybook · Thumbnails lose state and width](../../docs/gallery/storybook-before.png) | ![Storybook · Error variant](../../docs/gallery/storybook-ui.png) | ![Storybook · Retry upload](../../docs/gallery/storybook-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Storybook · DESIGN.md](../../docs/gallery/storybook-design.png)](../../docs/gallery/storybook-design.png) | [![Storybook · DESIGN.md + UX.md](../../docs/gallery/storybook-design-ux.png)](../../docs/gallery/storybook-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Error variant` → `Retry upload`
 

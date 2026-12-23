@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — One uploader for unrelated expenses · 上传区域无法区分费用归属
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L741) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L103)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Ramp · One uploader for unrelated expenses](../../docs/gallery/ramp-before.png) | ![Ramp · Retry hotel](../../docs/gallery/ramp-ui.png) | ![Ramp · Hotel receipt attached](../../docs/gallery/ramp-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Ramp · DESIGN.md](../../docs/gallery/ramp-design.png)](../../docs/gallery/ramp-design.png) | [![Ramp · DESIGN.md + UX.md](../../docs/gallery/ramp-design-ux.png)](../../docs/gallery/ramp-design-ux.png) |
+
+Filter rows while keeping Trip report nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Trip report。无匹配时可清除条件，恢复原列表。
 
 **Try · 试一试**　`Retry hotel` → `Hotel receipt attached`
 

@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — A map pin hides the entrance · 地图定位看不出具体入口
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L965) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L211)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Uber · A map pin hides the entrance](../../docs/gallery/uber-before.png) | ![Uber · East entrance](../../docs/gallery/uber-ui.png) | ![Uber · Gate E](../../docs/gallery/uber-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Uber · DESIGN.md](../../docs/gallery/uber-design.png)](../../docs/gallery/uber-design.png) | [![Uber · DESIGN.md + UX.md](../../docs/gallery/uber-design-ux.png)](../../docs/gallery/uber-design-ux.png) |
+
+Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
 
 **Try · 试一试**　`East entrance` → `Gate E`
 

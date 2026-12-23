@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Event retry includes healthy endpoints · 重试整个事件会重复投递
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L765) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L146)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Stripe · Event retry includes healthy endpoints](../../docs/gallery/stripe-before.png) | ![Stripe · Retry /billing](../../docs/gallery/stripe-ui.png) | ![Stripe · Billing retry queued](../../docs/gallery/stripe-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Stripe · DESIGN.md](../../docs/gallery/stripe-design.png)](../../docs/gallery/stripe-design.png) | [![Stripe · DESIGN.md + UX.md](../../docs/gallery/stripe-design-ux.png)](../../docs/gallery/stripe-design-ux.png) |
+
+Filter rows while keeping Event payload nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Event payload。无匹配时可清除条件，恢复原列表。
 
 **Try · 试一试**　`Retry /billing` → `Billing retry queued`
 

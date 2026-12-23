@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Eligibility is hidden behind imagery · 权益页面缺少地区条件
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L709) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L53)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Mastercard · Eligibility is hidden behind imagery](../../docs/gallery/mastercard-before.png) | ![Mastercard · Region B](../../docs/gallery/mastercard-ui.png) | ![Mastercard · Unavailable in Region B](../../docs/gallery/mastercard-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Mastercard · DESIGN.md](../../docs/gallery/mastercard-design.png)](../../docs/gallery/mastercard-design.png) | [![Mastercard · DESIGN.md + UX.md](../../docs/gallery/mastercard-design-ux.png)](../../docs/gallery/mastercard-design-ux.png) |
+
+Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
 
 **Try · 试一试**　`Region B` → `Unavailable in Region B`
 

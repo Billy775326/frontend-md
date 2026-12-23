@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Chart omits sample and period · 图表缺少样本与时间范围
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L997) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/enterprise.js#L17)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![McKinsey · Chart omits sample and period](../../docs/gallery/mckinsey-before.png) | ![McKinsey · View exhibit data](../../docs/gallery/mckinsey-ui.png) | ![McKinsey · Survey responses](../../docs/gallery/mckinsey-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![McKinsey · DESIGN.md](../../docs/gallery/mckinsey-design.png)](../../docs/gallery/mckinsey-design.png) | [![McKinsey · DESIGN.md + UX.md](../../docs/gallery/mckinsey-design-ux.png)](../../docs/gallery/mckinsey-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`View exhibit data` → `Survey responses`
 

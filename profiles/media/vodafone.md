@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Units and renewal periods are mixed · 不同单位被合并成一个百分比
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L973) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L223)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Vodafone · Units and renewal periods are mixed](../../docs/gallery/vodafone-before.png) | ![Vodafone · May cycle](../../docs/gallery/vodafone-ui.png) | ![Vodafone · Resets June 1](../../docs/gallery/vodafone-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Vodafone · DESIGN.md](../../docs/gallery/vodafone-design.png)](../../docs/gallery/vodafone-design.png) | [![Vodafone · DESIGN.md + UX.md](../../docs/gallery/vodafone-design-ux.png)](../../docs/gallery/vodafone-design-ux.png) |
+
+Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
 
 **Try · 试一试**　`May cycle` → `Resets June 1`
 

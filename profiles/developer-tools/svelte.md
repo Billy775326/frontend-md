@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — One reset for all exercises · 全局重置影响无关练习
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L301) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L169)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Svelte · One reset for all exercises](../../docs/gallery/svelte-before.png) | ![Svelte · Reset counter](../../docs/gallery/svelte-ui.png) | ![Svelte · Count · 0](../../docs/gallery/svelte-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Svelte · DESIGN.md](../../docs/gallery/svelte-design.png)](../../docs/gallery/svelte-design.png) | [![Svelte · DESIGN.md + UX.md](../../docs/gallery/svelte-design-ux.png)](../../docs/gallery/svelte-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`Reset counter` → `Count · 0`
 

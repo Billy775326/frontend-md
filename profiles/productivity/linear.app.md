@@ -10,11 +10,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Reading requires reopening detail · 逐条打开详情打断连续审阅
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L533) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L80)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Linear · Reading requires reopening detail](../../docs/gallery/linear.app-before.png) | ![Linear · Mobile support answers](../../docs/gallery/linear.app-ui.png) | ![Linear · #3 · Complete](../../docs/gallery/linear.app-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Linear · DESIGN.md](../../docs/gallery/linear.app-design.png)](../../docs/gallery/linear.app-design.png) | [![Linear · DESIGN.md + UX.md](../../docs/gallery/linear.app-design-ux.png)](../../docs/gallery/linear.app-design-ux.png) |
+
+Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
 
 **Try · 试一试**　`Mobile support answers` → `#3 · Complete`
 

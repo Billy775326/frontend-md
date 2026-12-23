@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Preview omits quantities · 收据预览缺少数量
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L757) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L131)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Square · Preview omits quantities](../../docs/gallery/squareup-before.png) | ![Square · Add one coffee](../../docs/gallery/squareup-ui.png) | ![Square · $11.00](../../docs/gallery/squareup-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Square · DESIGN.md](../../docs/gallery/squareup-design.png)](../../docs/gallery/squareup-design.png) | [![Square · DESIGN.md + UX.md](../../docs/gallery/squareup-design-ux.png)](../../docs/gallery/squareup-design-ux.png) |
+
+Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
 
 **Try · 试一试**　`Add one coffee` → `$11.00`
 

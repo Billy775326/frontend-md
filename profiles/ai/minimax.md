@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Each slide hides the other limit · 轮播需要记住上一项限制
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L101) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L138)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Minimax · Each slide hides the other limit](../../docs/gallery/minimax-before.png) | ![Minimax · Require 12 seconds](../../docs/gallery/minimax-ui.png) | ![Minimax · Limit exceeded](../../docs/gallery/minimax-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Minimax · DESIGN.md](../../docs/gallery/minimax-design.png)](../../docs/gallery/minimax-design.png) | [![Minimax · DESIGN.md + UX.md](../../docs/gallery/minimax-design-ux.png)](../../docs/gallery/minimax-design-ux.png) |
+
+Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
 
 **Try · 试一试**　`Require 12 seconds` → `Limit exceeded`
 

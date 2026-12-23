@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Approval precedes context · 未见金额和权限就能点审批
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L581) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L162)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![SAP · Approval precedes context](../../docs/gallery/sap-before.png) | ![SAP · Review request](../../docs/gallery/sap-ui.png) | ![SAP · Outside your limit](../../docs/gallery/sap-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![SAP · DESIGN.md](../../docs/gallery/sap-design.png)](../../docs/gallery/sap-design.png) | [![SAP · DESIGN.md + UX.md](../../docs/gallery/sap-design-ux.png)](../../docs/gallery/sap-design-ux.png) |
+
+Put the approval limit above the request. Compare the amount with the limit before opening the review. 审批额度前移到申请上方，打开审批详情前即可比较申请金额和个人权限。
 
 **Try · 试一试**　`Review request` → `Outside your limit`
 

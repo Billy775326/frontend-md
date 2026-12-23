@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Hover is the only save path · 收藏只能依靠悬停
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L909) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L128)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Pinterest · Hover is the only save path](../../docs/gallery/pinterest-before.png) | ![Pinterest · Save to Travel](../../docs/gallery/pinterest-ui.png) | ![Pinterest · Saved to Travel](../../docs/gallery/pinterest-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Pinterest · DESIGN.md](../../docs/gallery/pinterest-design.png)](../../docs/gallery/pinterest-design.png) | [![Pinterest · DESIGN.md + UX.md](../../docs/gallery/pinterest-design-ux.png)](../../docs/gallery/pinterest-design-ux.png) |
+
+Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
 
 **Try · 试一试**　`Save to Travel` → `Saved to Travel`
 

@@ -159,8 +159,9 @@ demo('resend', 'Delivery events', 'Retry failed recipient', 'Attempt 2 queued', 
   ),
 )
 
-demo('sap', 'Purchase approval', 'Review request', 'Outside your limit', (s) =>
+demo('sap', 'Purchase approval', 'Review request', 'Outside your limit', (s, ux) =>
   stack(
+    ux ? note('Delegated limit · $2,000', label('Finance approval needed above this amount.')) : '',
     grid(
       [
         ['Reference', 'Requester', 'Total'],
@@ -178,14 +179,14 @@ demo('sap', 'Purchase approval', 'Review request', 'Outside your limit', (s) =>
   ),
 )
 
-demo('slack', 'Design conversations', 'Sprint notes', 'Thread 2', (s) =>
-  cols(
+demo('slack', 'Design conversations', 'Sprint notes', 'Thread 2', (s, ux) =>
+  (ux ? cols : stack)(
     box(heading('# product'), tabs(s, 'Launch plan', 'Sprint notes'), label('Two open threads')),
     note(
       label(s ? 'Thread 2 · Mina' : 'Thread 1 · Evan'),
       heading(s ? 'What changed?' : 'Ready to launch?'),
       field(s ? 'Reply to Mina' : 'Reply to Evan', s ? 'Prototype reviewed' : 'Waiting for QA'),
-      label('Thread only · Channel sharing off'),
+      ux ? label('Thread only · Channel sharing off') : label('Reply in thread'),
     ),
   ),
 )

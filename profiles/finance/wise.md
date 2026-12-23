@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Rate alone hides the amount received · 只显示汇率看不到实收金额
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L773) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L163)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Wise · Rate alone hides the amount received](../../docs/gallery/wise-before.png) | ![Wise · Refresh expired quote](../../docs/gallery/wise-ui.png) | ![Wise · €115.20](../../docs/gallery/wise-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Wise · DESIGN.md](../../docs/gallery/wise-design.png)](../../docs/gallery/wise-design.png) | [![Wise · DESIGN.md + UX.md](../../docs/gallery/wise-design-ux.png)](../../docs/gallery/wise-design-ux.png) |
+
+Check conditions before acting. Show the result beside the same requirements. 先核对操作条件，执行后可回看相同条件。
 
 **Try · 试一试**　`Refresh expired quote` → `€115.20`
 

@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — A routine update opens a full form · 高频状态更新需要打开整张表单
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L557) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L118)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![monday.com · A routine update opens a full form](../../docs/gallery/monday-before.png) | ![monday.com · Mark ready](../../docs/gallery/monday-ui.png) | ![monday.com · Preview · Ready](../../docs/gallery/monday-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![monday.com · DESIGN.md](../../docs/gallery/monday-design.png)](../../docs/gallery/monday-design.png) | [![monday.com · DESIGN.md + UX.md](../../docs/gallery/monday-design-ux.png)](../../docs/gallery/monday-design-ux.png) |
+
+Filter rows while keeping Release notes nearby. Clear an unmatched query to restore the table. 在表格中筛选记录，同时核对 Release notes。无匹配时可清除条件，恢复原列表。
 
 **Try · 试一试**　`Mark ready` → `Preview · Ready`
 

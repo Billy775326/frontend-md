@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Compatibility is invisible · 列表看不到版本兼容性
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L253) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L89)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Nuxt · Compatibility is invisible](../../docs/gallery/nuxt-before.png) | ![Nuxt · Nuxt 4](../../docs/gallery/nuxt-ui.png) | ![Nuxt · Needs version 3](../../docs/gallery/nuxt-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Nuxt · DESIGN.md](../../docs/gallery/nuxt-design.png)](../../docs/gallery/nuxt-design.png) | [![Nuxt · DESIGN.md + UX.md](../../docs/gallery/nuxt-design-ux.png)](../../docs/gallery/nuxt-design-ux.png) |
+
+Change the text size and keep the passage in view while checking references. 切换阅读字号，在正文旁查阅资料，保留阅读位置。
 
 **Try · 试一试**　`Nuxt 4` → `Needs version 3`
 

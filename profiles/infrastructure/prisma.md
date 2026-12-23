@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Relations hide traversal history · 关联视图不保留上级对象
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L445) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L165)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Prisma · Relations hide traversal history](../../docs/gallery/prisma-before.png) | ![Prisma · Follow manager](../../docs/gallery/prisma-ui.png) | ![Prisma · manager.manager](../../docs/gallery/prisma-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Prisma · DESIGN.md](../../docs/gallery/prisma-design.png)](../../docs/gallery/prisma-design.png) | [![Prisma · DESIGN.md + UX.md](../../docs/gallery/prisma-design-ux.png)](../../docs/gallery/prisma-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Follow manager` → `manager.manager`
 

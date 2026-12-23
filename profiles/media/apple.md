@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — The gallery hides configuration · 大图遮蔽已选配置
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L853) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L26)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Apple · The gallery hides configuration](../../docs/gallery/apple-before.png) | ![Apple · 512 GB](../../docs/gallery/apple-ui.png) | ![Apple · 512 GB selected](../../docs/gallery/apple-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Apple · DESIGN.md](../../docs/gallery/apple-design.png)](../../docs/gallery/apple-design.png) | [![Apple · DESIGN.md + UX.md](../../docs/gallery/apple-design-ux.png)](../../docs/gallery/apple-design-ux.png) |
+
+Enlarge an image, then press Esc. Check that the current options and focus survive the preview. 点开商品图，按 Esc 关闭，核对当前选项和焦点是否保留。
 
 **Try · 试一试**　`512 GB` → `512 GB selected`
 

@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Missing readings look continuous · 连续图形隐藏缺测日期
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L901) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L106)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Oura · Missing readings look continuous](../../docs/gallery/oura-before.png) | ![Oura · Remove Wednesday](../../docs/gallery/oura-ui.png) | ![Oura · Wednesday missing](../../docs/gallery/oura-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Oura · DESIGN.md](../../docs/gallery/oura-design.png)](../../docs/gallery/oura-design.png) | [![Oura · DESIGN.md + UX.md](../../docs/gallery/oura-design-ux.png)](../../docs/gallery/oura-design-ux.png) |
+
+Compare records and inspect the relevant detail together. Keep the selected item when returning. 把对照数据和详情放在同一视野，返回时保留选择。
 
 **Try · 试一试**　`Remove Wednesday` → `Wednesday missing`
 

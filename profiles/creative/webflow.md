@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — No explanation for a blocked action · 发布受阻却没有修正提示
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L669) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L105)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Webflow · No explanation for a blocked action](../../docs/gallery/webflow-before.png) | ![Webflow · Fix missing title](../../docs/gallery/webflow-ui.png) | ![Webflow · 2 blockers left](../../docs/gallery/webflow-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Webflow · DESIGN.md](../../docs/gallery/webflow-design.png)](../../docs/gallery/webflow-design.png) | [![Webflow · DESIGN.md + UX.md](../../docs/gallery/webflow-design-ux.png)](../../docs/gallery/webflow-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Fix missing title` → `2 blockers left`
 

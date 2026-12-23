@@ -8,11 +8,13 @@
 
 ## UI and UX example
 
-**Illustrative baseline · 模拟反例** — Static classes hide breakpoints · 静态类名看不出生效条件
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L309) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L183)
 
-| Before · 模拟反例 | UI · 调整后 | UX · 操作结果 |
-| --- | --- | --- |
-| ![Tailwind CSS · Static classes hide breakpoints](../../docs/gallery/tailwindcss-before.png) | ![Tailwind CSS · Wide · 840 px](../../docs/gallery/tailwindcss-ui.png) | ![Tailwind CSS · Three columns](../../docs/gallery/tailwindcss-ux.png) |
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![Tailwind CSS · DESIGN.md](../../docs/gallery/tailwindcss-design.png)](../../docs/gallery/tailwindcss-design.png) | [![Tailwind CSS · DESIGN.md + UX.md](../../docs/gallery/tailwindcss-design-ux.png)](../../docs/gallery/tailwindcss-design-ux.png) |
+
+Keep the working surface visible while inspecting a setting. Zoom in or collapse the inspector for more space. 在工作区旁核对设置，可放大画布或收起检查器，保留编辑状态。
 
 **Try · 试一试**　`Wide · 840 px` → `Three columns`
 
