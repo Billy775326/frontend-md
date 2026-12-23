@@ -8,6 +8,12 @@ Each of the [134 journeys](ux/README.md) pairs a visual reference with a user de
 
 **Where should an edit action go?** Put a frequent [status change](profiles/productivity/monday.md) in its cell. Show the amount and exceptions before a [purchase approval](profiles/productivity/sap.md). In a comparison table, give the space to data and move infrequent edits into detail. The same operation can need different controls.
 
+## Enterprise workflows
+
+[Browse by role](enterprise/README.md) · [Wiki comparisons](https://github.com/Billy775326/frontend-md/wiki/Enterprise) · [Administrator access](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)
+
+Explore ten business workflows and one administration example. Compare [ERP invoice matching](https://github.com/Billy775326/frontend-md/wiki/Enterprise-erp), [HRM leave requests](https://github.com/Billy775326/frontend-md/wiki/Enterprise-hrm), [WMS short picking](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms), [MES production reporting](https://github.com/Billy775326/frontend-md/wiki/Enterprise-mes) and [OA returns](https://github.com/Billy775326/frontend-md/wiki/Enterprise-oa). CRM, SCM, PLM, QMS and BI cover identity, scheduling, changes, inspection and analysis. Open `enterprise/index.html` from the extracted repository. Each example includes DESIGN.md, UX.md and WORKFLOW.md and uses simulated records. The 134 reference profiles remain a separate collection.
+
 ## Choose a UX.md
 
 Use the root [UX.md](UX.md) for shared interaction rules. Choose one [task specification](ux/README.md) and pair it with the DESIGN.md linked at its top. Adapt its acceptance case to your product.
@@ -80,7 +86,7 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
-Run `npm run check` for local links, bilingual coverage and profile structure. [Gallery checks](tests/gallery.mjs) compare all 134 pairs on desktop and mobile. [Task paths](tests/routes.mjs) and [custom workflows](tests/journeys.mjs) exercise sequences, state retention and recovery at additional widths. The [monitoring tests](tests/queue.mjs) cover the management example. Server guarantees and user preferences require separate verification.
+Run `npm run check` for local links, bilingual coverage and profile structure. Use `npm run enterprise:check` for the enterprise examples, or `npm test` for all browser suites. [Gallery checks](tests/gallery.mjs) compare all 134 pairs on desktop and mobile. [Task paths](tests/routes.mjs) and [custom workflows](tests/journeys.mjs) exercise sequences, state retention and recovery at additional widths. The [monitoring tests](tests/queue.mjs) cover the management example. Server guarantees and user preferences require separate verification.
 
 To compare against the original collection, replace the example path with a local Git checkout of [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) containing commit `990a5dc`. The check reads Git objects and leaves both working trees untouched.
 

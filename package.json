@@ -6,12 +6,14 @@
     "node": ">=22"
   },
   "scripts": {
-    "check": "node tests/docs.mjs && node tests/profiles.mjs",
-    "test": "npm run check && node tests/queue.mjs && node tests/journeys.mjs && node tests/routes.mjs && npm run gallery:check",
+    "check": "node tests/docs.mjs && node tests/profiles.mjs && node scripts/enterprise-docs.mjs",
+    "test": "npm run check && node tests/queue.mjs && node tests/journeys.mjs && node tests/routes.mjs && npm run gallery:check && node tests/enterprise.mjs",
     "check:sources": "node tests/profiles.mjs",
     "gallery:check": "node scripts/gallery-docs.mjs && node tests/gallery.mjs",
     "gallery:refresh": "node tests/gallery.mjs --capture && node scripts/gallery-docs.mjs --write",
-    "gallery:offline": "node scripts/gallery-offline.mjs"
+    "gallery:offline": "node scripts/gallery-offline.mjs",
+    "enterprise:check": "node scripts/enterprise-docs.mjs && node tests/enterprise.mjs",
+    "enterprise:refresh": "node tests/enterprise.mjs --capture && node scripts/enterprise-docs.mjs --write"
   },
   "devDependencies": {
     "playwright": "1.64.0"

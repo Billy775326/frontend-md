@@ -347,7 +347,7 @@ for (const [group, items] of groups) {
 }
 const featured = examples.find(item => item.id === 'anthropic')
 pages.set('Gallery', [
-  [topics, guide].join(' · '),
+  [topics, link('Enterprise · 企业应用与管理后台', wiki + '/Enterprise'), guide].join(' · '),
   '# Workflow gallery · 交互对照图库',
   `[${groups.size} categories · 分类](#user-content-categories) · [Five journeys · 五套精选](#user-content-highlights) · ` +
     link(examples.length + ' UX.md · 体验设计与取舍', repo + '/tree/main/ux'),

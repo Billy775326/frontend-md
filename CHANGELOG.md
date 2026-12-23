@@ -4,6 +4,8 @@
 
 ### Added
 
+- Explore ten enterprise workflows and a separate scoped access example from the Wiki or offline in `enterprise/index.html`. Each includes an original visual guide, an interaction proposal, a workflow with sources and matched screenshots.
+
 - Follow a multi-step exercise for each of 134 templates. Each UX.md covers the user decision, visual constraints, recovery, adaptation and proposed participant checks.
 
 - Open a dedicated UX.md for each of the 134 visual references. Each specification identifies the design cues, task, edge cases, recovery and an acceptance scenario.

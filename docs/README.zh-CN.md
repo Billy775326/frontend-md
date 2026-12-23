@@ -8,6 +8,14 @@
 
 **编辑入口放在哪里？** [高频状态更新](../profiles/productivity/monday.md)可以直接放在单元格里。[采购审批](../profiles/productivity/sap.md)需要先核对金额和例外。监测列表要跨行对比数据，低频修改可以放到详情。同一个动作在不同任务里有不同安排。
 
+## 企业应用与管理员端
+
+[按角色选型](../enterprise/README.md) · [Wiki 效果对照](https://github.com/Billy775326/frontend-md/wiki/Enterprise) · [管理员授权与审计](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)
+
+另有 10 类企业应用和 1 套管理员演示。可从 [ERP 三单匹配](https://github.com/Billy775326/frontend-md/wiki/Enterprise-erp)、[HRM 员工请假](https://github.com/Billy775326/frontend-md/wiki/Enterprise-hrm)、[WMS 库位扫描与短拣](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms)、[MES 工序报工](https://github.com/Billy775326/frontend-md/wiki/Enterprise-mes)、[OA 审批退回](https://github.com/Billy775326/frontend-md/wiki/Enterprise-oa) 开始。CRM、SCM、PLM、QMS、BI 分别覆盖线索甄别、交期推演、变更评审、来料抽检和指标下钻。
+
+解压后打开 `enterprise/index.html`。每套有 DESIGN.md、UX.md、WORKFLOW.md 和一条可操作的业务流程。管理员权限与审计使用本地数据模拟。企业案例与 134 套视觉参考独立计数。
+
 ## 按业务任务选型
 
 [完整目录](catalog.zh-CN.md)覆盖固定版本中的全部 134 套视觉参考。根目录 UX.md 负责通用规则。按任务挑一份[体验设计与取舍](../ux/README.md)，配对文首的 DESIGN.md，再按自己的业务调整验收条件。

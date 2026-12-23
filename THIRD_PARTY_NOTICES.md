@@ -1,5 +1,9 @@
 # Third-party notices
 
+## Enterprise workflows
+
+The [enterprise examples](enterprise/README.md) reference public documentation from Microsoft, Frappe, Odoo, Carbon and GOV.UK. Each WORKFLOW.md identifies its business reference and each DESIGN.md links a pattern reference. The rendered examples, fixtures and screenshots are original. Product names identify sources and imply no affiliation.
+
 ## Awesome DESIGN.md
 
 The visual summaries and category index draw on [VoltAgent/awesome-design-md at 990a5dc](https://github.com/VoltAgent/awesome-design-md/tree/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md). Thanks to VoltAgent and the collection's contributors. The index covers every DESIGN.md in that snapshot, including the Slack folder omitted from its category list. We link to the original references and provide our own interaction proposals, examples and acceptance cases. Names identify the references. They imply no affiliation or endorsement.
