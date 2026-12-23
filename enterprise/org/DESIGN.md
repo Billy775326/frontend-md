@@ -14,11 +14,11 @@ Place identity source and role controls together. Keep organization removal sepa
 
 **Same action · 同一步操作**　Inspect identity sync · 查看身份源同步
 
-![Organization members · 组织成员角色 · DESIGN](design.png)
+![Organization members · 组织成员角色 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Keep the lock reason visible without hovering. · 直接展示锁定原因，无需悬停。
 
-![Organization members · 组织成员角色 · DESIGN + UX](design-ux.png)
+![Organization members · 组织成员角色 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#org` · Organization members · 组织成员角色
 

@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Open quantity review · 核对报工数量
 
+![Production feedback · 生产报工审核 · DESIGN](design-en.png)
+
+![Production feedback · 生产报工审核 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Change rejected units to 6 to exceed the plan. Correct to 4 and submit exactly 50 units. · 把不合格数改为 6 触发超计划提示，改为 4 后提交合计 50 件。
 
 **DESIGN.md + UX.md**　Keep the sum beside both counts and locate missing inputs. · 在两项旁显示合计，定位未填数量。

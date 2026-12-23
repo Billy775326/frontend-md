@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#admin` · Role mappings · 直接与继承角色
 
-![Role mappings · 直接与继承角色 · DESIGN](design.png)
+![Role mappings · 直接与继承角色 · DESIGN](design-en.png)
 
-![Role mappings · 直接与继承角色 · DESIGN + UX](design-ux.png)
+![Role mappings · 直接与继承角色 · DESIGN + UX](design-ux-en.png)
 
 [Keycloak · 7557281e](https://github.com/keycloak/keycloak/tree/7557281e499c75097a37051a31d3b201ce0b3d7d) · [File change · 文件变更 2026-09-15](https://github.com/keycloak/keycloak/commit/f9e4f7587dde73476999a541d780f1f172d1b9b8) · [Reference · 项目参考](https://www.keycloak.org/docs/latest/server_admin/)

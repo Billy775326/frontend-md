@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Choose receipt as the source · 切换到采购收货
 
+![Purchase invoice sources · 采购发票取数 · DESIGN](design-en.png)
+
+![Purchase invoice sources · 采购发票取数 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Choose a receipt date, switch back to orders and verify that each date stays with its source. Add the selected lines and undo. · 选择收货日期再切回订单，核对两种日期各自保留。加入所选行后撤销。
 
 **DESIGN.md + UX.md**　Show the applicable date and exclude returns beside the picker. · 在取数时标明日期口径及退货限制。

@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#make` · Manufacturing order · 制造单排程与生产
 
-![Manufacturing order · 制造单排程与生产 · DESIGN](design.png)
+![Manufacturing order · 制造单排程与生产 · DESIGN](design-en.png)
 
-![Manufacturing order · 制造单排程与生产 · DESIGN + UX](design-ux.png)
+![Manufacturing order · 制造单排程与生产 · DESIGN + UX](design-ux-en.png)
 
 [Odoo · 29b724d9](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db) · [File change · 文件变更 2026-11-18](https://github.com/odoo/odoo/commit/a490dbddf5938560d48e6725cfd2148597dd8378) · [Reference · 项目参考](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db)

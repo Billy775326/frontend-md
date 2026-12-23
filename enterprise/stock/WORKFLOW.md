@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Inspect issued status · 查看已签发状态
 
+![Transfer completion · 调拨完结 · DESIGN](design-en.png)
+
+![Transfer completion · 调拨完结 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Open allocations, complete the issued transfer and check the tab label. Undo to recover the allocation view. · 打开已分配页签，完结已签发调拨，核对页签名称。撤销恢复分配视图。
 
 **DESIGN.md + UX.md**　Keep allocation context while showing when completion is possible. · 保留分配上下文并显示完结条件。

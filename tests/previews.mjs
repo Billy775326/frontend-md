@@ -13,6 +13,7 @@ try {
     const shot = async (name, selector) => {
       const file = new URL(name + (zh ? '-zh' : '') + '.png', images)
       const target = selector ? page.locator(selector) : page
+      if (!zh) assert.doesNotMatch(await page.locator(selector || 'body').innerText(), /\p{Script=Han}/u, name)
       await target.screenshot({ path: fileURLToPath(file), ...(!selector && { fullPage: true }) })
     }
     const button = (en, cn) => page.getByRole('button', { name: zh ? cn : en, exact: true })

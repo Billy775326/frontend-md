@@ -49,7 +49,7 @@ function travelPage(step, ux, entry, followUp = '') {
     ['Can we take an evening walk?', 'Follow the lanterns towards the station.'],
   ]
   const [question, reply] = topics[entry]
-  const art = '<div class="destination">' + kyotoScene() + '<span>Kyoto　京都</span></div>'
+  const art = '<div class="destination">' + kyotoScene() + '<span>Kyoto, Japan</span></div>'
   const signIn = box(heading('Sign in to keep this chat'), 'Your sample is still here.', back('Keep exploring'))
   const conversation = '<div class="conversation">' + stack(
     row('<span class="person">M</span>', stack(heading('Mika'), label('Local guide · Kyoto'))),

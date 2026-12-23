@@ -14,11 +14,11 @@ Keep order identity and shipment dates visible as the buyer switches milestones.
 
 **Same action · 同一步操作**　Select completed · 选择已执行
 
-![Purchase order status · 采购计划与入库 · DESIGN](design.png)
+![Purchase order status · 采购计划与入库 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Distinguish execution from stock receipt on the timeline. · 在时间线上区分已执行与库存已增加。
 
-![Purchase order status · 采购计划与入库 · DESIGN + UX](design-ux.png)
+![Purchase order status · 采购计划与入库 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#scm` · Purchase order status · 采购计划与入库
 

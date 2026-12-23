@@ -14,11 +14,11 @@ Put picking mode and quantity prompts near the scan target. · 拣货模式与�
 
 **Same action · 同一步操作**　Enable manual picking · 开启手动拣货
 
-![Barcode picking · 扫码拣货 · DESIGN](design.png)
+![Barcode picking · 扫码拣货 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　State whether scanning may add a row and where quantity goes. · 说明扫描能否新增行以及数量去向。
 
-![Barcode picking · 扫码拣货 · DESIGN + UX](design-ux.png)
+![Barcode picking · 扫码拣货 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#scan` · Barcode picking · 扫码拣货
 

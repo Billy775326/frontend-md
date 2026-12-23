@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Open approval review · 查看待批准动作
 
+![Request for quotation · 询价转采购订单 · DESIGN](design-en.png)
+
+![Request for quotation · 询价转采购订单 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Follow PO-708 into approval, check the handoff and approve. Undo to return to the decision. · 进入 PO-708 的待批准阶段，核对交接后批准。撤销后回到原决策点。
 
 **DESIGN.md + UX.md**　Name the handoff and isolate the approval step. · 明确交接对象，单独放置批准动作。

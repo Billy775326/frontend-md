@@ -1,6 +1,7 @@
 apps.set('scope', {
   "category": "ADMIN",
   "project": "芋道 Yudao",
+  "projectEn": "Yudao",
   "area": [
     "Administration",
     "系统管理"

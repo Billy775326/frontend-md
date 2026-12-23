@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#hrm` · Leave application · 移动端请假
 
-![Leave application · 移动端请假 · DESIGN](design.png)
+![Leave application · 移动端请假 · DESIGN](design-en.png)
 
-![Leave application · 移动端请假 · DESIGN + UX](design-ux.png)
+![Leave application · 移动端请假 · DESIGN + UX](design-ux-en.png)
 
 [Frappe HR · 740d08f5](https://github.com/frappe/hrms/tree/740d08f52b48adebb2e44ceae254a21861c2a7dc) · [File change · 文件变更 2026-06-22](https://github.com/frappe/hrms/commit/d66082a4c530bade3e7e6c48f61fd2e3af9b4c58) · [Reference · 项目参考](https://docs.frappe.io/hr/leave-application)

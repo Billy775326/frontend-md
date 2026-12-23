@@ -14,11 +14,11 @@ Keep the review reference and current status above the choice of action and the 
 
 **Same action · 同一步操作**　Select prevention · 选择预防措施
 
-![Quality action · 纠正与预防措施 · DESIGN](design.png)
+![Quality action · 纠正与预防措施 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Separate the action type from the read-only status. · 分开措施类型与只读状态。
 
-![Quality action · 纠正与预防措施 · DESIGN + UX](design-ux.png)
+![Quality action · 纠正与预防措施 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#quality` · Quality action · 纠正与预防措施
 

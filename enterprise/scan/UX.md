@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#scan` · Barcode picking · 扫码拣货
 
-![Barcode picking · 扫码拣货 · DESIGN](design.png)
+![Barcode picking · 扫码拣货 · DESIGN](design-en.png)
 
-![Barcode picking · 扫码拣货 · DESIGN + UX](design-ux.png)
+![Barcode picking · 扫码拣货 · DESIGN + UX](design-ux-en.png)
 
 [ERPNext · fc7d31b2](https://github.com/frappe/erpnext/tree/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3) · [File change · 文件变更 2026-12-01](https://github.com/frappe/erpnext/commit/464970979b49303584be991e1939fd49aa38c3d0) · [Reference · 项目参考](https://github.com/frappe/erpnext/tree/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3)

@@ -14,11 +14,11 @@ Keep the date range and half-day toggle in one mobile form. Reveal the period on
 
 **Same action · 同一步操作**　Request a half day · 选择半天假
 
-![Leave application · 移动端请假 · DESIGN](design.png)
+![Leave application · 移动端请假 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Constrain the half-day picker to the chosen interval. · 根据起止日期约束半天日期。
 
-![Leave application · 移动端请假 · DESIGN + UX](design-ux.png)
+![Leave application · 移动端请假 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#hrm` · Leave application · 移动端请假
 

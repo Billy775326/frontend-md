@@ -4,9 +4,10 @@ const main = document.querySelector('main')
 const select = document.querySelector('#workflow')
 const language = document.querySelector('#language')
 const modes = document.querySelector('#modes')
-let lang = 1
+let lang = 0
 let enhanced = false
 const t = (en, zh) => (lang ? zh : en)
+const projectLabel = (item) => (lang ? item.project : (item.projectEn ?? item.project))
 const label = (item) => item.category + ' · ' + item.title[lang] + ' / ' + item.role[lang]
 
 function element(parent, tag, text, attrs = {}) {
@@ -52,7 +53,7 @@ function directory(groups) {
   ]) {
     const select = element(element(controls, 'label', caption), 'select', null, { id: key })
     const options = new Map(
-      [...apps.values()].map((item) => [value(item, key), key === 'project' ? item.project : item[key][lang]])
+      [...apps.values()].map((item) => [value(item, key), key === 'project' ? projectLabel(item) : item[key][lang]])
     )
     select.add(new Option(t('All', '全部'), ''))
     for (const [id, label] of [...options].sort((a, b) => a[1].localeCompare(b[1])))
@@ -101,7 +102,7 @@ function directory(groups) {
       element(group, 'h2', name)
       for (const [id, item] of selected) {
         const link = element(group, 'a', item.title[lang] + ' →', { href: '#' + id })
-        element(link, 'span', [item.role[lang], item.pattern[lang], item.project].join(' · '))
+        element(link, 'span', [item.role[lang], item.pattern[lang], projectLabel(item)].join(' · '))
       }
     }
     count.textContent = matches
@@ -120,7 +121,7 @@ function study(panel, id, item) {
   const links = element(guide, 'div', null, { class: 'links' })
   source(
     links,
-    t('Reference · ', '参考项目 · ') + item.project,
+    t('Reference · ', '参考项目 · ') + projectLabel(item),
     'https://github.com/' + item.repo + '/tree/' + item.revision
   )
   for (const file of ['DESIGN', 'UX', 'WORKFLOW']) source(links, file + '.md', id + '/' + file + '.md')
@@ -131,7 +132,8 @@ function render() {
   const current = apps.get(id)
   const groups = Map.groupBy([...apps], ([, item]) => item.category)
   document.documentElement.lang = t('en', 'zh-CN')
-  language.textContent = t('简体中文', 'English')
+  language.textContent = t('Chinese', 'English')
+  select.setAttribute('aria-label', t('Workflow', '案例'))
   select.replaceChildren(new Option(t('All cases', '全部案例'), 'all'))
   for (const entries of groups.values()) {
     for (const [key, item] of entries) select.add(new Option(label(item), key))

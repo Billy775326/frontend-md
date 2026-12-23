@@ -14,11 +14,11 @@ Inspect a failure below its log row, correct the source region and retry locally
 
 **Same action · 同一步操作**　Inspect the retry condition · 检查重试条件
 
-![Lead sync failures · 线索同步失败 · DESIGN](design.png)
+![Lead sync failures · 线索同步失败 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Separate the failure reason from technical details and gate retries. · 分离原因和技术详情，限制重复重试。
 
-![Lead sync failures · 线索同步失败 · DESIGN + UX](design-ux.png)
+![Lead sync failures · 线索同步失败 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#sales` · Lead sync failures · 线索同步失败
 

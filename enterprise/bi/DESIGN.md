@@ -14,11 +14,11 @@ Keep the revenue and row count above a paged invoice table with region and page 
 
 **Same action · 同一步操作**　Change page size · 切换每页条数
 
-![Drill to detail · 图表明细下钻 · DESIGN](design.png)
+![Drill to detail · 图表明细下钻 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Retain the filter and announce the page reset. · 保留过滤条件，提示返回第一页。
 
-![Drill to detail · 图表明细下钻 · DESIGN + UX](design-ux.png)
+![Drill to detail · 图表明细下钻 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#bi` · Drill to detail · 图表明细下钻
 

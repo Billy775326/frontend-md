@@ -39,11 +39,23 @@ const stage = (file, body) => {
 const areaGroups = Map.groupBy([...cases], ([, item]) => both(item.area))
 const areaId = (area) => area.split(' · ')[0].toLowerCase().replaceAll(' ', '-')
 const paths = ['DESIGN.md', 'UX.md', 'WORKFLOW.md', 'demo.js']
-const pair = (id, item) => {
-  const files = ['design.png', 'design-ux.png'].map(
+const screenshots = {
+  en: ['design-en.png', 'design-ux-en.png'],
+  zh: ['design.png', 'design-ux.png'],
+}
+const pair = (id, item, locale = 'en') => {
+  const files = screenshots[locale].map(
     (file) => `https://raw.githubusercontent.com/Billy775326/frontend-md/main/enterprise/${id}/${file}`
   )
-  return `<a name="pair-${id}"></a>\n\n` + comparison(name(item), 'pair-' + id, files)
+  return (
+    `<a name="pair-${id}"></a>\n\n` +
+    comparison(
+      locale === 'zh' ? item.title[1] : name(item),
+      'pair-' + id,
+      files,
+      locale === 'zh' ? 'zh' : undefined
+    )
+  )
 }
 const parent = `[${enterprise.en} · ${enterprise.zh}](${enterprise.url})`
 const contextLine = (item) => {
@@ -75,7 +87,7 @@ for (const [id, item] of cases) {
     '[Index · 索引](../README.md) · ' +
     paths.map((d) => `[${d}](${d})`).join(' · ') +
     ` · [Wiki](${wiki}/Enterprise-${id})`
-  const previews = ['design.png', 'design-ux.png'].map(
+  const previews = screenshots.en.map(
     (file, i) => `![${name(item)} · ${i ? 'DESIGN + UX' : 'DESIGN'}](${file})`
   )
   const head = [heading, nav, context, question, note]
@@ -111,14 +123,16 @@ for (const [id, item] of cases) {
   )
   output(
     id + '/WORKFLOW.md',
-    join([...head, run, step, task, delta, recovery, ...references, both(item.limit)])
+    join([...head, run, step, ...previews, task, delta, recovery, ...references, both(item.limit)])
   )
-  const pngs = ['design.png', 'design-ux.png'].map((file) => readFileSync('enterprise/' + id + '/' + file))
-  for (const png of pngs) {
+  const pngs = Object.values(screenshots)
+    .flat()
+    .map((file) => readFileSync('enterprise/' + id + '/' + file))
+  for (const [i, png] of pngs.entries()) {
+    assert(!pngs.slice(0, i).some((other) => other.equals(png)), id + ' needs distinct screenshots')
     assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
     assert.equal(png.subarray(-12).toString('hex'), '0000000049454e44ae426082')
   }
-  assert(!pngs[0].equals(pngs[1]))
   const related = categories
     .get(item.category)
     .filter(([key]) => key !== id)
@@ -226,8 +240,56 @@ output(
       .join('\n'),
     '## Maintain · 维护',
     'Add a stable folder per distinct decision. For a new domain, define bilingual labels and scope in [categories.json](categories.json). No quota applies to projects, categories or variants. Provide a real reference at a pinned revision, a role, workflow, design language, UX question and observable trial. Keep simulated records separate from source observations.',
-    'Edit `example.js` for bilingual metadata and `demo.js` for local behavior, fictional inputs and the shared screenshot action. Run `npm run enterprise:sources` online to verify upstream hashes and identifiers. After [browser setup](../README.md#verification), run `npm run enterprise:refresh` to discover folders, capture both modes and stage Wiki pages in `wiki-preview/`. Run `npm run enterprise:check` and review the changes before publishing.',
+    'Edit `example.js` for bilingual metadata and `demo.js` for local behavior, fictional inputs and the shared screenshot action. Run `npm run enterprise:sources` online to verify upstream hashes and identifiers. After [browser setup](../README.md#verification), run `npm run enterprise:refresh` to discover folders, capture both modes in both languages and stage Wiki pages in `wiki-preview/`. Run `npm run enterprise:check` and review the changes before publishing.',
     '按真实项目、岗位、业务流程和设计语言持续收录，同类可有多套方案，不设配额。每套需说明独立决策、参考依据与可复核操作。新业务领域在 [categories.json](categories.json) 填写中英文名称与范围。新增目录后运行刷新命令即可更新注册表、预览、图库和问题索引。核对本地 Wiki 工作区可运行 `npm run wiki:check`。',
   ])
 )
+
+// Use the original Chinese captures in both editions of the Chinese guide.
+function chineseGuide(onWiki) {
+  const prefix = onWiki ? 'user-content-' : ''
+  const sections = [...areaGroups].map(([area, entries]) => {
+    const label = area.split(' · ')[1]
+    return [
+      `<a name="${areaId(area)}"></a>`,
+      '## ' + label,
+      [
+        '| 岗位 | 任务 | 参考项目 |',
+        '| --- | --- | --- |',
+        ...entries.map(
+          ([id, item]) =>
+            `| ${item.role[1]} | [${item.title[1]}](#${prefix}example-${id}) | ${item.project} |`
+        ),
+      ].join('\n'),
+      ...entries.flatMap(([id, item]) => [
+        `<a name="example-${id}"></a>`,
+        '### ' + item.title[1],
+        `**${workflowCategory(item.category).zh}**　·　${item.role[1]}　·　${item.pattern[1]}`,
+        item.question[1],
+        `**同一步操作**　${item.action[1]}`,
+        ...(onWiki
+          ? [pair(id, item, 'zh')]
+          : screenshots.zh.map(
+              (file, i) => `![${item.title[1]} · ${i ? 'DESIGN.md + UX.md' : 'DESIGN.md'}](${id}/${file})`
+            )),
+        item.delta[1],
+        `**试一试**　${item.trial[1]}`,
+        `[${item.project} · 完整案例](${wiki}/Enterprise-${id}) · [UX.md](${repo}/blob/main/enterprise/${id}/UX.md) · [↑ 目录](#${prefix}examples)`,
+      ]),
+    ]
+  })
+  return join([
+    onWiki ? '**' + enterprise.zh + '**' : '# ' + enterprise.zh,
+    enterprise.description,
+    '解压项目后打开 `enterprise/index.html`，切换到中文。两版使用相同的模拟数据，参考项目仅用于说明设计来源。',
+    '<a name="examples"></a>',
+    '## 目录',
+    [...areaGroups]
+      .map(([area, entries]) => `- [${area.split(' · ')[1]}](#${prefix}${areaId(area)})（${entries.length}）`)
+      .join('\n'),
+    ...sections.flat(),
+  ])
+}
+output('README.zh-CN.md', chineseGuide(false))
+stage('Enterprise-zh-CN', chineseGuide(true))
 console.log(`${cases.size} enterprise workflows checked`)

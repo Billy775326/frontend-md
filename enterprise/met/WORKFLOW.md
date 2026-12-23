@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Select below goal · 选择低于目标
 
+![Question alerts · 查询提醒 · DESIGN](design-en.png)
+
+![Question alerts · 查询提醒 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Set the goal to 80 and select daily. Check the direction and schedule before saving locally. · 设目标为 80、周期为每天，保存前核对低于目标的触发方向。
 
 **DESIGN.md + UX.md**　Restate trigger direction and frequency together. · 在保存前一并复核方向与检查频率。

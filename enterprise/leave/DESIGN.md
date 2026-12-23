@@ -14,11 +14,11 @@ Keep duration, attachments and approval stage together in the card. · 在审批
 
 **Same action · 同一步操作**　Switch to validation · 切换到核准阶段
 
-![Time off review · 休假审批卡片 · DESIGN](design.png)
+![Time off review · 休假审批卡片 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Pair the review stage with its permitted decision. · 把审核阶段与可用决策放在一起。
 
-![Time off review · 休假审批卡片 · DESIGN + UX](design-ux.png)
+![Time off review · 休假审批卡片 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#leave` · Time off review · 休假审批卡片
 

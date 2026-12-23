@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#scm` · Purchase order status · 采购计划与入库
 
-![Purchase order status · 采购计划与入库 · DESIGN](design.png)
+![Purchase order status · 采购计划与入库 · DESIGN](design-en.png)
 
-![Purchase order status · 采购计划与入库 · DESIGN + UX](design-ux.png)
+![Purchase order status · 采购计划与入库 · DESIGN + UX](design-ux-en.png)
 
 [frePPLe · 23f2924b](https://github.com/frePPLe/frepple/tree/23f2924b4978361597c660ad411ae989cbf38b52) · [File change · 文件变更 2026-10-21](https://github.com/frePPLe/frepple/commit/884aea0c58e3d296289a950e9ecfc655d98c6c44) · [Reference · 项目参考](https://frepple.com/docs/current/model-reference/purchase-orders.html)

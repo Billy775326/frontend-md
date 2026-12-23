@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#qms` · Inspection criteria · 质检判定规则
 
-![Inspection criteria · 质检判定规则 · DESIGN](design.png)
+![Inspection criteria · 质检判定规则 · DESIGN](design-en.png)
 
-![Inspection criteria · 质检判定规则 · DESIGN + UX](design-ux.png)
+![Inspection criteria · 质检判定规则 · DESIGN + UX](design-ux-en.png)
 
 [ERPNext · fc7d31b2](https://github.com/frappe/erpnext/tree/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3) · [File change · 文件变更 2026-12-15](https://github.com/frappe/erpnext/commit/a0630a896a3804c585bba488d9c027c72cae0b40) · [Reference · 项目参考](https://docs.frappe.io/erpnext/quality-inspection)

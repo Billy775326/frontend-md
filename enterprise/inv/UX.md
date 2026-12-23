@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#inv` · Compare bills of materials · 装配物料清单对比
 
-![Compare bills of materials · 装配物料清单对比 · DESIGN](design.png)
+![Compare bills of materials · 装配物料清单对比 · DESIGN](design-en.png)
 
-![Compare bills of materials · 装配物料清单对比 · DESIGN + UX](design-ux.png)
+![Compare bills of materials · 装配物料清单对比 · DESIGN + UX](design-ux-en.png)
 
 [InvenTree · 08acf996](https://github.com/inventree/InvenTree/tree/08acf996380f3c020a5e94c5b77c8363d4e4a387) · [File change · 文件变更 2026-12-11](https://github.com/inventree/InvenTree/commit/6bca164b38d64e95f9f802c3ad05ffcde6775355) · [Reference · 项目参考](https://docs.inventree.org/en/latest/manufacturing/bom/)

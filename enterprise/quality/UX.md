@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#quality` · Quality action · 纠正与预防措施
 
-![Quality action · 纠正与预防措施 · DESIGN](design.png)
+![Quality action · 纠正与预防措施 · DESIGN](design-en.png)
 
-![Quality action · 纠正与预防措施 · DESIGN + UX](design-ux.png)
+![Quality action · 纠正与预防措施 · DESIGN + UX](design-ux-en.png)
 
 [ERPNext · fc7d31b2](https://github.com/frappe/erpnext/tree/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3) · [File change · 文件变更 2026-10-05](https://github.com/frappe/erpnext/commit/09d5b6e50682b04c96ea98f1a2d2795b4b67d7e9) · [Reference · 项目参考](https://github.com/frappe/erpnext/tree/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3)

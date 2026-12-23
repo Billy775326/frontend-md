@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#met` · Question alerts · 查询提醒
 
-![Question alerts · 查询提醒 · DESIGN](design.png)
+![Question alerts · 查询提醒 · DESIGN](design-en.png)
 
-![Question alerts · 查询提醒 · DESIGN + UX](design-ux.png)
+![Question alerts · 查询提醒 · DESIGN + UX](design-ux-en.png)
 
 [Metabase · 946506f5](https://github.com/metabase/metabase/tree/946506f58eccd6b1017181379a9eddaa6e99ec97) · [File change · 文件变更 2026-11-13](https://github.com/metabase/metabase/commit/a5bb0cb88269ae5c9ce744d3f15a38df197e181a) · [Reference · 项目参考](https://github.com/metabase/metabase/tree/946506f58eccd6b1017181379a9eddaa6e99ec97)

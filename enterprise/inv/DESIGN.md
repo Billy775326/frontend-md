@@ -14,11 +14,11 @@ Read each difference against the same pair of assemblies. · 保持两侧装配�
 
 **Same action · 同一步操作**　Filter differences · 仅查看差异
 
-![Compare bills of materials · 装配物料清单对比 · DESIGN](design.png)
+![Compare bills of materials · 装配物料清单对比 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Preserve references in both columns while comparing quantities. · 比较数量时保留两侧位号。
 
-![Compare bills of materials · 装配物料清单对比 · DESIGN + UX](design-ux.png)
+![Compare bills of materials · 装配物料清单对比 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#inv` · Compare bills of materials · 装配物料清单对比
 

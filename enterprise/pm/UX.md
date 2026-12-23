@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#pm` · Issue assignment · 问题状态与分派
 
-![Issue assignment · 问题状态与分派 · DESIGN](design.png)
+![Issue assignment · 问题状态与分派 · DESIGN](design-en.png)
 
-![Issue assignment · 问题状态与分派 · DESIGN + UX](design-ux.png)
+![Issue assignment · 问题状态与分派 · DESIGN + UX](design-ux-en.png)
 
 [Redmine · 71482a88](https://github.com/redmine/redmine/tree/71482a889ea6c7a120fd13b9c53026e156927c2e) · [File change · 文件变更 2026-12-10](https://github.com/redmine/redmine/commit/a929e35b0958a2ef4d4563d12f648bbaf4f9efb5) · [Reference · 项目参考](https://github.com/redmine/redmine/tree/71482a889ea6c7a120fd13b9c53026e156927c2e)

@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Request a half day · 选择半天假
 
+![Leave application · 移动端请假 · DESIGN](design-en.png)
+
+![Leave application · 移动端请假 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Choose July 15 and submit. Undo, then shorten the interval and check whether the now-invalid date can pass. · 选 7 月 15 日提交，撤销后缩短区间，检查越界日期能否通过。
 
 **DESIGN.md + UX.md**　Constrain the half-day picker to the chosen interval. · 根据起止日期约束半天日期。

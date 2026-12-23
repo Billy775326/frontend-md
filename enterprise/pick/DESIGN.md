@@ -14,11 +14,11 @@ Pair the transfer direction with a reservation control before validation. · 在
 
 **Same action · 同一步操作**　Inspect reservation · 查看预留步骤
 
-![Transfer validation · 调拨预留与确认 · DESIGN](design.png)
+![Transfer validation · 调拨预留与确认 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Distinguish reserving stock from validating a move. · 区分预留库存与确认移动。
 
-![Transfer validation · 调拨预留与确认 · DESIGN + UX](design-ux.png)
+![Transfer validation · 调拨预留与确认 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#pick` · Transfer validation · 调拨预留与确认
 

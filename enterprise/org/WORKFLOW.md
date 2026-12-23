@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Inspect identity sync · 查看身份源同步
 
+![Organization members · 组织成员角色 · DESIGN](design-en.png)
+
+![Organization members · 组织成员角色 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Check why the role is locked. Start removing Billy and cancel. Switching sync off restores role editing. · 查看锁定原因，打开移除确认后取消。关闭同步后可改角色。
 
 **DESIGN.md + UX.md**　Keep the lock reason visible without hovering. · 直接展示锁定原因，无需悬停。

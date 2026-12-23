@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Filter differences · 仅查看差异
 
+![Compare bills of materials · 装配物料清单对比 · DESIGN](design-en.png)
+
+![Compare bills of materials · 装配物料清单对比 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Isolate the changed reference. R-2 increases by two while R-1 disappears from the filtered comparison. · 仅查看差异，R-2 增加两件，R-1 从差异结果隐藏。
 
 **DESIGN.md + UX.md**　Preserve references in both columns while comparing quantities. · 比较数量时保留两侧位号。

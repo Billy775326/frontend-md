@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Review reply scope · 核对回复范围
 
+![Bulk replies · 批量回复工单 · DESIGN](design-en.png)
+
+![Bulk replies · 批量回复工单 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Attach the FAQ, deselect Ivy and review again. Only HD-74 should remain before simulated sending. · 附上 FAQ，取消勾选 Ivy 后重新复核。模拟发送前应只剩 HD-74。
 
 **DESIGN.md + UX.md**　Review the selection before reusing a draft. · 复用草稿前先核对接收范围。

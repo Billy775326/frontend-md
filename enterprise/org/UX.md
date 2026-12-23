@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#org` · Organization members · 组织成员角色
 
-![Organization members · 组织成员角色 · DESIGN](design.png)
+![Organization members · 组织成员角色 · DESIGN](design-en.png)
 
-![Organization members · 组织成员角色 · DESIGN + UX](design-ux.png)
+![Organization members · 组织成员角色 · DESIGN + UX](design-ux-en.png)
 
 [Grafana · 58acf8a9](https://github.com/grafana/grafana/tree/58acf8a9174c51f1011e78e40b6adb6c6314f55f) · [File change · 文件变更 2026-12-10](https://github.com/grafana/grafana/commit/669bc408a23c419ff8bd6464743969004777dd77) · [Reference · 项目参考](https://github.com/grafana/grafana/tree/58acf8a9174c51f1011e78e40b6adb6c6314f55f)

@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Select custom departments · 选择自定义部门
 
+![Department access · 角色部门数据范围 · DESIGN](design-en.png)
+
+![Department access · 角色部门数据范围 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Collapse and expand the tree. East stays selected. Clear both departments to check the empty-selection guard. · 收起再展开，East 应保持选中。清空勾选后核对保存限制。
 
 **DESIGN.md + UX.md**　Separate expansion from selection and explain the submitted scope. · 区分展开与选择，说明实际提交范围。

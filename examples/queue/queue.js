@@ -49,8 +49,7 @@ function focusRow(item) {
 function labels() {
   document.documentElement.lang = zh ? 'zh-CN' : 'en'
   document.documentElement.dataset.view = profile.value
-  locale.textContent = t('中文', 'English')
-  locale.lang = t('zh-CN', 'en')
+  locale.textContent = t('Chinese', 'English')
   profile.setAttribute('aria-label', t('Layout', '布局'))
   profile.options[0].text = t('IBM · Compare', 'IBM · 对比')
   profile.options[1].text = t('Linear · Review', 'Linear · 审阅')

@@ -6,7 +6,7 @@ The [English](https://github.com/Billy775326/frontend-md/wiki) and [Chinese](htt
 
 - Begin with a short description of the task or category. GitHub provides the page title. Start sections at level two, following the [Wikipedia layout guide](https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Layout).
 - Use a [table](https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Tables) for comparable information. The gallery lists English and Chinese names with a right-aligned count. Keep one entry for enterprise applications. Show the business area with each workflow and keep older category URLs working.
-- Show the same action and fictional inputs in both versions. Put the walkthrough and review after the two designs. Distinguish design proposals from observed results. Link related pages under “See also” and sources under “References”.
+- Capture both versions in English after the same action with identical fictional inputs. Keep existing Chinese screenshots with their Chinese guides. Put the walkthrough and review after the two designs. Distinguish design proposals from observed results. Link related pages under “See also” and sources under “References”.
 - Keep unlinked thumbnails inside the native Wiki disclosure. Provide text alternatives and separate links to original images. Check that clicking a thumbnail expands and collapses the comparison without leaving the page.
 
 ## Preview and check

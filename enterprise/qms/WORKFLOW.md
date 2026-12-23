@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Check missing readings · 检查缺失读数
 
+![Inspection criteria · 质检判定规则 · DESIGN](design-en.png)
+
+![Inspection criteria · 质检判定规则 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Leave B blank, then enter 10.2. Record and undo. Try 10.3 to compare the out-of-range result. · 先留空 B，再填 10.2，记录并撤销。试填 10.3 比较超限结果。
 
 **DESIGN.md + UX.md**　Identify blank inputs before evaluating the inclusive limits. · 判定上下界前先定位缺失值。

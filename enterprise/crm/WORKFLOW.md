@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Review reassignment · 复核归属
 
+![Merge opportunities · 商机合并向导 · DESIGN](design-en.png)
+
+![Merge opportunities · 商机合并向导 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Switch the owner to Noah. Match the team to West before merging, then undo the merge. · 改给 Noah 后，将团队切到 West 再合并，随后撤销。
 
 **DESIGN.md + UX.md**　Check team membership before accepting an owner change. · 改负责人时优先检查团队归属。

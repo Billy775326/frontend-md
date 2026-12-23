@@ -56,7 +56,7 @@ export function home(zh, total, categoryCount) {
       `**frontend-md** 是一个前端设计案例库，收录 ${categoryCount} 个分类、${total} 个案例。每组对照都从同一步操作出发，展示在 ` +
         '`DESIGN.md` 的基础上加入 `UX.md` 后，用户能看到什么、如何操作、怎样恢复。'
     ),
-    `**[${t(enterprise.en, enterprise.zh)}](${enterprise.url})**${t(' ', '　')}${t('Browse by role, workflow and design language.', '按岗位、业务流程和设计语言选择方案。')}`,
+    `**[${t(enterprise.en, enterprise.zh)}](${enterprise.url}${t('', '-zh-CN')})**${t(' ', '　')}${t('Browse by role, workflow and design language.', '按岗位、业务流程和设计语言选择方案。')}`,
     t('## Featured comparison', '## 精选对照'),
     '<a name="example-airbnb"></a>',
     t(

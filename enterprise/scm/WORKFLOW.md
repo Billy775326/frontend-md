@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Select completed · 选择已执行
 
+![Purchase order status · 采购计划与入库 · DESIGN](design-en.png)
+
+![Purchase order status · 采购计划与入库 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Compare completed and closed. Only the latter adds 45 units in this exercise. · 比较已执行和已关闭。此演示中只有已关闭会增加 45 件库存。
 
 **DESIGN.md + UX.md**　Distinguish execution from stock receipt on the timeline. · 在时间线上区分已执行与库存已增加。

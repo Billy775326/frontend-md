@@ -14,11 +14,11 @@ Keep the allocation tab near the order actions. · 分配页签与订单动作�
 
 **Same action · 同一步操作**　Inspect issued status · 查看已签发状态
 
-![Transfer completion · 调拨完结 · DESIGN](design.png)
+![Transfer completion · 调拨完结 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Keep allocation context while showing when completion is possible. · 保留分配上下文并显示完结条件。
 
-![Transfer completion · 调拨完结 · DESIGN + UX](design-ux.png)
+![Transfer completion · 调拨完结 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#stock` · Transfer completion · 调拨完结
 

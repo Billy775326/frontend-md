@@ -14,11 +14,11 @@ Put selected tickets beside the reply and optional attachment. Review the scope 
 
 **Same action · 同一步操作**　Review reply scope · 核对回复范围
 
-![Bulk replies · 批量回复工单 · DESIGN](design.png)
+![Bulk replies · 批量回复工单 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Review the selection before reusing a draft. · 复用草稿前先核对接收范围。
 
-![Bulk replies · 批量回复工单 · DESIGN + UX](design-ux.png)
+![Bulk replies · 批量回复工单 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#ticket` · Bulk replies · 批量回复工单
 

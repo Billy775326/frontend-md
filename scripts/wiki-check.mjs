@@ -42,8 +42,10 @@ for (const row of rows) {
 assert.equal(results.length, total, 'Index and category totals differ')
 for (const name of ['Gallery', 'Home', 'Home-zh-CN', '_Sidebar']) {
   const body = pages.get(name)
-  assert(!body.includes('/wiki/Gallery-workflow-') && !body.includes('/wiki/Enterprise-'), name)
-  assert.equal(body.split(enterprise.url + ')').length - 1, name === 'Gallery' ? 2 : 1, name)
+  const target = enterprise.url + (name === 'Home-zh-CN' ? '-zh-CN' : '')
+  assert(!body.includes('/wiki/Gallery-workflow-'), name)
+  assert.equal(body.split(enterprise.url).length, body.split(target + ')').length, name)
+  assert.equal(body.split(target + ')').length - 1, name === 'Gallery' ? 2 : 1, name)
   if (name === 'Gallery') continue
   for (const target of ['Gallery#user-content-categories', 'Gallery-Index', 'UX-Questions']) {
     assert(
@@ -63,10 +65,26 @@ for (const [id, item] of cases) {
   const detail = pages.get('Enterprise-' + id)
   for (const body of [pages.get('Enterprise'), detail]) {
     assert(body.includes(en + ' · ' + zh) && body.includes('name="pair-' + id + '"'), id)
+    for (const mode of ['design', 'design-ux']) {
+      assert(body.includes('/enterprise/' + id + '/' + mode + '-en.png'), id)
+    }
+  }
+  const translated = pages.get('Enterprise-zh-CN')
+  for (const mode of ['design', 'design-ux']) {
+    assert(translated.includes('/enterprise/' + id + '/' + mode + '.png'), id)
   }
 }
+for (const name of ['Getting-Started', 'UI', 'UX']) {
+  const images = (page) => [...pages.get(page).matchAll(/<img src="([^"]+)"/g)].map((match) => match[1])
+  const originals = images(name)
+  assert(originals.length > 0 && originals.every((url) => !url.endsWith('-zh.png')), name)
+  const expected = originals.map((url) =>
+    url.includes('/docs/previews/') ? url.replace('.png', '-zh.png') : url
+  )
+  assert.deepEqual(images(name + '-zh-CN'), expected, name + ' screenshot language')
+}
 for (const [name, body] of pages) {
-  if (/^(Example|Enterprise)-/.test(name)) {
+  if (/^(Example|Enterprise)-/.test(name) && name !== 'Enterprise-zh-CN') {
     const headings = body.match(/^## .+$/gm)
     assert.deepEqual(
       headings,

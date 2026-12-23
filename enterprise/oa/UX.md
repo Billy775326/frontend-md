@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#oa` · Task decisions · 审批退回与拒绝
 
-![Task decisions · 审批退回与拒绝 · DESIGN](design.png)
+![Task decisions · 审批退回与拒绝 · DESIGN](design-en.png)
 
-![Task decisions · 审批退回与拒绝 · DESIGN + UX](design-ux.png)
+![Task decisions · 审批退回与拒绝 · DESIGN + UX](design-ux-en.png)
 
 [芋道 Yudao · 96de5789](https://github.com/yudaocode/yudao-ui-admin-vue3/tree/96de5789c50a6d89b794f5cb4dde65a075467a67) · [File change · 文件变更 2026-12-22](https://github.com/yudaocode/yudao-ui-admin-vue3/commit/9f79968fe6d00e8c3b0f5be3e762a3f99150dc6e) · [Reference · 项目参考](https://doc.iocoder.cn/bpm/task-todo-done/)

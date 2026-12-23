@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#serv` · Ticket priority · 服务工单优先级
 
-![Ticket priority · 服务工单优先级 · DESIGN](design.png)
+![Ticket priority · 服务工单优先级 · DESIGN](design-en.png)
 
-![Ticket priority · 服务工单优先级 · DESIGN + UX](design-ux.png)
+![Ticket priority · 服务工单优先级 · DESIGN + UX](design-ux-en.png)
 
 [GLPI · 20ca650b](https://github.com/glpi-project/glpi/tree/20ca650b17d57e38abb5e5f9a818634c09bb74f4) · [File change · 文件变更 2026-12-03](https://github.com/glpi-project/glpi/commit/d8865c45048e47ea4a9f042aeb90ecfc1eb880f3) · [Reference · 项目参考](https://github.com/glpi-project/glpi/tree/20ca650b17d57e38abb5e5f9a818634c09bb74f4)

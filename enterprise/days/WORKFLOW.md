@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Select Ivy alongside Noah · 保留 Noah 并勾选 Ivy
 
+![Bulk leave review · 批量休假审批 · DESIGN](design-en.png)
+
+![Bulk leave review · 批量休假审批 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　With Noah and Ivy selected, only cancellation is shared. Keep pending requests, approve and undo. · 同时选择 Noah 和 Ivy 时只有取消是共同动作。仅保留待审批后批准，再撤销。
 
 **DESIGN.md + UX.md**　Show only common decisions and explain the missing ones. · 只保留共同动作并解释缺失项。

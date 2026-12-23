@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#buy` · Request for quotation · 询价转采购订单
 
-![Request for quotation · 询价转采购订单 · DESIGN](design.png)
+![Request for quotation · 询价转采购订单 · DESIGN](design-en.png)
 
-![Request for quotation · 询价转采购订单 · DESIGN + UX](design-ux.png)
+![Request for quotation · 询价转采购订单 · DESIGN + UX](design-ux-en.png)
 
 [Odoo · 29b724d9](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db) · [File change · 文件变更 2026-11-24](https://github.com/odoo/odoo/commit/8e2236764da419a98abba018b60707fce7427f84) · [Reference · 项目参考](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db)

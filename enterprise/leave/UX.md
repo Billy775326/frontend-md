@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#leave` · Time off review · 休假审批卡片
 
-![Time off review · 休假审批卡片 · DESIGN](design.png)
+![Time off review · 休假审批卡片 · DESIGN](design-en.png)
 
-![Time off review · 休假审批卡片 · DESIGN + UX](design-ux.png)
+![Time off review · 休假审批卡片 · DESIGN + UX](design-ux-en.png)
 
 [Odoo · 29b724d9](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db) · [File change · 文件变更 2026-11-24](https://github.com/odoo/odoo/commit/ee41652d91732b5b7a7a9cfd4c9a80e3b45c92bb) · [Reference · 项目参考](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db)

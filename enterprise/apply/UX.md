@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#apply` · Leave workflow · 请假发起与修订
 
-![Leave workflow · 请假发起与修订 · DESIGN](design.png)
+![Leave workflow · 请假发起与修订 · DESIGN](design-en.png)
 
-![Leave workflow · 请假发起与修订 · DESIGN + UX](design-ux.png)
+![Leave workflow · 请假发起与修订 · DESIGN + UX](design-ux-en.png)
 
 [芋道 Yudao · 96de5789](https://github.com/yudaocode/yudao-ui-admin-vue3/tree/96de5789c50a6d89b794f5cb4dde65a075467a67) · [File change · 文件变更 2026-12-22](https://github.com/yudaocode/yudao-ui-admin-vue3/commit/e197572cfff29c73502c73f89cb764d5db0abf2e) · [Reference · 项目参考](https://github.com/yudaocode/yudao-ui-admin-vue3/tree/96de5789c50a6d89b794f5cb4dde65a075467a67)

@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Switch to validation · 切换到核准阶段
 
+![Time off review · 休假审批卡片 · DESIGN](design-en.png)
+
+![Time off review · 休假审批卡片 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Compare validation with refusal on AL-807. Open the attachment and check that the selected decision survives. · 对照 AL-807 的核准和拒绝。展开附件后应保留选择。
 
 **DESIGN.md + UX.md**　Pair the review stage with its permitted decision. · 把审核阶段与可用决策放在一起。

@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#days` · Bulk leave review · 批量休假审批
 
-![Bulk leave review · 批量休假审批 · DESIGN](design.png)
+![Bulk leave review · 批量休假审批 · DESIGN](design-en.png)
 
-![Bulk leave review · 批量休假审批 · DESIGN + UX](design-ux.png)
+![Bulk leave review · 批量休假审批 · DESIGN + UX](design-ux-en.png)
 
 [OrangeHRM · 230e9cfb](https://github.com/orangehrm/orangehrm/tree/230e9cfbe33c45a81e0186d5077709171cea2c7e) · [File change · 文件变更 2024-07-01](https://github.com/orangehrm/orangehrm/commit/5e6c96d4ab2b8e6b33518bc34b2fa31366a0727d) · [Reference · 项目参考](https://help.orangehrm.com/hc/en-us/articles/360036161154-How-to-Assign-Approve-Cancel-Leave-Requests)

@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#supply` · Replenishment rules · 补货规则
 
-![Replenishment rules · 补货规则 · DESIGN](design.png)
+![Replenishment rules · 补货规则 · DESIGN](design-en.png)
 
-![Replenishment rules · 补货规则 · DESIGN + UX](design-ux.png)
+![Replenishment rules · 补货规则 · DESIGN + UX](design-ux-en.png)
 
 [Odoo · 29b724d9](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db) · [File change · 文件变更 2026-08-19](https://github.com/odoo/odoo/commit/5d739f24054bdb894239c21bef0c89820d3c6567) · [Reference · 项目参考](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db)

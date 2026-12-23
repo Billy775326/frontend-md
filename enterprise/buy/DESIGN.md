@@ -14,11 +14,11 @@ Read the order header before comparing fulfillment columns. · 先看订单头�
 
 **Same action · 同一步操作**　Open approval review · 查看待批准动作
 
-![Request for quotation · 询价转采购订单 · DESIGN](design.png)
+![Request for quotation · 询价转采购订单 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Name the handoff and isolate the approval step. · 明确交接对象，单独放置批准动作。
 
-![Request for quotation · 询价转采购订单 · DESIGN + UX](design-ux.png)
+![Request for quotation · 询价转采购订单 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#buy` · Request for quotation · 询价转采购订单
 

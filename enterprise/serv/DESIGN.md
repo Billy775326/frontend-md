@@ -14,11 +14,11 @@ Read the two input selectors and the resulting priority as a group. · 将两个
 
 **Same action · 同一步操作**　Change impact · 调整影响范围
 
-![Ticket priority · 服务工单优先级 · DESIGN](design.png)
+![Ticket priority · 服务工单优先级 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Show the example matrix used to calculate priority. · 显示演示优先级矩阵，方便核对联动结果。
 
-![Ticket priority · 服务工单优先级 · DESIGN + UX](design-ux.png)
+![Ticket priority · 服务工单优先级 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#serv` · Ticket priority · 服务工单优先级
 

@@ -26,8 +26,8 @@ Clear the region and restore the original page size or select Reset. 清除区�
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#bi` · Drill to detail · 图表明细下钻
 
-![Drill to detail · 图表明细下钻 · DESIGN](design.png)
+![Drill to detail · 图表明细下钻 · DESIGN](design-en.png)
 
-![Drill to detail · 图表明细下钻 · DESIGN + UX](design-ux.png)
+![Drill to detail · 图表明细下钻 · DESIGN + UX](design-ux-en.png)
 
 [Apache Superset · 52aab027](https://github.com/apache/superset/tree/52aab02771d89f73f9f73beff8f95a5009ea7ce4) · [File change · 文件变更 2026-05-12](https://github.com/apache/superset/commit/a77fec68d405227f2dfceb176b0285d946fdfbec) · [Reference · 项目参考](https://github.com/apache/superset)

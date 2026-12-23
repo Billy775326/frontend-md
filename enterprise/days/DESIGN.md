@@ -14,11 +14,11 @@ Display the selection count above the requests. Put actions for the selection be
 
 **Same action · 同一步操作**　Select Ivy alongside Noah · 保留 Noah 并勾选 Ivy
 
-![Bulk leave review · 批量休假审批 · DESIGN](design.png)
+![Bulk leave review · 批量休假审批 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Show only common decisions and explain the missing ones. · 只保留共同动作并解释缺失项。
 
-![Bulk leave review · 批量休假审批 · DESIGN + UX](design-ux.png)
+![Bulk leave review · 批量休假审批 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#days` · Bulk leave review · 批量休假审批
 

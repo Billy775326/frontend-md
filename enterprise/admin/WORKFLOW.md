@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Reveal inherited roles · 显示继承角色
 
+![Role mappings · 直接与继承角色 · DESIGN](design-en.png)
+
+![Role mappings · 直接与继承角色 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Remove the direct grant. The inherited role remains disabled and visible. Undo to restore both rows. · 移除直接授权，继承行仍可见且不可选。撤销后应恢复两行。
 
 **DESIGN.md + UX.md**　Explain non-selectable rows and the scope of removal. · 解释继承行禁选与撤权范围。

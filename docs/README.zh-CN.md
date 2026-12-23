@@ -10,9 +10,9 @@
 
 ## 企业应用与管理员端
 
-[按角色选型](../enterprise/README.md) · [Wiki 交互对照](https://github.com/Billy775326/frontend-md/wiki/Enterprise) · [管理员角色映射](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)
+[按角色选型](../enterprise/README.zh-CN.md) · [Wiki 交互对照](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN) · [管理员角色映射](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN#user-content-example-admin)
 
-在[统一索引](https://github.com/Billy775326/frontend-md/wiki/Gallery-Index)按任务查找。解压后打开 `enterprise/index.html`，组合筛选参考项目、岗位、业务流程与设计语言。可对照[批次分配](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms)与[扫码拣货](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scan)，或试用[批量休假审批](https://github.com/Billy775326/frontend-md/wiki/Enterprise-days)。
+在[统一索引](https://github.com/Billy775326/frontend-md/wiki/Gallery-Index)按任务查找。解压后打开 `enterprise/index.html`，组合筛选参考项目、岗位、业务流程与设计语言。切换中英文时会保留草稿。可对照[批次分配](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN#user-content-example-wms)与[扫码拣货](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN#user-content-example-scan)，或试用[批量休假审批](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN#user-content-example-days)。
 
 每套均提供 DESIGN.md、UX.md 和 WORKFLOW.md。两版使用相同的模拟数据，项目仅作设计参考。输入只保留在本地内存，刷新后重置。执行 `npm run enterprise:sources` 可联网核对参考项目文件和标识符。
 

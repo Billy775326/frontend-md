@@ -14,11 +14,11 @@ Compare the original and revised request before following the submission branch.
 
 **Same action · 同一步操作**　Switch to revision · 切换到修订
 
-![Leave workflow · 请假发起与修订 · DESIGN](design.png)
+![Leave workflow · 请假发起与修订 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Retain the draft and show exactly which fields changed. · 保留输入并标出实际变动字段。
 
-![Leave workflow · 请假发起与修订 · DESIGN + UX](design-ux.png)
+![Leave workflow · 请假发起与修订 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#apply` · Leave workflow · 请假发起与修订
 

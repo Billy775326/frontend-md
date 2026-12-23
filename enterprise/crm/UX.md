@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#crm` · Merge opportunities · 商机合并向导
 
-![Merge opportunities · 商机合并向导 · DESIGN](design.png)
+![Merge opportunities · 商机合并向导 · DESIGN](design-en.png)
 
-![Merge opportunities · 商机合并向导 · DESIGN + UX](design-ux.png)
+![Merge opportunities · 商机合并向导 · DESIGN + UX](design-ux-en.png)
 
 [Odoo · 29b724d9](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db) · [File change · 文件变更 2026-02-13](https://github.com/odoo/odoo/commit/22d286b70edb6ecfe4814a2a3a8231998552d6d8) · [Reference · 项目参考](https://github.com/odoo/odoo/tree/HEAD/addons/crm)

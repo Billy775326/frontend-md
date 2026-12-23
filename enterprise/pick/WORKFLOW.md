@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Inspect reservation · 查看预留步骤
 
+![Transfer validation · 调拨预留与确认 · DESIGN](design-en.png)
+
+![Transfer validation · 调拨预留与确认 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Reserve 12 units. Verify that no stock moves until validation, then undo the transfer. · 预留 12 件。确认调拨前移动量应为零，确认后撤销。
 
 **DESIGN.md + UX.md**　Distinguish reserving stock from validating a move. · 区分预留库存与确认移动。

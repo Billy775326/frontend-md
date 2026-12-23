@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Edit lot allocation · 修改批次分配
 
+![Outbound picking · 出库拣货分配 · DESIGN](design-en.png)
+
+![Outbound picking · 出库拣货分配 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Switch to B-08. Four exceeds the available three. Enter three, save and undo without losing the lot. · 切到 B-08。原数量 4 超过可用量 3。改成 3 保存，撤销后保留批次。
 
 **DESIGN.md + UX.md**　Keep lot and expiry aligned with the quantity editor. · 在改数量时保持批次和效期对齐。

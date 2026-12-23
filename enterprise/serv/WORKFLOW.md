@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Change impact · 调整影响范围
 
+![Ticket priority · 服务工单优先级 · DESIGN](design-en.png)
+
+![Ticket priority · 服务工单优先级 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Switch impact to team, then urgency to urgent. Check the example matrix and record P1. · 切至团队影响，再选紧急，对照示例矩阵登记 P1。
 
 **DESIGN.md + UX.md**　Show the example matrix used to calculate priority. · 显示演示优先级矩阵，方便核对联动结果。

@@ -14,11 +14,11 @@ Keep the supplier and company above the item table. Compare order and receipt fi
 
 **Same action · 同一步操作**　Choose receipt as the source · 切换到采购收货
 
-![Purchase invoice sources · 采购发票取数 · DESIGN](design.png)
+![Purchase invoice sources · 采购发票取数 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Show the applicable date and exclude returns beside the picker. · 在取数时标明日期口径及退货限制。
 
-![Purchase invoice sources · 采购发票取数 · DESIGN + UX](design-ux.png)
+![Purchase invoice sources · 采购发票取数 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#erp` · Purchase invoice sources · 采购发票取数
 

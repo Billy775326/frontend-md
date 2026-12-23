@@ -14,11 +14,11 @@ Compare contacts in the candidate table. Choose the new owner and team below it.
 
 **Same action · 同一步操作**　Review reassignment · 复核归属
 
-![Merge opportunities · 商机合并向导 · DESIGN](design.png)
+![Merge opportunities · 商机合并向导 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Check team membership before accepting an owner change. · 改负责人时优先检查团队归属。
 
-![Merge opportunities · 商机合并向导 · DESIGN + UX](design-ux.png)
+![Merge opportunities · 商机合并向导 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#crm` · Merge opportunities · 商机合并向导
 

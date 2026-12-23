@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#erp` · Purchase invoice sources · 采购发票取数
 
-![Purchase invoice sources · 采购发票取数 · DESIGN](design.png)
+![Purchase invoice sources · 采购发票取数 · DESIGN](design-en.png)
 
-![Purchase invoice sources · 采购发票取数 · DESIGN + UX](design-ux.png)
+![Purchase invoice sources · 采购发票取数 · DESIGN + UX](design-ux-en.png)
 
 [ERPNext · fc7d31b2](https://github.com/frappe/erpnext/tree/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3) · [File change · 文件变更 2026-12-05](https://github.com/frappe/erpnext/commit/32171d72e3f02ef71dff71ede4e84b249d35a902) · [Reference · 项目参考](https://docs.frappe.io/erpnext/purchase-invoice)

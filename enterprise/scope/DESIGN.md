@@ -14,11 +14,11 @@ Read role identity and scope above the conditional department tree. · 部门树
 
 **Same action · 同一步操作**　Select custom departments · 选择自定义部门
 
-![Department access · 角色部门数据范围 · DESIGN](design.png)
+![Department access · 角色部门数据范围 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Separate expansion from selection and explain the submitted scope. · 区分展开与选择，说明实际提交范围。
 
-![Department access · 角色部门数据范围 · DESIGN + UX](design-ux.png)
+![Department access · 角色部门数据范围 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#scope` · Department access · 角色部门数据范围
 

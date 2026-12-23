@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#mes` · Production feedback · 生产报工审核
 
-![Production feedback · 生产报工审核 · DESIGN](design.png)
+![Production feedback · 生产报工审核 · DESIGN](design-en.png)
 
-![Production feedback · 生产报工审核 · DESIGN + UX](design-ux.png)
+![Production feedback · 生产报工审核 · DESIGN + UX](design-ux-en.png)
 
 [KTG MES · b6b128f4](https://github.com/scott1978/ktg-mes-ui/tree/b6b128f4eb11d98f16f10c6302c8818bad51b30d) · [File change · 文件变更 2022-11-05](https://github.com/scott1978/ktg-mes-ui/commit/8f625fd283fcc71d631d97e2fd3751b4d100dbfd) · [Reference · 项目参考](https://github.com/scott1978/ktg-mes)

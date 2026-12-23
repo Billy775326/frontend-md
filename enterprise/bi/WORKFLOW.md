@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Change page size · 切换每页条数
 
+![Drill to detail · 图表明细下钻 · DESIGN](design-en.png)
+
+![Drill to detail · 图表明细下钻 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Start on page two, change to four rows, then filter to East. Verify four rows and a total of 130 USD. · 从第二页切到每页四条，再筛选 East，核对四条记录合计 130 美元。
 
 **DESIGN.md + UX.md**　Retain the filter and announce the page reset. · 保留过滤条件，提示返回第一页。

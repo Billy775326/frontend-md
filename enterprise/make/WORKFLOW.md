@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Review production without components · 核对无组件生产
 
+![Manufacturing order · 制造单排程与生产 · DESIGN](design-en.png)
+
+![Manufacturing order · 制造单排程与生产 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Return to components and verify that production has not been confirmed. Retry without components and acknowledge the warning. · 返回组件核对，确认尚未完工。重新选择无组件并确认提示。
 
 **DESIGN.md + UX.md**　Provide a direct return to materials before continuing. · 继续之前可以直接回到组件核对。

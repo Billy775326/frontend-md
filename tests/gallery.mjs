@@ -9,7 +9,7 @@ const capture = process.argv.includes('--capture')
 const browser = await chromium.launch()
 const errors = []
 const report = []
-const page = await browser.newPage({ viewport: { width: 1230, height: 980 }, offline: true })
+const page = await browser.newPage({ locale: 'en-US', viewport: { width: 1230, height: 980 }, offline: true })
 page.setDefaultTimeout(5000)
 page.on('pageerror', (error) => errors.push(error.message))
 const scene = page.locator('#scene')
@@ -25,6 +25,7 @@ async function checkWidth(id) {
   assert(readable, id + ' narrow reference column at ' + page.viewportSize().width)
 }
 async function shoot(id, name) {
+  assert.doesNotMatch(await scene.innerText(), /\p{Script=Han}/u, id + ' · ' + name)
   if (capture) {
     const path = fileURLToPath(new URL('docs/gallery/' + id + '-' + name + '.png', root))
     await page.mouse.move(1, 1)

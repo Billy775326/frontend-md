@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Switch to revision · 切换到修订
 
+![Leave workflow · 请假发起与修订 · DESIGN](design-en.png)
+
+![Leave workflow · 请假发起与修订 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Move the end date back to July 10 to remove the change. Restore July 11 and save the revision. · 将结束日改回 7 月 10 日清除差异，再改为 11 日并保存修订。
 
 **DESIGN.md + UX.md**　Retain the draft and show exactly which fields changed. · 保留输入并标出实际变动字段。

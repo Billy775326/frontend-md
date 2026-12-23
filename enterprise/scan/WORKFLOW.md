@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Enable manual picking · 开启手动拣货
 
+![Barcode picking · 扫码拣货 · DESIGN](design-en.png)
+
+![Barcode picking · 扫码拣货 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Type BX-70. Compare manual and planned modes before processing the scan. Undo the new line. · 输入 BX-70，对比手动与计划模式，处理后撤销新增行。
 
 **DESIGN.md + UX.md**　State whether scanning may add a row and where quantity goes. · 说明扫描能否新增行以及数量去向。

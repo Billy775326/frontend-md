@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Inspect self-assignment · 查看指派给我
 
+![Issue assignment · 问题状态与分派 · DESIGN](design-en.png)
+
+![Issue assignment · 问题状态与分派 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Set high priority and toggle eligibility. Check that priority survives while the assignee changes. · 设置高优先级，切换接手资格。负责人变化时优先级应保留。
 
 **DESIGN.md + UX.md**　Show eligibility beside the owner and retain priority. · 显示可分派条件并保留优先级。

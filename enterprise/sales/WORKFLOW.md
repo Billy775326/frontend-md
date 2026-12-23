@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Inspect the retry condition · 检查重试条件
 
+![Lead sync failures · 线索同步失败 · DESIGN](design-en.png)
+
+![Lead sync failures · 线索同步失败 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Compare eu_1 with EU. Retry only after correcting the region and check the log state. · 对比 eu_1 和 EU，修正区域后重试并核对日志状态。
 
 **DESIGN.md + UX.md**　Separate the failure reason from technical details and gate retries. · 分离原因和技术详情，限制重复重试。

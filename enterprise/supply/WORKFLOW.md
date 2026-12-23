@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Enable automatic ordering · 开启自动补货
 
+![Replenishment rules · 补货规则 · DESIGN](design-en.png)
+
+![Replenishment rules · 补货规则 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Enter 19 manually. Check the automatic result of 30, then switch back to recover 19. · 手动填 19，切到自动核对结果 30，再切回确认手动值仍为 19。
 
 **DESIGN.md + UX.md**　Explain the quantity lock and preserve manual input. · 说明数量锁定原因并保留手动值。

@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#plm` · BOM check-in · 物料清单级联签入
 
-![BOM check-in · 物料清单级联签入 · DESIGN](design.png)
+![BOM check-in · 物料清单级联签入 · DESIGN](design-en.png)
 
-![BOM check-in · 物料清单级联签入 · DESIGN + UX](design-ux.png)
+![BOM check-in · 物料清单级联签入 · DESIGN + UX](design-ux-en.png)
 
 [DocDokuPLM · 95bdbe3d](https://github.com/docdoku/docdoku-plm-front/tree/95bdbe3d45f2f271ea7c5c057e38229b42ec5c03) · [File change · 文件变更 2016-06-27](https://github.com/docdoku/docdoku-plm-front/commit/1f04c4bb784f64d34b05deee5cfd2b96c30d1737) · [Reference · 项目参考](https://github.com/docdoku/docdoku-plm-front)

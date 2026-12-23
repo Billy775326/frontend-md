@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#sales` · Lead sync failures · 线索同步失败
 
-![Lead sync failures · 线索同步失败 · DESIGN](design.png)
+![Lead sync failures · 线索同步失败 · DESIGN](design-en.png)
 
-![Lead sync failures · 线索同步失败 · DESIGN + UX](design-ux.png)
+![Lead sync failures · 线索同步失败 · DESIGN + UX](design-ux-en.png)
 
 [Frappe CRM · 2679242e](https://github.com/frappe/crm/tree/2679242e6b247cab25c26adb6057c5ed77d39201) · [File change · 文件变更 2026-11-30](https://github.com/frappe/crm/commit/c3ec5ab68a74338ad77048639cec0215bc29b974) · [Reference · 项目参考](https://github.com/frappe/crm/tree/2679242e6b247cab25c26adb6057c5ed77d39201)

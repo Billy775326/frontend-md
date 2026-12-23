@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#ticket` · Bulk replies · 批量回复工单
 
-![Bulk replies · 批量回复工单 · DESIGN](design.png)
+![Bulk replies · 批量回复工单 · DESIGN](design-en.png)
 
-![Bulk replies · 批量回复工单 · DESIGN + UX](design-ux.png)
+![Bulk replies · 批量回复工单 · DESIGN + UX](design-ux-en.png)
 
 [Frappe Helpdesk · 5e185387](https://github.com/frappe/helpdesk/tree/5e1853875e60c480a2758f6d4e96e5170e9ce03d) · [File change · 文件变更 2026-09-12](https://github.com/frappe/helpdesk/commit/7cb87d7185c3b517c82f8fb3e6fb2b9b42524e8b) · [Reference · 项目参考](https://github.com/frappe/helpdesk/tree/5e1853875e60c480a2758f6d4e96e5170e9ce03d)

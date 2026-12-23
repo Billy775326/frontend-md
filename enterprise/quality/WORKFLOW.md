@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Select prevention · 选择预防措施
 
+![Quality action · 纠正与预防措施 · DESIGN](design-en.png)
+
+![Quality action · 纠正与预防措施 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Write a prevention plan and save it. Verify that the linked review stays open. · 填写预防计划并保存，确认关联评审仍在处理中。
 
 **DESIGN.md + UX.md**　Separate the action type from the read-only status. · 分开措施类型与只读状态。

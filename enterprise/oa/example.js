@@ -1,6 +1,7 @@
 apps.set('oa', {
   "category": "OA",
   "project": "芋道 Yudao",
+  "projectEn": "Yudao",
   "area": [
     "Operations",
     "业务后台"

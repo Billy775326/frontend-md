@@ -26,8 +26,8 @@ Undo after confirmation to revisit the input. Reset returns this case to its ini
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#wms` · Outbound picking · 出库拣货分配
 
-![Outbound picking · 出库拣货分配 · DESIGN](design.png)
+![Outbound picking · 出库拣货分配 · DESIGN](design-en.png)
 
-![Outbound picking · 出库拣货分配 · DESIGN + UX](design-ux.png)
+![Outbound picking · 出库拣货分配 · DESIGN + UX](design-ux-en.png)
 
 [OpenBoxes · dcec6a79](https://github.com/openboxes/openboxes/tree/dcec6a798b754bd73d0311040bb408cc74aa2e08) · [File change · 文件变更 2026-02-02](https://github.com/openboxes/openboxes/commit/df6a007b722e505ecc19fffe43dea522d00433ba) · [Reference · 项目参考](https://help.openboxes.com/article/74-outbound-shipment-page-by-page-pick)

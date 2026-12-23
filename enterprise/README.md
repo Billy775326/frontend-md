@@ -103,6 +103,6 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 Add a stable folder per distinct decision. For a new domain, define bilingual labels and scope in [categories.json](categories.json). No quota applies to projects, categories or variants. Provide a real reference at a pinned revision, a role, workflow, design language, UX question and observable trial. Keep simulated records separate from source observations.
 
-Edit `example.js` for bilingual metadata and `demo.js` for local behavior, fictional inputs and the shared screenshot action. Run `npm run enterprise:sources` online to verify upstream hashes and identifiers. After [browser setup](../README.md#verification), run `npm run enterprise:refresh` to discover folders, capture both modes and stage Wiki pages in `wiki-preview/`. Run `npm run enterprise:check` and review the changes before publishing.
+Edit `example.js` for bilingual metadata and `demo.js` for local behavior, fictional inputs and the shared screenshot action. Run `npm run enterprise:sources` online to verify upstream hashes and identifiers. After [browser setup](../README.md#verification), run `npm run enterprise:refresh` to discover folders, capture both modes in both languages and stage Wiki pages in `wiki-preview/`. Run `npm run enterprise:check` and review the changes before publishing.
 
 按真实项目、岗位、业务流程和设计语言持续收录，同类可有多套方案，不设配额。每套需说明独立决策、参考依据与可复核操作。新业务领域在 [categories.json](categories.json) 填写中英文名称与范围。新增目录后运行刷新命令即可更新注册表、预览、图库和问题索引。核对本地 Wiki 工作区可运行 `npm run wiki:check`。

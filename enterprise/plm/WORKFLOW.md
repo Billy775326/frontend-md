@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Open cascade check-in · 打开级联签入
 
+![BOM check-in · 物料清单级联签入 · DESIGN](design-en.png)
+
+![BOM check-in · 物料清单级联签入 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Cancel and check the checkout owners. Reopen and skip the note to complete check-in without a revision message. · 取消后核对签出人，再打开并跳过说明，完成无说明签入。
 
 **DESIGN.md + UX.md**　Separate cancelling the action from skipping the note. · 区分取消签入与跳过说明。

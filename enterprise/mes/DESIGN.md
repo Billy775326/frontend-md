@@ -14,11 +14,11 @@ Identify the station and order first. Enter qualified and rejected counts togeth
 
 **Same action · 同一步操作**　Open quantity review · 核对报工数量
 
-![Production feedback · 生产报工审核 · DESIGN](design.png)
+![Production feedback · 生产报工审核 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Keep the sum beside both counts and locate missing inputs. · 在两项旁显示合计，定位未填数量。
 
-![Production feedback · 生产报工审核 · DESIGN + UX](design-ux.png)
+![Production feedback · 生产报工审核 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#mes` · Production feedback · 生产报工审核
 

@@ -14,11 +14,11 @@ Keep the specification and unit visible above the two readings. Review before re
 
 **Same action · 同一步操作**　Check missing readings · 检查缺失读数
 
-![Inspection criteria · 质检判定规则 · DESIGN](design.png)
+![Inspection criteria · 质检判定规则 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Identify blank inputs before evaluating the inclusive limits. · 判定上下界前先定位缺失值。
 
-![Inspection criteria · 质检判定规则 · DESIGN + UX](design-ux.png)
+![Inspection criteria · 质检判定规则 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#qms` · Inspection criteria · 质检判定规则
 

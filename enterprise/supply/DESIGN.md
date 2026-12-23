@@ -14,11 +14,11 @@ Compare on-hand and forecast stock before the minimum and maximum bands. · 先�
 
 **Same action · 同一步操作**　Enable automatic ordering · 开启自动补货
 
-![Replenishment rules · 补货规则 · DESIGN](design.png)
+![Replenishment rules · 补货规则 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Explain the quantity lock and preserve manual input. · 说明数量锁定原因并保留手动值。
 
-![Replenishment rules · 补货规则 · DESIGN + UX](design-ux.png)
+![Replenishment rules · 补货规则 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#supply` · Replenishment rules · 补货规则
 

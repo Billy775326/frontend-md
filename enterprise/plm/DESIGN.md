@@ -14,11 +14,11 @@ Read component identity, revision and lock owner on the same row. Treat cascade 
 
 **Same action · 同一步操作**　Open cascade check-in · 打开级联签入
 
-![BOM check-in · 物料清单级联签入 · DESIGN](design.png)
+![BOM check-in · 物料清单级联签入 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Separate cancelling the action from skipping the note. · 区分取消签入与跳过说明。
 
-![BOM check-in · 物料清单级联签入 · DESIGN + UX](design-ux.png)
+![BOM check-in · 物料清单级联签入 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#plm` · BOM check-in · 物料清单级联签入
 

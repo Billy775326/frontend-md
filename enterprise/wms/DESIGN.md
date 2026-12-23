@@ -14,11 +14,11 @@ Compare lots, expiry and available units in the stock table, then edit the alloc
 
 **Same action · 同一步操作**　Edit lot allocation · 修改批次分配
 
-![Outbound picking · 出库拣货分配 · DESIGN](design.png)
+![Outbound picking · 出库拣货分配 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Keep lot and expiry aligned with the quantity editor. · 在改数量时保持批次和效期对齐。
 
-![Outbound picking · 出库拣货分配 · DESIGN + UX](design-ux.png)
+![Outbound picking · 出库拣货分配 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#wms` · Outbound picking · 出库拣货分配
 

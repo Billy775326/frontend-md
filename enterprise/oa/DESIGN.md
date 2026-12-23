@@ -14,11 +14,11 @@ Show the applicant and current review step above the decision. Return opens a ta
 
 **Same action · 同一步操作**　Choose return · 选择退回
 
-![Task decisions · 审批退回与拒绝 · DESIGN](design.png)
+![Task decisions · 审批退回与拒绝 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Expose the target and separate rejection from revision. · 展示退回目标并分开拒绝与修订。
 
-![Task decisions · 审批退回与拒绝 · DESIGN + UX](design-ux.png)
+![Task decisions · 审批退回与拒绝 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#oa` · Task decisions · 审批退回与拒绝
 

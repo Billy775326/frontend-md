@@ -14,11 +14,11 @@ Place the order and planned output above the components. Show the production dec
 
 **Same action · 同一步操作**　Review production without components · 核对无组件生产
 
-![Manufacturing order · 制造单排程与生产 · DESIGN](design.png)
+![Manufacturing order · 制造单排程与生产 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Provide a direct return to materials before continuing. · 继续之前可以直接回到组件核对。
 
-![Manufacturing order · 制造单排程与生产 · DESIGN + UX](design-ux.png)
+![Manufacturing order · 制造单排程与生产 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#make` · Manufacturing order · 制造单排程与生产
 

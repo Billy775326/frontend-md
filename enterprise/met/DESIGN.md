@@ -14,11 +14,11 @@ Separate alert conditions, schedule and save feedback. · 将提醒条件、检�
 
 **Same action · 同一步操作**　Select below goal · 选择低于目标
 
-![Question alerts · 查询提醒 · DESIGN](design.png)
+![Question alerts · 查询提醒 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Restate trigger direction and frequency together. · 在保存前一并复核方向与检查频率。
 
-![Question alerts · 查询提醒 · DESIGN + UX](design-ux.png)
+![Question alerts · 查询提醒 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#met` · Question alerts · 查询提醒
 

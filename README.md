@@ -12,7 +12,7 @@ Each of the [134 journeys](ux/README.md) pairs a visual reference with a user de
 
 [Browse by role](enterprise/README.md) · [Wiki comparisons](https://github.com/Billy775326/frontend-md/wiki/Enterprise) · [Administrator access](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)
 
-Use the [shared index](https://github.com/Billy775326/frontend-md/wiki/Gallery-Index) to find a workflow. Open `enterprise/index.html` after extraction to filter by reference project, role, process and design language. Compare [lot allocation](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms) with [barcode picking](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scan), or try [bulk leave approval](https://github.com/Billy775326/frontend-md/wiki/Enterprise-days). Both modes use the same fictional records. Project names identify references. Inputs stay local and reset on reload.
+Use the [shared index](https://github.com/Billy775326/frontend-md/wiki/Gallery-Index) to find a workflow. Open `enterprise/index.html` after extraction to filter by reference project, role, process and design language. Switch between English and Chinese without losing your draft. Compare [lot allocation](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms) with [barcode picking](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scan), or try [bulk leave approval](https://github.com/Billy775326/frontend-md/wiki/Enterprise-days). Both modes use the same fictional records. Project names identify references. Inputs stay local and reset on reload.
 
 ## Choose a UX.md
 

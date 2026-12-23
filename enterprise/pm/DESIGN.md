@@ -14,11 +14,11 @@ Put priority and self-assignment eligibility on the same issue form. · 优先�
 
 **Same action · 同一步操作**　Inspect self-assignment · 查看指派给我
 
-![Issue assignment · 问题状态与分派 · DESIGN](design.png)
+![Issue assignment · 问题状态与分派 · DESIGN](design-en.png)
 
 **DESIGN.md + UX.md**　Show eligibility beside the owner and retain priority. · 显示可分派条件并保留优先级。
 
-![Issue assignment · 问题状态与分派 · DESIGN + UX](design-ux.png)
+![Issue assignment · 问题状态与分派 · DESIGN + UX](design-ux-en.png)
 
 [Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#pm` · Issue assignment · 问题状态与分派
 

@@ -12,6 +12,10 @@ Local simulation with fictional records. Billy is a sample alias. Projects are d
 
 **Same action · 同一步操作**　Choose return · 选择退回
 
+![Task decisions · 审批退回与拒绝 · DESIGN](design-en.png)
+
+![Task decisions · 审批退回与拒绝 · DESIGN + UX](design-ux-en.png)
+
 **Try it · 试一试**　Choose the department lead, change the reason and return the task. Verify the destination and undo. · 选择部门经理，修改理由后退回。核对目标节点并撤销。
 
 **DESIGN.md + UX.md**　Expose the target and separate rejection from revision. · 展示退回目标并分开拒绝与修订。

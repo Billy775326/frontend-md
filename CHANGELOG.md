@@ -21,6 +21,8 @@
 
 ### Changed
 
+- Enterprise examples open in English. The original examples now show English screenshot pairs. The Chinese guide keeps the existing Chinese screenshots.
+
 - Both Wiki home pages now feature a side-by-side comparison and routes by design question. Browse enterprise workflows under one category and see each business area on the example page. Existing category links still work.
 
 - Enterprise examples now show two interactive designs using identical fictional inputs. Original Wiki links still work. Project references and source lines remain available in WORKFLOW.md.
