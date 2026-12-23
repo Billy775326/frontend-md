@@ -17,6 +17,10 @@ Open the [task UX.md index](../../ux/README.md) for the visual basis, decision a
 
 [专属 UX.md 目录](../../ux/README.md)记录视觉依据、设计决策和异常恢复。第一张图展示基础任务，第二张图展示重置后触发专属操作的结果。以 Cohere 为例，先选 **Compare recall**，再选 **Support tickets**。由于 B 缺测，原先的分差会消失。
 
+In a Wiki walkthrough, each version includes its own action and expected result. Expand **Text version after the action** to read what the offline demo displays, or use **Full image** to open the screenshot in the repository.
+
+在 Wiki 详情中，每版都有自己的操作和预期结果。图片没有显示时，展开“查看操作结果（文字版）”可阅读演示内容，也可以点击“整页截图”打开仓库中的图片文件。
+
 **Full page** hides the catalog. Use **Esc** to close an open preview or return from details before exiting full page. **Reset** clears local changes. Switching versions keeps the current task step and drafts.
 
 点击“整页查看”隐藏图库目录。按 Esc 依次退出图片预览、资料详情或整页模式。切换版本会保留任务进度和草稿，“重置”清空本页修改。
@@ -39,7 +43,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 | Command | Effect |
 | --- | --- |
 | `npm run gallery:offline` | Bundle CSS, scripts and the project license into `dist/frontend-md.html` for offline use. |
-| `npm run gallery:check` | Check profile text and exercise all examples with pointer and keyboard at two viewport widths. |
+| `npm run gallery:check` | Check profile text, check PNG signatures and end markers, verify both Wiki sections and exercise all examples with pointer and keyboard at two viewport widths. |
 | `npm run gallery:refresh` | Replace the two PNGs per profile, refresh the marked blocks in profile Markdown and stage Wiki Markdown in `wiki-preview/`. Review changes before publishing. |
 
 The refresh command only writes local files. It leaves the remote Wiki untouched. The [gallery styles](gallery.css), [shared renderers](components.js), [catalog](catalog.js) and [category scenarios](scenes) are plain browser files. The markup helpers accept only repository-authored text. User drafts are restored as input values.

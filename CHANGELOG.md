@@ -21,3 +21,7 @@
 
 - Compare two pages side by side in the Wiki, expand the interaction instructions and open any screenshot as a full-size PNG. Each walkthrough links to its visual reference and sample data.
 - The project now uses the name frontend-md. UX.md remains the standalone interaction guide. IBM and Linear moved into category folders with links at their previous paths.
+
+### Fixed
+
+- Each Wiki example now shows the action under the matching version, a text result that works without images and a separate link to the screenshot file.

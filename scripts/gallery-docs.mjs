@@ -22,15 +22,44 @@ let examples
 try {
   const page = await browser.newPage({ offline: true })
   await page.goto(new URL('../examples/gallery/index.html', import.meta.url).href)
-  examples = await page.evaluate(() =>
-    catalog.map((item) => {
-      const { action, outcome } = demos.get(item.id)
-      const { rule, reference } = pageSpecs.get(item.id)
+  examples = await page.evaluate(() => {
+    // Capture the example's own text, including form values, for readers without images.
+    function readTask() {
+      const work = scene.querySelector('.work').cloneNode(true)
+      for (const tools of work.querySelectorAll('.workspace-tools, .person, [aria-hidden=true]')) tools.remove()
+      for (const input of work.querySelectorAll('input[data-field]'))
+        input.closest('label').textContent = input.dataset.field + ' · ' + input.value
+      for (const row of work.querySelectorAll('[role=row]'))
+        row.textContent = Array.from(row.children, cell => cell.textContent).join(' | ')
+      scene.append(work)
+      const text = work.innerText.trim().replace(/\n{2,}/g, '\n')
+      work.remove()
+      return text
+    }
+    return catalog.map((item) => {
+      const { title, action, outcome } = demos.get(item.id)
+      const { rule, reference, brief } = pageSpecs.get(item.id)
       const [difference, change] = pageDifference(item.id)
       const { action: tryUX, undo, expected } = interactions.get(item.id)
-      return { ...item, action, outcome, rule, reference, tryUX, undo, expected, difference, change }
-    }),
-  )
+      // Exercise each action independently from the same initial records.
+      current = item
+      scene.dataset.profile = item.id
+      scene.className = item.style
+      drafts.clear()
+      state = { ...fresh(), ux: false }
+      draw()
+      const button = Array.from(scene.querySelectorAll('.work button')).find(b => b.textContent === action)
+      if (!button) throw Error('Missing DESIGN.md action for ' + item.id)
+      button.click()
+      const designResult = readTask()
+      state = fresh()
+      draw()
+      scene.querySelector('[data-alternate]').click()
+      const uxResult = readTask()
+      return { ...item, title, brief, action, outcome, rule, reference, tryUX, undo, expected,
+        difference, change, designResult, uxResult }
+    })
+  })
 } finally {
   await browser.close()
 }
@@ -157,6 +186,15 @@ const aiTasks = [
   ['Select and reproduce models · 选型与复现', 'cohere huggingface mistral.ai ollama replicate together.ai x.ai'],
   ['Inspect and debug · 诊断与调试', 'langchain opencode.ai voltagent'],
 ]
+function imageFile(item, stage) {
+  const path = 'docs/gallery/' + item.id + '-' + stage + '.png'
+  return repo + '/blob/main/' + path
+}
+
+function resultText(result) {
+  return disclosure('Text version after the action · 查看操作结果（文字版）', '~~~text\n' + result + '\n~~~')
+}
+
 const browse = []
 for (const [group, items] of groups) {
   const page = 'Gallery-' + group
@@ -192,8 +230,10 @@ for (const [group, items] of groups) {
     const { id, task, name, zh, action, outcome, summary, proposal, rule } = sample
     const profile = repo + '/blob/main/profiles/' + group + '/' + id + '.md'
     const step = '`' + action + '` → `' + outcome + '`'
-    const inspect = 'Reset the UX version before trying the second image. ' + sample.caption
-    const inspectZh = '切换到第二版并重置，再按上面的操作复现右图。打开 **' + sample.reference + '**，按 Esc 返回，核对操作结果是否保留。'
+    const designStep = '**Base example · 基础示例**　' + step
+    const designFile = link('DESIGN.md · Full image / 整页截图', imageFile(sample, 'design'))
+    const uxFile = link('DESIGN.md + UX.md · Full image / 整页截图', imageFile(sample, 'design-ux'))
+    const inspectZh = '每次切换版本后先点 **Reset**，再按对应步骤操作。打开 **' + sample.reference + '**，按 Esc 返回，核对操作结果是否保留。'
     const specLink = link('UX.md · 专属规范', sample.spec)
     const caseName = casePage(id)
     const previous = items[position - 1]
@@ -209,20 +249,22 @@ for (const [group, items] of groups) {
       '# ' + name + ' · ' + zh,
       '**' + task + '**',
       'Two local implementations, one visual reference and the same fictional data. 两版均由本项目实现，数据为虚构样例。点击图片查看原图。',
-      [link('Visual source · 视觉来源', sample.visualSource), link('Page data · 页面数据', sample.pageSource), link('Interaction · 交互代码', sample.dataSource)].join(' · '),
       '## DESIGN.md',
-      '**Visual reference · 视觉参考**　' + sample.evidence,
-      'The main task comes first. **' + sample.reference + '** follows below. 主任务在上，相关资料在页面下方。' ,
+      '> **' + sample.title + '**\n>\n> ' + sample.brief,
+      designStep,
+      resultText(sample.designResult),
+      [designFile, link('DESIGN.md · 视觉规范', sample.visualSource), link('Code · 示例代码', sample.dataSource)].join(' · '),
       screenshot(sample, raw, 'design'),
+      '**Visual reference · 视觉参考**　' + sample.evidence,
       '## DESIGN.md + UX.md',
-      specLink + ' · ' + link('UX interaction · 专属交互', sample.uxCode),
-      sample.caption,
       sample.difference + ' ' + sample.change,
+      sample.caption,
+      resultText(sample.uxResult),
+      [uxFile, specLink, link('Code · 示例代码', sample.uxCode)].join(' · '),
       screenshot(sample, raw, 'design-ux'),
       '## Try both pages · 动手对照',
       guide + '　·　`index.html#' + id + '`',
-      step,
-      inspect,
+      'Choose a version and reset before each action. Open **' + sample.reference + '** and press Esc to verify the result is retained.',
       inspectZh,
       '## Review · 设计评审',
       proposal,
@@ -230,7 +272,7 @@ for (const [group, items] of groups) {
       '**Trade-off · 取舍**　' + sample.tradeOff,
       '**Check in your project · 项目验收**　' + sample.acceptance,
       'The example demonstrates one interaction. Usability requires separate testing. 以上是设计提案，尚未通过真实用户测试验证效果。',
-      [link('Profile and sources · 方案与来源', profile), ruleLink(rule)].join(' · '),
+      [link('Profile and sources · 方案与来源', profile), link('Page data · 页面数据', sample.pageSource), ruleLink(rule)].join(' · '),
       '---',
       navigation,
     ].join('\n\n'))
@@ -239,9 +281,10 @@ for (const [group, items] of groups) {
       '**' + task + '**　·　' + specLink,
       sample.summary,
       sample.difference,
-      sample.caption,
+      designStep + '　·　' + designFile,
+      sample.caption + '　·　' + uxFile,
       preview(sample, raw),
-      disclosure('Try both pages · 试一试　' + action, [step, inspectZh, link('UX code · 交互实现', sample.uxCode)].join('\n\n')),
+      disclosure('Try both pages · 试一试　' + action, [inspectZh, link('UX code · 交互实现', sample.uxCode)].join('\n\n')),
       link('Walkthrough · 大图与验收', exampleURL(sample)) + ' · ' + link('Data · 示例数据', sample.dataSource) + ' · ' + ruleLink(rule) + ' · [↑ Index · 目录](#user-content-examples)',
     )
   }
@@ -328,7 +371,25 @@ for (const [name, body] of pages) {
   }
 }
 for (const sample of examples) {
-  assert(pages.has(casePage(sample.id)))
+  const detail = pages.get(casePage(sample.id))
+  const sections = detail.split(/^## /m)
+  for (const [i, version, action, outcome, result, stage] of [
+    [1, 'DESIGN.md', sample.action, sample.outcome, sample.designResult, 'design'],
+    [2, 'DESIGN.md + UX.md', sample.tryUX, sample.expected, sample.uxResult, 'design-ux'],
+  ]) {
+    const file = 'docs/gallery/' + sample.id + '-' + stage + '.png'
+    const png = readFileSync(file)
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', file)
+    assert.equal(png.subarray(-12).toString('hex'), '0000000049454e44ae426082', file + ' incomplete')
+    const section = sections[i]
+    assert(section.startsWith(version + '\n'), sample.id + ' missing ' + version)
+    assert(result.includes(outcome) && section.includes(resultText(result)), sample.id + ' missing result in ' + version)
+    assert(section.includes(screenshot(sample, raw, stage)), sample.id + ' missing image in ' + version)
+    for (const body of [section, pages.get('Gallery-' + sample.group)]) {
+      assert(body.includes(imageFile(sample, stage)), sample.id + ' missing file link in ' + version)
+      assert(body.includes('`' + action + '` → `' + outcome + '`'), sample.id + ' missing action in ' + version)
+    }
+  }
   for (const name of [casePage(sample.id), 'Gallery-' + sample.group]) {
     const body = pages.get(name)
     assert(body.includes(sample.spec) && body.includes(sample.caption), name + ' missing UX evidence')
