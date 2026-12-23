@@ -1,0 +1,21 @@
+# Linear-inspired review queue
+
+**Task** — A reviewer moves through several results in sequence and checks each plan before moving on. Verify this assumption before adopting the layout.
+
+## Design evidence
+
+The [Linear visual reference](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md) describes dark surfaces, thin dividers and restrained lavender emphasis. The reference covers marketing pages. The split view and its keyboard behavior are decisions for this example.
+
+## Decisions
+
+| Intent | Placement and behavior |
+| --- | --- |
+| Scan | Put name, status and model in a compact list. Indicate the current record using a marker, surface change and programmatic state. |
+| Inspect repeatedly | On wide screens, select a name to replace a persistent inspector. Keep focus on the name for continued traversal. The inspector holds the plan, run time and counts. |
+| Manage | One action set belongs to the current inspector. Resolve actions against its stable record ID. When a filter removes the selection, select the first match or clear detail. |
+| Start or recover | Keep creation and Trash at collection scope. Keep destructive actions away from selection targets. |
+| Narrow width | Replace the inspector with a dialog. Preserve the selected identity when crossing the breakpoint. On return, restore the invoking name. |
+
+A wide comparison grid would reduce the room for reading a plan. For side-by-side run comparisons, choose the table profile instead. A dark theme alone does not justify a split view.
+
+**Acceptance** — Move between two tasks without dismissing a layer. Filter the current task away and verify that the previous plan and its actions disappear. Repeat at narrow width and confirm focus returns.

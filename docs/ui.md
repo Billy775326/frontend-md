@@ -1,0 +1,28 @@
+# Monitoring example workflow
+
+One operator reviews synthetic tasks during a single page visit. A task has a stable ID, name, optional plan, latest sample counts and a run state. The example keeps all writes in memory. Reloading resets tasks and trash. There is no account, backend, scheduler or permanent delete.
+
+## Choose the surface
+
+A person comparing completion counts benefits from [aligned fields](../profiles/ibm.md). A person reading several plans benefits from a [persistent inspector](../profiles/linear.md). Both layouts share data. The selector lets reviewers test the two hypotheses. A production screen should choose based on the real task.
+
+## Action map
+
+| Object and intent | Entry | Result and return |
+| --- | --- | --- |
+| Collection · start a draft | New task in header | Save a name. The draft has an ID and no assigned model. Focus its row or offer to reveal it if filtered out. |
+| Task · review a run | Task name | Show its plan, ID, time and result. No second entry for the same run. The sample has one model per configured task. |
+| Task · change its name | Rename in detail | Retain the ID. Show the saved name in the list. Cancel leaves data intact. |
+| Task · remove | Move to trash in detail | Confirm with the name and recovery limit. Focus the next record, previous record or search. |
+| Trash item · recover | Restore in trash detail | Keep the original ID and order. Return to tasks to see it again. |
+
+The running task supports inspection only. Search matches the current language's title, preserves the query during inspection and clears on switching collections. Switching layouts preserves the selected record when it still matches. A filter that hides it selects the first match or clears the inspector. Closing an editor with changes raises a discard confirmation. Escape backs out of the top decision. A save in progress guards repeated submission until it resolves.
+
+## Manual review
+
+1. Start in Compare. Find the running task and read its completed count without opening a record.
+2. Search for Mobile. Inspect the second result. Close and check the query, position and focus. Switch to Review. Select the two results in sequence and verify that the plan and available actions change.
+3. Enable the failed-save simulation in the footer. Rename a completed task, retry, move it to trash and restore. Check the ID and the absence of duplicate records.
+4. Try keyboard-only navigation, long translations, zoom and a narrow viewport. Verify that focus stays visible and errors are understandable. Record actual observations separately from [automated assertions](../tests/queue.mjs).
+
+For a real service, add role and ownership checks, stale-write protection, failure during removal and ambiguous write recovery. The sample simulates a confirmed failure before mutation. It does not model those server scenarios.

@@ -1,0 +1,9 @@
+# UI work in the adopting project
+
+Merge these rules with existing project instructions. Preserve project conventions.
+
+- Before changing UI, read the relevant DESIGN.md, UX.md, workflow notes and adjacent implementation. Identify one frequent task and the information it needs.
+- Decide where each action belongs by intent, scope, frequency and consequence. Use existing components. Explain any new interaction beyond the visual reference. Avoid mapping database operations directly to visible controls.
+- Record material choices and a rejected alternative in docs/ui.md. For small fixes, update the affected rule or test in place.
+- Verify the primary path and one recovery in the rendered product. Check keyboard focus, narrow layout and supported languages. Test any specified absence of redundant controls.
+- Report observations and untested risks separately. Use synthetic examples in public artifacts.

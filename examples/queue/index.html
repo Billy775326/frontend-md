@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UX.md · Monitoring tasks</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="wrap bar">
+    <strong class="wordmark"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M1 3h6v12H1zM9 3h6v18H9zM17 3h6v8h-6z"/></svg> UX.md</strong>
+    <select id="profile" aria-label="Layout">
+      <option value="table">IBM · Compare</option>
+      <option value="split">Linear · Review</option>
+    </select>
+    <button id="locale" lang="zh-CN">中文</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <h1 id="title"></h1>
+    <button class="primary" id="create"></button>
+  </div>
+  <div class="tools">
+    <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search"></label>
+    <span id="count" role="status"></span>
+    <button id="trash"></button>
+  </div>
+  <div id="feedback" role="status"></div>
+  <div id="workspace">
+    <div id="records"></div>
+    <aside id="inspector" hidden></aside>
+  </div>
+  <footer>
+    <span id="note"></span>
+    <label><input type="checkbox" id="fail"><span id="failLabel"></span></label>
+  </footer>
+</main>
+<dialog id="detail" aria-labelledby="recordTitle"></dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+  <form novalidate>
+    <h2 id="editTitle"></h2>
+    <label for="name" id="nameLabel"></label>
+    <input id="name" required aria-describedby="error" autocomplete="off">
+    <p role="alert" id="error"></p>
+    <div class="actions"><button type="button" id="cancel"></button><button class="primary" id="save"></button></div>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="question" aria-describedby="impact">
+  <h2 id="question"></h2>
+  <p id="impact"></p>
+  <div class="actions"><button id="keep" autofocus></button><button class="danger" id="accept"></button></div>
+</dialog>
+<script src="queue.js"></script>
+</html>

@@ -1,0 +1,131 @@
+# UX.md
+
+Interaction defaults for people building web apps and for coding agents. Use this file alongside the project's visual system and workflow notes. Preserve user instructions, permissions, platform conventions and existing product commitments. Record a workflow exception with the reason and a test. Apply only relevant sections.
+
+## Before implementation
+
+Trace one real task from entry to a result the user can verify. Name the actor, object, scope, most frequent action, failure with the largest consequence and way back. Check a neighboring flow and shared components. For a new workflow, sketch the happy path and one interruption before laying out controls. A small change can use a short note in the review.
+
+## Fit the page before choosing controls
+
+1. Read the actual DESIGN.md, adjacent screens and shared components. Identify the user's repeated decision, the information needed side by side and what must stay visible. State assumptions about frequency and verify them with usage or feedback.
+2. Map each intent to its object and destination. Merge duplicate paths on the same surface. Distinct scopes can justify separate shortcuts. Decide what belongs to the collection, record, selection, detail and recovery views. Exclude irrelevant operations entirely.
+3. Choose a pattern the design system supports. For cross-row comparison, preserve aligned columns and open detail on demand. For repeated inspection, consider a selectable list with a stable inspector. Decide how actions move on narrow screens. Keep permission and lifecycle constraints across layouts.
+4. Document the resulting action placement and one rejected alternative in the workflow notes. Only then check applicable data operations in the appendix. Never generate a button group or a table column from the CRUD checklist.
+
+## 01. Information architecture
+
+Group destinations by the user's tasks. Give each object one recognizable name across navigation, page heading, action and feedback. Show the current account or workspace wherever it changes the effect of an action. Keep one obvious entry for the most frequent task. Secondary entry points should lead to the same flow.
+
+**Check** — Starting on the home screen, can someone find the task and identify which record will change without opening unrelated menus?
+
+## 02. Navigation
+
+Keep navigation toggles anchored when the shell collapses. Update their accessible names and expanded state. Label icon-only destinations on focus and hover. On narrow screens, let people dismiss the menu with Escape and return focus. Preserve compatible desktop preferences across resizes. Distinguish closing a layer from leaving the page.
+
+**Check** — Collapse, resize, open, dismiss and expand using the keyboard. Keep the active destination and unfinished work intact.
+
+## 03. Control selection
+
+| Intent | Start with | Decision boundary |
+| --- | --- | --- |
+| Change a reversible setting immediately | Switch | Show pending state and restore the previous value on a confirmed failure. |
+| Include a value in a later save | Checkbox | Label the value and make the commit action explicit. |
+| Compare mutually exclusive choices | Radio group | Keep consequences visible. Use a native select when the list needs less space. |
+| Locate one of many known values | Searchable combobox | Support keyboard selection, no matches and clearing. Prefer a native select for short lists. |
+| Switch between peer panels | Tabs | Use links for separate destinations and pressed buttons for independent filters. |
+| Perform work or visit a destination | Button or link | Use a button for an action and a real link for navigation. |
+| Explain an unfamiliar term | Inline help | Reserve tooltips for optional detail. Keep critical instructions visible. |
+
+**Check** — Can a person tell when a change takes effect and reverse an accidental choice?
+
+## 04. Actions and consequences
+
+Put the frequent action near its object. Keep primary actions visible while editing long content. Separate destructive actions from habitual ones. Use precise verbs and show scope, count and destination before bulk writes. Offer undo only when recovery works. For irreversible changes, show the consequence and use an explicit confirmation with a safe default.
+
+**Check** — With a filter active, distinguish the selected rows, the visible page and all matching records before submission.
+
+## 05. Forms and drafts
+
+Label fields persistently, include units and formats, and identify required fields. Validate when there is enough information. Associate errors with fields, indicate how to fix them and focus the first invalid field on submit. Preserve valid input through failed attempts. Warn before discarding meaningful edits when recovery is unavailable. Skip prompts for unchanged forms.
+
+**Check** — Enter a valid value and an invalid one. Correct the latter, fail a save and return to editing without retyping.
+
+## 06. Lists and tables
+
+Show identity, status and the main action together. Give sorting an observable direction. Search and filters need a clear reset and a match count. Define selection lifetime when filters, pages or data change. Reserve horizontal scrolling for the data region. Group fields by record when labels and actions no longer fit.
+
+**Check** — With a long identifier and one match, open the record and return. Keep the same query, sort and visible position.
+
+## 07. Dialogs, drawers and pages
+
+Use a dialog for a short decision, a drawer for inspecting a record beside its context and a page for work that needs deep links or multiple steps. Label modal layers, move focus inside, keep the background inert and support Escape through the same draft protection as Cancel. Restore focus to the trigger or a stable successor if the trigger disappeared.
+
+**Check** — Tab in both directions, dismiss the top layer and continue from the invoking control. Opening a preview must preserve its parent draft.
+
+## 08. Feedback and states
+
+Distinguish first use, no matches, loading, stale data, no access, failure, partial success and completion where applicable. Give each state a useful next action. Announce meaningful updates without stealing focus. Keep actionable problems available until resolved. Pair status colors with text. Show unknown values as unknown.
+
+**Check** — An empty collection invites creation. An empty filter result offers reset. A failed request cannot masquerade as either.
+
+## 09. Errors and recovery
+
+Say what failed, what was saved and how to continue. Keep diagnostics expandable and safe to share. For confirmed failures, retry only eligible items. For a timeout after a write, check the existing operation or use its deduplication key before repeating it. Restore authentication or explain missing access when appropriate.
+
+**Check** — Simulate a lost response after submission. Verify that trying again cannot create a second record or charge.
+
+## 10. Asynchronous work
+
+Acknowledge initiation immediately. Guard duplicate submission at the action boundary. Keep unrelated actions available. Show measured progress when known and a pending state otherwise. For background jobs, expose a stable place to check progress. Distinguish cancellation requested, canceled, interrupted and completed. Ignore late responses for superseded queries.
+
+**Check** — Double-submit, change the filter while results are pending and return. Only the latest query owns the list. Count actual writes.
+
+## 11. State retention
+
+Specify what survives returning, resizing, refreshing and switching accounts. Put shareable non-sensitive filters in the URL when appropriate. Keep transient edits in memory unless deliberate draft storage is justified. Scope persistent preferences by user and workspace. Clear incompatible selections when the context changes. Never expose another user's cached records.
+
+**Check** — Return from detail, reload, then switch workspaces. Verify retained and cleared values separately.
+
+## 12. Responsive layouts
+
+Use the space available to each component. Check both sides of its layout change, split windows, browser zoom and increased text size. Reflow labels before hiding useful data. Keep actions reachable with touch and an on-screen keyboard. Sticky bars must leave the focused control visible.
+
+**Check** — Complete the task at the narrowest supported width and at 200% zoom. Check for obscured fields and page-wide overflow.
+
+## 13. Localization
+
+Use the application language for labels, errors, accessible names and confirmations. Allow wrapping for long translations and unbroken names. Present dates, units, time zones and number formats unambiguously. Use localized validation messages when browser and app languages differ. Test actual supported languages.
+
+**Check** — Switch between short and long translations with a different browser locale. Check controls, validation and status text.
+
+## 14. Accessibility
+
+Prefer semantic HTML and visible labels. Preserve a logical reading and tab order, visible focus, adequate contrast and usable touch targets. Make help available beyond hover. Respect reduced motion and supported themes. Use live regions for relevant changes and avoid repeated announcements.
+
+**Check** — Complete the task without a pointer. Inspect accessible names and the focus destination after each transition. Check announcements with assistive technology when they matter to completion.
+
+## 15. Cognitive load
+
+Show enough context to make the next decision. Move infrequent options behind a labeled disclosure, reveal non-default settings in the summary and keep costs or irreversible consequences visible. Reuse prior input when safe. Eliminate redundant prompts, competing primary actions and repeated explanations.
+
+**Check** — Walk through the frequent path and identify any step that neither changes a decision nor prevents a real error.
+
+## 16. Acceptance
+
+Test a representative task in a rendered browser with synthetic data. Include a recovery path, keyboard use and a constrained layout. Add a regression test for a repeatable defect. Assert observable results, effects on data, focus and retained input. Document untested cases, environment and remaining risks. Use user observation to validate usability claims.
+
+**Check** — Report the starting state, action, expected and observed result. Keep automated checks, manual inspection and user feedback distinct.
+
+## Appendix · CRUD coverage review
+
+After choosing the interaction, review the supported record operations. Apply only operations the role can perform. A read-only role may have no write controls. Check permissions, ownership and input again on the server for every real operation. Define one authoritative data source. Never let a UI-only check stand in for enforcement.
+
+| Task | Entry and normal result | Exceptions and recovery | Minimum regression |
+| --- | --- | --- | --- |
+| Create | Show New in the collection and first-use state. Distinguish defaults from required input. On success show the saved identity and a path to it. | Preserve the draft after validation or server failure. Block duplicate submits. If filters hide the record, explain and offer a way to reveal it. | Submit invalid data, correct it, submit twice and verify exactly one new identity. |
+| Read | Support finding records, opening one by stable identity, verifying its details and returning in context. Show the active filter, count and reset. | Distinguish loading, empty, no match, denied, missing and failed. Avoid stale results after a query change. | Filter, open the second match, return with focus and scroll restored, then clear a no-match query. |
+| Update | Show the target and current values. Make Save and Cancel explicit. Refresh the affected row and detail after success. | Preserve drafts on failure. Confirm discarding dirty changes. For concurrent edits, detect stale versions, show the latest state and allow reconciliation before overwriting. | Cancel an edit, retry a failed save and verify the same identity changed exactly once. Check a stale save if shared. |
+| Delete | Name the target, scope and consequences. Offer recoverable removal with a clear undo window when possible. Confirm permanent deletion before commit. | Keep the record visible on confirmed failure. Explain dependency blocks. After success move focus to a useful neighbor or empty state. Restore identity on undo. | Cancel, remove, verify absence from list and detail, undo if available and check identity, order and filters. |
+
+For batch actions, specify whether selection spans pages. Report attempted, succeeded, failed and unresolved counts separately. Retry only confirmed failures. For shared data, test denied requests, stale edits and unknown write outcomes against an isolated server. A browser fixture alone cannot establish these guarantees.
