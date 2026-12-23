@@ -4,6 +4,8 @@ Choose one task and read its UX.md with the linked DESIGN.md. Adapt the decision
 
 按业务选择一套，配合其中链接的 DESIGN.md 使用。原型以虚构数据演示，接入真实业务后还需验证异常路径和可用性。
 
+[Five end-to-end journeys](../FRONTEND.md#five-user-journeys) · [五套完整流程](../docs/FRONTEND.zh-CN.md#五套完整流程) · The other 129 examples focus on a specific interaction. 其余 129 套示例聚焦单项交互。
+
 [Interaction defaults](../UX.md) · [中文通用规范](../docs/UX.zh-CN.md) · [Gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery)
 
 <a id="ai"></a>

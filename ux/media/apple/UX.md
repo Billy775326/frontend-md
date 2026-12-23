@@ -4,7 +4,32 @@
 
 **产品配置选择**　交替明暗展台保留悬浮配置摘要，对比时优先显示差异规格。
 
-## Design fit
+## Shopper and purpose · 配置决策
+
+A shopper considers two storage tiers of the same silver display. They want to inspect the enclosure, compare available capacity and return from a review confident about the choice. We assume the main risk is forgetting which option is active as attention moves between imagery and specifications.
+
+**体验目标**　看外观、比容量、复核选择是同一段体验。切换角度和返回展台不会改变选择，复核也不会创建订单。
+
+## Explore without losing the configuration
+
+The gallery owns the camera angle. The configuration owns the storage value and fixed finish. The review reads those values without writing to them. The product remains the largest object in both versions.
+
+1. Start at 256 GB. Switch to 512 GB. Both pages name the selected capacity. The UX version also keeps the selection with the product name in a compact bar.
+2. Compare storage. Emphasize the twofold capacity difference and list the shared display and finish once. Closing the comparison must leave the selected tier intact.
+3. Inspect the silver finish and open Review configuration. Read back the size and finish before any irreversible action.
+4. Return to gallery or press Escape. Restore the viewing angle and selection. At narrow widths let the summary wrap without obscuring the choices.
+
+For a catalog with live availability, distinguish a failed lookup from a sold-out tier. Retain the requested option with an explanation, ask before substitution and check the price again before ordering. The illustration is fictional and there is no inventory lookup or checkout in this prototype.
+
+**试走路径**　选 512 GB，查看两档的差异，切到背面后复核配置。返回时验证机身角度、银色和容量都保留。
+
+## Transfer and evaluation · 迁移与验证
+
+Apply the same separation to a vehicle configurator by keeping viewpoint independent of paint and trim. If selecting a trim invalidates another option, show the affected choices before asking for confirmation. Dense procurement catalogs may need a comparison table.
+
+Ask someone to pick twice the base storage, inspect the rear enclosure and return from review. Ask them to recall their choices before scrolling. Observe repeated trips to the selector, wrong-capacity reviews and whether they thought an order had been placed.
+
+## Design preservation · 视觉保护
 
 Alternating light and dark photographic panels frame a product with a small floating bar.
 
@@ -33,3 +58,5 @@ Open the [gallery](../../../examples/gallery/README.md) at `index.html#apple`. T
 3. Use **Close storage comparison** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-apple) · [Profile](../../../profiles/media/apple.md) · [All UX specs](../../README.md#media)
+
+[Browser checks](../../../tests/journeys.mjs) · [How to evaluate](../../../FRONTEND.md) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

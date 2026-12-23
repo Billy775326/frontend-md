@@ -27,29 +27,6 @@ adapt(
 )
 
 adapt(
-  'apple',
-  'Compare storage without repeating shared finishes and screen specifications. Keep the chosen capacity next to its relative size.',
-  '仅对比存储容量，屏幕和银色外观合并为共同项，选择变化时更新高亮。',
-  'Compare storage',
-  'Close storage comparison',
-  'Twice the space',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        grid(
-          [
-            ['Storage', 'Relative capacity'],
-            ['256 GB', 'Base'],
-            ['512 GB', 'Twice the space'],
-          ],
-          step + 1,
-        ),
-    ),
-)
-
-adapt(
   'dji',
   'Keep the frame and its capture settings together. Use a contact sheet to compare focal lengths without losing which camera took each shot.',
   '对照样片时把机身和镜头参数固定在各自照片下，当前场景单独标记。',
@@ -101,25 +78,6 @@ adapt(
       base,
       row(control, active && tag(step ? '14 → 14B' : '13 → 13A')),
       active && label('Desktop OS 5 · Matching package'),
-    ),
-)
-
-adapt(
-  'ibm',
-  'Keep task names as the row entry and compare planned versus remaining work by model. Leave editing out of running rows.',
-  '用任务名进入详情，在表格原位切换剩余题数。运行中不放编辑和删除入口。',
-  'Show remaining questions',
-  'Show progress',
-  '8 left',
-  (step, active, control, base) =>
-    stack(
-      row(control, label('Mobile sampling · UTC')),
-      active
-        ? base
-            .replace('Latest batch', 'Remaining')
-            .replace('4 / 12 · Running', '8 left · Running')
-            .replace('8 / 8 · Complete', '0 left · Complete')
-        : base,
     ),
 )
 

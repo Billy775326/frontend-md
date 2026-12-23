@@ -10,9 +10,13 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L533) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L80)
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L533) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/linear.app.js#L1)
 
-[Task UX.md · 专属规范](../../ux/productivity/linear.app/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L97)
+[Task UX.md · 专属规范](../../ux/productivity/linear.app/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/linear.app.js#L1)
+
+Review the two mobile plans with the arrow keys. Mark a plan reviewed, filter to running tasks and reverse the review. 用方向键连续审阅两个移动端计划。标记已审、只看运行中，再撤销审阅。
+
+Both images follow **Mobile support answers**. 两版截图对应同一步操作。
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
@@ -37,6 +41,8 @@ The [Linear visual reference](https://github.com/VoltAgent/awesome-design-md/blo
 ## Proposed interaction
 
 Keep the selected plan beside a compact task list.
+
+The table below describes the [management demo](../../examples/queue/index.html). The [gallery](../../ux/productivity/linear.app/UX.md) stacks the plan under the list on small screens and keeps review decisions per task.
 
 | Intent | Placement and behavior |
 | --- | --- |

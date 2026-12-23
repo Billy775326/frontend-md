@@ -1,20 +1,4 @@
 adapt(
-  'anthropic',
-  'Anchor the study limits to Finding 03. Keep the passage on screen so readers can judge whether the evidence applies to them.',
-  '在引句旁就能核对样本范围，展开附录时仍看得见论点。',
-  'Check study scope',
-  'Hide scope',
-  '12 desktop sessions',
-  (step, active, control, base) =>
-    inset(
-      row(tag('Finding 03'), control),
-      active &&
-        quote('12 desktop sessions · Short reports only', label('Mobile reading was outside the study.')),
-      base,
-    ),
-)
-
-adapt(
   'character',
   'Let visitors steer a sample conversation before committing. Put the optional follow-up under the reply and keep it attached to its own topic through sign-in.',
   '用话题胶囊切换试聊，把追问留在当前对话。取消保存后，继续刚才的话题。',
@@ -30,29 +14,6 @@ adapt(
         control,
         active && quote(label('Mika suggests'), pageSpecs.get('character').entries[state.entry].content),
       ),
-    ),
-)
-
-adapt(
-  'claude',
-  'Give the editor a clean reading pass between reviewing the diff and accepting it. Protect both surrounding sentences and keep undo within the passage.',
-  '在原段落里切换修订标记和连读预览。通读不等于采纳，采纳后仍可撤回。',
-  'Read revised paragraph',
-  'Show revision marks',
-  'Reading preview',
-  (step, active, control, base) =>
-    inset(
-      row(tag(active ? 'Reading preview' : 'Review · 1 edit'), control),
-      active
-        ? stack(
-            lead(
-              'The first boat left before the gulls began to call. We crossed at dawn. By noon the harbor was quiet again.',
-            ),
-            step
-              ? row(tag('Revision accepted'), back('Undo revision'))
-              : row(button('Accept revision'), label('Pending · Only sentence 2 will change')),
-          )
-        : base,
     ),
 )
 

@@ -4,6 +4,12 @@
 
 Interaction defaults for people building web apps and for coding agents. Use this file alongside the project's visual system and workflow notes. Preserve user instructions, permissions, platform conventions and existing product commitments. Record a workflow exception with the reason and a test. Apply only relevant sections.
 
+## What people need to decide
+
+Write one sentence in the user's voice. “I need to know which batch is unfinished before I tell the team the run is complete.” Separate observed problems from assumptions. Describe what a person should be able to explain after the action, what they might fear losing, and how they can check or reverse it. Keep the visual cues they already use for orientation.
+
+Test the assumption with a realistic task without naming the control. Record wrong decisions and successful recoveries alongside completion. Treat a browser assertion and a participant's understanding as separate evidence.
+
 ## Before implementation
 
 Trace one real task from entry to a result the user can verify. Name the actor, object, scope, most frequent action, failure with the largest consequence and way back. Check a neighboring flow and shared components. For a new workflow, sketch the happy path and one interruption before laying out controls. A small change can use a short note in the review.

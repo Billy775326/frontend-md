@@ -1,35 +1,4 @@
-demo('anthropic', 'Can readers trace a claim?', 'Evidence [3]', 'Appendix C', (s) =>
-  inset(
-    label('FIELD NOTES    /    READING STUDY    /    03'),
-    lead(
-      '<b>Finding 03.</b> Readers returned to the passage more often when the citation appeared beside the claim.',
-    ),
-    s
-      ? note(
-          heading('Appendix C'),
-          'Eight of twelve readers returned unaided. Small sample, desktop only.',
-          back('Return to finding 03'),
-        )
-      : button('Evidence [3]'),
-  ),
-)
-
 demo('character', 'A walk through Kyoto', 'Keep conversation', 'Sign in to keep this chat', travelPage)
-
-demo('claude', 'Letters from the coast', 'Accept revision', 'Revision accepted', (s) =>
-  inset(
-    label('DRAFT 04    /    PASSAGE 2'),
-    lead('The first boat left before the gulls began to call.'),
-    s
-      ? quote(lead('We crossed at dawn.'), tag('Revision accepted'), back('Undo revision'))
-      : note(
-          strike('We made the crossing at the time of sunrise.'),
-          lead('We crossed at dawn.'),
-          button('Accept revision'),
-        ),
-    lead('By noon the harbor was quiet again.'),
-  ),
-)
 
 demo('cohere', 'Retrieval benchmarks', 'Support tickets', 'Run B unavailable', (s) =>
   stack(

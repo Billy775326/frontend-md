@@ -10,7 +10,7 @@ const browser = await chromium.launch()
 const errors = []
 const report = []
 const page = await browser.newPage({ viewport: { width: 1230, height: 980 }, offline: true })
-page.setDefaultTimeout(1800)
+page.setDefaultTimeout(5000)
 page.on('pageerror', (error) => errors.push(error.message))
 const scene = page.locator('#scene')
 async function checkWidth(id) {
@@ -37,7 +37,7 @@ try {
     catalog.map((item) => {
       const sample = demos.get(item.id)
       const { action: extra, undo, expected, why, zh: change } = interactions.get(item.id)
-      return { ...item, action: sample.action, outcome: sample.outcome, extra, undo, expected, why, change }
+      return { ...item, journey: journeys.has(item.id), action: sample.action, outcome: sample.outcome, extra, undo, expected, why, change }
     }),
   )
   assert.deepEqual(errors, [])
@@ -154,7 +154,7 @@ try {
   assert((await scene.innerText()).includes('#31 · Approved'))
   for (const width of [1280, 375]) {
     await page.setViewportSize({ width, height: 1080 })
-    for (const { id, action, outcome, name, extra, undo, expected } of entries) {
+    for (const { id, action, outcome, name, extra, undo, expected, journey } of entries) {
       try {
         await page.evaluate((id) => (location.hash = id), id)
         await page.waitForFunction((name) => document.title === name + ' · frontend-md', name)
@@ -162,7 +162,7 @@ try {
         for (const mode of ['design', 'ux']) {
           await page.locator(mode === 'design' ? '#before' : '#after').dispatchEvent('click')
           assert.equal(await scene.getAttribute('data-mode'), mode)
-          assert.equal(await scene.locator('.entry').count(), mode === 'ux' ? 0 : 3)
+          assert.equal(await scene.locator('.entry').count(), journey || mode === 'ux' ? 0 : 3)
           assert.equal(await alternate.count(), mode === 'ux' ? 1 : 0)
           const heading = await scene.locator('h2').innerText()
           if (mode === 'design') title = heading
@@ -181,13 +181,14 @@ try {
             assert.equal(await alternate.innerText(), undo)
             assert(await alternate.evaluate(el => el === document.activeElement))
             await checkWidth(id)
-            if (width === 1280) await shoot(id, 'design-ux')
+            if (width === 1280 && !journey) await shoot(id, 'design-ux')
             await alternate.press('Enter')
             assert.equal(await work.innerText(), initial, 'UX reversal failed')
-          } else if (width === 1280) await shoot(id, 'design')
+          } else if (width === 1280 && !journey) await shoot(id, 'design')
           const control = work.getByRole('button', { name: action, exact: true })
           if (width === 1280) await control.click()
           else await control.press('Enter')
+          if (width === 1280 && journey) await shoot(id, mode === 'ux' ? 'design-ux' : 'design')
           const after = await work.innerText()
           assert.notEqual(after, initial, 'No visible change')
           assert(after.includes(outcome), 'Missing ' + outcome)

@@ -23,18 +23,6 @@ demo('aljazeera', 'New rail line opens', 'Show 3 updates', '10:45', (s) =>
   ),
 )
 
-demo('apple', 'Choose storage', '512 GB', '512 GB selected', (s) =>
-  cols(
-    art('Studio', 4, 'device'),
-    stack(
-      heading('Storage'),
-      tabs(s, '256 GB', '512 GB'),
-      note(s ? '512 GB selected · Silver' : '256 GB selected · Silver'),
-      label('Same screen and finish'),
-    ),
-  ),
-)
-
 demo('dji', 'Through the lens', 'Coast', '24 mm', (s) =>
   stack(
     tabs(s, 'Summit', 'Coast'),
@@ -65,30 +53,6 @@ demo('hp', 'Device support', 'Studio 14', 'Driver 14B', (s) =>
         s ? 'Compatible with Studio 14' : 'Compatible with Studio 13',
       ),
     ),
-  ),
-)
-
-demo('ibm', 'Monitoring tasks', 'Search visibility', 'Task #2', (s, ux) =>
-  stack(
-    ux ? row(tag('Mobile'), label('2 tasks · 1 running · 1 complete')) : '',
-    grid(
-      [
-        ['Task', 'Model', 'Latest batch', 'Last run'],
-        [back('Search visibility', 1), 'Orion', '4 / 12 · Running', '09:36 UTC'],
-        [back('Support answers', 2), 'Atlas', '8 / 8 · Complete', '09:21 UTC'],
-      ],
-      s || -1,
-    ),
-    s
-      ? note(
-          heading(s === 1 ? 'Task #2 · Search visibility' : 'Task #3 · Support answers'),
-          ux ? row(tag(s === 1 ? 'Orion' : 'Atlas'), s === 1 ? '4 of 12 · Running' : '8 of 8 · Complete', meter(s === 1 ? 33 : 100)) : '',
-          s === 1
-            ? '12 questions · Editing available after completion.'
-            : '8 questions · Completed successfully.',
-          back('Close detail'),
-        )
-      : ux ? label('Select a task to check its plan and run status.') : label('2 tasks · Mobile'),
   ),
 )
 

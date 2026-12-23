@@ -4,7 +4,32 @@
 
 **研究简报审阅**　象牙色长文靠粗体引句定位结论，引用跳转后回到原句，避免卡片切断论证。
 
-## Design fit
+## Reader and purpose · 读者与目的
+
+A policy analyst opens a link to a finding while drafting a brief. They need to decide whether it applies to phone readers, record a defensible qualification and resume the argument. We assume losing the sentence costs more effort than scanning a short inline note. A long methods appendix could reverse that trade-off.
+
+**体验目标**　让读者分清研究观察与适用范围，查证后接着读。示例中的 12 次桌面阅读均为虚构数据，无法据此推断手机上的表现。
+
+## From a question to a qualified claim
+
+| Moment | Reader's decision | Information and response |
+| --- | --- | --- |
+| Arrive | Is this the right report? | The title, summary and study number precede interpretation. Preserve a source ID for each finding. |
+| Scan | Which result needs support? | Three numbered findings share a column. Each citation names its number. The closing paragraph distinguishes reading position from understanding. |
+| Check | Does the evidence support a mobile claim? | Open Evidence [3]. Both versions show the same excerpt. The base puts it after the article. UX opens it below the claim and lets the reader inspect scope earlier. |
+| Resume | Where was I? | Return to finding 03 or press Escape. Close only the active citation and restore its trigger. |
+
+**Recovery and trust**　Evidence [2] simulates a failed first lookup. The claim remains readable. Retry resolves the same source. Do not fill a missing source with a nearby one. With live documents, tie the note to the report revision and invalidate it on change.
+
+**试走路径**　先问“这项观察适用于手机吗”，再查看第三条引证、回答问题并返回原句。打开第二条引证，重试后核对来源仍是 B。
+
+## Transfer and evaluation · 迁移与验证
+
+A compliance manual can keep this reading pattern and substitute effective dates and clauses. For two long standards that need parallel reading, test a separate comparison view. The journal rhythm, mixed type lead and quiet links should survive either choice.
+
+Give participants the mobile question without naming the link. Record the answer, whether they identify the desktop restriction, and which sentence receives focus after returning. An incorrect confident generalization is a failure even when navigation succeeds.
+
+## Design preservation · 视觉保护
 
 On ivory pages, a bold sans lead flows into serif prose. Small oat tabs keep navigation subordinate to reading.
 
@@ -33,3 +58,5 @@ Open the [gallery](../../../examples/gallery/README.md) at `index.html#anthropic
 3. Use **Hide scope** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-anthropic) · [Profile](../../../profiles/ai/anthropic.md) · [All UX specs](../../README.md#ai)
+
+[Browser checks](../../../tests/journeys.mjs) · [How to evaluate](../../../FRONTEND.md) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

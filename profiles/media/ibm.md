@@ -10,9 +10,13 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L885) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L71)
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L885) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/ibm.js#L1)
 
-[Task UX.md · 专属规范](../../ux/media/ibm/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L107)
+[Task UX.md · 专属规范](../../ux/media/ibm/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/ibm.js#L1)
+
+Compare both batches, filter to Atlas, open the completed task and cancel a rename. Clear the filter and inspect the running task. 比较两组批次，筛选 Atlas，进入已完成任务并取消改名。清除筛选后核对运行中任务的限制。
+
+Both images follow **Search visibility**. 两版截图对应同一步操作。
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
@@ -37,6 +41,8 @@ The [IBM visual reference](https://github.com/VoltAgent/awesome-design-md/blob/9
 ## Proposed interaction
 
 Use the task name as the single route to its result.
+
+The table below describes the [management demo](../../examples/queue/index.html). The [gallery](../../ux/media/ibm/UX.md) opens the selected record below the comparison and keeps renaming local.
 
 | Intent | Placement and behavior |
 | --- | --- |

@@ -5,13 +5,13 @@ const category = find('header select')
 const list = find('nav')
 let current
 const drafts = new Map()
-const fresh = () => ({ ux: true, step: 0, entry: 0, view: 'main', alternate: false, tips: new Set(), expanded: false, query: '', zoom: false })
+const fresh = () => ({ ux: true, flow: {}, step: 0, entry: 0, view: 'main', alternate: false, tips: new Set(), expanded: false, query: '', zoom: false })
 let state = fresh()
 function updateHint() {
   const page = pageSpecs.get(current.id)
   const sample = demos.get(current.id)
   const interaction = interactions.get(current.id)
-  const action = state.ux ? (state.alternate ? interaction.undo : interaction.action) : sample.action
+  const action = state.ux && (!journeys.has(current.id) || scene.querySelector('[data-alternate]')) ? (state.alternate ? interaction.undo : interaction.action) : sample.action
   find('#why').textContent = (state.ux ? 'DESIGN.md + UX.md' : 'DESIGN.md') +
     '　/　' + (state.view === 'info' ? page.reference : 'Try · 试一试　' + action)
 }
@@ -19,16 +19,37 @@ function draw(origin) {
   const page = pageSpecs.get(current.id)
   find('#before').setAttribute('aria-pressed', String(!state.ux))
   find('#after').setAttribute('aria-pressed', String(state.ux))
-  updateHint()
   scene.dataset.mode = state.ux ? 'ux' : 'design'
   scene.dataset.kind = page.kind
   scene.dataset.view = state.view
-  scene.innerHTML = renderWorkspace(current, state)
-  prepareTools(scene, state)
+  const example = journeys.get(current.id)
+  const dedicated = Boolean(example)
+  scene.toggleAttribute('data-journey', dedicated)
+  if (dedicated) {
+    scene.innerHTML = renderJourney(example, state)
+    if (state.view === 'info') {
+      const panel = document.createElement('dialog')
+      panel.className = 'journey-info'
+      panel.setAttribute('aria-label', page.reference)
+      panel.innerHTML = contextPanel(page, state) +
+        '<div class="reader"><h3>' + plain(page.entries[state.entry].title) + '</h3>' +
+        navButton('main','Return to '+current.name) + '</div>'
+      panel.oncancel = e => {
+        e.preventDefault()
+        panel.querySelector('[data-view=main]').click()
+      }
+      scene.append(panel)
+      panel.showModal()
+    }
+  } else {
+    scene.innerHTML = renderWorkspace(current, state)
+    prepareTools(scene, state)
+  }
+  updateHint()
   for (const input of scene.querySelectorAll('[data-field]')) {
     if (drafts.has(input.dataset.field)) input.value = drafts.get(input.dataset.field)
   }
-  if (origin) {
+  if (origin && !dedicated) {
     const buttons = [...scene.querySelectorAll('button')]
     const target = buttons.find((node) => node.textContent === origin) ||
       scene.querySelector('.work button, .reader button') || scene.querySelector('h2')
@@ -43,6 +64,7 @@ function filter() {
   const q = search.value.trim().toLowerCase()
   const visible = catalog.filter(
     (item) =>
+      (!pilotsOnly || journeys.has(item.id)) &&
       (!category.value || item.group === category.value) &&
       [item.name, item.task, item.zh, item.id].some((value) => value.toLowerCase().includes(q)),
   )
@@ -79,7 +101,8 @@ function openExample() {
   find('#profile').textContent = current.name + ' · UX.md ↗'
   document.title = current.name + ' · frontend-md'
   find('#task').textContent = current.task + ' · ' + current.zh
-  find('#step').textContent = sample.action + ' → ' + sample.outcome
+  const route = journeys.get(current.id)
+  find('#step').textContent = route ? route.journey + ' ' + route.journeyZh : sample.action + ' → ' + sample.outcome
   const page = pageSpecs.get(current.id)
   find('#issue').textContent = pageDifference(current.id).join(' ')
   find('#rule').textContent = 'UX.md · ' + String(page.rule).padStart(2, '0')
@@ -91,6 +114,16 @@ function openExample() {
   const link = list.querySelector('[aria-current]')
   if (link) link.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   window.scrollTo(0, 0)
+}
+let pilotsOnly = false
+find('#pilots').onclick = () => {
+  pilotsOnly = !pilotsOnly
+  find('#pilots').setAttribute('aria-pressed', String(pilotsOnly))
+  if (pilotsOnly) {
+    search.value = category.value = ''
+    if (!journeys.has(current.id)) location.hash = 'anthropic'
+  }
+  filter()
 }
 category.add(new Option('All · 全部', ''))
 for (const group of new Set(catalog.map((item) => item.group))) category.add(new Option(group, group))
@@ -112,7 +145,9 @@ find('#reset').onclick = () => {
   state = { ...fresh(), ux: state.ux }
   draw()
 }
+scene.oncompositionend = (e) => runJourneyEvent('input', e)
 scene.oninput = (e) => {
+  if (runJourneyEvent('input', e)) return
   if (!e.target.dataset.field) return
   drafts.set(e.target.dataset.field, e.target.value)
   if (state.alternate && ['slack','supabase'].includes(current.id)) {
@@ -123,8 +158,9 @@ scene.oninput = (e) => {
   }
 }
 scene.onkeydown = event => {
+  if (event.isComposing || event.keyCode === 229 || runJourneyEvent('key', event)) return
   if (current.id !== 'deepseek' || !state.ux || !event.target.matches('[data-field]')) return
-  if (event.key === 'Enter' && !event.isComposing && event.keyCode !== 229 && state.step === 0) {
+  if (event.key === 'Enter' && state.step === 0) {
     event.preventDefault()
     scene.querySelector('.work [data-to]').click()
   }
@@ -132,6 +168,7 @@ scene.onkeydown = event => {
 scene.onclick = (e) => {
   const control = e.target.closest('button')
   if (!control) return
+  if (control.hasAttribute('data-intent') && runJourneyEvent('act', e, control.dataset.intent)) return
   const { to, view, entry, expand } = control.dataset
   if (control.hasAttribute('data-top')) {
     scene.querySelector('button').focus()
@@ -166,13 +203,14 @@ scene.onclick = (e) => {
     state.step = Number(to)
   } else return
   draw(control.textContent)
-  if (to !== undefined && state.ux && ['character','perplexity','anthropic','claude'].includes(current.id))
+  if (to !== undefined && state.ux && ['character','perplexity'].includes(current.id))
     scene.querySelector('.work [data-to]')?.focus()
+  if (entry !== undefined && journeys.has(current.id)) scene.querySelector('[data-entry="'+entry+'"]').focus()
   if (view === 'info') scene.querySelector('.reader button').focus()
-  if (view === 'main') scene.querySelector('[data-view=main]').focus()
+  if (view === 'main') scene.querySelector(journeys.has(current.id) ? '[data-view=info]' : '[data-view=main]').focus()
 }
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape' || e.defaultPrevented || scene.querySelector('dialog[open]')) return
+  if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented || scene.querySelector('dialog[open]')) return
   if (state.view !== 'main') {
     const view = state.view
     state.view = 'main'

@@ -8,9 +8,13 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L29) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L19)
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L29) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/claude.js#L1)
 
-[Task UX.md · 专属规范](../../ux/ai/claude/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L36)
+[Task UX.md · 专属规范](../../ux/ai/claude/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/claude.js#L1)
+
+Read the draft, accept the first edit and decline the second. Undo just the second decision, then check the proposed wording in the reading preview. 通读改稿，采纳第一处，拒绝第二处。只撤销第二次决定，核对预览里的文字。
+
+Both images follow **Accept revision**. 两版截图对应同一步操作。
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

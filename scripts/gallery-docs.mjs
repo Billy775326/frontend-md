@@ -48,15 +48,25 @@ try {
       drafts.clear()
       state = { ...fresh(), ux: false }
       draw()
-      const button = Array.from(scene.querySelectorAll('.work button')).find(b => b.textContent === action)
-      if (!button) throw Error('Missing DESIGN.md action for ' + item.id)
-      button.click()
-      const designResult = readTask()
+      function primaryResult() {
+        const button = Array.from(scene.querySelectorAll('.work button')).find(b => (b.getAttribute('aria-label') || b.textContent) === action)
+        if (!button) throw Error('Missing main action for ' + item.id)
+        button.click()
+        return readTask()
+      }
+      const designResult = primaryResult()
+      const route = journeys.get(item.id)
       state = fresh()
       draw()
+      const uxAtSameStep = route ? primaryResult() : ''
+      if (route) {
+        state = fresh()
+        draw()
+      }
       scene.querySelector('[data-alternate]').click()
       const uxResult = readTask()
-      return { ...item, title, brief, action, outcome, rule, reference, tryUX, undo, expected,
+      const path = route ? route.journey + ' ' + route.journeyZh : ''
+      return { ...item, path, uxAtSameStep, title, brief, action, outcome, rule, reference, tryUX, undo, expected,
         difference, change, designResult, uxResult }
     })
   })
@@ -99,8 +109,13 @@ function checkSpec(item) {
   const decision = spec.split(difference + '\n\n')[1]?.split('\n')[0]
   assert(decision && !decisions.has(decision), 'Missing or repeated design guidance for ' + id)
   decisions.add(decision)
+  if (item.path) {
+    item.goal = spec.split('**体验目标**　')[1]?.split('\n')[0]
+    item.exercise = spec.split('**试走路径**　')[1]?.split('\n')[0]
+    assert(item.goal && item.exercise && spec.includes('## Transfer and evaluation'), path + ' missing journey guidance')
+  }
   item.spec = repo + '/blob/main/ux/' + path
-  item.uxCode = sourceURL('examples/gallery/interactions/' + group + '.js', 'adapt', id)
+  item.uxCode = item.path ? item.dataSource : sourceURL('examples/gallery/interactions/' + group + '.js', 'adapt', id)
   item.caption = '**UX.md**　`' + tryUX + '` → `' + expected + '`　·　Undo / 返回　`' + undo + '`'
 }
 const category = (doc, group) =>
@@ -126,7 +141,8 @@ for (const sample of examples) {
   sample.visualSource = original.match(/\[DESIGN\.md\]\((https:\/\/github\.com\/[^)]+)\)/)?.[1]
   assert(sample.visualSource, file + ' missing visual reference')
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
-  sample.dataSource = id === 'character'
+  sample.dataSource = sample.path ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'character'
     ? repo + '/blob/main/examples/gallery/workspace.js#L' + (read('examples/gallery/workspace.js').split('\n').findIndex(line => line.startsWith('function travelPage(')) + 1)
     : sourceURL('examples/gallery/scenes/' + group + '.js', 'demo', id)
   sample.proposal = firstLine('Proposed interaction')
@@ -139,6 +155,7 @@ for (const sample of examples) {
     '## UI and UX example',
     'Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](' + sample.pageSource + ') · [Interaction · 交互](' + sample.dataSource + ')',
     '[Task UX.md · 专属规范](../../ux/' + group + '/' + id + '/UX.md) · [UX code · 交互实现](' + sample.uxCode + ')',
+    ...(sample.path ? [sample.path, 'Both images follow **' + action + '**. 两版截图对应同一步操作。'] : []),
     preview(sample, '../../docs/gallery/'),
     sample.caption,
     sample.difference + ' ' + sample.change,
@@ -223,14 +240,17 @@ for (const [group, items] of groups) {
     disclosure(`Browse ${items.length} examples · 按任务选择示例（${items.length}）`, directory),
     ...specs.split('<a id="' + group + '"></a>')[1].trim().split('\n\n').slice(1, 3),
     ...recommendations,
-    'Both pages use the same visual reference and fictional records. The second image shows the result of the named action. Select an image for its full size.',
-    '左图为基础页面，右图展示触发专属交互后的状态。点图查看原图，进入 UX.md 查阅设计依据、异常处理和验收条件。',
+    'Both versions use the same visual reference and fictional records. Select an image for its full size.',
+    '两版使用同一视觉参考和虚构数据。完整流程样板在同一步截图，其余示例展示入口与专属操作结果。点图查看原图。',
   ]
   for (const [position, sample] of items.entries()) {
     const { id, task, name, zh, action, outcome, summary, proposal, rule } = sample
     const profile = repo + '/blob/main/profiles/' + group + '/' + id + '.md'
     const step = '`' + action + '` → `' + outcome + '`'
     const designStep = '**Base example · 基础示例**　' + step
+    const path = sample.path ? ['**Journey · 完整流程**　' + sample.path,
+      '**体验目标**　' + sample.goal,
+      'Both images show the result of **' + action + '**. 两版在同一步截图，下方另列可尝试的专属操作。'] : []
     const designFile = link('DESIGN.md · Full image / 整页截图', imageFile(sample, 'design'))
     const uxFile = link('DESIGN.md + UX.md · Full image / 整页截图', imageFile(sample, 'design-ux'))
     const inspectZh = '每次切换版本后先点 **Reset**，再按对应步骤操作。打开 **' + sample.reference + '**，按 Esc 返回，核对操作结果是否保留。'
@@ -249,6 +269,7 @@ for (const [group, items] of groups) {
       '# ' + name + ' · ' + zh,
       '**' + task + '**',
       'Two local implementations, one visual reference and the same fictional data. 两版均由本项目实现，数据为虚构样例。点击图片查看原图。',
+      ...path,
       '## DESIGN.md',
       '> **' + sample.title + '**\n>\n> ' + sample.brief,
       designStep,
@@ -258,20 +279,22 @@ for (const [group, items] of groups) {
       '**Visual reference · 视觉参考**　' + sample.evidence,
       '## DESIGN.md + UX.md',
       sample.difference + ' ' + sample.change,
-      sample.caption,
-      resultText(sample.uxResult),
+      ...(sample.path ? ['**Same action · 同一步操作**　' + step, resultText(sample.uxAtSameStep)] :
+        [sample.caption, resultText(sample.uxResult)]),
       [uxFile, specLink, link('Code · 示例代码', sample.uxCode)].join(' · '),
       screenshot(sample, raw, 'design-ux'),
       '## Try both pages · 动手对照',
       guide + '　·　`index.html#' + id + '`',
       'Choose a version and reset before each action. Open **' + sample.reference + '** and press Esc to verify the result is retained.',
       inspectZh,
+      ...(sample.path ? [sample.caption, resultText(sample.uxResult), '**试走路径**　' + sample.exercise] : []),
       '## Review · 设计评审',
       proposal,
       summary,
       '**Trade-off · 取舍**　' + sample.tradeOff,
       '**Check in your project · 项目验收**　' + sample.acceptance,
-      'The example demonstrates one interaction. Usability requires separate testing. 以上是设计提案，尚未通过真实用户测试验证效果。',
+      sample.path ? 'These are proposed interactions with fictional data. 以上是设计提案，尚未通过真实用户测试验证效果。'
+        : 'The example demonstrates one interaction. Usability requires separate testing. 以上是设计提案，尚未通过真实用户测试验证效果。',
       [link('Profile and sources · 方案与来源', profile), link('Page data · 页面数据', sample.pageSource), ruleLink(rule)].join(' · '),
       '---',
       navigation,
@@ -280,6 +303,7 @@ for (const [group, items] of groups) {
       '## ' + name + ' · ' + zh,
       '**' + task + '**　·　' + specLink,
       sample.summary,
+      ...path,
       sample.difference,
       designStep + '　·　' + designFile,
       sample.caption + '　·　' + uxFile,
@@ -294,6 +318,9 @@ for (const [group, items] of groups) {
 pages.set('Gallery', [
   [topics, guide].join(' · '),
   '# Workflow gallery · 交互对照图库',
+  '## Start with a user journey · 从五套完整流程开始',
+  'Study a task, preserve the visual language and check recovery. 判断用户目标，保留视觉特色，验证完成和恢复路径。',
+  examples.filter(item => item.path).map(item => '- ' + link(item.name + ' · ' + item.zh, exampleURL(item)) + ' — ' + item.path).join('\n'),
   link('134 task specifications · 专属 UX.md', repo + '/tree/main/ux'),
   'Compare the two implementations in a category. Expand the instructions for a task, or select a screenshot for the original PNG.',
   '按分类比较 DESIGN.md 和 DESIGN.md + UX.md 两版页面，点图片查看原图。展开「试一试」查看操作步骤，点「大图与验收」连续阅读完整案例。',
@@ -372,10 +399,12 @@ for (const [name, body] of pages) {
 }
 for (const sample of examples) {
   const detail = pages.get(casePage(sample.id))
+  assert(sample.uxResult.includes(sample.expected) && detail.includes(resultText(sample.uxResult)), sample.id + ' missing UX action result')
   const sections = detail.split(/^## /m)
   for (const [i, version, action, outcome, result, stage] of [
     [1, 'DESIGN.md', sample.action, sample.outcome, sample.designResult, 'design'],
-    [2, 'DESIGN.md + UX.md', sample.tryUX, sample.expected, sample.uxResult, 'design-ux'],
+    sample.path ? [2, 'DESIGN.md + UX.md', sample.action, sample.outcome, sample.uxAtSameStep, 'design-ux']
+      : [2, 'DESIGN.md + UX.md', sample.tryUX, sample.expected, sample.uxResult, 'design-ux'],
   ]) {
     const file = 'docs/gallery/' + sample.id + '-' + stage + '.png'
     const png = readFileSync(file)

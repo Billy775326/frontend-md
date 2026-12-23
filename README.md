@@ -2,7 +2,9 @@
 
 [134 task-specific UX.md files](ux/README.md) · [简体中文](docs/README.zh-CN.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki) · [Getting started](https://github.com/Billy775326/frontend-md/wiki/Getting-Started) · [Find by UX question](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [Compare 134 examples](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Six design decisions](FRONTEND.md) · [UX.md](UX.md)
 
-A front-end design guide for developers and AI coding agents. Start with the user's task, turn a DESIGN.md reference into a layout and controls, then verify that people can finish the work and recover from mistakes.
+**A design decision guide for AI-assisted frontend development.** Start with a user goal, preserve the product’s visual language, choose how the interaction works and check that people can finish and recover.
+
+[Five user journeys](FRONTEND.md#five-user-journeys) follow a reader, a writer, two operations roles and a shopper through a decision and a reversal. Compare both versions at the same step. The other 129 examples focus on individual interactions. All use fictional data. The proposed benefits still need user testing.
 
 **Where should an edit action go?** Put a frequent [status change](profiles/productivity/monday.md) in its cell. Show the amount and exceptions before a [purchase approval](profiles/productivity/sap.md). In a comparison table, give the space to data and move infrequent edits into detail. The same operation can need different controls.
 
@@ -20,7 +22,7 @@ The [catalog](profiles/README.md) covers all 134 visual references in the pinned
 | --- | --- |
 | [![IBM · DESIGN.md](docs/gallery/ibm-design.png)](docs/gallery/ibm-design.png) | [![IBM · DESIGN.md + UX.md](docs/gallery/ibm-design-ux.png)](docs/gallery/ibm-design-ux.png) |
 
-Both pages use the same reference, task and fictional data. In the second, choose **Show remaining questions** to compare unfinished work. Filter by Orion and check that clearing a failed search restores the rows. Select a screenshot to inspect it or switch versions offline.
+Both images show task #2 after selecting **Search visibility**. The second page shows how many questions remain and why editing is locked. In the second, choose **Show remaining questions** to compare unfinished work. Filter by Orion and check that clearing a failed search restores the rows. Select a screenshot to inspect it or switch versions offline.
 
 | Collection | Profiles | Example task |
 | --- | ---: | --- |
@@ -78,7 +80,7 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
-Run `npm run check` for local links, bilingual coverage and profile structure. The [gallery checks](tests/gallery.mjs) exercise one representative interaction and reset per profile on desktop and mobile. The [monitoring tests](tests/queue.mjs) cover the longer workflow. Server guarantees and actual user preferences need separate verification.
+Run `npm run check` for local links, bilingual coverage and profile structure. The [gallery checks](tests/gallery.mjs) exercise one representative interaction and reset per profile on desktop and mobile. The [five journeys](tests/journeys.mjs) also check focus, recovery and visual continuity at four widths. The [monitoring tests](tests/queue.mjs) cover the longer workflow. Server guarantees and actual user preferences need separate verification.
 
 To compare against the original collection, replace the example path with a local Git checkout of [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) containing commit `990a5dc`. The check reads Git objects and leaves both working trees untouched.
 

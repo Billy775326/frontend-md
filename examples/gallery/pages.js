@@ -31,7 +31,7 @@ page('claude', 'studio', 4,
   "Polish a short passage while keeping the narrator’s first-person voice.",
   "Editorial brief",
   "Voice · Use plain language and keep the past tense.",
-  "Length · Three sentences, one paragraph.",
+  "Length · One brief scene with two edits.",
   "Protected copy · Keep the opening and closing lines intact.",
 )
 page('cohere', 'desk', 6,

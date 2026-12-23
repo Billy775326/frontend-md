@@ -4,7 +4,34 @@
 
 **长文协作修改**　暖白正文保留阅读节奏，选中段落再比较修改，珊瑚色只强调采纳。
 
-## Design fit
+## Author and purpose · 作者与目的
+
+A writer is reviewing a short coastal essay on a laptop or phone. The first proposed change shortens a sentence. The second shifts the narrator away from “we”. The author should be able to keep the economy of the first edit and decline the change of voice independently.
+
+**体验目标**　作者掌握最后决定权。能看懂建议为什么出现、哪些文字已生效、哪些还可以单独撤销。
+
+## The draft is the working object
+
+Keep the editorial brief one step away. Read the original passage, inspect a suggestion, listen for the narrator's voice in context and decide one sentence at a time. Leave the opening and closing sentences outside the editable range. The base puts both changes below the draft. UX brings the selected change into the paragraph and offers a clean reading pass.
+
+| Decision | State transition | What must survive |
+| --- | --- | --- |
+| Read revised paragraph | Preview pending language without committing it | Original wording, prior choices and review count |
+| Accept revision | Apply the shorter crossing sentence | The second change remains pending |
+| Suggestion 2 → Keep second original | Retain “We saw the last light on the pier.” | The accepted crossing sentence |
+| Undo decision 2 | Reopen only that suggestion | Its focus, the first decision and both framing sentences |
+
+The review count reports decisions, including rejections. Reading mode explicitly says it includes pending edits. On a phone place each decision directly beneath its text. In a live collaborative draft, compare the base revision again before applying. Preserve conflicting work and ask for a fresh review.
+
+**试走路径**　通读预览后返回，确认尚未采纳。接受第一条、保留第二条原文，再撤销第二次决定。整个过程不应改变首尾句。
+
+## Transfer and evaluation · 迁移与验证
+
+For an AI-generated monitoring summary, review a proposed explanation beside its evidence. Preserve analyst wording on rejection and record which run generated the suggestion. For repetitive structured corrections, test a keyboard queue instead of prose.
+
+Ask a writer to make the passage shorter while retaining first-person narration. Have them predict what remains after leaving preview and undoing their second choice. Check their final text, uncertainty about authorship and unintended changes. The simulation does not save to a server.
+
+## Design preservation · 视觉保护
 
 Cream and serif headings favor reading. Coral stands out against the darker embedded examples.
 
@@ -33,3 +60,5 @@ Open the [gallery](../../../examples/gallery/README.md) at `index.html#claude`. 
 3. Use **Show revision marks** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-claude) · [Profile](../../../profiles/ai/claude.md) · [All UX specs](../../README.md#ai)
+
+[Browser checks](../../../tests/journeys.mjs) · [How to evaluate](../../../FRONTEND.md) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

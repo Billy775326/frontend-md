@@ -4,7 +4,32 @@
 
 **跨行比较监测批次**　平面表格对齐批次与时间，任务名进入详情，避免重复入口挤占数据列。
 
-## Design fit
+## Operator and purpose · 跨行比较
+
+An operations analyst scans the latest mobile runs. They must identify unfinished sampling, verify its plan and occasionally rename a completed task. The costliest mistakes are treating a running batch as final or changing a different record after filtering. We assume comparison is more frequent than maintenance.
+
+**体验目标**　不用逐个进入详情就能判断进度。维护动作只作用于已核对的任务，取消后仍然回到原来的筛选结果。
+
+## From comparison to a safe correction
+
+| Intent | Decision and location | Feedback and recovery |
+| --- | --- | --- |
+| Compare | Read two records on the same UTC basis. In UX switch the whole column between completed and remaining work. | Search has 4 of 12 done. Support has 8 of 8. The remaining counts are eight and zero. |
+| Inspect | Use the task name once. The gallery opens an inline detail, preserving the rows. | Task #2 shows the sampling plan and a running lock. UX also exposes a sample and outstanding count. |
+| Narrow | Filter by Atlas or a task name. | An empty result has a clear action. A changed query clears stale detail. |
+| Correct | Open task #3, then Rename. Keep the draft separate from the saved name. | Empty or duplicate names keep the editor open. Cancel discards the draft. Save retains the ID and explains any filter reset needed to reveal the new name. |
+
+Task creation, removal and recovery belong to the [management walkthrough](../../../docs/ui.md). Those operations have no repeated shortcuts in the comparison rows. A real service must authorize the action, check run state and reject stale writes. A browser lock cannot enforce that policy.
+
+**试走路径**　先比较剩余题数，再筛选 Atlas。打开已完成的任务，清空名称触发校验，取消并返回。核对原名、查询条件和焦点，再验证运行中任务没有改名按钮。
+
+## Transfer and evaluation · 迁移与验证
+
+An inventory list can reuse aligned totals and a single item entry. If operators primarily correct counts across rows, compare inline editing with detail editing. In a multi-model run, keep a model link only if it opens a distinct scoped result.
+
+Ask an operator which run needs attention, then ask them to check a proposed name without saving. Record unnecessary detail visits, wrong-record attempts, any lost filter and the final ID. A quick completion with the wrong record is a failure.
+
+## Design preservation · 视觉保护
 
 The [IBM visual reference](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/ibm/DESIGN.md) describes flat tiers, a blue accent, square controls and gray dividers. Its Known Gaps section explicitly leaves out product data tables. The following behavior is our proposal. Use the host application's table, layer and focus conventions.
 
@@ -33,3 +58,5 @@ Open the [gallery](../../../examples/gallery/README.md) at `index.html#ibm`. The
 3. Use **Show progress** to reverse the change. Repeat with the keyboard and on a phone.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-ibm) · [Profile](../../../profiles/media/ibm.md) · [All UX specs](../../README.md#media)
+
+[Browser checks](../../../tests/journeys.mjs) · [How to evaluate](../../../FRONTEND.md) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

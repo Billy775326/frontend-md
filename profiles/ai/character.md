@@ -10,7 +10,7 @@
 
 Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L21) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/workspace.js#L45)
 
-[Task UX.md · 专属规范](../../ux/ai/character/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L17)
+[Task UX.md · 专属规范](../../ux/ai/character/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L1)
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

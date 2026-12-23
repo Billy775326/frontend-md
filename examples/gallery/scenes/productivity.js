@@ -77,18 +77,6 @@ demo('intercom', 'Case #418 · Delivery', 'Cancel transfer', 'Transfer canceled'
   ),
 )
 
-demo('linear.app', 'Monitoring tasks', 'Mobile support answers', '#3 · Complete', (s) =>
-  cols(
-    stack(tabs(s, 'Mobile search visibility', 'Mobile support answers'), label('2 results · Mobile')),
-    box(
-      heading(s ? '#3 · Complete' : '#2 · Running'),
-      lead(s ? 'North / Atlas' : 'Cedar / Orion'),
-      meter(s ? 100 : 33),
-      s ? '8 / 8 · 09:21 UTC' : '4 / 12 · 09:36 UTC',
-    ),
-  ),
-)
-
 demo('loom', 'Walkthrough feedback', 'Seek to 01:10', 'Player · 01:10', (s) =>
   cols(
     stack(

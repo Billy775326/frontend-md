@@ -7,9 +7,15 @@ Copy the relevant sections into the project's workflow documentation. Replace th
 - Who needs to do what, how often, and how will they know they succeeded?
 - Which values need comparison, and which details need uninterrupted reading?
 - Which observed behavior, user request or assumption supports the choice? How will you verify assumptions?
+- What might the user worry about losing? What should they be able to explain afterwards?
+
+## Journey
+
+Trace arrival, orientation, decision, interruption and return. Name the important state at each step. Which category assumptions still hold for this audience? Which task in the catalog has a similar decision? Where does the analogy break down?
 
 ## Fit to DESIGN.md
 
+- Which visual cues must survive both versions? How will you check them at desktop and phone widths?
 - Link the real design tokens, related screen and reusable components. Which patterns are already familiar?
 - What is missing from the visual reference? Label proposed behavior and explain why it fits the available space and task.
 - Which alternative did you reject? What evidence would reverse the decision?
@@ -28,4 +34,5 @@ Merge entries that have the same intent, scope and destination. Explain any reta
 - Which selection, draft, filter, focus and scroll position survive each transition?
 - Which errors can occur? What remains saved? How can a person safely continue?
 - Review applicable operations against the UX.md appendix. List excluded operations and the reason.
+- Give a participant a goal without naming a control. What would count as a wrong decision even if the interface reported success?
 - Record setup, steps, expected behavior, observed result and evidence. Distinguish browser checks, server checks and user feedback.

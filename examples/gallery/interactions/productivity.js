@@ -95,21 +95,6 @@ adapt(
 )
 
 adapt(
-  'linear.app',
-  'Move between the two selected plans without leaving the split view. Recalculate remaining questions from the active result and retain the mobile scope.',
-  '在常驻详情中核对剩余问题，切换任务时更新对应计划和题数，保留移动端范围。',
-  'Inspect question plan',
-  'Hide plan',
-  'Orion · 8 pending',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, active && tag(step ? 'Atlas · 0 pending' : 'Orion · 8 pending')),
-      active && meter(step ? 100 : 33),
-    ),
-)
-
-adapt(
   'loom',
   'Let reviewers return from a seek to the original comment time. Leave the editable comment pinned to its creation instant.',
   '时间戳可直接定位评论起点，拖动播放器后返回原时间继续输入。',

@@ -78,7 +78,7 @@ function renderWorkspace(item, state) {
     '</h2><p>' + plain(brief) + '</p></div>'
   const context = contextPanel(page, state)
   const selected = entries[entry]
-  const body = '<section class="work" aria-label="' + plain(item.task) + '">' +
+  const body = showInfo ? '' : '<section class="work" aria-label="' + plain(item.task) + '">' +
     '<div class="task-surface" aria-live="polite">' + taskContent(item.id, state) + '</div></section>'
   const notes = '<section class="reader"><div class="section-label">' + plain(reference) + '</div>' +
     '<h3>' + plain(selected.title) + '</h3><p>' + plain(selected.content) + '</p>' +
@@ -106,7 +106,7 @@ function prepareTools(root, state) {
     toolbar.append(button)
     return button
   }
-  if (kind === 'read' || root.dataset.profile === 'claude') {
+  if (kind === 'read') {
     const action = 'Large text'
     const update = button => {
       surface.classList.toggle('magnified', state.zoom)
@@ -118,7 +118,7 @@ function prepareTools(root, state) {
       update(button)
     }))
   }
-  if (['ibm', 'clickhouse', 'sentry', 'supabase', 'algolia'].includes(root.dataset.profile)) {
+  if (['clickhouse', 'sentry', 'supabase', 'algolia'].includes(root.dataset.profile)) {
     const table = surface.querySelector('[role=table]')
     const rows = [...(table?.querySelectorAll('[role=row]') ?? [])].slice(1)
     if (rows.length > 1) {

@@ -8,9 +8,13 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L13) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L1)
+Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L13) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/anthropic.js#L1)
 
-[Task UX.md · 专属规范](../../ux/ai/anthropic/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L1)
+[Task UX.md · 专属规范](../../ux/ai/anthropic/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/anthropic.js#L1)
+
+Read the third finding, check who was studied and return to the same sentence. Open the second citation to try a failed lookup. 从第三条结论核实样本范围，再回到原句。第二条引用可体验失败重试。
+
+Both images follow **Evidence [3]**. 两版截图对应同一步操作。
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |

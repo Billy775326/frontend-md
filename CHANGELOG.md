@@ -4,6 +4,8 @@
 
 ### Added
 
+- Explore five longer journeys in the gallery. Check a citation, review a paragraph, triage plans, compare batches or verify a configuration. Each has a recovery exercise and a proposed user study.
+
 - Open a dedicated UX.md for each of the 134 visual references. Each specification identifies the design cues, task, edge cases, recovery and an acceptance scenario.
 
 - Find Wiki examples through 16 UX questions or open a dedicated walkthrough from each of the 134 profiles. English and Chinese guides walk through a draft switch and a failed save.
@@ -16,6 +18,8 @@
 - English and Chinese Wiki previews show how a filtered task moves between layouts, survives a failed save and returns from Trash.
 
 ### Changed
+
+- Start with user decisions and visual continuity in the English and Chinese guides. The five journey comparisons now capture both versions immediately after the same action.
 
 - The second gallery page now demonstrates a task-specific decision. Wiki images show the resulting state and include the control names to reproduce and reverse it.
 
