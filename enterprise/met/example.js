@@ -1,6 +1,27 @@
 apps.set('met', {
   "category": "BI",
   "project": "Metabase",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Analyst",
+    "分析师"
+  ],
+  "pattern": [
+    "Alert builder",
+    "提醒配置"
+  ],
+  "action": [
+    "Select below goal",
+    "选择低于目标"
+  ],
+  "delta": [
+    "Restate trigger direction and frequency together.",
+    "在保存前一并复核方向与检查频率。"
+  ],
+  "rule": 1,
   "title": [
     "Question alerts",
     "查询提醒"
@@ -99,5 +120,9 @@ apps.set('met', {
   "limit": [
     "No alert is scheduled and no message is sent.",
     "未创建提醒或发送消息。"
+  ],
+  "trial": [
+    "Set the goal to 80 and select daily. Check the direction and schedule before saving locally.",
+    "设目标为 80、周期为每天，保存前核对低于目标的触发方向。"
   ]
 })

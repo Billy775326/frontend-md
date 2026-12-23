@@ -1,37 +1,25 @@
-# HRM / Odoo · Time off review · 休假审批卡片
+# HRM / Time off review · 休假审批卡片
 
-[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-leave)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [demo.js](demo.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-leave)
 
-> Which action does the reviewer see at each approval stage?　不同审批阶段会显示哪个审批动作？
+**Role · 岗位**　Supervisor · 主管　　**Design language · 设计语言**　Review card · 审批卡片
 
-[odoo/odoo · 29b724d9](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db) · [File change · 文件变更 2026-11-24](https://github.com/odoo/odoo/commit/ee41652d91732b5b7a7a9cfd4c9a80e3b45c92bb) · [Project reference · 项目参考](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db)
+> Which action does the reviewer see at each approval stage? · 不同审批阶段会显示哪个审批动作？
 
-**Reading order · 阅读顺序**　Keep duration, attachments and approval stage together in the card.　在审批卡片内聚合时段、附件和审批阶段。
+Local simulation with fictional records. Billy is a sample alias. Projects are design references. 模拟数据仅供本地交互，Billy 为示例昵称。参考项目不提供这些业务记录。
 
-## Page structure · 页面结构
+## Layout · 版面
 
-### Duration　时段
+Keep duration, attachments and approval stage together in the card. · 在审批卡片内聚合时段、附件和审批阶段。
 
-The card checks day, unit and period before formatting time.　卡片按日期、单位和时段组织时间。
+**Same action · 同一步操作**　Switch to validation · 切换到核准阶段
 
-[hr_leave_views.xml · L159–176](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/hr_holidays/views/hr_leave_views.xml#L159-L176)　`same_day` `leave_unit` `same_period`
+![Time off review · 休假审批卡片 · DESIGN](design.png)
 
-### Evidence　附件
+**DESIGN.md + UX.md**　Pair the review stage with its permitted decision. · 把审核阶段与可用决策放在一起。
 
-The attachment control includes a count.　附件入口包含数量。
+![Time off review · 休假审批卡片 · DESIGN + UX](design-ux.png)
 
-[hr_leave_views.xml · L214–223](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/hr_holidays/views/hr_leave_views.xml#L214-L223)　`supported_attachment_ids_count`
+[Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#leave` · Time off review · 休假审批卡片
 
-### Review　审批阶段
-
-Approve and Validate share a handler with different visibility conditions.　批准与核准共用处理函数，显示条件不同。
-
-[hr_leave_views.xml · L224–238](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/hr_holidays/views/hr_leave_views.xml#L224-L238)　`can_approve` `can_validate` `can_refuse` `action_approve`
-
-**Scope · 边界**　Actual reviewer rights require the deployed HR policy.　实际审核资格由部署环境决定。
-
-These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
-
-![Odoo · Time off review · 休假审批卡片 · DESIGN.md](design.png)
-
-![Odoo · Time off review · 休假审批卡片 · DESIGN.md + UX.md](design-ux.png)
+[Odoo · 29b724d9](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db) · [File change · 文件变更 2026-11-24](https://github.com/odoo/odoo/commit/ee41652d91732b5b7a7a9cfd4c9a80e3b45c92bb) · [Reference · 项目参考](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db)

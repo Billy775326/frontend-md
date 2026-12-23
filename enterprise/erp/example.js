@@ -1,6 +1,27 @@
 apps.set('erp', {
   "category": "ERP",
   "project": "ERPNext",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Payables clerk",
+    "应付会计"
+  ],
+  "pattern": [
+    "Document picker",
+    "单据取数表单"
+  ],
+  "action": [
+    "Choose receipt as the source",
+    "切换到采购收货"
+  ],
+  "delta": [
+    "Show the applicable date and exclude returns beside the picker.",
+    "在取数时标明日期口径及退货限制。"
+  ],
+  "rule": 1,
   "title": [
     "Purchase invoice sources",
     "采购发票取数"
@@ -103,5 +124,9 @@ apps.set('erp', {
   "limit": [
     "The picker alone cannot establish three-way matching or posting authority.",
     "取数条件无法证明系统已完成三单匹配或允许过账。"
+  ],
+  "trial": [
+    "Choose a receipt date, switch back to orders and verify that each date stays with its source. Add the selected lines and undo.",
+    "选择收货日期再切回订单，核对两种日期各自保留。加入所选行后撤销。"
   ]
 })

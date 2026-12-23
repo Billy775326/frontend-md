@@ -3,7 +3,7 @@
 Read README.md, UX.md and the affected profile. For the demo, read DESIGN.md and docs/ui.md before editing. The adoption snippet lives in templates/AGENTS.md.
 
 - Keep UX.md standalone. Put product-specific decisions in profiles and workflows. Distinguish upstream facts, design hypotheses and observed results.
-- Keep English and Simplified Chinese rule numbers and coverage aligned. Use synthetic examples for the brand gallery and credit sources. For enterprise studies use only verifiable public source metadata and no simulated records. Edit the case data and follow enterprise/README.md to regenerate documentation.
+- Keep English and Simplified Chinese rule numbers and coverage aligned. Use fictional records for local interactions and identify real projects as references. Allow multiple distinct workflows per category, without quotas. For enterprise changes edit example.js and demo.js, then follow enterprise/README.md to refresh the shared gallery and verify Wiki parity.
 - For a new profile, name the task, cite the visual reference, explain a rejected layout and give an observable acceptance case. Avoid assigning a universal interaction to a brand.
 - Run npm run check for documentation and npm test for demo changes after the setup in README.md. Review rendered results when changing layout. No build is needed.
 

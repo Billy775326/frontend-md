@@ -1,35 +1,29 @@
-# ADMIN / 芋道 Yudao · Department access · 角色部门数据范围
+# ADMIN / Department access · 角色部门数据范围
 
-[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scope)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [demo.js](demo.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scope)
 
-> What happens to selected departments outside custom scope?　切出自定义范围后，部门选择如何提交？
+**Role · 岗位**　Access administrator · 权限管理员　　**Design language · 设计语言**　Scope tree · 范围树
 
-[yudaocode/yudao-ui-admin-vue3 · 96de5789](https://github.com/yudaocode/yudao-ui-admin-vue3/tree/96de5789c50a6d89b794f5cb4dde65a075467a67) · [File change · 文件变更 2026-12-22](https://github.com/yudaocode/yudao-ui-admin-vue3/commit/b4fe03de77de1383a86a965aeb2d7f37f81ae1e6) · [Project reference · 项目参考](https://github.com/yudaocode/yudao-ui-admin-vue3/tree/96de5789c50a6d89b794f5cb4dde65a075467a67)
+> What happens to selected departments outside custom scope? · 切出自定义范围后，部门选择如何提交？
 
-## Review path · 核对路径
+Local simulation with fictional records. Billy is a sample alias. Projects are design references. 模拟数据仅供本地交互，Billy 为示例昵称。参考项目不提供这些业务记录。
 
-Role　角色定位 → Departments　部门树 → Submit　提交范围
+[Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#scope` · Department access · 角色部门数据范围
 
-### Role　角色定位
+**Same action · 同一步操作**　Select custom departments · 选择自定义部门
 
-The form shows role name, code and scope.　表单同时显示角色名称、标识与权限范围。
+**Try it · 试一试**　Collapse and expand the tree. East stays selected. Clear both departments to check the empty-selection guard. · 收起再展开，East 应保持选中。清空勾选后核对保存限制。
 
-[data-permission-form.vue · L135–150](https://github.com/yudaocode/yudao-ui-admin-vue3/blob/96de5789c50a6d89b794f5cb4dde65a075467a67/src/views/system/role/modules/data-permission-form.vue#L135-L150)　`name` `code` `dataScope`
+**DESIGN.md + UX.md**　Separate expansion from selection and explain the submitted scope. · 区分展开与选择，说明实际提交范围。
 
-### Departments　部门树
+Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
-Custom scope reveals separate select-all and expand controls.　自定义范围展示独立的全选和展开开关。
+## Reference project · 参考项目
 
-[data-permission-form.vue · L151–174](https://github.com/yudaocode/yudao-ui-admin-vue3/blob/96de5789c50a6d89b794f5cb4dde65a075467a67/src/views/system/role/modules/data-permission-form.vue#L151-L174)　`DEPT_CUSTOM` `treeNodeAll` `deptExpand`
+[芋道 Yudao · 96de5789](https://github.com/yudaocode/yudao-ui-admin-vue3/tree/96de5789c50a6d89b794f5cb4dde65a075467a67) · [File change · 文件变更 2026-12-22](https://github.com/yudaocode/yudao-ui-admin-vue3/commit/b4fe03de77de1383a86a965aeb2d7f37f81ae1e6) · [Reference · 项目参考](https://github.com/yudaocode/yudao-ui-admin-vue3/tree/96de5789c50a6d89b794f5cb4dde65a075467a67)
 
-### Submit　提交范围
+- [Role · 角色定位 · L135–150](https://github.com/yudaocode/yudao-ui-admin-vue3/blob/96de5789c50a6d89b794f5cb4dde65a075467a67/src/views/system/role/modules/data-permission-form.vue#L135-L150)　The form shows role name, code and scope. · 表单同时显示角色名称、标识与权限范围。
+- [Departments · 部门树 · L151–174](https://github.com/yudaocode/yudao-ui-admin-vue3/blob/96de5789c50a6d89b794f5cb4dde65a075467a67/src/views/system/role/modules/data-permission-form.vue#L151-L174)　Custom scope reveals separate select-all and expand controls. · 自定义范围展示独立的全选和展开开关。
+- [Submit · 提交范围 · L55–81](https://github.com/yudaocode/yudao-ui-admin-vue3/blob/96de5789c50a6d89b794f5cb4dde65a075467a67/src/views/system/role/modules/data-permission-form.vue#L55-L81)　Only custom scope collects checked IDs. Other scopes send an empty list. · 仅自定义范围读取勾选标识，其他范围提交空列表。
 
-Only custom scope collects checked IDs. Other scopes send an empty list.　仅自定义范围读取勾选标识，其他范围提交空列表。
-
-[data-permission-form.vue · L55–81](https://github.com/yudaocode/yudao-ui-admin-vue3/blob/96de5789c50a6d89b794f5cb4dde65a075467a67/src/views/system/role/modules/data-permission-form.vue#L55-L81)　`dataScopeDeptIds` `getCheckedKeys` `assignRoleDataScope`
-
-**Verify in source · 源码复核**　Find the empty list initialization and missing-tree guard.　定位空列表初始化与部门树未挂载的处理。
-
-**Scope · 边界**　Runtime data access remains a server decision.　实际数据访问由服务端判定。
-
-[Download ZIP · 下载仓库](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html`. Read offline in English or Chinese. Follow source links online. 解压后可离线切换中英文和阅读模式，同类案例可并排阅读，查看上游源码需要联网。
+Runtime data access remains a server decision. · 实际数据访问由服务端判定。

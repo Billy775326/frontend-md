@@ -6,8 +6,8 @@ const language = document.querySelector('#language')
 const modes = document.querySelector('#modes')
 let lang = 1
 let enhanced = false
-const t = (en, zh) => lang ? zh : en
-const label = item => item.category + ' · ' + item.project + ' / ' + item.title[lang]
+const t = (en, zh) => (lang ? zh : en)
+const label = (item) => item.category + ' · ' + item.title[lang] + ' / ' + item.role[lang]
 
 function element(parent, tag, text, attrs = {}) {
   const node = document.createElement(tag)
@@ -21,58 +21,108 @@ function source(parent, name, href) {
   return element(parent, 'a', name + ' ↗', { href, target: '_blank', rel: 'noopener noreferrer' })
 }
 
+const filters = { project: '', role: '', pattern: '', text: '' }
 function directory(groups) {
-  element(main, 'small', t('PROJECT INDEX', '项目索引'))
+  element(main, 'small', t('WORKFLOW GALLERY', '交互对照图库'))
   element(main, 'h1', t('Enterprise workflows', '企业应用与管理后台'))
-  const count = new Set([...apps.values()].map(item => item.repo)).size
-  element(main, 'p', t(`${count} repositories · ${groups.size} categories · ${apps.size} source studies`,
-    `${count} 个开源仓库　/　${groups.size} 个分类　/　${apps.size} 个源码案例`))
-  element(main, 'p', t('Read the source, compare UX proposals and open the upstream files online. No business records are included.',
-    '离线阅读项目规则与体验建议，联网可打开上游源码。案例不含业务记录。'))
-  const grid = element(main, 'div', null, { class: 'grid' })
-  for (const [name, entries] of groups) {
-    const group = element(grid, 'section')
-    element(group, 'h2', name)
-    for (const [id, item] of entries) {
-      const link = element(group, 'a', item.project, { href: '#' + id })
-      element(link, 'span', item.title[lang] + ' →')
+  element(
+    main,
+    'p',
+    t(
+      'Local simulations with fictional records. Projects are design references.',
+      '选择场景，在本地试用两版交互。数据虚构，项目仅作设计参考。'
+    )
+  )
+  const controls = element(main, 'div', null, { class: 'filters' })
+  const search = element(controls, 'label', t('Workflow or category', '业务流程或分类'))
+  const input = element(search, 'input', null, {
+    type: 'search',
+    placeholder: t('Search tasks and actions', '搜索任务、操作或分类'),
+  })
+  input.value = filters.text
+  input.oninput = () => {
+    filters.text = input.value
+    update()
+  }
+  const value = (item, key) => (key === 'project' ? item.project : item[key][0])
+  for (const [key, caption] of [
+    ['project', t('Project', '参考项目')],
+    ['role', t('Role', '岗位')],
+    ['pattern', t('Design language', '设计语言')],
+  ]) {
+    const select = element(element(controls, 'label', caption), 'select', null, { id: key })
+    const options = new Map(
+      [...apps.values()].map((item) => [value(item, key), key === 'project' ? item.project : item[key][lang]])
+    )
+    select.add(new Option(t('All', '全部'), ''))
+    for (const [id, label] of [...options].sort((a, b) => a[1].localeCompare(b[1])))
+      select.add(new Option(label, id))
+    select.value = filters[key]
+    select.onchange = () => {
+      filters[key] = select.value
+      update()
     }
   }
+  element(controls, 'button', t('Clear', '清空筛选')).onclick = () => {
+    for (const key in filters) filters[key] = ''
+    render()
+    main.querySelector('input').focus()
+  }
+  const count = element(main, 'p', null, { role: 'status' })
+  const grid = element(main, 'div', null, { class: 'grid' })
+  function update() {
+    grid.replaceChildren()
+    let matches = 0
+    for (const [name, entries] of groups) {
+      const selected = entries.filter(([, item]) => {
+        const text = [
+          item.category,
+          item.project,
+          ...item.role,
+          ...item.pattern,
+          ...item.title,
+          ...item.action,
+          ...item.question,
+        ]
+          .join(' ')
+          .toLowerCase()
+        return (
+          filters.text
+            .trim()
+            .toLowerCase()
+            .split(/\s+/)
+            .every((word) => text.includes(word)) &&
+          ['role', 'project', 'pattern'].every((key) => !filters[key] || filters[key] === value(item, key))
+        )
+      })
+      if (!selected.length) continue
+      matches += selected.length
+      const group = element(grid, 'section')
+      element(group, 'h2', name)
+      for (const [id, item] of selected) {
+        const link = element(group, 'a', item.title[lang] + ' →', { href: '#' + id })
+        element(link, 'span', [item.role[lang], item.pattern[lang], item.project].join(' · '))
+      }
+    }
+    count.textContent = matches
+      ? t(matches + ' workflows', matches + ' 个方案')
+      : t('No matches. Clear filters to see all.', '没有匹配结果，可清空筛选查看全部。')
+  }
+  update()
 }
 
 function study(panel, id, item) {
-  const repo = 'https://github.com/' + item.repo
-  const line = element(panel, 'div', null, { class: 'meta' })
-  element(line, 'small', item.category + '  /  ' + item.project)
-  source(line, item.repo + ' @ ' + item.revision.slice(0, 8), repo + '/tree/' + item.revision)
-  element(panel, 'h2', item.title[lang])
-  element(panel, 'p', item.question[lang], { class: 'question' })
-  element(panel, 'p', item.layout[lang])
-  for (const s of item.sections) {
-    const section = element(panel, 'section', null, { class: 'rule' })
-    const content = element(section, 'div')
-    element(content, 'h3', s.title[lang])
-    source(content, s.path.split('/').at(-1) + ` · L${s.start}–${s.end}`,
-      repo + '/blob/' + item.revision + '/' + s.path + `#L${s.start}-L${s.end}`)
-    const details = element(section, 'div')
-    element(details, 'p', s.fact[lang])
-    const fields = element(details, 'div', null, { class: 'keys' })
-    for (const key of s.keys) element(fields, 'code', key)
-    if (enhanced) {
-      const note = element(details, 'aside')
-      element(note, 'strong', t('UX proposal', 'UX 建议'))
-      element(note, 'span', s.proposal[lang])
-    }
-  }
-  if (enhanced) {
-    const task = element(panel, 'div', null, { class: 'task' })
-    element(task, 'strong', t('Check', '复核'))
-    element(task, 'span', item.verify[lang])
-  }
-  element(panel, 'p', item.limit[lang], { class: 'limit' })
-  const links = element(panel, 'div', null, { class: 'links' })
-  source(links, t('Project reference', '项目参考'), item.guide)
-  source(links, t('File history', '文件变更') + ' · ' + item.date + ' / ' + item.change.slice(0, 8), repo + '/commit/' + item.change)
+  mountDemo(panel, id, item)
+  const guide = element(panel, 'section', null, { class: 'guide' })
+  element(guide, 'strong', t('Try', '试一试') + '　' + item.action[lang])
+  element(guide, 'p', item.trial[lang])
+  if (enhanced) element(guide, 'p', item.delta[lang])
+  const links = element(guide, 'div', null, { class: 'links' })
+  source(
+    links,
+    t('Reference · ', '参考项目 · ') + item.project,
+    'https://github.com/' + item.repo + '/tree/' + item.revision
+  )
   for (const file of ['DESIGN', 'UX', 'WORKFLOW']) source(links, file + '.md', id + '/' + file + '.md')
 }
 
@@ -95,12 +145,18 @@ function render() {
   const peers = groups.get(current.category).filter(([key]) => key !== id)
   const compare = peers.find(([key]) => key === requested)
   const bar = element(main, 'div', null, { class: 'bar' })
-  element(bar, 'h1', t('Source review · No business records', '源码解读 · 不含业务记录'))
+  element(
+    bar,
+    'h1',
+    t('Fictional records · Local simulation only', '模拟数据 · 本地交互，不会提交到真实系统')
+  )
   if (compare) {
-    element(bar, 'a', t('Single view', '单页阅读'), { href: '#' + id })
+    element(bar, 'a', t('Single view', '单页查看'), { href: '#' + id })
   } else {
     for (const [key, peer] of peers) {
-      element(bar, 'a', t('Compare with ', '对照阅读　') + peer.title[lang] + ' ⇄', { href: '#' + id + '+' + key })
+      element(bar, 'a', t('Compare with ', '对照　') + peer.title[lang] + ' ⇄', {
+        href: '#' + id + '+' + key,
+      })
     }
   }
   const panels = element(main, 'div', null, { class: compare ? 'panels compare' : 'panels' })
@@ -109,13 +165,18 @@ function render() {
 }
 
 function start() {
-  select.onchange = () => { location.hash = select.value }
-  modes.onclick = event => {
+  select.onchange = () => {
+    location.hash = select.value
+  }
+  modes.onclick = (event) => {
     if (event.target.tagName !== 'BUTTON') return
     enhanced = event.target.id === 'ux'
     render()
   }
-  language.onclick = () => { lang = 1 - lang; render() }
+  language.onclick = () => {
+    lang = 1 - lang
+    render()
+  }
   window.onhashchange = () => {
     render()
     main.focus({ preventScroll: true })

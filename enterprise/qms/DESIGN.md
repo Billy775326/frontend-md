@@ -1,37 +1,25 @@
-# QMS / ERPNext · Inspection criteria · 质检判定规则
+# QMS / Inspection criteria · 质检判定规则
 
-[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-qms)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [demo.js](demo.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-qms)
 
-> Which inspection decisions are manual and which are calculated?　哪些检验结果由人工指定，哪些自动判定？
+**Role · 岗位**　Inspector · 质检员　　**Design language · 设计语言**　Measurement sheet · 测量记录表
 
-[frappe/erpnext · fc7d31b2](https://github.com/frappe/erpnext/tree/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3) · [File change · 文件变更 2026-12-15](https://github.com/frappe/erpnext/commit/a0630a896a3804c585bba488d9c027c72cae0b40) · [Project reference · 项目参考](https://docs.frappe.io/erpnext/quality-inspection)
+> How can an inspector distinguish a missing reading from a failed measurement? · 质检员怎样区分漏填读数和测量超限？
 
-**Reading order · 阅读顺序**　Separate the inspection reference, specification readings and document decision.　分层显示检验来源、每项读数和整单判定，区分人工覆盖的范围。
+Local simulation with fictional records. Billy is a sample alias. Projects are design references. 模拟数据仅供本地交互，Billy 为示例昵称。参考项目不提供这些业务记录。
 
-## Page structure · 页面结构
+## Layout · 版面
 
-### Inspection　检验来源
+Keep the specification and unit visible above the two readings. Review before recording a decision. · 在两个读数上方展示规格与单位，检查后再记录判定。
 
-Inspection type, reference and sample size belong to the inspection.　检验类型、来源单据与抽样量属于检验单。
+**Same action · 同一步操作**　Check missing readings · 检查缺失读数
 
-[quality_inspection.json · L69–140](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/stock/doctype/quality_inspection/quality_inspection.json#L69-L140)　`inspection_type` `reference_type` `reference_name` `item_code` `sample_size`
+![Inspection criteria · 质检判定规则 · DESIGN](design.png)
 
-### Decision scope　判定层级
+**DESIGN.md + UX.md**　Identify blank inputs before evaluating the inclusive limits. · 判定上下界前先定位缺失值。
 
-Manual checks apply separately to rows and the document. A rejected row affects automatic document status.　行和整单分别检查人工判定开关，拒绝行影响整单自动判定。
+![Inspection criteria · 质检判定规则 · DESIGN + UX](design-ux.png)
 
-[quality_inspection.py · L387–404](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/stock/doctype/quality_inspection/quality_inspection.py#L387-L404)　`manual_inspection` `formula_based_criteria` `readings` `Rejected`
+[Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#qms` · Inspection criteria · 质检判定规则
 
-### Numeric limits　数值边界
-
-The range check requires a nonblank reading and uses inclusive limits.　区间判断至少需要一个非空读数，包含上下界。
-
-[quality_inspection.py · L447–473](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/stock/doctype/quality_inspection/quality_inspection.py#L447-L473)　`has_reading` `min_value` `max_value` `parse_float`
-
-**Scope · 边界**　No thresholds, lots or disposition outcomes are supplied.　未提供质检阈值、批次或处置结论。
-
-These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
-
-![ERPNext · Inspection criteria · 质检判定规则 · DESIGN.md](design.png)
-
-![ERPNext · Inspection criteria · 质检判定规则 · DESIGN.md + UX.md](design-ux.png)
+[ERPNext · fc7d31b2](https://github.com/frappe/erpnext/tree/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3) · [File change · 文件变更 2026-12-15](https://github.com/frappe/erpnext/commit/a0630a896a3804c585bba488d9c027c72cae0b40) · [Reference · 项目参考](https://docs.frappe.io/erpnext/quality-inspection)

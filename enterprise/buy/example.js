@@ -1,6 +1,27 @@
 apps.set('buy', {
   "category": "ERP",
   "project": "Odoo",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Buyer",
+    "采购员"
+  ],
+  "pattern": [
+    "Order header",
+    "单据状态栏"
+  ],
+  "action": [
+    "Open approval review",
+    "查看待批准动作"
+  ],
+  "delta": [
+    "Name the handoff and isolate the approval step.",
+    "明确交接对象，单独放置批准动作。"
+  ],
+  "rule": 4,
   "title": [
     "Request for quotation",
     "询价转采购订单"
@@ -96,5 +117,9 @@ apps.set('buy', {
   "limit": [
     "View declarations do not specify local approval limits.",
     "视图无法确定企业实际审批额度。"
+  ],
+  "trial": [
+    "Follow PO-708 into approval, check the handoff and approve. Undo to return to the decision.",
+    "进入 PO-708 的待批准阶段，核对交接后批准。撤销后回到原决策点。"
   ]
 })

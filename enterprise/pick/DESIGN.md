@@ -1,37 +1,25 @@
-# WMS / Odoo · Transfer validation · 调拨预留与确认
+# WMS / Transfer validation · 调拨预留与确认
 
-[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-pick)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [demo.js](demo.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-pick)
 
-> When does validation take priority over reservation?　何时应突出确认调拨而非预留？
+**Role · 岗位**　Warehouse clerk · 仓管员　　**Design language · 设计语言**　Order header · 单据状态栏
 
-[odoo/odoo · 29b724d9](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db) · [File change · 文件变更 2026-09-16](https://github.com/odoo/odoo/commit/14313fc90a302259ea85e0bec5fb0a70eedf306d) · [Project reference · 项目参考](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db)
+> When does validation take priority over reservation? · 何时应突出确认调拨而非预留？
 
-**Reading order · 阅读顺序**　Compare the transfer list with form header controls.　对照调拨清单的库位和表头动作。
+Local simulation with fictional records. Billy is a sample alias. Projects are design references. 模拟数据仅供本地交互，Billy 为示例昵称。参考项目不提供这些业务记录。
 
-## Page structure · 页面结构
+## Layout · 版面
 
-### Transfer　调拨方向
+Pair the transfer direction with a reservation control before validation. · 在调拨方向下方选择是否预留，再确认移动。
 
-The list separates source, destination and deadline.　清单区分来源、目的库位与截止日期。
+**Same action · 同一步操作**　Inspect reservation · 查看预留步骤
 
-[stock_picking_views.xml · L72–92](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/stock/views/stock_picking_views.xml#L72-L92)　`location_id` `location_dest_id` `date_deadline`
+![Transfer validation · 调拨预留与确认 · DESIGN](design.png)
 
-### Reserve　预留与确认
+**DESIGN.md + UX.md**　Distinguish reserving stock from validating a move. · 区分预留库存与确认移动。
 
-Reservation and validation have independent visibility checks.　预留有单独的可见条件，确认有主次两种样式。
+![Transfer validation · 调拨预留与确认 · DESIGN + UX](design-ux.png)
 
-[stock_picking_views.xml · L176–181](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/stock/views/stock_picking_views.xml#L176-L181)　`action_assign` `show_check_availability` `button_validate` `validate_button_style`
+[Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#pick` · Transfer validation · 调拨预留与确认
 
-### Signature　签收入口
-
-Signature depends on an existing completed outgoing transfer and signature state.　签名入口检查已存在的出库单、完成状态和签名状态。
-
-[stock_picking_views.xml · L182–185](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/stock/views/stock_picking_views.xml#L182-L185)　`picking_type_code` `outgoing` `done` `is_signed`
-
-**Scope · 边界**　No transfer, signature or stock reservation is performed.　没有执行调拨、签名或库存预留。
-
-These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
-
-![Odoo · Transfer validation · 调拨预留与确认 · DESIGN.md](design.png)
-
-![Odoo · Transfer validation · 调拨预留与确认 · DESIGN.md + UX.md](design-ux.png)
+[Odoo · 29b724d9](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db) · [File change · 文件变更 2026-09-16](https://github.com/odoo/odoo/commit/14313fc90a302259ea85e0bec5fb0a70eedf306d) · [Reference · 项目参考](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db)

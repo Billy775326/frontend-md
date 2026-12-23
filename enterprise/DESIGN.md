@@ -1,23 +1,22 @@
-# Enterprise source reader · 企业源码阅读器
+# Enterprise workflows · 企业交互设计
 
-[Case index](README.md) · [Styles](styles.css) · [Reader](shell.js) · [Browser checks](../tests/enterprise.mjs)
+[Tasks](README.md) · [Styles](styles.css) · [Controls](controls.js) · [Browser checks](../tests/enterprise.mjs)
 
-The reader helps product designers, developers and operators compare decisions in public projects. Each DESIGN.md identifies a page structure and the source that defines it. Each UX.md separates suggested changes from upstream behavior. Each WORKFLOW.md provides a path through that evidence.
+Start with the decision a person makes at work. Group by category and let the user filter by task, role, reference project and design language. Multiple approaches can coexist in any category. Use the same Wiki gallery and UX questions as the other examples.
 
-阅读器供产品设计、开发与业务人员核对实际页面规则。DESIGN.md 说明结构与阅读顺序，UX.md 区分实现和建议，WORKFLOW.md 提供源码核对路径。
+先明确岗位和决策，再选择布局。同一分类可收录不同项目、不同岗位或同一任务的不同交互方案。按业务流程、岗位、参考项目和设计语言组合筛选。
 
-## Reading and comparison · 阅读与对照
+## Interaction · 交互
 
-- Group cases by domain. Use the project and page title together. Keep the same category, source revision and fields visible across both reading modes.
-- In DESIGN.md mode show source observations and exact identifiers. In DESIGN.md + UX.md mode add the proposal immediately after the affected evidence and end with a source check. Use text labels and color together.
-- Keep the reader visually distinct from vendor products. The screenshots show the reading modes. Never populate a business interface with invented, private or unlicensed records.
-- Source links include line ranges. Open them in a separate tab to preserve position. A historical file change can predate the pinned revision.
-- A hash identifies a page or comparison. Preserve language and mode during navigation. Keep keyboard focus on the mode switch and move focus to the main content after route changes.
+- Keep the task and fictional inputs identical across modes. Render the action on the page. Explain scope and recovery where the user can act. Verify an observable result at the shared checkpoint.
+- Choose a surface to suit the job. Keep quantities near their materials on the warehouse floor. Keep date controls together on a mobile request. Show assignment and inheritance in separate rows during access review.
+- Keep one draft per case. Switching language or design mode preserves it. Undo reverses a local confirmation. Reset restores the selected example. Reload clears all drafts. No writes leave the browser.
+- Label simulated records explicitly. Billy is a sample alias. Keep real projects in the reference section with pinned source lines. Describe any project-specific proposals separately from observed behavior.
 
-同类案例可并排阅读。两版共用同一版本的字段与来源，增加体验建议时就近标注，保留判断依据。图片只展示阅读器。外链另开标签，保留阅读位置。历史提交与当前引用版本分开标明。
+两版共用一批模拟记录与操作节点。仓储场景让数量与物料相邻，移动表单聚合日期，权限管理区分直接与继承。确认、撤销和重置只影响本地示例。参考项目保留版本与行号，示例业务数据和交互由本项目编写。
 
 ## Display · 显示
 
-Use the system font, 16px body text and 14px source identifiers. Use semantic light and dark colors from styles.css. At 940px and below, stack the comparison panels and source columns. Long identifiers must wrap. Keyboard controls have visible focus rings. Nothing depends on hover or animation.
+Use system fonts with 16px body text, explicit form labels and visible keyboard focus. Use semantic light and dark colors from styles.css. At 940px and below stack comparison panels. Keep wide tables locally scrollable and long labels readable. No decision depends solely on color, motion or hover.
 
-正文使用系统字体，深浅主题跟随系统。窄屏纵向排列，长标识换行。验收覆盖中英文、键盘切换、源码锚点、同类对照和无网络加载。
+深浅色跟随系统。窄屏纵向对照，宽表局部滚动。键盘焦点可见，状态配文字。验收覆盖中英文、键盘切换、失败修正、确认撤销、离线运行及同类对照。

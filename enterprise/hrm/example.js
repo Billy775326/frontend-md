@@ -1,6 +1,27 @@
 apps.set('hrm', {
   "category": "HRM",
   "project": "Frappe HR",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Employee",
+    "员工"
+  ],
+  "pattern": [
+    "Mobile form",
+    "移动表单"
+  ],
+  "action": [
+    "Request a half day",
+    "选择半天假"
+  ],
+  "delta": [
+    "Constrain the half-day picker to the chosen interval.",
+    "根据起止日期约束半天日期。"
+  ],
+  "rule": 5,
   "title": [
     "Leave application",
     "移动端请假"
@@ -18,8 +39,8 @@ apps.set('hrm', {
     "员工什么时候需要另选半天假日期？"
   ],
   "layout": [
-    "Follow the mobile form in date order. Place computed days and remaining leave next to the dates they describe.",
-    "沿手机端表单从上到下读取起止日期、半天日期和计算结果，区分请假时长与余额。"
+    "Keep the date range and half-day toggle in one mobile form. Reveal the period only when needed.",
+    "在同一个移动表单内填写起止日期和半天开关，仅在需要时展开时段。"
   ],
   "sections": [
     {
@@ -96,5 +117,9 @@ apps.set('hrm', {
   "limit": [
     "The employee calendar, policy and approval outcome require an authorized HR installation.",
     "实际日历、假期政策和审批结果依赖获授权的人事系统。"
+  ],
+  "trial": [
+    "Choose July 15 and submit. Undo, then shorten the interval and check whether the now-invalid date can pass.",
+    "选 7 月 15 日提交，撤销后缩短区间，检查越界日期能否通过。"
   ]
 })

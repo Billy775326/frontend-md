@@ -1,37 +1,25 @@
-# Support / Frappe Helpdesk · Bulk replies · 批量回复工单
+# Support / Bulk replies · 批量回复工单
 
-[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-ticket)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [demo.js](demo.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-ticket)
 
-> How does attachment handling relate to the selected tickets?　附件上传和批量回复分别针对哪些工单？
+**Role · 岗位**　Service agent · 服务台专员　　**Design language · 设计语言**　Message composer · 消息编辑器
 
-[frappe/helpdesk · 5e185387](https://github.com/frappe/helpdesk/tree/5e1853875e60c480a2758f6d4e96e5170e9ce03d) · [File change · 文件变更 2026-09-12](https://github.com/frappe/helpdesk/commit/7cb87d7185c3b517c82f8fb3e6fb2b9b42524e8b) · [Project reference · 项目参考](https://github.com/frappe/helpdesk/tree/5e1853875e60c480a2758f6d4e96e5170e9ce03d)
+> Which tickets will receive this reply and its attachment? · 哪些工单会收到这条回复及其附件？
 
-**Reading order · 阅读顺序**　Keep the editor, ticket selection and attachment scope visible together.　在编辑区同时核对工单选集与附件范围。
+Local simulation with fictional records. Billy is a sample alias. Projects are design references. 模拟数据仅供本地交互，Billy 为示例昵称。参考项目不提供这些业务记录。
 
-## Page structure · 页面结构
+## Layout · 版面
 
-### Draft　回复草稿
+Put selected tickets beside the reply and optional attachment. Review the scope below. · 把工单选集和回复正文、附件并排放置，下方复核范围。
 
-Content and attachments use separate storage keys.　回复正文与附件使用独立存储键。
+**Same action · 同一步操作**　Review reply scope · 核对回复范围
 
-[BulkReplyModal.vue · L51–68](https://github.com/frappe/helpdesk/blob/5e1853875e60c480a2758f6d4e96e5170e9ce03d/desk/src/components/ticket-agent/BulkReplyModal.vue#L51-L68)　`selections` `useStorage` `content` `attachments`
+![Bulk replies · 批量回复工单 · DESIGN](design.png)
 
-### Upload　逐单上传
+**DESIGN.md + UX.md**　Review the selection before reusing a draft. · 复用草稿前先核对接收范围。
 
-The upload function iterates over selected tickets.　上传按选中工单逐个调用。
+![Bulk replies · 批量回复工单 · DESIGN + UX](design-ux.png)
 
-[BulkReplyModal.vue · L75–85](https://github.com/frappe/helpdesk/blob/5e1853875e60c480a2758f6d4e96e5170e9ce03d/desk/src/components/ticket-agent/BulkReplyModal.vue#L75-L85)　`Promise.all` `ticketId` `uploadFunction`
+[Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#ticket` · Bulk replies · 批量回复工单
 
-### Reply　提交回复
-
-The reply payload includes ticket IDs, content and attachment names.　提交载荷包含工单标识、正文和附件名。
-
-[BulkReplyModal.vue · L92–114](https://github.com/frappe/helpdesk/blob/5e1853875e60c480a2758f6d4e96e5170e9ce03d/desk/src/components/ticket-agent/BulkReplyModal.vue#L92-L114)　`ticket_ids` `message` `attachments` `onSuccess`
-
-**Scope · 边界**　No messages or attachments leave this reader.　阅读器不发送消息或附件。
-
-These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
-
-![Frappe Helpdesk · Bulk replies · 批量回复工单 · DESIGN.md](design.png)
-
-![Frappe Helpdesk · Bulk replies · 批量回复工单 · DESIGN.md + UX.md](design-ux.png)
+[Frappe Helpdesk · 5e185387](https://github.com/frappe/helpdesk/tree/5e1853875e60c480a2758f6d4e96e5170e9ce03d) · [File change · 文件变更 2026-09-12](https://github.com/frappe/helpdesk/commit/7cb87d7185c3b517c82f8fb3e6fb2b9b42524e8b) · [Reference · 项目参考](https://github.com/frappe/helpdesk/tree/5e1853875e60c480a2758f6d4e96e5170e9ce03d)

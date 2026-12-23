@@ -1,6 +1,27 @@
 apps.set('make', {
   "category": "MES",
   "project": "Odoo",
+  "area": [
+    "Field",
+    "现场作业"
+  ],
+  "role": [
+    "Production planner",
+    "生产计划员"
+  ],
+  "pattern": [
+    "Order header",
+    "单据状态栏"
+  ],
+  "action": [
+    "Review production without components",
+    "核对无组件生产"
+  ],
+  "delta": [
+    "Provide a direct return to materials before continuing.",
+    "继续之前可以直接回到组件核对。"
+  ],
+  "rule": 4,
   "title": [
     "Manufacturing order",
     "制造单排程与生产"
@@ -18,8 +39,8 @@ apps.set('make', {
     "无待消耗组件时生产动作有何变化？"
   ],
   "layout": [
-    "Read planning and production separately in the order header.",
-    "工单表头分开阅读排程和生产入口。"
+    "Place the order and planned output above the components. Show the production decision below.",
+    "先展示制造单与计划产量，再展示组件，最后放置生产确认动作。"
   ],
   "sections": [
     {
@@ -98,5 +119,9 @@ apps.set('make', {
   "limit": [
     "The XML cannot establish actual consumption or output.",
     "视图定义无法证明实际耗料与产量。"
+  ],
+  "trial": [
+    "Return to components and verify that production has not been confirmed. Retry without components and acknowledge the warning.",
+    "返回组件核对，确认尚未完工。重新选择无组件并确认提示。"
   ]
 })

@@ -1,6 +1,27 @@
 apps.set('admin', {
   "category": "ADMIN",
   "project": "Keycloak",
+  "area": [
+    "Administration",
+    "系统管理"
+  ],
+  "role": [
+    "Access administrator",
+    "权限管理员"
+  ],
+  "pattern": [
+    "Role matrix",
+    "角色矩阵"
+  ],
+  "action": [
+    "Reveal inherited roles",
+    "显示继承角色"
+  ],
+  "delta": [
+    "Explain non-selectable rows and the scope of removal.",
+    "解释继承行禁选与撤权范围。"
+  ],
+  "rule": 4,
   "title": [
     "Role mappings",
     "直接与继承角色"
@@ -19,8 +40,8 @@ apps.set('admin', {
     "管理员能在当前表格中直接移除继承角色吗？"
   ],
   "layout": [
-    "Read the role source and selection state together. Separate client and realm assignment contexts.",
-    "把角色来源与可选状态放在一起核对，区分客户端和领域的授权范围。"
+    "Keep the member and realm above the role matrix. Select direct grants in the first column.",
+    "成员和领域放在角色矩阵上方，直接分配的角色可在首列勾选。"
   ],
   "sections": [
     {
@@ -98,5 +119,9 @@ apps.set('admin', {
   "limit": [
     "The client view cannot certify effective permissions or revocation.",
     "客户端视图无法证明实际生效权限或撤权结果。"
+  ],
+  "trial": [
+    "Remove the direct grant. The inherited role remains disabled and visible. Undo to restore both rows.",
+    "移除直接授权，继承行仍可见且不可选。撤销后应恢复两行。"
   ]
 })

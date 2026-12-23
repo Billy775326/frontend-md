@@ -1,6 +1,27 @@
 apps.set('sales', {
   "category": "CRM",
   "project": "Frappe CRM",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Sales operations",
+    "销售运营"
+  ],
+  "pattern": [
+    "Log inspector",
+    "日志检查器"
+  ],
+  "action": [
+    "Inspect the retry condition",
+    "检查重试条件"
+  ],
+  "delta": [
+    "Separate the failure reason from technical details and gate retries.",
+    "分离原因和技术详情，限制重复重试。"
+  ],
+  "rule": 9,
   "title": [
     "Lead sync failures",
     "线索同步失败"
@@ -18,8 +39,8 @@ apps.set('sales', {
     "销售运营人员能重试哪条同步记录？"
   ],
   "layout": [
-    "Move from source-filtered logs to the selected failure and retry result.",
-    "从按来源过滤的列表进入失败详情，再确认重试结果。"
+    "Inspect a failure below its log row, correct the source region and retry locally.",
+    "在日志行下方查看失败原因，修正来源区域后本地重试。"
   ],
   "sections": [
     {
@@ -98,5 +119,9 @@ apps.set('sales', {
   "limit": [
     "No lead payload or traceback is reproduced.",
     "未复制真实线索内容或错误堆栈。"
+  ],
+  "trial": [
+    "Compare eu_1 with EU. Retry only after correcting the region and check the log state.",
+    "对比 eu_1 和 EU，修正区域后重试并核对日志状态。"
   ]
 })

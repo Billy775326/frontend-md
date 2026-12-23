@@ -1,6 +1,27 @@
 apps.set('scope', {
   "category": "ADMIN",
   "project": "芋道 Yudao",
+  "area": [
+    "Administration",
+    "系统管理"
+  ],
+  "role": [
+    "Access administrator",
+    "权限管理员"
+  ],
+  "pattern": [
+    "Scope tree",
+    "范围树"
+  ],
+  "action": [
+    "Select custom departments",
+    "选择自定义部门"
+  ],
+  "delta": [
+    "Separate expansion from selection and explain the submitted scope.",
+    "区分展开与选择，说明实际提交范围。"
+  ],
+  "rule": 4,
   "title": [
     "Department access",
     "角色部门数据范围"
@@ -96,5 +117,9 @@ apps.set('scope', {
   "limit": [
     "Runtime data access remains a server decision.",
     "实际数据访问由服务端判定。"
+  ],
+  "trial": [
+    "Collapse and expand the tree. East stays selected. Clear both departments to check the empty-selection guard.",
+    "收起再展开，East 应保持选中。清空勾选后核对保存限制。"
   ]
 })

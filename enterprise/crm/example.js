@@ -1,6 +1,27 @@
 apps.set('crm', {
   "category": "CRM",
   "project": "Odoo",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Sales manager",
+    "销售主管"
+  ],
+  "pattern": [
+    "Merge wizard",
+    "合并向导"
+  ],
+  "action": [
+    "Review reassignment",
+    "复核归属"
+  ],
+  "delta": [
+    "Check team membership before accepting an owner change.",
+    "改负责人时优先检查团队归属。"
+  ],
+  "rule": 4,
   "title": [
     "Merge opportunities",
     "商机合并向导"
@@ -19,8 +40,8 @@ apps.set('crm', {
     "合并不同销售人员的商机时，归属如何决定？"
   ],
   "layout": [
-    "Read the salesperson and team above the candidates, then compare contact and pipeline stage.",
-    "在候选清单上方查看负责人和团队，逐条对照联系人与阶段。"
+    "Compare contacts in the candidate table. Choose the new owner and team below it.",
+    "先在候选表核对联系人，再在下方并排选择新负责人和团队。"
   ],
   "sections": [
     {
@@ -100,5 +121,9 @@ apps.set('crm', {
   "limit": [
     "No customer data or merge operation is included.",
     "未读取客户记录或执行合并。"
+  ],
+  "trial": [
+    "Switch the owner to Noah. Match the team to West before merging, then undo the merge.",
+    "改给 Noah 后，将团队切到 West 再合并，随后撤销。"
   ]
 })

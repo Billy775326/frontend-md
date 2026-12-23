@@ -1,6 +1,27 @@
 apps.set('pm', {
   "category": "PM",
   "project": "Redmine",
+  "area": [
+    "Service",
+    "服务与协作"
+  ],
+  "role": [
+    "Project lead",
+    "项目负责人"
+  ],
+  "pattern": [
+    "Issue form",
+    "问题表单"
+  ],
+  "action": [
+    "Inspect self-assignment",
+    "查看指派给我"
+  ],
+  "delta": [
+    "Show eligibility beside the owner and retain priority.",
+    "显示可分派条件并保留优先级。"
+  ],
+  "rule": 3,
   "title": [
     "Issue assignment",
     "问题状态与分派"
@@ -18,8 +39,8 @@ apps.set('pm', {
     "什么时候可以把问题指派给自己？"
   ],
   "layout": [
-    "Read status restrictions separately from the assignee list.",
-    "分别查看状态变更约束与可分派人员。"
+    "Put priority and self-assignment eligibility on the same issue form.",
+    "优先级与接手资格放在同一个问题表单里。"
   ],
   "sections": [
     {
@@ -96,5 +117,9 @@ apps.set('pm', {
   "limit": [
     "No issue or assignment is changed.",
     "未修改问题或分派关系。"
+  ],
+  "trial": [
+    "Set high priority and toggle eligibility. Check that priority survives while the assignee changes.",
+    "设置高优先级，切换接手资格。负责人变化时优先级应保留。"
   ]
 })

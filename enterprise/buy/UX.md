@@ -1,43 +1,33 @@
-# ERP / Odoo · Request for quotation · 询价转采购订单
+# ERP / Request for quotation · 询价转采购订单
 
-[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-buy)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [demo.js](demo.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-buy)
 
-> When does the buyer need a separate approval action?　采购员什么时候需要单独的批准动作？
+**Role · 岗位**　Buyer · 采购员　　**Design language · 设计语言**　Order header · 单据状态栏
 
-[odoo/odoo · 29b724d9](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db) · [File change · 文件变更 2026-11-24](https://github.com/odoo/odoo/commit/8e2236764da419a98abba018b60707fce7427f84) · [Project reference · 项目参考](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db)
+> When does the buyer need a separate approval action? · 采购员什么时候需要单独的批准动作？
 
-## Interaction proposals · 体验建议
+Local simulation with fictional records. Billy is a sample alias. Projects are design references. 模拟数据仅供本地交互，Billy 为示例昵称。参考项目不提供这些业务记录。
 
-### Quotation　发送与确认
+**Same action · 同一步操作**　Open approval review · 查看待批准动作
 
-Draft and sent states both expose confirmation.　草稿与已发送状态均有确认入口。
+**DESIGN.md + UX.md**　Name the handoff and isolate the approval step. · 明确交接对象，单独放置批准动作。
 
-[purchase_views.xml · L115–122](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/purchase/views/purchase_views.xml#L115-L122)　`action_rfq_send` `button_confirm` `draft` `sent`
+**Try it · 试一试**　Follow PO-708 into approval, check the handoff and approve. Undo to return to the decision. · 进入 PO-708 的待批准阶段，核对交接后批准。撤销后回到原决策点。
 
-**Proposal · 建议**　Name the document type in the send action.　发送时写明发的是询价单还是采购单。
+Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
-### Approval　批准入口
+## Adaptation notes · 接入其他项目时的建议
 
-Approval has state and group restrictions.　批准入口受状态和用户组约束。
+**Quotation · 发送与确认**　Name the document type in the send action. · 发送时写明发的是询价单还是采购单。
 
-[purchase_views.xml · L116–119](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/purchase/views/purchase_views.xml#L116-L119)　`button_approve` `groups`
+**Approval · 批准入口**　Explain the approval handoff when confirmation is pending. · 进入待批准后提示下一步由谁处理。
 
-**Proposal · 建议**　Explain the approval handoff when confirmation is pending.　进入待批准后提示下一步由谁处理。
+**Fulfillment · 履约列**　Explain the price lock beside billed quantity. · 单价锁定时关联提示已开票数量。
 
-### Fulfillment　履约列
+[Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#buy` · Request for quotation · 询价转采购订单
 
-Billed quantity affects unit price editing.　已开票数量影响单价可编辑性。
+![Request for quotation · 询价转采购订单 · DESIGN](design.png)
 
-[purchase_views.xml · L299–311](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/purchase/views/purchase_views.xml#L299-L311)　`qty_received` `qty_invoiced` `price_unit`
+![Request for quotation · 询价转采购订单 · DESIGN + UX](design-ux.png)
 
-**Proposal · 建议**　Explain the price lock beside billed quantity.　单价锁定时关联提示已开票数量。
-
-**Verify in source · 源码复核**　Trace confirmation and approval to separate buttons.　指出确认和批准各自的显示条件。
-
-**Scope · 边界**　View declarations do not specify local approval limits.　视图无法确定企业实际审批额度。
-
-These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
-
-![Odoo · Request for quotation · 询价转采购订单 · DESIGN.md](design.png)
-
-![Odoo · Request for quotation · 询价转采购订单 · DESIGN.md + UX.md](design-ux.png)
+[Odoo · 29b724d9](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db) · [File change · 文件变更 2026-11-24](https://github.com/odoo/odoo/commit/8e2236764da419a98abba018b60707fce7427f84) · [Reference · 项目参考](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db)

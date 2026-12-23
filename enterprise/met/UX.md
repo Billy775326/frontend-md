@@ -1,43 +1,33 @@
-# BI / Metabase · Question alerts · 查询提醒
+# BI / Question alerts · 查询提醒
 
-[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-met)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [demo.js](demo.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-met)
 
-> Can the analyst distinguish trigger direction from frequency?　分析师如何分清触发方向和检查频率？
+**Role · 岗位**　Analyst · 分析师　　**Design language · 设计语言**　Alert builder · 提醒配置
 
-[metabase/metabase · 946506f5](https://github.com/metabase/metabase/tree/946506f58eccd6b1017181379a9eddaa6e99ec97) · [File change · 文件变更 2026-11-13](https://github.com/metabase/metabase/commit/a5bb0cb88269ae5c9ce744d3f15a38df197e181a) · [Project reference · 项目参考](https://github.com/metabase/metabase/tree/946506f58eccd6b1017181379a9eddaa6e99ec97)
+> Can the analyst distinguish trigger direction from frequency? · 分析师如何分清触发方向和检查频率？
 
-## Interaction proposals · 体验建议
+Local simulation with fictional records. Billy is a sample alias. Projects are design references. 模拟数据仅供本地交互，Billy 为示例昵称。参考项目不提供这些业务记录。
 
-### Trigger　目标方向
+**Same action · 同一步操作**　Select below goal · 选择低于目标
 
-Trigger labels distinguish exceeding and falling below a goal.　触发文案区分高于和低于目标。
+**DESIGN.md + UX.md**　Restate trigger direction and frequency together. · 在保存前一并复核方向与检查频率。
 
-[CreateOrEditQuestionAlertModal.tsx · L72–89](https://github.com/metabase/metabase/blob/946506f58eccd6b1017181379a9eddaa6e99ec97/frontend/src/metabase/notifications/modals/CreateOrEditQuestionAlertModal/CreateOrEditQuestionAlertModal.tsx#L72-L89)　`goal_above` `goal_below` `isMetric`
+**Try it · 试一试**　Set the goal to 80 and select daily. Check the direction and schedule before saving locally. · 设目标为 80、周期为每天，保存前核对低于目标的触发方向。
 
-**Proposal · 建议**　Repeat the selected direction near save.　保存前重述所选触发方向。
+Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
-### Schedule　检查周期
+## Adaptation notes · 接入其他项目时的建议
 
-The schedule options include intervals and cron.　周期选项包含固定间隔与 cron。
+**Trigger · 目标方向**　Repeat the selected direction near save. · 保存前重述所选触发方向。
 
-[CreateOrEditQuestionAlertModal.tsx · L91–98](https://github.com/metabase/metabase/blob/946506f58eccd6b1017181379a9eddaa6e99ec97/frontend/src/metabase/notifications/modals/CreateOrEditQuestionAlertModal/CreateOrEditQuestionAlertModal.tsx#L91-L98)　`hourly` `daily` `weekly` `monthly` `cron`
+**Schedule · 检查周期**　Translate a custom schedule into readable timing. · 将自定义周期转述为可读的检查时间。
 
-**Proposal · 建议**　Translate a custom schedule into readable timing.　将自定义周期转述为可读的检查时间。
+**Save · 创建与更新**　Keep trigger and schedule editable after a failed save. · 保存失败保留触发条件和周期供修改。
 
-### Save　创建与更新
+[Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#met` · Question alerts · 查询提醒
 
-Create and edit use separate calls and surface errors.　创建与编辑分别调用接口并处理失败。
+![Question alerts · 查询提醒 · DESIGN](design.png)
 
-[CreateOrEditQuestionAlertModal.tsx · L215–239](https://github.com/metabase/metabase/blob/946506f58eccd6b1017181379a9eddaa6e99ec97/frontend/src/metabase/notifications/modals/CreateOrEditQuestionAlertModal/CreateOrEditQuestionAlertModal.tsx#L215-L239)　`isEditMode` `updateNotification` `createNotification` `errorText`
+![Question alerts · 查询提醒 · DESIGN + UX](design-ux.png)
 
-**Proposal · 建议**　Keep trigger and schedule editable after a failed save.　保存失败保留触发条件和周期供修改。
-
-**Verify in source · 源码复核**　Find the direction keys and both save branches.　找出方向键与两条保存路径。
-
-**Scope · 边界**　No alert is scheduled and no message is sent.　未创建提醒或发送消息。
-
-These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
-
-![Metabase · Question alerts · 查询提醒 · DESIGN.md](design.png)
-
-![Metabase · Question alerts · 查询提醒 · DESIGN.md + UX.md](design-ux.png)
+[Metabase · 946506f5](https://github.com/metabase/metabase/tree/946506f58eccd6b1017181379a9eddaa6e99ec97) · [File change · 文件变更 2026-11-13](https://github.com/metabase/metabase/commit/a5bb0cb88269ae5c9ce744d3f15a38df197e181a) · [Reference · 项目参考](https://github.com/metabase/metabase/tree/946506f58eccd6b1017181379a9eddaa6e99ec97)

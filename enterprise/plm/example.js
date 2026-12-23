@@ -1,6 +1,27 @@
 apps.set('plm', {
   "category": "PLM",
   "project": "DocDokuPLM",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Design engineer",
+    "设计工程师"
+  ],
+  "pattern": [
+    "Revision dialog",
+    "版本对话框"
+  ],
+  "action": [
+    "Open cascade check-in",
+    "打开级联签入"
+  ],
+  "delta": [
+    "Separate cancelling the action from skipping the note.",
+    "区分取消签入与跳过说明。"
+  ],
+  "rule": 4,
   "title": [
     "BOM check-in",
     "物料清单级联签入"
@@ -99,5 +120,9 @@ apps.set('plm', {
   "limit": [
     "Historical frontend behavior only. The handler does not prove a server write succeeded.",
     "仅涉及历史前端行为，调用函数无法证明服务端已写入。"
+  ],
+  "trial": [
+    "Cancel and check the checkout owners. Reopen and skip the note to complete check-in without a revision message.",
+    "取消后核对签出人，再打开并跳过说明，完成无说明签入。"
   ]
 })

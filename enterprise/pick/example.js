@@ -1,6 +1,27 @@
 apps.set('pick', {
   "category": "WMS",
   "project": "Odoo",
+  "area": [
+    "Field",
+    "现场作业"
+  ],
+  "role": [
+    "Warehouse clerk",
+    "仓管员"
+  ],
+  "pattern": [
+    "Order header",
+    "单据状态栏"
+  ],
+  "action": [
+    "Inspect reservation",
+    "查看预留步骤"
+  ],
+  "delta": [
+    "Distinguish reserving stock from validating a move.",
+    "区分预留库存与确认移动。"
+  ],
+  "rule": 3,
   "title": [
     "Transfer validation",
     "调拨预留与确认"
@@ -18,8 +39,8 @@ apps.set('pick', {
     "何时应突出确认调拨而非预留？"
   ],
   "layout": [
-    "Compare the transfer list with form header controls.",
-    "对照调拨清单的库位和表头动作。"
+    "Pair the transfer direction with a reservation control before validation.",
+    "在调拨方向下方选择是否预留，再确认移动。"
   ],
   "sections": [
     {
@@ -98,5 +119,9 @@ apps.set('pick', {
   "limit": [
     "No transfer, signature or stock reservation is performed.",
     "没有执行调拨、签名或库存预留。"
+  ],
+  "trial": [
+    "Reserve 12 units. Verify that no stock moves until validation, then undo the transfer.",
+    "预留 12 件。确认调拨前移动量应为零，确认后撤销。"
   ]
 })

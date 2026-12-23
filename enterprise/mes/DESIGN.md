@@ -1,37 +1,25 @@
-# MES / KTG MES · Production feedback · 生产报工审核
+# MES / Production feedback · 生产报工审核
 
-[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-mes)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [demo.js](demo.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-mes)
 
-> Which controls belong to reporting and which belong to review?　报工员和审核人在什么状态下可以操作？
+**Role · 岗位**　Shop operator · 报工员　　**Design language · 设计语言**　Production counter · 数量录入台
 
-[scott1978/ktg-mes-ui · b6b128f4](https://github.com/scott1978/ktg-mes-ui/tree/b6b128f4eb11d98f16f10c6302c8818bad51b30d) · [File change · 文件变更 2022-11-05](https://github.com/scott1978/ktg-mes-ui/commit/8f625fd283fcc71d631d97e2fd3751b4d100dbfd) · [Project reference · 项目参考](https://github.com/scott1978/ktg-mes)
+> Can the operator catch a report that exceeds planned output? · 报工员能否在提交前发现数量超过计划？
 
-**Reading order · 阅读顺序**　Keep workstation and order in the list. Group the two editable counts beneath the read-only total in the report dialog.　清单定位工作站与工单，在报工窗口将两个可编辑数量与只读合计放在一起。
+Local simulation with fictional records. Billy is a sample alias. Projects are design references. 模拟数据仅供本地交互，Billy 为示例昵称。参考项目不提供这些业务记录。
 
-## Page structure · 页面结构
+## Layout · 版面
 
-### Report list　报工清单
+Identify the station and order first. Enter qualified and rejected counts together, then review the sum. · 先确认工作站与工单，在同一组输入合格与不合格数量，再核对合计。
 
-The row actions for editing and removal are gated by PREPARE.　行内修改、删除入口检查 PREPARE 状态。
+**Same action · 同一步操作**　Open quantity review · 核对报工数量
 
-[index.vue · L112–163](https://github.com/scott1978/ktg-mes-ui/blob/b6b128f4eb11d98f16f10c6302c8818bad51b30d/src/views/mes/pro/feedback/index.vue#L112-L163)　`PREPARE`
+![Production feedback · 生产报工审核 · DESIGN](design.png)
 
-### Output quantities　合格与不合格
+**DESIGN.md + UX.md**　Keep the sum beside both counts and locate missing inputs. · 在两项旁显示合计，定位未填数量。
 
-The total is read-only. The two quality counts are editable controls.　报工总数为只读，合格和不合格数量分开录入。
+![Production feedback · 生产报工审核 · DESIGN + UX](design-ux.png)
 
-[index.vue · L175–249](https://github.com/scott1978/ktg-mes-ui/blob/b6b128f4eb11d98f16f10c6302c8818bad51b30d/src/views/mes/pro/feedback/index.vue#L175-L249)　`workorderCode` `taskCode` `quantityFeedback` `quantityQualified` `quantityUnquanlified`
+[Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#mes` · Production feedback · 生产报工审核
 
-### Review actions　提交与审核
-
-Save and submit require preparation outside view mode. Review checks approval state and record identity.　准备状态且非查看模式可保存提交，审核动作检查审批中状态和记录标识。
-
-[index.vue · L285–289](https://github.com/scott1978/ktg-mes-ui/blob/b6b128f4eb11d98f16f10c6302c8818bad51b30d/src/views/mes/pro/feedback/index.vue#L285-L289)　`PREPARE` `APPROVING` `recordId`
-
-**Scope · 边界**　This historical UI snapshot cannot establish current server permissions or machine output.　此处采用历史前端快照，无法据此判断现行服务端权限或设备产量。
-
-These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
-
-![KTG MES · Production feedback · 生产报工审核 · DESIGN.md](design.png)
-
-![KTG MES · Production feedback · 生产报工审核 · DESIGN.md + UX.md](design-ux.png)
+[KTG MES · b6b128f4](https://github.com/scott1978/ktg-mes-ui/tree/b6b128f4eb11d98f16f10c6302c8818bad51b30d) · [File change · 文件变更 2022-11-05](https://github.com/scott1978/ktg-mes-ui/commit/8f625fd283fcc71d631d97e2fd3751b4d100dbfd) · [Reference · 项目参考](https://github.com/scott1978/ktg-mes)

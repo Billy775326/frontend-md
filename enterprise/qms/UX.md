@@ -1,43 +1,33 @@
-# QMS / ERPNext · Inspection criteria · 质检判定规则
+# QMS / Inspection criteria · 质检判定规则
 
-[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-qms)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [demo.js](demo.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-qms)
 
-> Which inspection decisions are manual and which are calculated?　哪些检验结果由人工指定，哪些自动判定？
+**Role · 岗位**　Inspector · 质检员　　**Design language · 设计语言**　Measurement sheet · 测量记录表
 
-[frappe/erpnext · fc7d31b2](https://github.com/frappe/erpnext/tree/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3) · [File change · 文件变更 2026-12-15](https://github.com/frappe/erpnext/commit/a0630a896a3804c585bba488d9c027c72cae0b40) · [Project reference · 项目参考](https://docs.frappe.io/erpnext/quality-inspection)
+> How can an inspector distinguish a missing reading from a failed measurement? · 质检员怎样区分漏填读数和测量超限？
 
-## Interaction proposals · 体验建议
+Local simulation with fictional records. Billy is a sample alias. Projects are design references. 模拟数据仅供本地交互，Billy 为示例昵称。参考项目不提供这些业务记录。
 
-### Inspection　检验来源
+**Same action · 同一步操作**　Check missing readings · 检查缺失读数
 
-Inspection type, reference and sample size belong to the inspection.　检验类型、来源单据与抽样量属于检验单。
+**DESIGN.md + UX.md**　Identify blank inputs before evaluating the inclusive limits. · 判定上下界前先定位缺失值。
 
-[quality_inspection.json · L69–140](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/stock/doctype/quality_inspection/quality_inspection.json#L69-L140)　`inspection_type` `reference_type` `reference_name` `item_code` `sample_size`
+**Try it · 试一试**　Leave B blank, then enter 10.2. Record and undo. Try 10.3 to compare the out-of-range result. · 先留空 B，再填 10.2，记录并撤销。试填 10.3 比较超限结果。
 
-**Proposal · 建议**　Keep the source beside the item before entering readings.　开始录入时同时展示来源单据与物料，减少跨单误录。
+Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
-### Decision scope　判定层级
+## Adaptation notes · 接入其他项目时的建议
 
-Manual checks apply separately to rows and the document. A rejected row affects automatic document status.　行和整单分别检查人工判定开关，拒绝行影响整单自动判定。
+**Inspection · 检验来源**　Keep the source beside the item before entering readings. · 开始录入时同时展示来源单据与物料，减少跨单误录。
 
-[quality_inspection.py · L387–404](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/stock/doctype/quality_inspection/quality_inspection.py#L387-L404)　`manual_inspection` `formula_based_criteria` `readings` `Rejected`
+**Decision scope · 判定层级**　Label the scope of each override and link the summary to the rejected rows. · 分别标出行级和整单人工覆盖，汇总可定位到拒绝行。
 
-**Proposal · 建议**　Label the scope of each override and link the summary to the rejected rows.　分别标出行级和整单人工覆盖，汇总可定位到拒绝行。
+**Numeric limits · 数值边界**　Distinguish missing readings from values outside the interval. · 分别提示缺读数与超出范围，保留原输入。
 
-### Numeric limits　数值边界
+[Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#qms` · Inspection criteria · 质检判定规则
 
-The range check requires a nonblank reading and uses inclusive limits.　区间判断至少需要一个非空读数，包含上下界。
+![Inspection criteria · 质检判定规则 · DESIGN](design.png)
 
-[quality_inspection.py · L447–473](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/stock/doctype/quality_inspection/quality_inspection.py#L447-L473)　`has_reading` `min_value` `max_value` `parse_float`
+![Inspection criteria · 质检判定规则 · DESIGN + UX](design-ux.png)
 
-**Proposal · 建议**　Distinguish missing readings from values outside the interval.　分别提示缺读数与超出范围，保留原输入。
-
-**Verify in source · 源码复核**　Locate both manual switches and explain the all-blank case.　定位两层人工判断与全空读数的判定分支。
-
-**Scope · 边界**　No thresholds, lots or disposition outcomes are supplied.　未提供质检阈值、批次或处置结论。
-
-These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
-
-![ERPNext · Inspection criteria · 质检判定规则 · DESIGN.md](design.png)
-
-![ERPNext · Inspection criteria · 质检判定规则 · DESIGN.md + UX.md](design-ux.png)
+[ERPNext · fc7d31b2](https://github.com/frappe/erpnext/tree/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3) · [File change · 文件变更 2026-12-15](https://github.com/frappe/erpnext/commit/a0630a896a3804c585bba488d9c027c72cae0b40) · [Reference · 项目参考](https://docs.frappe.io/erpnext/quality-inspection)

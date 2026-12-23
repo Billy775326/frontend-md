@@ -1,6 +1,27 @@
 apps.set('ticket', {
   "category": "Support",
   "project": "Frappe Helpdesk",
+  "area": [
+    "Service",
+    "服务与协作"
+  ],
+  "role": [
+    "Service agent",
+    "服务台专员"
+  ],
+  "pattern": [
+    "Message composer",
+    "消息编辑器"
+  ],
+  "action": [
+    "Review reply scope",
+    "核对回复范围"
+  ],
+  "delta": [
+    "Review the selection before reusing a draft.",
+    "复用草稿前先核对接收范围。"
+  ],
+  "rule": 4,
   "title": [
     "Bulk replies",
     "批量回复工单"
@@ -14,12 +35,12 @@ apps.set('ticket', {
     "desk/src/components/ticket-agent/BulkReplyModal.vue": "7c8cf92cf34f73f549c551f5e9b74451d98f081b1d4462f4538baee12cf84cda"
   },
   "question": [
-    "How does attachment handling relate to the selected tickets?",
-    "附件上传和批量回复分别针对哪些工单？"
+    "Which tickets will receive this reply and its attachment?",
+    "哪些工单会收到这条回复及其附件？"
   ],
   "layout": [
-    "Keep the editor, ticket selection and attachment scope visible together.",
-    "在编辑区同时核对工单选集与附件范围。"
+    "Put selected tickets beside the reply and optional attachment. Review the scope below.",
+    "把工单选集和回复正文、附件并排放置，下方复核范围。"
   ],
   "sections": [
     {
@@ -98,5 +119,9 @@ apps.set('ticket', {
   "limit": [
     "No messages or attachments leave this reader.",
     "阅读器不发送消息或附件。"
+  ],
+  "trial": [
+    "Attach the FAQ, deselect Ivy and review again. Only HD-74 should remain before simulated sending.",
+    "附上 FAQ，取消勾选 Ivy 后重新复核。模拟发送前应只剩 HD-74。"
   ]
 })

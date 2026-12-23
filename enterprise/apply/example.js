@@ -1,6 +1,27 @@
 apps.set('apply', {
   "category": "OA",
   "project": "芋道 Yudao",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Employee",
+    "员工"
+  ],
+  "pattern": [
+    "Revision form",
+    "修订表单"
+  ],
+  "action": [
+    "Switch to revision",
+    "切换到修订"
+  ],
+  "delta": [
+    "Retain the draft and show exactly which fields changed.",
+    "保留输入并标出实际变动字段。"
+  ],
+  "rule": 11,
   "title": [
     "Leave workflow",
     "请假发起与修订"
@@ -96,5 +117,9 @@ apps.set('apply', {
   "limit": [
     "Server-side workflow routing requires separate verification.",
     "后端是否重新路由需单独核实。"
+  ],
+  "trial": [
+    "Move the end date back to July 10 to remove the change. Restore July 11 and save the revision.",
+    "将结束日改回 7 月 10 日清除差异，再改为 11 日并保存修订。"
   ]
 })

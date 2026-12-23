@@ -1,6 +1,27 @@
 apps.set('inv', {
   "category": "PLM",
   "project": "InvenTree",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Design engineer",
+    "设计工程师"
+  ],
+  "pattern": [
+    "Split comparison",
+    "双栏对照"
+  ],
+  "action": [
+    "Filter differences",
+    "仅查看差异"
+  ],
+  "delta": [
+    "Preserve references in both columns while comparing quantities.",
+    "比较数量时保留两侧位号。"
+  ],
+  "rule": 6,
   "title": [
     "Compare bills of materials",
     "装配物料清单对比"
@@ -100,5 +121,9 @@ apps.set('inv', {
   "limit": [
     "Matching does not establish engineering interchangeability.",
     "匹配结果无法证明工程互换性。"
+  ],
+  "trial": [
+    "Isolate the changed reference. R-2 increases by two while R-1 disappears from the filtered comparison.",
+    "仅查看差异，R-2 增加两件，R-1 从差异结果隐藏。"
   ]
 })

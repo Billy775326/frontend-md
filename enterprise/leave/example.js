@@ -1,6 +1,27 @@
 apps.set('leave', {
   "category": "HRM",
   "project": "Odoo",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Supervisor",
+    "主管"
+  ],
+  "pattern": [
+    "Review card",
+    "审批卡片"
+  ],
+  "action": [
+    "Switch to validation",
+    "切换到核准阶段"
+  ],
+  "delta": [
+    "Pair the review stage with its permitted decision.",
+    "把审核阶段与可用决策放在一起。"
+  ],
+  "rule": 3,
   "title": [
     "Time off review",
     "休假审批卡片"
@@ -95,5 +116,9 @@ apps.set('leave', {
   "limit": [
     "Actual reviewer rights require the deployed HR policy.",
     "实际审核资格由部署环境决定。"
+  ],
+  "trial": [
+    "Compare validation with refusal on AL-807. Open the attachment and check that the selected decision survives.",
+    "对照 AL-807 的核准和拒绝。展开附件后应保留选择。"
   ]
 })

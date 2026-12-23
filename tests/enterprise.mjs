@@ -5,18 +5,76 @@ import { cases, categories } from '../scripts/enterprise-data.mjs'
 
 const browser = await chromium.launch()
 const capture = process.argv.includes('--capture')
-const page = await browser.newPage({ offline: true, colorScheme: 'light' })
+const page = await browser.newPage({ offline: true })
 page.setDefaultTimeout(4000)
 const errors = []
-page.on('pageerror', e => errors.push(e.message))
-page.on('request', req => { if (!req.url().startsWith('file:')) errors.push(req.url()) })
+page.on('pageerror', (e) => {
+  errors.push(e.message)
+  console.error(e.message)
+})
+page.on('request', (req) => {
+  if (!req.url().startsWith('file:')) errors.push(req.url())
+})
 const url = pathToFileURL('enterprise/index.html').href
-const layout = async () => assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), page.url())
-const mode = async enhanced => {
+const layout = async () =>
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), page.url())
+const state = (id) => page.evaluate((key) => JSON.stringify(drafts.get(key)), id)
+const mode = async (enhanced) => {
   const button = page.locator(enhanced ? '#ux' : '#base')
   await button.focus()
   await page.keyboard.press('Enter')
   assert.equal(await button.getAttribute('aria-pressed'), 'true')
+}
+const click = (selector) => page.locator(selector).click()
+const choose = (key, i) => click(`[data-choice="${key}"][data-value="${i}"]`)
+const fill = (key, value) => page.fill(`[data-field="${key}"]`, value)
+async function exercise(id) {
+  if (id === 'bi') {
+    await choose('region', 1)
+    assert.equal(await page.locator('tbody tr').count(), 4)
+    assert(!(await page.locator('tbody').innerText()).includes('West'))
+    return
+  }
+  if (id === 'hrm') {
+    await fill('date', '2026-07-15')
+    await fill('to', '2026-07-14')
+    assert.equal(await page.locator('[data-field="date"]').count(), 0)
+    await fill('to', '2026-07-16')
+  }
+  if (id === 'scan') {
+    await fill('code', 'BX-70')
+    await click('[data-mark="manual"]')
+    assert(await page.locator('[data-toggle="attempt"]').isDisabled())
+    await click('[data-mark="manual"]')
+  }
+  if (id === 'mes') {
+    await fill('bad', '6')
+    assert(await page.locator('[data-toggle="attempt"]').isDisabled())
+    await fill('bad', '4')
+  }
+  if (id === 'make') await click('[data-mark="ack"]')
+  if (id === 'crm') await choose('team', 1)
+  if (id === 'sales') await choose('format', 1)
+  if (id === 'qms') {
+    await page.locator('[data-field="b"]').pressSequentially('10.2')
+    assert.equal(await page.inputValue('[data-field="b"]'), '10.2')
+  }
+  if (id === 'org') await click('[data-toggle="remove"]')
+  if (id === 'wms') {
+    await choose('lot', 1)
+    assert(await page.locator('[data-toggle="attempt"]').isDisabled())
+    await fill('qty', '3')
+  }
+  if (id === 'admin') assert(await page.locator('[data-mark="inherited"]').isDisabled())
+  if (id === 'days') await click('[data-toggle="second"]')
+  await click('[data-toggle="done"]')
+  assert(await page.locator('.success').isVisible(), id)
+  if (id === 'qms') assert.match(await page.locator('.success').innerText(), /合格/)
+  if (id === 'scan') assert.match(await page.locator('tbody').innerText(), /BX-70/)
+  if (id === 'crm' || id === 'admin') assert.equal(await page.locator('tbody tr').count(), 1)
+  if (id === 'stock') assert.match(await page.locator('.surface').innerText(), /已调拨/)
+  await click('[data-toggle="done"]')
+  assert.equal(await page.locator('.success').count(), 0)
 }
 try {
   for (const width of [1240, 360]) {
@@ -25,44 +83,60 @@ try {
     await page.goto(url)
     await layout()
     assert.equal(await page.locator('.grid a').count(), cases.size)
+    await page.selectOption('#project', 'ERPNext')
+    await page.selectOption('#role', 'Picker')
+    await page.selectOption('#pattern', 'Scan station')
+    await page.fill('input[type=search]', '扫码')
+    assert(await page.locator('.grid a[href="#scan"]').isVisible())
+    await page.fill('input[type=search]', 'XYZ!XYZ')
+    assert.equal(await page.locator('.grid a').count(), 0)
+    await click('.filters button')
     for (const [id, item] of cases) {
-      await page.selectOption('select', id)
-      await page.getByRole('heading', { name: item.title[1], exact: true, level: 2 }).first().waitFor()
+      await page.selectOption('#workflow', id)
+      await page.waitForFunction((key) => location.hash === '#' + key && drafts.has(key), id)
+      await mode(false)
+      await click('.crumb button')
+      const initial = await state(id)
+      const checkpoint = await page.evaluate((key) => demos.get(key).checkpoint, id)
+      await click(checkpoint)
+      const selected = await state(id)
+      assert.notEqual(selected, initial, id)
+      const base = await page.locator('.surface').innerHTML()
       for (const enhanced of [false, true]) {
         await mode(enhanced)
         await layout()
-        assert.equal(await page.locator('aside').count(), enhanced ? item.sections.length : 0)
-        const content = await page.locator('article').innerText()
-        for (const s of item.sections) {
-          assert(content.includes(s.fact[1]))
-          assert.equal(content.includes(s.proposal[1]), enhanced)
-          assert.equal(await page.locator(`a[href$="${s.path}#L${s.start}-L${s.end}"]`).count(), 1)
-        }
+        assert.equal(await state(id), selected)
+        if (enhanced) assert.notEqual(await page.locator('.surface').innerHTML(), base, id)
         if (capture && width === 1240) {
-          await page.screenshot({ path: `enterprise/${id}/design${enhanced ? '-ux' : ''}.png`, fullPage: true })
+          await page.evaluate(() => document.activeElement.blur())
+          await page.screenshot({
+            path: `enterprise/${id}/design${enhanced ? '-ux' : ''}.png`,
+            fullPage: true,
+          })
         }
       }
-      const other = categories.get(item.category).find(([key]) => key !== id)
-      if (other) {
-        await page.locator('.bar a').first().click()
+      await exercise(id)
+      await click('.crumb button')
+      assert.equal(await state(id), initial)
+      await click('#language')
+      assert((await page.locator('main').innerText()).includes(item.action[0]))
+      await layout()
+      await click('#language')
+      for (const [key, peer] of categories.get(item.category)) {
+        if (key === id) continue
+        await click(`.bar a[href="#${id}+${key}"]`)
         await page.locator('article').nth(1).waitFor()
         await layout()
-        assert.equal(await page.locator('article h2').last().innerText(), other[1].title[1])
-      }
-      await page.click('#language')
-      assert((await page.locator('main').innerText()).includes(item.verify[0]))
-      await layout()
-      await page.click('#language')
-      if (other) {
-        await page.locator('.bar a').first().click()
+        assert.equal(await page.locator('article h2').last().innerText(), peer.title[1])
+        await click('.bar a')
         await page.locator('article').nth(1).waitFor({ state: 'detached' })
       }
     }
-    await page.click('nav a')
+    await click('nav a')
     await page.locator('.grid').waitFor()
+    console.log('Enterprise workflows passed at ' + width)
   }
   assert.deepEqual(errors, [])
-  console.log(cases.size + ' enterprise studies passed in Chinese and English, desktop and mobile')
 } finally {
   await browser.close()
 }

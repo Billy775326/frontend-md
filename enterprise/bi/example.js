@@ -1,6 +1,27 @@
 apps.set('bi', {
   "category": "BI",
   "project": "Apache Superset",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Analyst",
+    "分析师"
+  ],
+  "pattern": [
+    "Drilldown table",
+    "下钻表格"
+  ],
+  "action": [
+    "Change page size",
+    "切换每页条数"
+  ],
+  "delta": [
+    "Retain the filter and announce the page reset.",
+    "保留过滤条件，提示返回第一页。"
+  ],
+  "rule": 11,
   "title": [
     "Drill to detail",
     "图表明细下钻"
@@ -20,8 +41,8 @@ apps.set('bi', {
     "分析师调整明细页大小后哪些状态会改变？"
   ],
   "layout": [
-    "Keep chart context in the modal header and filter tags above the paged results.",
-    "图表上下文留在弹窗标题，过滤标签位于分页结果上方。"
+    "Keep the revenue and row count above a paged invoice table with region and page size controls.",
+    "收入和记录数位于发票表上方，区域与每页条数控制明细范围。"
   ],
   "sections": [
     {
@@ -99,5 +120,9 @@ apps.set('bi', {
   "limit": [
     "No dashboard, query results or measured latency is included.",
     "未接入实际仪表盘、查询结果或延迟指标。"
+  ],
+  "trial": [
+    "Start on page two, change to four rows, then filter to East. Verify four rows and a total of 130 USD.",
+    "从第二页切到每页四条，再筛选 East，核对四条记录合计 130 美元。"
   ]
 })

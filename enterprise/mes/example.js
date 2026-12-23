@@ -1,6 +1,27 @@
 apps.set('mes', {
   "category": "MES",
   "project": "KTG MES",
+  "area": [
+    "Field",
+    "现场作业"
+  ],
+  "role": [
+    "Shop operator",
+    "报工员"
+  ],
+  "pattern": [
+    "Production counter",
+    "数量录入台"
+  ],
+  "action": [
+    "Open quantity review",
+    "核对报工数量"
+  ],
+  "delta": [
+    "Keep the sum beside both counts and locate missing inputs.",
+    "在两项旁显示合计，定位未填数量。"
+  ],
+  "rule": 5,
   "title": [
     "Production feedback",
     "生产报工审核"
@@ -14,12 +35,12 @@ apps.set('mes', {
     "src/views/mes/pro/feedback/index.vue": "e05ffd17213ec492a418d9d6184b1ebc89fd8f17e0cae238cefac8905547e88b"
   },
   "question": [
-    "Which controls belong to reporting and which belong to review?",
-    "报工员和审核人在什么状态下可以操作？"
+    "Can the operator catch a report that exceeds planned output?",
+    "报工员能否在提交前发现数量超过计划？"
   ],
   "layout": [
-    "Keep workstation and order in the list. Group the two editable counts beneath the read-only total in the report dialog.",
-    "清单定位工作站与工单，在报工窗口将两个可编辑数量与只读合计放在一起。"
+    "Identify the station and order first. Enter qualified and rejected counts together, then review the sum.",
+    "先确认工作站与工单，在同一组输入合格与不合格数量，再核对合计。"
   ],
   "sections": [
     {
@@ -96,5 +117,9 @@ apps.set('mes', {
   "limit": [
     "This historical UI snapshot cannot establish current server permissions or machine output.",
     "此处采用历史前端快照，无法据此判断现行服务端权限或设备产量。"
+  ],
+  "trial": [
+    "Change rejected units to 6 to exceed the plan. Correct to 4 and submit exactly 50 units.",
+    "把不合格数改为 6 触发超计划提示，改为 4 后提交合计 50 件。"
   ]
 })

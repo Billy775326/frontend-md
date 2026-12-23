@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
+import { cases, categories } from './enterprise-data.mjs'
 
 const update = process.argv.includes('--write')
 const repo = 'https://github.com/Billy775326/frontend-md'
@@ -244,12 +245,19 @@ function resultText(result) {
 }
 
 const browse = []
+const lookup = []
+const studyURL = id => wiki + '/Enterprise-' + id
+const lookupURL = wiki + '/Gallery-Index'
+const allCount = examples.length + cases.size
 for (const [group, items] of groups) {
   const page = 'Gallery-' + group
   const en = category(index, group).replace(/ \(\d+\)$/, '')
   const zhCategory = category(chinese, group).replace(/（\d+）$/, '')
   const categoryLink = link(en + ' · ' + zhCategory, wiki + '/' + page)
   browse.push(`| ${link(en, wiki + '/' + page)} | ${link(zhCategory, wiki + '/' + page)} | ${items.length} |`)
+  for (const item of items) {
+    lookup.push(`| ${link(item.name, exampleURL(item))} | ${item.task} · ${item.zh} | ${en} · ${zhCategory} |`)
+  }
   const localLink = item => link(item.name, jump(previewID(item)))
   const directory = table('| Example · 示例 | Task · 任务 |', items.map(item =>
     `| ${link(item.name, exampleURL(item))} | ${item.task} · ${item.zh} |`))
@@ -345,12 +353,29 @@ for (const [group, items] of groups) {
   body.push(gallery + ' · ' + topics)
   pages.set(page, body.join('\n\n'))
 }
+for (const [key, entries] of categories) {
+  const target = wiki + '/Gallery-workflow-' + key
+  const names = entries.map(([, item]) => item.title[1]).join(' · ')
+  browse.push(`| ${link(key, target)} | ${link(names, target)} | ${entries.length} |`)
+  for (const [id, item] of entries) {
+    lookup.push(`| ${link(item.project, studyURL(id))} | ${item.title.join(' · ')} | ${key} · ${item.role.join(' · ')} · ${item.pattern.join(' · ')} |`)
+  }
+}
+assert.equal(lookup.length, allCount)
+pages.set('Gallery-Index', [
+  gallery + ' · ' + topics,
+  '# Find a workflow · 查找案例',
+  'Use Find on page (Ctrl+F or ⌘F) to search by task or reference. 使用浏览器页内查找搜索任务、参考项目、岗位或设计语言。',
+  'All examples use fictional data. Project names identify design references. 全部案例使用模拟数据，项目名称仅标明设计参考。',
+  table('| Reference · 参考 | Task · 业务流程 | Category and context · 分类与场景 |', lookup.sort()),
+].join('\n\n'))
 const featured = examples.find(item => item.id === 'anthropic')
 pages.set('Gallery', [
-  [topics, link('Enterprise · 企业应用与管理后台', wiki + '/Enterprise'), guide].join(' · '),
+  [link('Find a workflow · 查找案例', lookupURL), topics, guide].join(' · '),
   '# Workflow gallery · 交互对照图库',
-  `[${groups.size} categories · 分类](#user-content-categories) · [Five journeys · 五套精选](#user-content-highlights) · ` +
-    link(examples.length + ' UX.md · 体验设计与取舍', repo + '/tree/main/ux'),
+  `[${allCount} examples · ${groups.size + categories.size} categories · 全部分类](#user-content-categories) · [Five journeys · 五套精选](#user-content-highlights) · ` +
+    link('Browse by role · 按岗位选型', wiki + '/Enterprise'),
+  'Compare the same action in two designs using fictional records. 选择任务，对照同一操作前提下的两版设计。所有示例使用模拟数据。',
   marker(previewID(featured)),
   '**' + link('Anthropic · 研究简报审阅', exampleURL(featured)) + '**　Can the study support a claim about phone readers? 研究结论适用于手机读者吗？',
   inlinePair(featured),
@@ -371,8 +396,8 @@ pages.set('Gallery', [
     return '- ' + link(sample.name + ' · ' + task, exampleURL(sample)) + ' — ' + zh
   }).join('\n'),
   '## Sources · 示例从哪里来？',
-  'Each page links to an upstream visual reference, the shared page data and the example interaction. Screenshots come from the local demo.',
-  '上游 DESIGN.md 提供视觉参考。场景、交互提案和数据由本项目编写，截图来自本地演示。示例没有使用品牌历史截图、真实用户数据或 A/B 测试结果。',
+  'References and open-source projects inform the designs. Both modes are local simulations. Open the offline example linked on each page.',
+  '项目与上游设计文档提供参考。场景、交互提案和数据由本项目编写，截图来自本地演示。示例没有使用品牌历史截图、真实用户数据或 A/B 测试结果。',
   link('How examples are made · 制作方法', repo + '/blob/main/examples/gallery/README.md'),
 ].join('\n\n'))
 
@@ -402,6 +427,9 @@ const contents = questions.map((question, i) => {
   const items = examples.filter((item) => item.rule === i + 1)
   const rows = items.map((item) =>
     `| ${link(item.name, exampleURL(item))} | ${item.task} · ${item.zh} |`)
+  for (const [key, item] of cases) {
+    if (item.rule === i + 1) rows.push(`| ${link(item.category + ' · ' + item.project, studyURL(key))} | ${item.title.join(' · ')} |`)
+  }
   // The queue walkthrough covers dialog focus and end-to-end acceptance.
   if ([7, 16].includes(i + 1)) {
     const page = i + 1 === 7 ? 'UI' : 'UX'
@@ -423,6 +451,9 @@ pages.set('UX-Questions', [
   '### Access and evaluation · 可用性与验收', contents.slice(11).join('\n'),
   ...sections,
 ].join('\n\n'))
+for (const id of cases.keys()) {
+  for (const page of ['UX-Questions', 'Gallery-Index']) assert(pages.get(page).includes('(' + studyURL(id) + ')'), id)
+}
 const anchors = new Set()
 for (const [name, body] of pages) {
   for (const [, id] of body.matchAll(/<a name="([^"]+)"/g)) {
@@ -485,7 +516,7 @@ for (const [name, body] of pages) {
     }
   }
 }
-if (update) {
+if (update || process.argv.includes('--wiki')) {
   mkdirSync('wiki-preview', { recursive: true })
   for (const [name, body] of pages) writeFileSync('wiki-preview/' + name + '.md', body + '\n')
 }

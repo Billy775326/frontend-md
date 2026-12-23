@@ -1,20 +1,20 @@
 # frontend-md
 
-[134 套体验设计与取舍](../ux/README.md) · [English](../README.md) · [中文 Wiki](https://github.com/Billy775326/frontend-md/wiki/Home-zh-CN) · [快速入门](https://github.com/Billy775326/frontend-md/wiki/Getting-Started-zh-CN) · [按交互问题查找](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [134 套效果对照](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [六个设计问题](FRONTEND.zh-CN.md) · [中文交互规范](UX.zh-CN.md)
+[134 套体验设计与取舍](../ux/README.md) · [English](../README.md) · [中文 Wiki](https://github.com/Billy775326/frontend-md/wiki/Home-zh-CN) · [快速入门](https://github.com/Billy775326/frontend-md/wiki/Getting-Started-zh-CN) · [按交互问题查找](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [全部交互对照](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [六个设计问题](FRONTEND.zh-CN.md) · [中文交互规范](UX.zh-CN.md)
 
 **面向 AI 辅助前端开发的设计决策指南。** 从用户要完成的事出发，辨认产品应保留的视觉语言，选择交互方式，验证用户能否完成任务、发现错误并恢复。
 
-每份 UX.md 都说明用户目标、连续操作、恢复方式和验证问题。两版使用同一批虚构数据，在同一步截图。可以先看[五套精选](FRONTEND.zh-CN.md#五套完整流程)，也可以从 [11 个分类](https://github.com/Billy775326/frontend-md/wiki/Gallery#user-content-categories)选择业务场景。在 Wiki 中点任一缩略图就能原位展开两版截图，再点一次收起。设计假设仍需真实用户验证。
+每份 UX.md 都说明用户目标、连续操作、恢复方式和验证问题。两版使用同一批虚构数据，在同一步截图。可以先看[五套精选](FRONTEND.zh-CN.md#五套完整流程)，也可以从 [全部分类](https://github.com/Billy775326/frontend-md/wiki/Gallery#user-content-categories)选择业务场景。在 Wiki 中点任一缩略图就能原位展开两版截图，再点一次收起。设计假设仍需真实用户验证。
 
 **编辑入口放在哪里？** [高频状态更新](../profiles/productivity/monday.md)可以直接放在单元格里。[采购审批](../profiles/productivity/sap.md)需要先核对金额和例外。监测列表要跨行对比数据，低频修改可以放到详情。同一个动作在不同任务里有不同安排。
 
 ## 企业应用与管理员端
 
-[按角色选型](../enterprise/README.md) · [Wiki 源码案例](https://github.com/Billy775326/frontend-md/wiki/Enterprise) · [管理员角色映射](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)
+[按角色选型](../enterprise/README.md) · [Wiki 交互对照](https://github.com/Billy775326/frontend-md/wiki/Enterprise) · [管理员角色映射](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)
 
-企业区收录 16 个公开仓库的 25 个页面案例，覆盖 14 个分类。可对照 [OpenBoxes 出库拣货](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms)与 [Odoo 调拨预留](https://github.com/Billy775326/frontend-md/wiki/Enterprise-pick)，或比较 [Keycloak 角色来源](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)与[芋道部门权限](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scope)。
+在[统一索引](https://github.com/Billy775326/frontend-md/wiki/Gallery-Index)按任务查找。解压后打开 `enterprise/index.html`，组合筛选参考项目、岗位、业务流程与设计语言。可对照[批次分配](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms)与[扫码拣货](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scan)，或试用[批量休假审批](https://github.com/Billy775326/frontend-md/wiki/Enterprise-days)。
 
-解压后打开 `enterprise/index.html`。每个案例都有 DESIGN.md、UX.md 和 WORKFLOW.md。图片展示源码阅读器，分开标注上游实现与体验建议，不含企业业务记录。运行 `npm run enterprise:sources` 可联网核对文件摘要与引用标识符。企业案例与 134 套视觉参考独立计数。
+每套均提供 DESIGN.md、UX.md 和 WORKFLOW.md。两版使用相同的模拟数据，项目仅作设计参考。输入只保留在本地内存，刷新后重置。执行 `npm run enterprise:sources` 可联网核对参考项目文件和标识符。
 
 ## 按业务任务选型
 

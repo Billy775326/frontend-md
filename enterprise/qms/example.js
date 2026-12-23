@@ -1,6 +1,27 @@
 apps.set('qms', {
   "category": "QMS",
   "project": "ERPNext",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Inspector",
+    "质检员"
+  ],
+  "pattern": [
+    "Measurement sheet",
+    "测量记录表"
+  ],
+  "action": [
+    "Check missing readings",
+    "检查缺失读数"
+  ],
+  "delta": [
+    "Identify blank inputs before evaluating the inclusive limits.",
+    "判定上下界前先定位缺失值。"
+  ],
+  "rule": 5,
   "title": [
     "Inspection criteria",
     "质检判定规则"
@@ -15,12 +36,12 @@ apps.set('qms', {
     "erpnext/stock/doctype/quality_inspection/quality_inspection.py": "13ba804f8c698f984f41edfc0ed9bd8a188bea61218df4d13a6c19ddcbee6119"
   },
   "question": [
-    "Which inspection decisions are manual and which are calculated?",
-    "哪些检验结果由人工指定，哪些自动判定？"
+    "How can an inspector distinguish a missing reading from a failed measurement?",
+    "质检员怎样区分漏填读数和测量超限？"
   ],
   "layout": [
-    "Separate the inspection reference, specification readings and document decision.",
-    "分层显示检验来源、每项读数和整单判定，区分人工覆盖的范围。"
+    "Keep the specification and unit visible above the two readings. Review before recording a decision.",
+    "在两个读数上方展示规格与单位，检查后再记录判定。"
   ],
   "sections": [
     {
@@ -101,5 +122,9 @@ apps.set('qms', {
   "limit": [
     "No thresholds, lots or disposition outcomes are supplied.",
     "未提供质检阈值、批次或处置结论。"
+  ],
+  "trial": [
+    "Leave B blank, then enter 10.2. Record and undo. Try 10.3 to compare the out-of-range result.",
+    "先留空 B，再填 10.2，记录并撤销。试填 10.3 比较超限结果。"
   ]
 })

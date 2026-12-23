@@ -4,7 +4,7 @@
 
 ### Added
 
-- Compare 25 enterprise pages across 14 categories and 16 public repositories in the Wiki and the bilingual offline reader. Each study links to pinned source lines and separates project behavior from proposed interactions.
+- Explore enterprise simulations in the shared Wiki gallery, task index and UX questions. Filter offline by role, workflow, reference project and design language. New examples include bulk leave decisions, organization membership, barcode picking and transfer completion.
 
 - Follow a multi-step exercise for each of 134 templates. Each UX.md covers the user decision, visual constraints, recovery, adaptation and proposed participant checks.
 
@@ -21,7 +21,7 @@
 
 ### Changed
 
-- The enterprise reader replaces the previous simulated transactions with read-only source studies. Existing case URLs still work. Use `npm run enterprise:sources` to verify the pinned files online.
+- Enterprise examples now show two interactive designs using identical fictional inputs. Original Wiki links still work. Project references and source lines remain available in WORKFLOW.md.
 
 - Start with user decisions and visual continuity in the English and Chinese guides. All 134 comparisons now capture both versions after the same action. Find UX.md under “体验设计与取舍” in the Wiki and profile pages.
 

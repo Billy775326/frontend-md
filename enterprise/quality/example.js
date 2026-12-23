@@ -1,6 +1,27 @@
 apps.set('quality', {
   "category": "QMS",
   "project": "ERPNext",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Quality engineer",
+    "质量工程师"
+  ],
+  "pattern": [
+    "Revision form",
+    "修订表单"
+  ],
+  "action": [
+    "Select prevention",
+    "选择预防措施"
+  ],
+  "delta": [
+    "Separate the action type from the read-only status.",
+    "分开措施类型与只读状态。"
+  ],
+  "rule": 3,
   "title": [
     "Quality action",
     "纠正与预防措施"
@@ -14,12 +35,12 @@ apps.set('quality', {
     "erpnext/quality_management/doctype/quality_action/quality_action.json": "4c7ee07c833b146ae6fe8ae083f808a455d1634e77f530cfdf163ec3fb796168"
   },
   "question": [
-    "Where is a corrective action linked to its review?",
-    "纠正措施怎样关联评审？"
+    "Does saving prevention measures close the review?",
+    "保存预防措施是否会关闭评审？"
   ],
   "layout": [
-    "Connect the quality goal to action type, resolutions and review.",
-    "从质量目标追踪措施类型、解决记录和评审。"
+    "Keep the review reference and current status above the choice of action and the editable plan.",
+    "评审编号和当前状态位于措施类型与可编辑计划上方。"
   ],
   "sections": [
     {
@@ -96,5 +117,9 @@ apps.set('quality', {
   "limit": [
     "The schema alone does not explain closure automation.",
     "字段定义无法解释自动关闭规则。"
+  ],
+  "trial": [
+    "Write a prevention plan and save it. Verify that the linked review stays open.",
+    "填写预防计划并保存，确认关联评审仍在处理中。"
   ]
 })

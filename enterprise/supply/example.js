@@ -1,6 +1,27 @@
 apps.set('supply', {
   "category": "SCM",
   "project": "Odoo",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Replenishment planner",
+    "补货计划员"
+  ],
+  "pattern": [
+    "Editable grid",
+    "可编辑表格"
+  ],
+  "action": [
+    "Enable automatic ordering",
+    "开启自动补货"
+  ],
+  "delta": [
+    "Explain the quantity lock and preserve manual input.",
+    "说明数量锁定原因并保留手动值。"
+  ],
+  "rule": 3,
   "title": [
     "Replenishment rules",
     "补货规则"
@@ -97,5 +118,9 @@ apps.set('supply', {
   "limit": [
     "No demand forecast or purchase quantity is provided.",
     "没有提供实际需求预测和采购量。"
+  ],
+  "trial": [
+    "Enter 19 manually. Check the automatic result of 30, then switch back to recover 19.",
+    "手动填 19，切到自动核对结果 30，再切回确认手动值仍为 19。"
   ]
 })

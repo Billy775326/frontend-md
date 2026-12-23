@@ -1,6 +1,27 @@
 apps.set('scm', {
   "category": "SCM",
   "project": "frePPLe",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Buyer",
+    "采购员"
+  ],
+  "pattern": [
+    "Status timeline",
+    "状态时间线"
+  ],
+  "action": [
+    "Select completed",
+    "选择已执行"
+  ],
+  "delta": [
+    "Distinguish execution from stock receipt on the timeline.",
+    "在时间线上区分已执行与库存已增加。"
+  ],
+  "rule": 8,
   "title": [
     "Purchase order status",
     "采购计划与入库"
@@ -19,8 +40,8 @@ apps.set('scm', {
     "采购执行完成时，库存是否已经增加？"
   ],
   "layout": [
-    "Follow the grid from order reference to dates. Read status against the model definition.",
-    "沿采购订单表从引用号读到发出与接收日期，再按数据模型解释状态。"
+    "Keep order identity and shipment dates visible as the buyer switches milestones.",
+    "切换采购进度节点时保留订单信息及发出和接收日期。"
   ],
   "sections": [
     {
@@ -102,5 +123,9 @@ apps.set('scm', {
   "limit": [
     "The model describes semantics. No supplier lead times are available.",
     "模型描述状态语义，此处没有供应商实际交期。"
+  ],
+  "trial": [
+    "Compare completed and closed. Only the latter adds 45 units in this exercise.",
+    "比较已执行和已关闭。此演示中只有已关闭会增加 45 件库存。"
   ]
 })

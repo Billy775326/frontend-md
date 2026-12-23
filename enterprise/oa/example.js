@@ -1,6 +1,27 @@
 apps.set('oa', {
   "category": "OA",
   "project": "芋道 Yudao",
+  "area": [
+    "Operations",
+    "业务后台"
+  ],
+  "role": [
+    "Approver",
+    "审批人"
+  ],
+  "pattern": [
+    "Decision form",
+    "审批决策表单"
+  ],
+  "action": [
+    "Choose return",
+    "选择退回"
+  ],
+  "delta": [
+    "Expose the target and separate rejection from revision.",
+    "展示退回目标并分开拒绝与修订。"
+  ],
+  "rule": 4,
   "title": [
     "Task decisions",
     "审批退回与拒绝"
@@ -19,8 +40,8 @@ apps.set('oa', {
     "审批人如何把任务退回到指定节点？"
   ],
   "layout": [
-    "Read the work queue first. Distinguish the return target and reason from the rejection action on the detail page.",
-    "先在待办清单定位流程摘要与发起人，再在详情页区分退回的目标节点、理由和拒绝动作。"
+    "Show the applicant and current review step above the decision. Return opens a target and reason.",
+    "申请人与当前节点置于决策区上方，选择退回时展开目标节点与理由。"
   ],
   "sections": [
     {
@@ -95,5 +116,9 @@ apps.set('oa', {
   "limit": [
     "Actual routing and eligible nodes depend on the deployed process model.",
     "可退回节点、拒绝后的具体路由取决于已部署流程模型。"
+  ],
+  "trial": [
+    "Choose the department lead, change the reason and return the task. Verify the destination and undo.",
+    "选择部门经理，修改理由后退回。核对目标节点并撤销。"
   ]
 })

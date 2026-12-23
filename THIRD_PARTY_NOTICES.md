@@ -2,7 +2,7 @@
 
 ## Enterprise workflows
 
-The [enterprise source studies](enterprise/README.md) cite ERPNext, Frappe HR, Frappe CRM, Frappe Helpdesk, OpenBoxes, KTG MES, Yudao, Odoo, frePPLe, DocDokuPLM, Apache Superset, Keycloak, InvenTree, GLPI, Redmine and Metabase. Each WORKFLOW.md links the exact upstream revision, line ranges and a file change. The reader uses field names, public repository metadata and original commentary. Its screenshots show this project's reader. Upstream code, product interfaces and trademarks remain subject to their respective terms. No endorsement is implied.
+The [enterprise workflows](enterprise/README.md) link to public reference projects, including ERPNext, Odoo, OpenBoxes, InvenTree, Grafana, OrangeHRM and Keycloak. Each WORKFLOW.md identifies the relevant upstream files by commit and line range. The simulations, fictional data and screenshots are original examples. Billy is a sample alias. Upstream products, trademarks and source files retain their respective terms. No endorsement is implied.
 
 ## Awesome DESIGN.md
 

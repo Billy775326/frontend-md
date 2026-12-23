@@ -1,6 +1,27 @@
 apps.set('serv', {
   "category": "ITSM",
   "project": "GLPI",
+  "area": [
+    "Service",
+    "服务与协作"
+  ],
+  "role": [
+    "Service agent",
+    "服务台专员"
+  ],
+  "pattern": [
+    "Linked selectors",
+    "联动选择器"
+  ],
+  "action": [
+    "Change impact",
+    "调整影响范围"
+  ],
+  "delta": [
+    "Show the example matrix used to calculate priority.",
+    "显示演示优先级矩阵，方便核对联动结果。"
+  ],
+  "rule": 10,
   "title": [
     "Ticket priority",
     "服务工单优先级"
@@ -97,5 +118,9 @@ apps.set('serv', {
   "limit": [
     "The view does not define an organization’s calculation matrix.",
     "视图无法确定组织的计算矩阵。"
+  ],
+  "trial": [
+    "Switch impact to team, then urgency to urgent. Check the example matrix and record P1.",
+    "切至团队影响，再选紧急，对照示例矩阵登记 P1。"
   ]
 })

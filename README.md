@@ -1,10 +1,10 @@
 # frontend-md
 
-[134 task-specific UX.md files](ux/README.md) · [简体中文](docs/README.zh-CN.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki) · [Getting started](https://github.com/Billy775326/frontend-md/wiki/Getting-Started) · [Find by UX question](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [Compare 134 examples](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Six design decisions](FRONTEND.md) · [UX.md](UX.md)
+[134 task-specific UX.md files](ux/README.md) · [简体中文](docs/README.zh-CN.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki) · [Getting started](https://github.com/Billy775326/frontend-md/wiki/Getting-Started) · [Find by UX question](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [Workflow gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Six design decisions](FRONTEND.md) · [UX.md](UX.md)
 
 **A design decision guide for AI-assisted frontend development.** Start with a user goal, preserve the product’s visual language, choose how the interaction works and check that people can finish and recover.
 
-Each of the [134 journeys](ux/README.md) pairs a visual reference with a user decision, a multi-step exercise, a way back and a proposed usability check. The two screenshots capture the same action on the same fictional records. Start with [five examples](FRONTEND.md#five-user-journeys) or [compare across 11 categories](https://github.com/Billy775326/frontend-md/wiki/Gallery#user-content-categories). In the Wiki, select either thumbnail to expand both screenshots in place. The examples are design proposals awaiting participant feedback.
+Each of the [134 journeys](ux/README.md) pairs a visual reference with a user decision, a multi-step exercise, a way back and a proposed usability check. The two screenshots capture the same action on the same fictional records. Start with [five examples](FRONTEND.md#five-user-journeys) or [browse by category](https://github.com/Billy775326/frontend-md/wiki/Gallery#user-content-categories). In the Wiki, select either thumbnail to expand both screenshots in place. The examples are design proposals awaiting participant feedback.
 
 **Where should an edit action go?** Put a frequent [status change](profiles/productivity/monday.md) in its cell. Show the amount and exceptions before a [purchase approval](profiles/productivity/sap.md). In a comparison table, give the space to data and move infrequent edits into detail. The same operation can need different controls.
 
@@ -12,7 +12,7 @@ Each of the [134 journeys](ux/README.md) pairs a visual reference with a user de
 
 [Browse by role](enterprise/README.md) · [Wiki comparisons](https://github.com/Billy775326/frontend-md/wiki/Enterprise) · [Administrator access](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)
 
-Explore 25 page studies in 14 categories from 16 public repositories. Compare [OpenBoxes picking](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms) with [Odoo transfers](https://github.com/Billy775326/frontend-md/wiki/Enterprise-pick) or [Keycloak roles](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin) with [Yudao department access](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scope). Open `enterprise/index.html` from the extracted repository. The reader shows pinned source references and proposed UX changes without business records. The screenshots show the reader. The 134 visual profiles remain separate.
+Use the [shared index](https://github.com/Billy775326/frontend-md/wiki/Gallery-Index) to find a workflow. Open `enterprise/index.html` after extraction to filter by reference project, role, process and design language. Compare [lot allocation](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms) with [barcode picking](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scan), or try [bulk leave approval](https://github.com/Billy775326/frontend-md/wiki/Enterprise-days). Both modes use the same fictional records. Project names identify references. Inputs stay local and reset on reload.
 
 ## Choose a UX.md
 

@@ -1,6 +1,27 @@
 apps.set('wms', {
   "category": "WMS",
   "project": "OpenBoxes",
+  "area": [
+    "Field",
+    "现场作业"
+  ],
+  "role": [
+    "Picker",
+    "拣货员"
+  ],
+  "pattern": [
+    "Allocation sheet",
+    "批次分配表"
+  ],
+  "action": [
+    "Edit lot allocation",
+    "修改批次分配"
+  ],
+  "delta": [
+    "Keep lot and expiry aligned with the quantity editor.",
+    "在改数量时保持批次和效期对齐。"
+  ],
+  "rule": 6,
   "title": [
     "Outbound picking",
     "出库拣货分配"
@@ -15,12 +36,12 @@ apps.set('wms', {
     "src/js/components/stock-movement-wizard/modals/EditPickModal.jsx": "07c322fc7caed97445ccb3302914597ec4f9efaa08672849c7d03950f9b72477"
   },
   "question": [
-    "What must a picker check before changing a lot or refreshing the pick list?",
-    "拣货员换批次或刷新拣货单前应核对什么？"
+    "Which lot has enough stock to fill the requested quantity?",
+    "哪个批次有足够的可用库存满足拣货数量？"
   ],
   "layout": [
-    "Use the pick list for demand and the edit dialog for available stock. Align lot, expiry and bin across both surfaces.",
-    "拣货清单看需求，分配窗口看可用库存。两个视图的批次、效期和库位应按同一顺序排列。"
+    "Compare lots, expiry and available units in the stock table, then edit the allocation below.",
+    "在库存表比较批次、效期和可用数量，再在下方调整分配。"
   ],
   "sections": [
     {
@@ -101,5 +122,9 @@ apps.set('wms', {
   "limit": [
     "No stock records, scanner integration or inventory updates are included.",
     "这里没有接入真实库存、扫描设备或库存写入接口。"
+  ],
+  "trial": [
+    "Switch to B-08. Four exceeds the available three. Enter three, save and undo without losing the lot.",
+    "切到 B-08。原数量 4 超过可用量 3。改成 3 保存，撤销后保留批次。"
   ]
 })

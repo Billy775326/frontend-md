@@ -1,37 +1,25 @@
-# ITSM / GLPI · Ticket priority · 服务工单优先级
+# ITSM / Ticket priority · 服务工单优先级
 
-[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-serv)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [demo.js](demo.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-serv)
 
-> How do urgency and impact change priority?　紧急度与影响范围如何影响优先级？
+**Role · 岗位**　Service agent · 服务台专员　　**Design language · 设计语言**　Linked selectors · 联动选择器
 
-[glpi-project/glpi · 20ca650b](https://github.com/glpi-project/glpi/tree/20ca650b17d57e38abb5e5f9a818634c09bb74f4) · [File change · 文件变更 2026-12-03](https://github.com/glpi-project/glpi/commit/d8865c45048e47ea4a9f042aeb90ecfc1eb880f3) · [Project reference · 项目参考](https://github.com/glpi-project/glpi/tree/20ca650b17d57e38abb5e5f9a818634c09bb74f4)
+> How do urgency and impact change priority? · 紧急度与影响范围如何影响优先级？
 
-**Reading order · 阅读顺序**　Read the two input selectors and the resulting priority as a group.　将两个输入与优先级结果放在同一区域核对。
+Local simulation with fictional records. Billy is a sample alias. Projects are design references. 模拟数据仅供本地交互，Billy 为示例昵称。参考项目不提供这些业务记录。
 
-## Page structure · 页面结构
+## Layout · 版面
 
-### Urgency　紧急度
+Read the two input selectors and the resulting priority as a group. · 将两个输入与优先级结果放在同一区域核对。
 
-The template checks mandatory and read-only settings for urgency.　模板分别检查紧急度必填与只读条件。
+**Same action · 同一步操作**　Change impact · 调整影响范围
 
-[priority_matrix.html.twig · L38–60](https://github.com/glpi-project/glpi/blob/20ca650b17d57e38abb5e5f9a818634c09bb74f4/templates/components/itilobject/fields/priority_matrix.html.twig#L38-L60)　`urgency` `isMandatoryField` `isReadonlyField`
+![Ticket priority · 服务工单优先级 · DESIGN](design.png)
 
-### Impact　影响范围
+**DESIGN.md + UX.md**　Show the example matrix used to calculate priority. · 显示演示优先级矩阵，方便核对联动结果。
 
-Impact has its own field settings.　影响范围有独立字段约束。
+![Ticket priority · 服务工单优先级 · DESIGN + UX](design-ux.png)
 
-[priority_matrix.html.twig · L64–86](https://github.com/glpi-project/glpi/blob/20ca650b17d57e38abb5e5f9a818634c09bb74f4/templates/components/itilobject/fields/priority_matrix.html.twig#L64-L86)　`impact` `isMandatoryField` `isReadonlyField`
+[Download ZIP · 下载并解压](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html` → `#serv` · Ticket priority · 服务工单优先级
 
-### Priority　联动计算
-
-A selector change requests priority and updates the result.　改变输入后请求优先级并更新控件。
-
-[priority_matrix.html.twig · L118–135](https://github.com/glpi-project/glpi/blob/20ca650b17d57e38abb5e5f9a818634c09bb74f4/templates/components/itilobject/fields/priority_matrix.html.twig#L118-L135)　`urgency` `impact` `priority` `getJson`
-
-**Scope · 边界**　The view does not define an organization’s calculation matrix.　视图无法确定组织的计算矩阵。
-
-These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
-
-![GLPI · Ticket priority · 服务工单优先级 · DESIGN.md](design.png)
-
-![GLPI · Ticket priority · 服务工单优先级 · DESIGN.md + UX.md](design-ux.png)
+[GLPI · 20ca650b](https://github.com/glpi-project/glpi/tree/20ca650b17d57e38abb5e5f9a818634c09bb74f4) · [File change · 文件变更 2026-12-03](https://github.com/glpi-project/glpi/commit/d8865c45048e47ea4a9f042aeb90ecfc1eb880f3) · [Reference · 项目参考](https://github.com/glpi-project/glpi/tree/20ca650b17d57e38abb5e5f9a818634c09bb74f4)
