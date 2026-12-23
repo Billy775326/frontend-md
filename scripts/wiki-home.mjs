@@ -56,11 +56,11 @@ export function home(zh, total, categoryCount) {
       `**frontend-md** 是一个前端设计案例库，收录 ${categoryCount} 个分类、${total} 个案例。每组对照都从同一步操作出发，展示在 ` +
         '`DESIGN.md` 的基础上加入 `UX.md` 后，用户能看到什么、如何操作、怎样恢复。'
     ),
-    `**[${t(enterprise.en, enterprise.zh)}](${enterprise.url})**　${t('Browse by role, workflow and design language.', '按岗位、业务流程和设计语言选择方案。')}`,
+    `**[${t(enterprise.en, enterprise.zh)}](${enterprise.url})**${t(' ', '　')}${t('Browse by role, workflow and design language.', '按岗位、业务流程和设计语言选择方案。')}`,
     t('## Featured comparison', '## 精选对照'),
     '<a name="example-airbnb"></a>',
     t(
-      `**[Airbnb · Shortlisting accommodation](${wiki}/Example-airbnb)**　Two people, two nights. After switching to the map, can you still tell which listing you selected and what the stay will cost?`,
+      `**[Airbnb · Shortlisting accommodation](${wiki}/Example-airbnb)** Two people, two nights. After switching to the map, can you still tell which listing you selected and what the stay will cost?`,
       `**[Airbnb · 住宿候选比较](${wiki}/Example-airbnb)**　两个人住两晚。切到地图后，你还能认出刚才的房源、算清整次住宿的费用吗？`
     ),
     feature,
@@ -75,7 +75,7 @@ export function home(zh, total, categoryCount) {
       '| --- | --- |',
       ...examples.map(
         ([decision, question, id, name]) =>
-          `| **${decision}**　${question} | [${name}](${wiki}/Example-${id}) |`
+          `| **${decision}**${t('<br>', '　')}${question} | [${name}](${wiki}/Example-${id}) |`
       ),
     ].join('\n'),
     t('## Using the examples', '## 使用方法'),
