@@ -1,6 +1,6 @@
 # frontend-md
 
-[English](../README.md) · [134 套选型目录](catalog.zh-CN.md) · [六个设计问题](FRONTEND.zh-CN.md) · [中文交互规范](UX.zh-CN.md)
+[English](../README.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki) · [UI 布局预览](https://github.com/Billy775326/frontend-md/wiki/UI-zh-CN) · [UX 交互演示](https://github.com/Billy775326/frontend-md/wiki/UX-zh-CN) · [134 套选型目录](catalog.zh-CN.md) · [六个设计问题](FRONTEND.zh-CN.md) · [中文交互规范](UX.zh-CN.md)
 
 面向开发者和 AI 编程助手的前端设计决策与验收指南。先看用户要完成的任务，再结合 DESIGN.md 决定信息层级、控件与操作位置，最后验证结果和失败恢复。
 

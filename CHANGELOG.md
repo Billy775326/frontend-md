@@ -8,6 +8,7 @@
 - Two monitoring workflow profiles, a project worksheet and coding-agent instructions.
 - A bilingual offline example with comparison and review layouts, recoverable removal and browser checks.
 - A six-step design guide and English and Chinese indexes for all 134 visual references, with task-specific trade-offs and acceptance cases.
+- English and Chinese Wiki previews show how a filtered task moves between layouts, survives a failed save and returns from Trash.
 
 ### Changed
 

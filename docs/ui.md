@@ -1,5 +1,7 @@
 # Monitoring example workflow
 
+[Preview the layouts](https://github.com/Billy775326/frontend-md/wiki/UI)
+
 One operator reviews synthetic tasks during a single page visit. A task has a stable ID, name, optional plan, latest sample counts and a run state. The example keeps all writes in memory. Reloading resets tasks and trash. There is no account, backend, scheduler or permanent delete.
 
 ## Choose the surface
@@ -26,3 +28,7 @@ The running task supports inspection only. Search matches the current language's
 4. Try keyboard-only navigation, long translations, zoom and a narrow viewport. Verify that focus stays visible and errors are understandable. Record actual observations separately from [automated assertions](../tests/queue.mjs).
 
 For a real service, add role and ownership checks, stale-write protection, failure during removal and ambiguous write recovery. The sample simulates a confirmed failure before mutation. It does not model those server scenarios.
+
+## Refresh the Wiki screenshots
+
+After the [browser setup](../README.md#verification), run `node tests/previews.mjs` at the repository root. This replaces the English and Chinese images in [docs/previews](previews) using local sample data. Review the images and the Wiki instructions together before publishing any change. The scenario checks focus on return, retention after a simulated failure, identity after saving and restoration from Trash.

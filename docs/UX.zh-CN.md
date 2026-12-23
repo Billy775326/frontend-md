@@ -1,5 +1,7 @@
 # UX.md 中文版
 
+[查看失败重试和回收站恢复示例](https://github.com/Billy775326/frontend-md/wiki/UX-zh-CN)
+
 [English](https://github.com/Billy775326/frontend-md/blob/main/UX.md)
 
 适用于 Web 产品开发者和编程助手。配合项目视觉规范和业务流程使用，优先遵守用户要求、权限边界、平台约定与已有产品承诺。只应用相关规则。业务需要例外时，记录原因和验收方法。
