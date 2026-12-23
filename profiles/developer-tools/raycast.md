@@ -16,7 +16,7 @@
 
 **Try · 试一试**　`Open calendar` → `Calendar opened`
 
-[UX.md · 02. Navigation](../../UX.md#02-navigation) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-developer-tools)
+[UX.md · 02. Navigation](../../UX.md#02-navigation) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-raycast)
 
 <!-- gallery:end -->
 

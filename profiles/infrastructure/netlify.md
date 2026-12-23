@@ -16,7 +16,7 @@
 
 **Try · 试一试**　`Finish newer build` → `Build 42 ready`
 
-[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-infrastructure)
+[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-netlify)
 
 <!-- gallery:end -->
 

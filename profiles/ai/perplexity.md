@@ -16,7 +16,7 @@
 
 **Try · 试一试**　`[2] Leaf pigments` → `Source 02`
 
-[UX.md · 02. Navigation](../../UX.md#02-navigation) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-ai)
+[UX.md · 02. Navigation](../../UX.md#02-navigation) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-perplexity)
 
 <!-- gallery:end -->
 

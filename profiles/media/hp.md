@@ -16,7 +16,7 @@
 
 **Try · 试一试**　`Studio 14` → `Driver 14B`
 
-[UX.md · 03. Control selection](../../UX.md#03-control-selection) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+[UX.md · 03. Control selection](../../UX.md#03-control-selection) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-hp)
 
 <!-- gallery:end -->
 

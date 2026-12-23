@@ -1,6 +1,6 @@
 # frontend-md
 
-[简体中文](docs/README.zh-CN.md) · [Compare 134 examples](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Wiki](https://github.com/Billy775326/frontend-md/wiki) · [UI examples](https://github.com/Billy775326/frontend-md/wiki/UI) · [UX walkthrough](https://github.com/Billy775326/frontend-md/wiki/UX) · [Browse 134 workflows](profiles/README.md) · [Six design decisions](FRONTEND.md) · [UX.md](UX.md)
+[简体中文](docs/README.zh-CN.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki) · [Getting started](https://github.com/Billy775326/frontend-md/wiki/Getting-Started) · [Find by UX question](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [Compare 134 examples](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Six design decisions](FRONTEND.md) · [UX.md](UX.md)
 
 A front-end design guide for developers and AI coding agents. Start with the user's task, turn a DESIGN.md reference into a layout and controls, then verify that people can finish the work and recover from mistakes.
 

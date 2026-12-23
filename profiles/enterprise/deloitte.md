@@ -16,7 +16,7 @@
 
 **Try · 试一试**　`Start inquiry` → `Inquiry draft`
 
-[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-enterprise)
+[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-deloitte)
 
 <!-- gallery:end -->
 

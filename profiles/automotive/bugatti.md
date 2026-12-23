@@ -16,7 +16,7 @@
 
 **Try · 试一试**　`Inspect wheel` → `Detail 01`
 
-[UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-automotive)
+[UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-bugatti)
 
 <!-- gallery:end -->
 

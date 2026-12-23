@@ -16,7 +16,7 @@
 
 **Try · 试一试**　`Save to Travel` → `Saved to Travel`
 
-[UX.md · 14. Accessibility](../../UX.md#14-accessibility) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-media)
+[UX.md · 14. Accessibility](../../UX.md#14-accessibility) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-pinterest)
 
 <!-- gallery:end -->
 

@@ -1,6 +1,6 @@
 # Workflow gallery · 交互对照图库
 
-[Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Profiles](../../profiles/README.md) · [中文目录](../../docs/catalog.zh-CN.md)
+[UX questions · 问题索引](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Profiles](../../profiles/README.md) · [中文目录](../../docs/catalog.zh-CN.md)
 
 [Download the repository](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip), extract it and open [index.html](index.html) from disk. Search by name or Chinese task. The fragment identifies a profile, for example `index.html#slack`. No server, login or installation is needed.
 
@@ -34,3 +34,5 @@ After [browser setup](../../README.md#verification), run from the repository roo
 | `npm run gallery:refresh` | Replace the three PNGs per profile, refresh the marked blocks in profile Markdown and stage Wiki Markdown in `wiki-preview/`. Review changes before publishing. |
 
 The refresh command only writes local files. It leaves the remote Wiki untouched. The [gallery styles](gallery.css), [shared renderers](components.js), [counterexamples](before.js), [catalog](catalog.js) and [category scenarios](scenes) are plain browser files. The markup helpers accept only repository-authored text. User drafts are restored as input values.
+
+To refresh only the Markdown after editing navigation, run `node scripts/gallery-docs.mjs --write` from the repository root with Chromium installed. Review the changes to the profiles and the staged `Gallery*.md`, `Example-*.md` and `UX-Questions.md` pages. Keep the Wiki home pages, tutorials, sidebar and footer under manual control. Preserve the `Example-` page names when editing headings so profile links keep working.

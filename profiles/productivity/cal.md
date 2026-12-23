@@ -16,7 +16,7 @@
 
 **Try · 试一试**　`Tokyo` → `May 06`
 
-[UX.md · 13. Localization](../../UX.md#13-localization) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery-productivity)
+[UX.md · 13. Localization](../../UX.md#13-localization) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-cal)
 
 <!-- gallery:end -->
 
