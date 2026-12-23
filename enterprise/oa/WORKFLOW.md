@@ -1,25 +1,35 @@
-# OA · Return for revision · 串行审批与退回
+# OA / 芋道 Yudao · Task decisions · 审批退回与拒绝
 
-[Enterprise · 企业应用](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-oa)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-oa)
 
-## Evidence · 业务依据
+> How does a reviewer send work back to a specific step?　审批人如何把任务退回到指定节点？
 
-[Power Automate · Sequential approvals](https://learn.microsoft.com/en-us/power-automate/sequential-modern-approvals)
+[yudaocode/yudao-ui-admin-vue3 · 96de5789](https://github.com/yudaocode/yudao-ui-admin-vue3/tree/96de5789c50a6d89b794f5cb4dde65a075467a67) · [File change · 文件变更 2026-12-22](https://github.com/yudaocode/yudao-ui-admin-vue3/commit/9f79968fe6d00e8c3b0f5be3e762a3f99150dc6e) · [Project reference · 项目参考](https://doc.iocoder.cn/bpm/task-todo-done/)
 
-Sequential approvals distinguish stages and decisions. Returning an incomplete request to its author is a local extension with a review screen.
+## Review path · 核对路径
 
-## State and handoff · 流程与交接
+Task queue　待办定位 → Return task　退回节点 → Reject task　拒绝审批
 
-Applicant → team lead → return for revision. Finance only follows an approved first stage. Approval, delegation and resubmission are outside this fixture.
+### Task queue　待办定位
 
-**Try offline · 离线试走**　Open [the examples](../index.html#oa) locally and follow the English control labels. 从解压目录打开 `enterprise/index.html#oa`，先按路径操作，切换版本可保留当前步骤。
+The approval list exposes process context, initiator and time before handling.　待办展示流程信息、发起人和时间，提供办理入口。
 
-Type Check date. → Add agenda request (or write a note) → Preview return → Edit note → Preview return → Return to Lin
+[index.vue · L205–250](https://github.com/yudaocode/yudao-ui-admin-vue3/blob/96de5789c50a6d89b794f5cb4dde65a075467a67/src/views/bpm/task/todo/index.vue#L205-L250)　`processInstance` `startUser` `createTime`
 
-**Acceptance · 验收**　OA-116 returns to Lin with the full note. Verify that Finance still reads Not started. Ask the lead to explain how this differs from final refusal.
+### Return task　退回节点
 
-## Deployment considerations · 真实接入边界
+Return carries a target task definition and a reason.　退回请求带有目标节点标识和退回理由。
 
-流程管理员配置审批顺序与必交附件。真实系统应对当前节点、审批代理和请求版本二次校验。撤回与退回分别保留历史。
+[operation-button.vue · L575–595](https://github.com/yudaocode/yudao-ui-admin-vue3/blob/96de5789c50a6d89b794f5cb4dde65a075467a67/src/views/bpm/process-instance/detail/modules/operation-button.vue#L575-L595)　`targetTaskDefinitionKey` `returnReason`
 
-Only the in-memory example runs here. [Browser tests](../../tests/enterprise.mjs) cover the local flow. Verify permissions, persistence and concurrent changes separately when integrating a service.
+### Reject task　拒绝审批
+
+Rejection calls a separate operation with revision information.　拒绝使用独立操作，传递修订信息。
+
+[operation-button.vue · L420–432](https://github.com/yudaocode/yudao-ui-admin-vue3/blob/96de5789c50a6d89b794f5cb4dde65a075467a67/src/views/bpm/process-instance/detail/modules/operation-button.vue#L420-L432)　`rejectTask` `revisionId`
+
+**Verify in source · 源码复核**　Identify the return target and show which handler performs rejection.　指出退回目标字段与拒绝处理函数，确认两条路径各自的参数。
+
+**Scope · 边界**　Actual routing and eligible nodes depend on the deployed process model.　可退回节点、拒绝后的具体路由取决于已部署流程模型。
+
+[Download ZIP · 下载仓库](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html`. Read offline in English or Chinese. Follow source links online. 解压后可离线切换中英文和阅读模式，同类案例可并排阅读，查看上游源码需要联网。

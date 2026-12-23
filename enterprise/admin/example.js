@@ -1,46 +1,102 @@
 apps.set('admin', {
-  title: 'Assign warehouse access', area: 'Administration · Roles', role: 'Site admin · East only',
-  zh: '管理员授权与审计', task: '为 Kai 开通东仓只读权限。先试越权，再核对生效范围、模拟访问、撤销并检查日志。',
-  initial: () => ({scope:'East', step:'edit', granted:false, events:[], probe:''}),
-  view(s,ux) {
-    const identity = '<div class="row"><h2>Kai Lin　 /　 U-032</h2><b>Inventory reader · Request AC-62</b></div>'
-    const audit = s.events.length ? ledger(['#','Actor','Event','Target'],s.events.map((e,i)=>[i+1,'East admin',e,'U-032'])) : '<p>No changes yet.</p>'
-    const check = `<div class="panel stack"><h2>Simulate as Kai</h2><div class="actions">
-      ${action('read','Read East')}${action('write','Adjust East')}${action('west','Read West')}</div>
-      <p role="status">${s.probe || 'Choose an operation to check effective access.'}</p></div>`
-    if (s.step === 'review' || s.step === 'revoke') {
-      const revoke = s.step === 'revoke'
-      return identity + `<h2>${revoke ? 'Revoke East reader?' : 'Confirm East reader?'}</h2>
-        ${ux ? ledger(['Capability','Current','After change'],[['East · Read',revoke ? 'Allow' : 'Deny',revoke ? 'Deny' : 'Allow'],['East · Adjust','Deny','Deny'],['West · Read','Deny','Deny']]) : 'Inventory read access · East only'}
-        ${ux ? note(revoke ? 'Kai will lose the only East read grant in this sample. The audit history remains.' : 'Only East inventory becomes visible. No inventory adjustments or grants to other users.') : ''}
-        <div class="actions">${action('cancel','Cancel')}${action(revoke ? 'remove' : 'grant',revoke ? 'Revoke reader' : 'Grant reader','primary')}</div>`
-    }
-    return identity + `<div class="split"><div class="stack">
-      ${s.granted ? `<h2>Active · East reader</h2><p>Read inventory · East only</p>${action('revoke','Review revocation')}` :
-        `<h2>No active grants</h2><label>Requested scope<select name="scope">
-          ${['East','West','All sites'].map(name=>`<option ${s.scope === name ? 'selected' : ''}>${name}</option>`).join('')}
-        </select></label>${ux ? '<p>Delegated scope · East. Refer wider requests to the organization admin.</p>' : ''}${submit('Preview grant')}`}
-      </div>${check}</div><h2>Audit history · Local simulation</h2>${audit}`
+  "category": "ADMIN",
+  "project": "Keycloak",
+  "title": [
+    "Role mappings",
+    "直接与继承角色"
+  ],
+  "repo": "keycloak/keycloak",
+  "revision": "7557281e499c75097a37051a31d3b201ce0b3d7d",
+  "change": "f9e4f7587dde73476999a541d780f1f172d1b9b8",
+  "date": "2026-09-15",
+  "guide": "https://www.keycloak.org/docs/latest/server_admin/",
+  "files": {
+    "js/apps/admin-ui/src/components/role-mapping/RoleMapping.tsx": "dc3587da0a4979768d6e180f8a94e9b2bbe2b9e6fbe3144dae8cb9dce88d64f0",
+    "js/apps/admin-ui/src/components/role-mapping/AddRoleMappingModal.tsx": "8773b8085dfa071fc3e39edfed63b605f7d6a88437cda82b6d30c42cec512ea0"
   },
-  act(s,id) {
-    if (['read','write','west'].includes(id)) {
-      s.probe = ({read:'Read East', write:'Adjust East', west:'Read West'})[id] + (s.granted && id === 'read' ? ' · Allowed' : ' · Denied')
-      return
+  "question": [
+    "Can the administrator remove an inherited role from this table?",
+    "管理员能在当前表格中直接移除继承角色吗？"
+  ],
+  "layout": [
+    "Read the role source and selection state together. Separate client and realm assignment contexts.",
+    "把角色来源与可选状态放在一起核对，区分客户端和领域的授权范围。"
+  ],
+  "sections": [
+    {
+      "title": [
+        "Role origins",
+        "角色来源"
+      ],
+      "path": "js/apps/admin-ui/src/components/role-mapping/RoleMapping.tsx",
+      "start": 43,
+      "end": 109,
+      "keys": [
+        "assignedRoles",
+        "effectiveRoles",
+        "isInherited",
+        "effectiveCount"
+      ],
+      "fact": [
+        "The mapping can expose direct and inherited instances separately.",
+        "映射逻辑能分别显示直接和继承的角色实例。"
+      ],
+      "proposal": [
+        "Show an origin label for each instance, even for matching names.",
+        "同名角色逐行标出来源，避免去重后丢失继承关系。"
+      ]
+    },
+    {
+      "title": [
+        "Selection rules",
+        "选择限制"
+      ],
+      "path": "js/apps/admin-ui/src/components/role-mapping/RoleMapping.tsx",
+      "start": 235,
+      "end": 282,
+      "keys": [
+        "isRowDisabled",
+        "isInherited",
+        "hideInheritedRoles",
+        "isManager",
+        "unAssignRole"
+      ],
+      "fact": [
+        "Inherited rows cannot be selected. Assignment actions depend on manager status.",
+        "继承行不可选，授权操作受管理身份条件约束。"
+      ],
+      "proposal": [
+        "Explain the disabled selection and warn that removing a direct assignment can leave effective access.",
+        "在禁用选择处解释继承关系，移除直接授权前提醒可能仍有有效权限。"
+      ]
+    },
+    {
+      "title": [
+        "Assignment scope",
+        "授权范围"
+      ],
+      "path": "js/apps/admin-ui/src/components/role-mapping/AddRoleMappingModal.tsx",
+      "start": 95,
+      "end": 118,
+      "keys": [
+        "canViewRealmRoles"
+      ],
+      "fact": [
+        "The picker checks realm-role visibility separately.",
+        "选择器单独检查领域角色的可见条件。"
+      ],
+      "proposal": [
+        "Keep the assignment scope in the picker title during search.",
+        "搜索过程中在标题保留授权范围，避免选错同名角色。"
+      ]
     }
-    if (id === 'cancel') { s.step = 'edit'; return }
-    if (id === 'submit' && !s.granted && s.step === 'edit') {
-      if (s.scope !== 'East') {
-        s.events.push('Blocked · '+s.scope)
-        return fail('scope','Outside East. Choose East or ask the organization admin. No grant created.')
-      }
-      s.step = 'review'
-    }
-    if (id === 'revoke' && s.granted) s.step = 'revoke'
-    if ((id === 'grant' && s.step === 'review' && s.scope === 'East') || (id === 'remove' && s.step === 'revoke')) {
-      s.granted = id === 'grant'
-      s.events.push(s.granted ? 'Granted · East' : 'Revoked · East')
-      s.step = 'edit'
-      s.probe = ''
-    }
-  }
+  ],
+  "verify": [
+    "Find the inherited-row guard and the distinct manager condition.",
+    "分别找出继承行禁选条件和管理动作显示条件。"
+  ],
+  "limit": [
+    "The client view cannot certify effective permissions or revocation.",
+    "客户端视图无法证明实际生效权限或撤权结果。"
+  ]
 })

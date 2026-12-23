@@ -1,25 +1,37 @@
-# WMS · Short picking · 库位扫描与短拣
+# WMS / OpenBoxes · Outbound picking · 出库拣货分配
 
-[Enterprise · 企业应用](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms)
 
-**Audience · 使用者**　Field · 现场作业
+> What must a picker check before changing a lot or refreshing the pick list?　拣货员换批次或刷新拣货单前应核对什么？
 
-## Visual hierarchy · 视觉层级
+[openboxes/openboxes · dcec6a79](https://github.com/openboxes/openboxes/tree/dcec6a798b754bd73d0311040bb408cc74aa2e08) · [File change · 文件变更 2026-02-02](https://github.com/openboxes/openboxes/commit/df6a007b722e505ecc19fffe43dea522d00433ba) · [Project reference · 项目参考](https://help.openboxes.com/article/74-outbound-shipment-page-by-page-pick)
 
-Use a single 720 px maximum picking lane. The location is the largest monospace text. Place item and unit above the scan target. After validation, collapse the destination to a verified location strip.
+**Reading order · 阅读顺序**　Use the pick list for demand and the edit dialog for available stock. Align lot, expiry and bin across both surfaces.　拣货清单看需求，分配窗口看可用库存。两个视图的批次、效期和库位应按同一顺序排列。
 
-深色站点栏 #1e2a2c 与黄色主动作 #ffcb38 配合，黄色上用深字。扫描与数量控件至少 56px 高。手持屏按库位、物料、实拣数、差额顺序阅读。错误贴近输入，保留设备键盘的 Enter 路径。
+## Page structure · 页面结构
 
-## Implementation · 组件与布局
+### Pick list　拣货清单
 
-Use the `.wms` rules in [styles.css](../styles.css) and the [workflow view](example.js). The [shared visual rules](../DESIGN.md) cover focus, typography and the 700 px layout change. Keep the same task identity, palette and fixtures in both modes.
+The list pairs demand with picked quantity. Bin display depends on location support.　清单并列需求量和已拣量，库位列随库位支持配置变化。
 
-Pattern reference · 组件参考　[Dynamics 365 · Mobile instructions](https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/mobile-app-titles-instructions). The palette and layout are original proposals.
+[PickPage.jsx · L68–159](https://github.com/openboxes/openboxes/blob/dcec6a798b754bd73d0311040bb408cc74aa2e08/src/js/components/stock-movement-wizard/outbound/PickPage.jsx#L68-L159)　`productCode` `lotNumber` `expirationDate` `binLocation` `quantityRequired` `quantityPicked`
 
-**Same step · 截图节点**　Verify A-12 and enter 6 EA
+### Edit allocation　修改分配
 
-| DESIGN.md | DESIGN.md + UX.md |
-| --- | --- |
-| ![WMS · DESIGN.md](design.png) | ![WMS · DESIGN.md + UX.md](design-ux.png) |
+The dialog distinguishes on-hand, available and picked stock. Editing depends on available or previously picked quantity.　窗口区分在手、可用、已拣数量，能否填写与可用量及已有拣货量有关。
 
-The two-unit remainder updates before confirmation. 确认前显示待重分配的两件。
+[EditPickModal.jsx · L64–134](https://github.com/openboxes/openboxes/blob/dcec6a798b754bd73d0311040bb408cc74aa2e08/src/js/components/stock-movement-wizard/modals/EditPickModal.jsx#L64-L134)　`lotNumber` `expirationDate` `binLocation` `quantityOnHand` `quantityAvailable` `quantityPicked`
+
+### Refresh picks　重新分配
+
+The refresh confirmation covers automatic picking across all items.　刷新确认涉及所有物料的重新自动拣货。
+
+[PickPage.jsx · L724–741](https://github.com/openboxes/openboxes/blob/dcec6a798b754bd73d0311040bb408cc74aa2e08/src/js/components/stock-movement-wizard/outbound/PickPage.jsx#L724-L741)　`refresh`
+
+**Scope · 边界**　No stock records, scanner integration or inventory updates are included.　这里没有接入真实库存、扫描设备或库存写入接口。
+
+These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
+
+![OpenBoxes · Outbound picking · 出库拣货分配 · DESIGN.md](design.png)
+
+![OpenBoxes · Outbound picking · 出库拣货分配 · DESIGN.md + UX.md](design-ux.png)

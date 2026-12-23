@@ -1,27 +1,107 @@
 apps.set('erp', {
-  title: 'Match supplier invoice', area: 'Accounts payable', role: 'AP analyst · East division',
-  zh: '采购三单匹配', task: '哪一行缺收货凭证？核对差额，把问题交给收货岗，确认没有入账。',
-  initial: () => ({screen: 'match', filtered: false}),
-  view(s, ux) {
-    const rows = [['01　Steel bracket', 32, 32, 32, 18], ['02　Drive belt', 20, 16, 20, 24], ['03　Shaft', 8, 8, 8, 42]]
-    const lines = rows.filter(r => !s.filtered || r[2] !== r[3])
-    const table = ledger(['Item', 'PO', 'Received', 'Billed', 'USD / unit', ...(ux ? ['Unmatched'] : [])],
-      lines.map(([label, ordered, received, billed, price]) => [label, ordered, received, billed, price,
-        ...(ux ? [received === billed ? 'Matched' : `<span class="warn">${billed - received} × $${price}</span>`] : [])]))
-    const head = '<div class="row"><h2>INV-408　/　North Mill</h2><b>PO-719　 ·　 USD 1,392.00</b></div>'
-    if (s.screen === 'referred') return head + `<div class="receipt"><h2>Receiving query RQ-18 sent</h2>Line 02 · 4 belts · USD 96.00 on hold. Invoice not posted.</div>`
-    if (s.screen === 'proof') return head + `<h2>Goods receipt · GR-513</h2>
-      ${ledger(['Line 02', 'Dock', 'Units'], [['Drive belt', 'D4', 16]])}
-      ${ux ? note('Invoice line 02 bills 20 belts. Ask Receiving for evidence of the other 4 before posting.') : 'Line 02 · 20 billed at USD 24 each.'}
-      <div class="actions">${action('back','Back to match')}${action('send','Send query to Receiving','primary')}</div>`
-    return head + `<div class="row"><b>${lines.length} of 3 lines</b>${action('filter',s.filtered ? 'Show all lines' : 'Exceptions only')}</div>
-      ${table}${ux ? note('Line 02 · USD 96.00 unsupported. The invoice stays on hold until Receiving resolves the difference.') : 'Posting on hold · Receipt mismatch'}
-      <div class="actions">${action('receipt','Check receipt GR-513','primary')}</div>`
+  "category": "ERP",
+  "project": "ERPNext",
+  "title": [
+    "Purchase invoice sources",
+    "采购发票取数"
+  ],
+  "repo": "frappe/erpnext",
+  "revision": "fc7d31b2946d8ea1de6681c01f6b3935e05abdf3",
+  "change": "32171d72e3f02ef71dff71ede4e84b249d35a902",
+  "date": "2026-12-05",
+  "guide": "https://docs.frappe.io/erpnext/purchase-invoice",
+  "files": {
+    "erpnext/accounts/doctype/purchase_invoice/purchase_invoice.json": "918199d9912c7eccfacab20ed07a734884a3426e6e484e38a83da19c88c348dc",
+    "erpnext/accounts/doctype/purchase_invoice/purchase_invoice.js": "3167e65b6e104a50ac36a2111a6872b7015af87242a8f0e407329539b1ca277c"
   },
-  act(s, id) {
-    if (id === 'filter') s.filtered = !s.filtered
-    if (id === 'receipt') s.screen = 'proof'
-    if (id === 'back') s.screen = 'match'
-    if (id === 'send' && s.screen === 'proof') s.screen = 'referred'
-  }
+  "question": [
+    "Which source supplies the invoice lines?",
+    "应付会计如何确定取数来源和日期口径？"
+  ],
+  "layout": [
+    "Keep the supplier and company above the item table. Compare order and receipt filters before inspecting a line.",
+    "先确定供应商与公司，再在物料表上方选择取数来源。两条路径共用物料列，切换时只强调筛选条件的差异。"
+  ],
+  "sections": [
+    {
+      "title": [
+        "Invoice header",
+        "发票抬头"
+      ],
+      "path": "erpnext/accounts/doctype/purchase_invoice/purchase_invoice.json",
+      "start": 230,
+      "end": 650,
+      "keys": [
+        "supplier",
+        "company",
+        "posting_date",
+        "bill_no",
+        "bill_date",
+        "items"
+      ],
+      "fact": [
+        "The posting date and supplier bill date are separate fields.",
+        "过账日与供应商发票日期是两个字段。"
+      ],
+      "proposal": [
+        "Keep both date labels visible when space is tight.",
+        "窄屏也保留两种日期的完整标签，防止录反。"
+      ]
+    },
+    {
+      "title": [
+        "Purchase order",
+        "采购订单"
+      ],
+      "path": "erpnext/accounts/doctype/purchase_invoice/purchase_invoice.js",
+      "start": 169,
+      "end": 193,
+      "keys": [
+        "schedule_date",
+        "per_billed",
+        "supplier",
+        "company"
+      ],
+      "fact": [
+        "The picker filters submitted orders by company and billing progress and excludes closed or held orders.",
+        "订单入口按公司和开票进度过滤已提交订单，排除关闭和暂停状态。"
+      ],
+      "proposal": [
+        "Explain the billing filter beside an empty list before suggesting a new invoice.",
+        "列表为空时先列出开票进度和状态限制，允许返回调整交货日期。"
+      ]
+    },
+    {
+      "title": [
+        "Purchase receipt",
+        "采购收货"
+      ],
+      "path": "erpnext/accounts/doctype/purchase_invoice/purchase_invoice.js",
+      "start": 195,
+      "end": 218,
+      "keys": [
+        "posting_date",
+        "is_return",
+        "qty",
+        "amount",
+        "billed_amt"
+      ],
+      "fact": [
+        "The receipt picker uses posting date and excludes returns and certain terminal states.",
+        "收货入口按过账日期查询，排除退货及部分终态单据。"
+      ],
+      "proposal": [
+        "Clear the schedule filter on switching and name the date in the new filter.",
+        "切换时清掉订单交货日期条件，明确显示收货过账日，保留公司上下文。"
+      ]
+    }
+  ],
+  "verify": [
+    "Verify the date key for each picker and identify the return exclusion.",
+    "核对两个入口的日期键，并指出收货入口的退货排除条件。"
+  ],
+  "limit": [
+    "The picker alone cannot establish three-way matching or posting authority.",
+    "取数条件无法证明系统已完成三单匹配或允许过账。"
+  ]
 })

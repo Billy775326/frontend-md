@@ -14,9 +14,9 @@ The pinned upstream revision and source license are recorded in [third-party not
 
 ## Enterprise examples
 
-The [enterprise collection](../enterprise/README.md) is organized by actor and workflow independently of the pinned brand catalog. [The shell](../enterprise/shell.js) owns the hash route, comparison mode, form dispatch and one in-memory session per example. Each example.js defines its local states, permitted transitions, failure messages and views. The simulation has no service, scanner, identity provider or durable audit log. Client checks demonstrate proposed feedback only. Real permissions and changes require independent server enforcement.
+The [enterprise collection](../enterprise/README.md) is independent of the brand catalog. Each example.js registers one case with bilingual observations, UX proposals, upstream revision, line ranges, identifiers, file hashes and a historical change. The [reader](../enterprise/shell.js) owns language, mode and the hash route. It reads only local case files and links out for source inspection. It has no business records, forms, outbound write operations or persistent state.
 
-[Shared styling](../enterprise/DESIGN.md) sets layout and focus defaults. The per-workflow DESIGN.md defines visual choices, UX.md explains trade-offs and WORKFLOW.md records the public source, assumptions and limits. [The browser checks](../tests/enterprise.mjs) capture both modes at a shared checkpoint and exercise completion and recovery. [Wiki generation](../scripts/enterprise-docs.mjs) reads the authored documents and stages separate Enterprise pages locally. The main catalog generator does not own these pages.
+[Reader design](../enterprise/DESIGN.md) defines layout and focus. [Source checks](../scripts/enterprise-data.mjs) load declarative data without executing it, optionally fetching immutable upstream files to check hashes and identifiers. Semantic interpretation needs human review. [Browser checks](../tests/enterprise.mjs) exercise modes, languages and comparisons offline. [Documentation generation](../scripts/enterprise-docs.mjs) uses the same data to generate DESIGN.md, UX.md, WORKFLOW.md and stage native Wiki pages. The main catalog generator does not own these pages.
 
 ## Workflow gallery
 

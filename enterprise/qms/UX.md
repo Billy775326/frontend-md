@@ -1,29 +1,43 @@
-# QMS · Incoming inspection · 来料抽检与隔离
+# QMS / ERPNext · Inspection criteria · 质检判定规则
 
-[Enterprise · 企业应用](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-qms)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-qms)
 
-## Decision · 用户判断
+> Which inspection decisions are manual and which are calculated?　哪些检验结果由人工指定，哪些自动判定？
 
-An inspector must tell an unread value from a valid out-of-range reading. Recording a failure preserves evidence for disposition.
+[frappe/erpnext · fc7d31b2](https://github.com/frappe/erpnext/tree/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3) · [File change · 文件变更 2026-12-15](https://github.com/frappe/erpnext/commit/a0630a896a3804c585bba488d9c027c72cae0b40) · [Project reference · 项目参考](https://docs.frappe.io/erpnext/quality-inspection)
 
-**给参与者的任务**　用第三件的读数判断这批轴该如何处理。说明 10.05 毫米和 10.08 毫米的区别。
+## Interaction proposals · 体验建议
 
-## Interaction and trade-off · 交互与取舍
+### Inspection　检验来源
 
-Rejecting every outlier as bad input would hide valid defects. Validate syntax first. Show the signed direction against the nearest limit and let the inspector record the outlier.
+Inspection type, reference and sample size belong to the inspection.　检验类型、来源单据与抽样量属于检验单。
 
-空值、格式错误和超差分开处理。规格边界计合格，允许更正未提交的测量值，登记后只记录检验结论，不能直接放行。
+[quality_inspection.json · L69–140](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/stock/doctype/quality_inspection/quality_inspection.json#L69-L140)　`inspection_type` `reference_type` `reference_name` `item_code` `sample_size`
 
-## Evaluation · 验证
+**Proposal · 建议**　Keep the source beside the item before entering readings.　开始录入时同时展示来源单据与物料，减少跨单误录。
 
-QI-09 holds S-41 for review. Both 9.95 and 10.05 pass. A missing reading must not be interpreted as a zero measurement.
+### Decision scope　判定层级
 
-Observe the task without naming controls first. Repeat after a reset in the other mode. These are proposed checks, with fictional data and no participant results.
+Manual checks apply separately to rows and the document. A rejected row affects automatic document status.　行和整单分别检查人工判定开关，拒绝行影响整单自动判定。
 
-**Same step · 截图节点**　Check sample 03 at 10.08 mm
+[quality_inspection.py · L387–404](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/stock/doctype/quality_inspection/quality_inspection.py#L387-L404)　`manual_inspection` `formula_based_criteria` `readings` `Rejected`
 
-| DESIGN.md | DESIGN.md + UX.md |
-| --- | --- |
-| ![QMS · DESIGN.md](design.png) | ![QMS · DESIGN.md + UX.md](design-ux.png) |
+**Proposal · 建议**　Label the scope of each override and link the summary to the rejected rows.　分别标出行级和整单人工覆盖，汇总可定位到拒绝行。
 
-The gauge and text locate a 0.03 mm upper-limit breach. 标出超上限 0.03 毫米。
+### Numeric limits　数值边界
+
+The range check requires a nonblank reading and uses inclusive limits.　区间判断至少需要一个非空读数，包含上下界。
+
+[quality_inspection.py · L447–473](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/stock/doctype/quality_inspection/quality_inspection.py#L447-L473)　`has_reading` `min_value` `max_value` `parse_float`
+
+**Proposal · 建议**　Distinguish missing readings from values outside the interval.　分别提示缺读数与超出范围，保留原输入。
+
+**Verify in source · 源码复核**　Locate both manual switches and explain the all-blank case.　定位两层人工判断与全空读数的判定分支。
+
+**Scope · 边界**　No thresholds, lots or disposition outcomes are supplied.　未提供质检阈值、批次或处置结论。
+
+These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
+
+![ERPNext · Inspection criteria · 质检判定规则 · DESIGN.md](design.png)
+
+![ERPNext · Inspection criteria · 质检判定规则 · DESIGN.md + UX.md](design-ux.png)

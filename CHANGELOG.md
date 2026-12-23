@@ -4,7 +4,7 @@
 
 ### Added
 
-- Explore ten enterprise workflows and a separate scoped access example from the Wiki or offline in `enterprise/index.html`. Each includes an original visual guide, an interaction proposal, a workflow with sources and matched screenshots.
+- Compare 25 enterprise pages across 14 categories and 16 public repositories in the Wiki and the bilingual offline reader. Each study links to pinned source lines and separates project behavior from proposed interactions.
 
 - Follow a multi-step exercise for each of 134 templates. Each UX.md covers the user decision, visual constraints, recovery, adaptation and proposed participant checks.
 
@@ -20,6 +20,8 @@
 - English and Chinese Wiki previews show how a filtered task moves between layouts, survives a failed save and returns from Trash.
 
 ### Changed
+
+- The enterprise reader replaces the previous simulated transactions with read-only source studies. Existing case URLs still work. Use `npm run enterprise:sources` to verify the pinned files online.
 
 - Start with user decisions and visual continuity in the English and Chinese guides. All 134 comparisons now capture both versions after the same action. Find UX.md under “体验设计与取舍” in the Wiki and profile pages.
 

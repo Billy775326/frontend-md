@@ -1,93 +1,102 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { cases, categories, repositories, read } from './enterprise-data.mjs'
 
 const url = 'https://github.com/Billy775326/frontend-md'
 const wiki = url + '/wiki/Enterprise'
-const read = file => readFileSync('enterprise/' + file,'utf8')
-const index = read('README.md')
-const pages = new Map()
-const directory = new Map()
-const ids = readdirSync('enterprise',{withFileTypes:true}).filter(entry => entry.isDirectory()).map(entry => entry.name)
-const links = [...index.matchAll(/^\| ([^|]+) \| \[([^\]]+)\]\(([^)]+)\)/gm)]
-assert.deepEqual(links.map(m=>m[3].slice(wiki.length+1)).sort(),ids.sort())
-const prompts = new Set()
-const first = (doc, prefix) => {
-  const line = doc.split('\n').find(line => line.startsWith(prefix))
-  assert(line,prefix)
-  return line.slice(prefix.length)
+const write = process.argv.includes('--write')
+const index = new Map()
+const roles = {
+  'Operations · 业务后台': ['ERP', 'SCM', 'CRM', 'OA', 'HRM', 'QMS', 'PLM', 'BI'],
+  'Field · 现场作业': ['WMS', 'MES'],
+  'Administration · 系统管理': ['ADMIN'],
+  'Service · 服务与协作': ['ITSM', 'Support', 'PM']
 }
-for (const [,audience,title,href] of links) {
-  const key = href.slice(wiki.length+1)
-  assert.equal(href,wiki + '-' + key)
-  const [design,ux,flow] = ['DESIGN','UX','WORKFLOW'].map(name=>read(key+'/'+name+'.md'))
-  for (const doc of [design,ux,flow]) assert(doc.startsWith('# '+title+'\n'))
-  assert(design.includes('**Audience · 使用者**　'+audience))
-  assert(read('index.html').includes('src="'+key+'/example.js"'))
-  assert(read(key+'/example.js').includes("apps.set('" + key + "'"))
-  const prompt = first(ux,'**给参与者的任务**　')
-  assert(!prompts.has(prompt))
-  prompts.add(prompt)
-  const step = first(ux,'**Same step · 截图节点**　')
-  const result = first(flow,'**Acceptance · 验收**　')
-  const path = flow.split('**Try offline')[1].split('\n\n')[1]
-  assert(path.includes('→') && ux.includes(result))
-  const evidence = flow.split('## Evidence · 业务依据\n\n')[1].split('\n\n## ')[0]
-  assert(evidence.includes('](https://'))
-  const delta = ux.trim().split('\n\n').at(-1)
-  assert(design.includes(delta) && design.includes(step))
-  const files = ['design','design-ux'].map(name => {
-    const file = key + '/' + name + '.png'
-    const png = readFileSync('enterprise/'+file)
-    assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a')
-    assert.equal(png.subarray(-12).toString('hex'),'0000000049454e44ae426082')
-    assert(ux.includes(']('+name+'.png)') && design.includes(']('+name+'.png)'))
-    return 'https://raw.githubusercontent.com/Billy775326/frontend-md/main/enterprise/'+file
+const summary = `${repositories.size} repositories · ${categories.size} categories · ${cases.size} page studies　/　${repositories.size} 个公开仓库，${categories.size} 个分类，${cases.size} 个页面案例`
+const note = 'These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。'
+const offline = `[Download ZIP · 下载仓库](${url}/archive/refs/heads/main.zip) → ` + '`enterprise/index.html`. Read offline in English or Chinese. Follow source links online. 解压后可离线切换中英文和阅读模式，同类案例可并排阅读，查看上游源码需要联网。'
+const join = lines => lines.filter(Boolean).join('\n\n') + '\n'
+const both = pair => pair.join('　')
+const name = item => item.project + ' · ' + item.title.join(' · ')
+const output = (file, body) => {
+  if (write) writeFileSync('enterprise/' + file, body)
+  else assert.equal(read(file), body, file + ' needs npm run enterprise:refresh')
+}
+const stage = (file, body) => {
+  if (!write) return
+  mkdirSync('wiki-preview', { recursive: true })
+  writeFileSync('wiki-preview/' + file + '.md', body)
+}
+
+for (const [id, item] of cases) {
+  const repo = 'https://github.com/' + item.repo
+  const heading = '# ' + item.category + ' / ' + name(item)
+  const sources = `[${item.repo} · ${item.revision.slice(0, 8)}](${repo}/tree/${item.revision}) · [File change · 文件变更 ${item.date}](${repo}/commit/${item.change}) · [Project reference · 项目参考](${item.guide})`
+  const facts = item.sections.map(s => {
+    const anchor = `${repo}/blob/${item.revision}/${s.path}#L${s.start}-L${s.end}`
+    const ref = `[${s.path.split('/').at(-1)} · L${s.start}–${s.end}](${anchor})`
+    return `### ${both(s.title)}\n\n${both(s.fact)}\n\n${ref}　` + s.keys.map(k => '`' + k + '`').join(' ')
   })
-  assert(!readFileSync('enterprise/'+key+'/design.png').equals(readFileSync('enterprise/'+key+'/design-ux.png')))
-  const versions = ['DESIGN.md','DESIGN.md + UX.md']
-  const pictures = width => files.map((src,i) =>
-    `<picture><img src="${src}" width="${width}%" align="top" alt="${key.toUpperCase()} · ${versions[i]}"></picture>`)
-  const base = url + '/blob/main/enterprise/'+key+'/'
-  const docs = ['DESIGN.md','UX.md','WORKFLOW.md','example.js'].map(name=>`[${name}](${base}${name})`).join(' · ')
-  if (!directory.has(audience)) directory.set(audience,[])
-  directory.get(audience).push(`- [${title}](${href}) — ${prompt}`)
-  pages.set('Enterprise-'+key,[
-    `[Enterprise · 企业应用](${wiki}) / ${audience}`,
-    '# '+title,
-    '> '+prompt,
+  const proposals = item.sections.map(s => `**${both(s.title)}**　${both(s.proposal)}`)
+  const question = '> ' + both(item.question)
+  const check = '**Verify in source · 源码复核**　' + both(item.verify)
+  const scope = '**Scope · 边界**　' + both(item.limit)
+  const design = '**Reading order · 阅读顺序**　' + both(item.layout)
+  const modes = ['DESIGN.md', 'DESIGN.md + UX.md']
+  const images = ['design.png', 'design-ux.png']
+  const docs = ['DESIGN.md', 'UX.md', 'WORKFLOW.md', 'example.js']
+  const nav = '[Index · 索引](../README.md) · ' + docs.map(d => `[${d}](${d})`).join(' · ') + ` · [Wiki](${wiki}-${id})`
+  const previews = [note, ...images.map((file, i) => `![${name(item)} · ${modes[i]}](${file})`)]
+  const head = [heading, nav, question, sources]
+  output(id + '/DESIGN.md', join([...head, design, '## Page structure · 页面结构', ...facts, scope, ...previews]))
+  output(id + '/UX.md', join([...head, '## Interaction proposals · 体验建议',
+    ...facts.map((fact, i) => fact + '\n\n**Proposal · 建议**　' + both(item.sections[i].proposal)), check, scope, ...previews]))
+  output(id + '/WORKFLOW.md', join([...head, '## Review path · 核对路径',
+    item.sections.map(s => both(s.title)).join(' → '), ...facts, check, scope, offline]))
+
+  const pngs = images.map(file => readFileSync('enterprise/' + id + '/' + file))
+  for (const png of pngs) {
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+    assert.equal(png.subarray(-12).toString('hex'), '0000000049454e44ae426082')
+  }
+  assert(!pngs[0].equals(pngs[1]))
+  const files = images.map(file => `https://raw.githubusercontent.com/Billy775326/frontend-md/main/enterprise/${id}/${file}`)
+  const pictures = width => files.map((src, i) =>
+    `<picture><img src="${src}" width="${width}%" align="top" alt="${name(item)} · ${modes[i]}"></picture>`)
+  const peers = categories.get(item.category).filter(([key]) => key !== id)
+  const related = peers.map(peer => `[Compare · 同类案例　${name(peer[1])}](${wiki}-${peer[0]})`).join(' · ')
+  stage('Enterprise-' + id, join([
+    `[Enterprise · 企业应用](${wiki})　${related}`, heading, question, sources, design, note,
     '<a name="pair"></a>',
-    '**Same step · 截图节点**　'+step,
-    '<details>\n<summary><strong>DESIGN.md　/　DESIGN.md + UX.md</strong> · Expand or collapse · 点图展开或收起<br>\n'+pictures(49).join(' ')+'</summary>',
-    ...pictures(100).map((img,i)=>`**${versions[i]}** · [Open PNG · 打开原图](${files[i]})\n\n${img}`),
+    '<details>\n<summary><strong>DESIGN.md　/　DESIGN.md + UX.md</strong> · Expand or collapse · 点图展开或收起<br>\n' + pictures(49).join(' ') + '</summary>',
+    ...pictures(100).map((img, i) => `**${modes[i]}** · [Open PNG · 打开原图](${files[i]})\n\n${img}`),
     '[↑ Back to thumbnails · 回到缩略图](#user-content-pair)\n\n</details>',
-    delta, docs,
-    '## Try the workflow · 试走路径',
-    `[Download ZIP · 下载并解压](${url}/archive/refs/heads/main.zip)　Open <code>enterprise/index.html</code> → **${key.toUpperCase()}**`,
-    path, result,
-    '## Decision · 设计取舍',
-    ux.split('## Interaction and trade-off · 交互与取舍\n\n')[1].split('\n\n## ')[0],
-    '## Sources and scope · 来源与边界', evidence,
-    flow.split('## Deployment considerations · 真实接入边界\n\n')[1].split('\n\n')[0],
-    'Local simulation with fictional data. 本地演示使用虚构数据，尚未经过真实用户验证。',
-    `[← All workflows · 返回企业应用](${wiki})`,
-  ].join('\n\n'))
+    '## Implementation · 现有实现', ...facts, '## UX proposals · 体验建议', ...proposals, check, scope,
+    docs.map(d => `[${d}](${url}/blob/main/enterprise/${id}/${d})`).join(' · '), offline, related
+  ]))
 }
-const roleId = name => name.split(' ')[0].toLowerCase()
-const linkToRole = name => `[${name}](#user-content-${roleId(name)})`
-pages.set('Enterprise',[
-  `[Home](${url}/wiki) · [中文首页](${url}/wiki/Home-zh-CN) · [134 visual references · 视觉图库](${url}/wiki/Gallery)`,
-  '# Enterprise workflows · 企业应用',
-  'Start with the person making the decision. Ten business systems and a separate access administration example each cover one workflow. 按角色选择业务流程，点击案例可就地展开两版截图。',
-  [...directory.keys()].map(name => linkToRole(name)).join(' · '),
-  ...Array.from(directory, ([name,rows]) =>
-    `<a name="${roleId(name)}"></a>\n\n## ${name}\n\n${rows.join('\n')}`),
-  '## Offline demo · 动手试',
-  `[Download ZIP · 下载项目](${url}/archive/refs/heads/main.zip)　Open <code>enterprise/index.html</code>. Switch modes at the same step. 解压后离线打开，切换版本保留当前步骤。Reset 重置当前流程，刷新清除全部演示数据。`,
-  'These are browser simulations. 仿真场景没有连接真实设备、用户账号或业务系统。权限检查与审计仅供演示。',
-  `[Specifications and references · 设计文档与参考来源](${url}/tree/main/enterprise)`,
-].join('\n\n'))
-if (process.argv.includes('--write')) {
-  mkdirSync('wiki-preview',{recursive:true})
-  for (const [name,body] of pages) writeFileSync('wiki-preview/'+name+'.md',body+'\n')
+for (const [role, names] of Object.entries(roles)) {
+  const rows = names.map(category => {
+    const entries = categories.get(category)
+    assert(entries, category)
+    return '|' + category + ' | ' + entries.map(([id, item]) => `[${name(item)}](${wiki}-${id})`).join('<br>') + ' |'
+  })
+  const anchor = role.split(' ')[0].toLowerCase()
+  index.set(anchor, `<a name="${anchor}"></a>\n\n## ${role}\n\n| Area · 领域 | Case · 源码案例 |\n| --- | --- |\n${rows.join('\n')}`)
 }
-console.log(ids.length + ' enterprise examples and '+pages.size+' Wiki documents checked')
+assert.deepEqual(Object.values(roles).flat().sort(), [...categories.keys()].sort())
+const title = '# Enterprise source studies · 企业应用源码案例'
+const intro = 'Each case covers a specific page or form at a pinned revision. A repository may contribute several cases. 同一项目可覆盖多个业务页面，分类数量不限制项目数量。'
+const menu = Object.keys(roles).map((role, i) => `[${role}](#user-content-${[...index.keys()][i]})`).join(' · ')
+stage('Enterprise', join([`[Home](${url}/wiki) · [中文首页](${url}/wiki/Home-zh-CN) · [134 visual references · 视觉图库](${url}/wiki/Gallery)`,
+  title, summary, intro, menu, ...index.values(), note, offline, `[Documents · 设计文档](${url}/tree/main/enterprise)`]))
+output('README.md', join([title, `[Project](../README.md) · [中文说明](../docs/README.zh-CN.md) · [Wiki](${wiki}) · [Reader design](DESIGN.md) · [Offline reader](index.html)`,
+  summary, intro, note, offline, ...index.values(),
+  '## Local documents · 本地文档',
+  [...categories.values()].flat().map(([id, item]) => `- ${name(item)}　[DESIGN](${id}/DESIGN.md) · [UX](${id}/UX.md) · [Workflow](${id}/WORKFLOW.md)`).join('\n'),
+  '## Maintain · 维护',
+  'Edit the case metadata in `<id>/example.js`. Include the upstream commit, SHA-256 of each cited file, line ranges, identifiers, behavior, proposed changes and limits. Register its script in `index.html`. For new categories update the role index in `scripts/enterprise-docs.mjs`.',
+  'After [browser setup](../README.md#verification), run `npm run enterprise:sources` online to verify source files and identifiers. Run `npm run enterprise:refresh` to rebuild documents, images and the local Wiki preview. Run `npm run enterprise:check` to check the result. Review the behavior and proposals manually before publication.',
+  '编辑案例目录中的 `example.js`，登记固定版本与行号，区分源码行为和建议。联网校验仅核对文件与标识符，业务含义需人工复核。刷新命令只生成本地文件。'
+]))
+console.log(`${cases.size} enterprise source studies checked`)

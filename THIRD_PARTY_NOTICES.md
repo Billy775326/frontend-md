@@ -2,7 +2,7 @@
 
 ## Enterprise workflows
 
-The [enterprise examples](enterprise/README.md) reference public documentation from Microsoft, Frappe, Odoo, Carbon and GOV.UK. Each WORKFLOW.md identifies its business reference and each DESIGN.md links a pattern reference. The rendered examples, fixtures and screenshots are original. Product names identify sources and imply no affiliation.
+The [enterprise source studies](enterprise/README.md) cite ERPNext, Frappe HR, Frappe CRM, Frappe Helpdesk, OpenBoxes, KTG MES, Yudao, Odoo, frePPLe, DocDokuPLM, Apache Superset, Keycloak, InvenTree, GLPI, Redmine and Metabase. Each WORKFLOW.md links the exact upstream revision, line ranges and a file change. The reader uses field names, public repository metadata and original commentary. Its screenshots show this project's reader. Upstream code, product interfaces and trademarks remain subject to their respective terms. No endorsement is implied.
 
 ## Awesome DESIGN.md
 

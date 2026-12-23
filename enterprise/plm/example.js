@@ -1,23 +1,103 @@
 apps.set('plm', {
-  title: 'Inspect revision C', area: 'Engineering · ECO-32', role: 'Design engineer',
-  zh: '物料清单版本评审', task: '找出支架紧固件的变化并送审。车间现在该按哪个版本生产？',
-  initial: () => ({diff:false, step:'compare'}),
-  view(s,ux) {
-    const parts = [['10','Base plate','1','1'],['20','Bracket','1','1'],['20.1','↳ M6 bolt','4','6'],['20.2','↳ Washer','4','6'],['30','Guard','1','1']]
-    const changes = parts.filter(r => !s.diff || r[2] !== r[3])
-    if (s.step === 'pending') return '<div class="receipt"><h2>ECO-32 · Waiting for approval</h2>Revision B remains in production. Only Release Engineering can apply an approved revision.</div>'
-    if (s.step === 'review') return `<h2>Send revision C for approval?</h2><p>Bracket · 2 more bolts and 2 more washers per unit. No production changes yet.</p>
-      <div class="actions">${action('back','Compare again')}${action('send','Request approval','primary')}</div>`
-    return `<div class="row"><h2>BR-240　 /　 Mount assembly</h2>${action('diff',s.diff ? 'Full assembly' : 'Changed parts')}</div>
-      ${ledger(['Path','Component','B · Live','C · Draft'],changes.map(([id,name,a,b])=>[id,name,
-        ux && a!==b ? `<del>${a}</del>` : a,ux && a!==b ? `<ins>${b} (+${b-a})</ins>` : b]))}
-      ${ux ? note('Parent 20 · Bracket. Production uses B until revision C is approved and applied.') : ''}
-      <div class="actions">${action('review','Review change','primary')}</div>`
+  "category": "PLM",
+  "project": "DocDokuPLM",
+  "title": [
+    "BOM check-in",
+    "物料清单级联签入"
+  ],
+  "repo": "docdoku/docdoku-plm-front",
+  "revision": "95bdbe3d45f2f271ea7c5c057e38229b42ec5c03",
+  "change": "1f04c4bb784f64d34b05deee5cfd2b96c30d1737",
+  "date": "2016-06-27",
+  "guide": "https://github.com/docdoku/docdoku-plm-front",
+  "files": {
+    "app/product-structure/js/templates/bom_item.html": "f79322f3dab4663a5a28180f2d5d81501985e886e0226945b13161f713b9f646",
+    "app/product-structure/js/views/bom_header_view.js": "78e66497248ff919859df7071662a2dbe6ca9f546d29518806f418bd490de4f5"
   },
-  act(s,id) {
-    if (id === 'diff') s.diff = !s.diff
-    if (id === 'review') s.step = 'review'
-    if (id === 'back') s.step = 'compare'
-    if (id === 'send' && s.step === 'review') s.step = 'pending'
-  }
+  "question": [
+    "Does dismissing the revision note stop a cascade check-in?",
+    "取消填写修订说明会终止级联签入吗？"
+  ],
+  "layout": [
+    "Read component identity, revision and lock owner on the same row. Treat cascade as a distinct scope.",
+    "在同一行核对部件、版本与签出人，将级联动作的影响范围单独标识。"
+  ],
+  "sections": [
+    {
+      "title": [
+        "Component state",
+        "部件状态"
+      ],
+      "path": "app/product-structure/js/templates/bom_item.html",
+      "start": 7,
+      "end": 44,
+      "keys": [
+        "isCheckoutByConnectedUser",
+        "getNumber",
+        "getVersion",
+        "getCheckOutUserName"
+      ],
+      "fact": [
+        "The template distinguishes own and other checkouts and shows the checkout user.",
+        "模板区分本人和他人签出，并显示签出人。"
+      ],
+      "proposal": [
+        "Pair the lock icon with the owner and lifecycle state.",
+        "锁图标旁常显签出人与生命周期状态。"
+      ]
+    },
+    {
+      "title": [
+        "Cascade check-in",
+        "级联签入"
+      ],
+      "path": "app/product-structure/js/views/bom_header_view.js",
+      "start": 78,
+      "end": 106,
+      "keys": [
+        "checkedPath",
+        "cascadeCheckin",
+        "prompt-cancel",
+        "iterationNote"
+      ],
+      "fact": [
+        "The cancel handler calls cascade check-in with a null note in this revision.",
+        "此版本取消说明时仍调用级联签入函数，说明参数为空。"
+      ],
+      "proposal": [
+        "Separate skipping the note from cancelling the operation. A true cancel must issue no request.",
+        "分开“跳过说明并签入”和“取消签入”，后者不应发出签入请求。"
+      ]
+    },
+    {
+      "title": [
+        "Selection scope",
+        "选择范围"
+      ],
+      "path": "app/product-structure/js/views/bom_header_view.js",
+      "start": 150,
+      "end": 176,
+      "keys": [
+        "onOnePathSelected",
+        "onSeveralPathSelected",
+        "canCheckout"
+      ],
+      "fact": [
+        "The toolbar evaluates selection count and permissions.",
+        "工具栏根据选择数量和权限更新可用性。"
+      ],
+      "proposal": [
+        "Name the selected scope and explain why a cascade action is unavailable.",
+        "写清选中范围和级联入口禁用原因。"
+      ]
+    }
+  ],
+  "verify": [
+    "Trace both prompt handlers and check the argument passed on cancellation.",
+    "对照两个说明框回调，检查取消时传入的参数。"
+  ],
+  "limit": [
+    "Historical frontend behavior only. The handler does not prove a server write succeeded.",
+    "仅涉及历史前端行为，调用函数无法证明服务端已写入。"
+  ]
 })

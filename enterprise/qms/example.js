@@ -1,25 +1,105 @@
 apps.set('qms', {
-  title: 'Check shaft diameter', area: 'Incoming inspection · Lot S-41', role: 'Quality inspector',
-  zh: '来料抽检与隔离', task: '分别试测 10.05 和 10.08 毫米。核对超差量，登记结果，判断批次能否放行。',
-  initial: () => ({reading:'10.08', step:'measure'}),
-  view(s,ux) {
-    const value = Number(s.reading)
-    const outside = value < 9.95 || value > 10.05
-    const result = outside ? 'Hold for review' : 'Sample passed'
-    const readings = ledger(['Sample','Diameter · mm','Result'],[['01','10.01','In range'],['02','9.97','In range'],
-      ...(s.step === 'measure' ? [] : [['03',value.toFixed(2),outside ? 'Outside limit' : 'In range']])])
-    if (s.step === 'filed') return `<div class="receipt"><h2>QI-09 · ${result}</h2>Lot S-41 · Sample 03 · ${value.toFixed(2)} mm. Release requires a separate disposition.</div>`
-    if (s.step === 'measure') return `<h2>Gauge G-02 · Range 9.95–10.05 mm inclusive</h2>${readings}
-      ${field('reading','Sample 03 · mm',s.reading,'decimal')}${submit('Check measurement')}`
-    const pos = Math.min(100,Math.max(0,(value-9.9)*500))
-    return `<div class="row"><h2>${result}</h2><b>9.95–10.05 mm inclusive</b></div>${readings}
-      ${ux ? `<div class="panel"><b>${outside ? Math.abs(value - (value < 9.95 ? 9.95 : 10.05)).toFixed(2) + ' mm ' + (value < 9.95 ? 'below minimum' : 'above maximum') : 'All three samples meet the limits'}</b>
-        <div class="scale" aria-hidden="true"><i style="left:${pos}%"></i></div><div class="row"><span>≤ 9.90</span><b>10.00 mm</b><span>≥ 10.10</span></div></div>` : ''}
-      <div class="actions">${action('edit','Correct reading')}${submit('Record inspection')}</div>`
+  "category": "QMS",
+  "project": "ERPNext",
+  "title": [
+    "Inspection criteria",
+    "质检判定规则"
+  ],
+  "repo": "frappe/erpnext",
+  "revision": "fc7d31b2946d8ea1de6681c01f6b3935e05abdf3",
+  "change": "a0630a896a3804c585bba488d9c027c72cae0b40",
+  "date": "2026-12-15",
+  "guide": "https://docs.frappe.io/erpnext/quality-inspection",
+  "files": {
+    "erpnext/stock/doctype/quality_inspection/quality_inspection.json": "0d2596cc6e29526dd6c02ec27b2c13663835b5c70c047058956a2d753ffa4007",
+    "erpnext/stock/doctype/quality_inspection/quality_inspection.py": "13ba804f8c698f984f41edfc0ed9bd8a188bea61218df4d13a6c19ddcbee6119"
   },
-  act(s,id) {
-    if (id === 'edit') s.step = 'measure'
-    else if (!/^\d{1,3}(\.\d{1,2})?$/.test(s.reading) || +s.reading <= 0) return fail('reading','Enter a positive diameter below 1,000 mm with up to two decimal places.')
-    else s.step = s.step === 'measure' ? 'review' : 'filed'
-  }
+  "question": [
+    "Which inspection decisions are manual and which are calculated?",
+    "哪些检验结果由人工指定，哪些自动判定？"
+  ],
+  "layout": [
+    "Separate the inspection reference, specification readings and document decision.",
+    "分层显示检验来源、每项读数和整单判定，区分人工覆盖的范围。"
+  ],
+  "sections": [
+    {
+      "title": [
+        "Inspection",
+        "检验来源"
+      ],
+      "path": "erpnext/stock/doctype/quality_inspection/quality_inspection.json",
+      "start": 69,
+      "end": 140,
+      "keys": [
+        "inspection_type",
+        "reference_type",
+        "reference_name",
+        "item_code",
+        "sample_size"
+      ],
+      "fact": [
+        "Inspection type, reference and sample size belong to the inspection.",
+        "检验类型、来源单据与抽样量属于检验单。"
+      ],
+      "proposal": [
+        "Keep the source beside the item before entering readings.",
+        "开始录入时同时展示来源单据与物料，减少跨单误录。"
+      ]
+    },
+    {
+      "title": [
+        "Decision scope",
+        "判定层级"
+      ],
+      "path": "erpnext/stock/doctype/quality_inspection/quality_inspection.py",
+      "start": 387,
+      "end": 404,
+      "keys": [
+        "manual_inspection",
+        "formula_based_criteria",
+        "readings",
+        "Rejected"
+      ],
+      "fact": [
+        "Manual checks apply separately to rows and the document. A rejected row affects automatic document status.",
+        "行和整单分别检查人工判定开关，拒绝行影响整单自动判定。"
+      ],
+      "proposal": [
+        "Label the scope of each override and link the summary to the rejected rows.",
+        "分别标出行级和整单人工覆盖，汇总可定位到拒绝行。"
+      ]
+    },
+    {
+      "title": [
+        "Numeric limits",
+        "数值边界"
+      ],
+      "path": "erpnext/stock/doctype/quality_inspection/quality_inspection.py",
+      "start": 447,
+      "end": 473,
+      "keys": [
+        "has_reading",
+        "min_value",
+        "max_value",
+        "parse_float"
+      ],
+      "fact": [
+        "The range check requires a nonblank reading and uses inclusive limits.",
+        "区间判断至少需要一个非空读数，包含上下界。"
+      ],
+      "proposal": [
+        "Distinguish missing readings from values outside the interval.",
+        "分别提示缺读数与超出范围，保留原输入。"
+      ]
+    }
+  ],
+  "verify": [
+    "Locate both manual switches and explain the all-blank case.",
+    "定位两层人工判断与全空读数的判定分支。"
+  ],
+  "limit": [
+    "No thresholds, lots or disposition outcomes are supplied.",
+    "未提供质检阈值、批次或处置结论。"
+  ]
 })

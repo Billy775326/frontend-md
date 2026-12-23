@@ -1,25 +1,37 @@
-# BI · Drillthrough · 指标下钻与返回
+# BI / Apache Superset · Drill to detail · 图表明细下钻
 
-[Enterprise · 企业应用](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-bi)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-bi)
 
-**Audience · 使用者**　Operations · 业务后台
+> What changes when an analyst adjusts the page size?　分析师调整明细页大小后哪些状态会改变？
 
-## Visual hierarchy · 视觉层级
+[apache/superset · 52aab027](https://github.com/apache/superset/tree/52aab02771d89f73f9f73beff8f95a5009ea7ce4) · [File change · 文件变更 2026-05-12](https://github.com/apache/superset/commit/a77fec68d405227f2dfceb176b0285d946fdfbec) · [Project reference · 项目参考](https://github.com/apache/superset)
 
-Use horizontal bars for regions and show the exact day total at the end of each. Fix the comparison scale across months. Keep the filtered month in both overview and detail.
+**Reading order · 阅读顺序**　Keep chart context in the modal header and filter tags above the paged results.　图表上下文留在弹窗标题，过滤标签位于分页结果上方。
 
-靛蓝 #4545b1 标明所选月份，条长统一按 0–15 天绘制。整个条形是可聚焦按钮。窄屏缩短图形但保留区域名和确切值，明细表以订单为行。
+## Page structure · 页面结构
 
-## Implementation · 组件与布局
+### Chart context　图表上下文
 
-Use the `.bi` rules in [styles.css](../styles.css) and the [workflow view](example.js). The [shared visual rules](../DESIGN.md) cover focus, typography and the 700 px layout change. Keep the same task identity, palette and fixtures in both modes.
+The detail modal restricts dismissal via the backdrop.　明细弹窗限制点击遮罩关闭。
 
-Pattern reference · 组件参考　[Carbon · Bar charts](https://charts.carbondesignsystem.com/bar). The palette and layout are original proposals.
+[DrillDetailModal.tsx · L138–165](https://github.com/apache/superset/blob/52aab02771d89f73f9f73beff8f95a5009ea7ce4/superset-frontend/src/components/Chart/DrillDetail/DrillDetailModal.tsx#L138-L165)　`maskClosable`
 
-**Same step · 截图节点**　Open June → West
+### Pagination　分页重算
 
-| DESIGN.md | DESIGN.md + UX.md |
-| --- | --- |
-| ![BI · DESIGN.md](design.png) | ![BI · DESIGN.md + UX.md](design-ux.png) |
+Page size changes clear cached pages and restart at index zero. Error and empty states differ.　切换页大小会清除分页缓存并返回第一页，错误与空结果分开处理。
 
-A sum and share reconcile the region with the month. 显示 5 + 4 + 3 的来源及全月分母。
+[DrillDetailPane.tsx · L374–451](https://github.com/apache/superset/blob/52aab02771d89f73f9f73beff8f95a5009ea7ce4/superset-frontend/src/components/Chart/DrillDetail/DrillDetailPane.tsx#L374-L451)　`responseError` `resultsPage` `setPageSize` `setResultsPages` `setPageIndex`
+
+### Data controls　明细操作
+
+Download and clipboard controls have distinct conditions.　下载和复制分别检查可用条件。
+
+[DrillDetailTableControls.tsx · L113–175](https://github.com/apache/superset/blob/52aab02771d89f73f9f73beff8f95a5009ea7ce4/superset-frontend/src/components/Chart/DrillDetail/DrillDetailTableControls.tsx#L113-L175)　`filterTags` `totalCount` `canDownload` `copyEnabled`
+
+**Scope · 边界**　No dashboard, query results or measured latency is included.　未接入实际仪表盘、查询结果或延迟指标。
+
+These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
+
+![Apache Superset · Drill to detail · 图表明细下钻 · DESIGN.md](design.png)
+
+![Apache Superset · Drill to detail · 图表明细下钻 · DESIGN.md + UX.md](design-ux.png)

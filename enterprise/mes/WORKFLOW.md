@@ -1,25 +1,35 @@
-# MES · Production reporting · 工序报工
+# MES / KTG MES · Production feedback · 生产报工审核
 
-[Enterprise · 企业应用](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-mes)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-mes)
 
-## Evidence · 业务依据
+> Which controls belong to reporting and which belong to review?　报工员和审核人在什么状态下可以操作？
 
-[Dynamics 365 · Production floor execution](https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-floor-execution-use)
+[scott1978/ktg-mes-ui · b6b128f4](https://github.com/scott1978/ktg-mes-ui/tree/b6b128f4eb11d98f16f10c6302c8818bad51b30d) · [File change · 文件变更 2022-11-05](https://github.com/scott1978/ktg-mes-ui/commit/8f625fd283fcc71d631d97e2fd3751b4d100dbfd) · [Project reference · 项目参考](https://github.com/scott1978/ktg-mes)
 
-Shop floor workers can report job progress. This example defines completion by processed pieces, including rejects, and fixes the batch size at 80.
+## Review path · 核对路径
 
-## State and handoff · 流程与交接
+Report list　报工清单 → Output quantities　合格与不合格 → Review actions　提交与审核
 
-WO-701 starts at 47 good + 1 reject. Validate nonnegative integers and a total increment of 1–32 → review delta → report one interval. Processing all 80 does not release the lot.
+### Report list　报工清单
 
-**Try offline · 离线试走**　Open [the examples](../index.html#mes) locally and follow the English control labels. 从解压目录打开 `enterprise/index.html#mes`，先按路径操作，切换版本可保留当前步骤。
+The row actions for editing and removal are gated by PREPARE.　行内修改、删除入口检查 PREPARE 状态。
 
-Review output → choose Burr → Review output → Correct counts → Review output → Record once
+[index.vue · L112–163](https://github.com/scott1978/ktg-mes-ui/blob/b6b128f4eb11d98f16f10c6302c8818bad51b30d/src/views/mes/pro/feedback/index.vue#L112-L163)　`PREPARE`
 
-**Acceptance · 验收**　RP-71 reports 70 processed, 67 good, 3 rejected and 10 left. Reject a display that permits 70 to be mistaken for accepted output.
+### Output quantities　合格与不合格
 
-## Deployment considerations · 真实接入边界
+The total is read-only. The two quality counts are editable controls.　报工总数为只读，合格和不合格数量分开录入。
 
-工艺管理员维护不良原因与工序计数规则。接入设备后按工单、工序和报工编号确认写入，掉线后先查询。返工和质量放行独立处理。
+[index.vue · L175–249](https://github.com/scott1978/ktg-mes-ui/blob/b6b128f4eb11d98f16f10c6302c8818bad51b30d/src/views/mes/pro/feedback/index.vue#L175-L249)　`workorderCode` `taskCode` `quantityFeedback` `quantityQualified` `quantityUnquanlified`
 
-Only the in-memory example runs here. [Browser tests](../../tests/enterprise.mjs) cover the local flow. Verify permissions, persistence and concurrent changes separately when integrating a service.
+### Review actions　提交与审核
+
+Save and submit require preparation outside view mode. Review checks approval state and record identity.　准备状态且非查看模式可保存提交，审核动作检查审批中状态和记录标识。
+
+[index.vue · L285–289](https://github.com/scott1978/ktg-mes-ui/blob/b6b128f4eb11d98f16f10c6302c8818bad51b30d/src/views/mes/pro/feedback/index.vue#L285-L289)　`PREPARE` `APPROVING` `recordId`
+
+**Verify in source · 源码复核**　Locate the read-only total and identify the status and ID checks for review.　找出只读合计与审核入口的状态和记录标识条件。
+
+**Scope · 边界**　This historical UI snapshot cannot establish current server permissions or machine output.　此处采用历史前端快照，无法据此判断现行服务端权限或设备产量。
+
+[Download ZIP · 下载仓库](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html`. Read offline in English or Chinese. Follow source links online. 解压后可离线切换中英文和阅读模式，同类案例可并排阅读，查看上游源码需要联网。

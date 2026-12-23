@@ -1,25 +1,35 @@
-# CRM · Duplicate review · 重复线索甄别
+# CRM / Odoo · Merge opportunities · 商机合并向导
 
-[Enterprise · 企业应用](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-crm)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-crm)
 
-## Evidence · 业务依据
+> Who owns the result when several salespeople are involved?　合并不同销售人员的商机时，归属如何决定？
 
-[Odoo · Similar leads](https://github.com/odoo/documentation/blob/19.0/content/applications/sales/crm/pipeline/merge_similar.rst)
+[odoo/odoo · 29b724d9](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db) · [File change · 文件变更 2026-02-13](https://github.com/odoo/odoo/commit/22d286b70edb6ecfe4814a2a3a8231998552d6d8) · [Project reference · 项目参考](https://github.com/odoo/odoo/tree/HEAD/addons/crm)
 
-The reference prioritizes the older of two comparable leads. Shared company domains can describe different people. This sample allows one predefined pair.
+## Review path · 核对路径
 
-## State and handoff · 流程与交接
+Merge dialog　候选对照 → Eligibility　可选范围 → Assignment　合并后归属
 
-Candidate selection → reject the domain-only pair or preview L-42 into L-17 → cancel or confirm once. A reload restores the fixture for another trial.
+### Merge dialog　候选对照
 
-**Try offline · 离线试走**　Open [the examples](../index.html#crm) locally and follow the English control labels. 从解压目录打开 `enterprise/index.html#crm`，先按路径操作，切换版本可保留当前步骤。
+The wizard presents ownership and contact columns in one dialog.　向导在同一窗口展示归属和联系人列。
 
-Review merge on L-43 → select L-42 → Review merge → Cancel merge → Review merge → Merge two leads
+[crm_merge_opportunities_views.xml · L8–37](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/crm/wizard/crm_merge_opportunities_views.xml#L8-L37)　`user_id` `team_id` `opportunity_ids` `contact_name` `email_from` `stage_id`
 
-**Acceptance · 验收**　L-17 keeps Jo and two activities. L-43 remains separate. If users cite the domain alone as evidence, revisit the comparison.
+### Eligibility　可选范围
 
-## Deployment considerations · 真实接入边界
+Default selection filters out won opportunities.　默认选择排除已赢单商机。
 
-销售管理员定义重复识别规则与合并权限。实际系统应按记录版本复核双方，检查关联商机和隐私范围，保留合并映射。共享邮箱需另行核验。
+[crm_merge_opportunities.py · L20–33](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/crm/wizard/crm_merge_opportunities.py#L20-L33)　`active_ids` `won_status` `opportunity_ids`
 
-Only the in-memory example runs here. [Browser tests](../../tests/enterprise.mjs) cover the local flow. Verify permissions, persistence and concurrent changes separately when integrating a service.
+### Assignment　合并后归属
+
+A single shared salesperson can carry over. Changing the owner can recompute the team.　唯一的共同负责人可自动带入，修改负责人时可能重新选择团队。
+
+[crm_merge_opportunities.py · L46–62](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/crm/wizard/crm_merge_opportunities.py#L46-L62)　`user_in_team` `team_id` `user_id`
+
+**Verify in source · 源码复核**　Find the won filter and the rule for multiple owners.　找出赢单过滤与多负责人时的归属规则。
+
+**Scope · 边界**　No customer data or merge operation is included.　未读取客户记录或执行合并。
+
+[Download ZIP · 下载仓库](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html`. Read offline in English or Chinese. Follow source links online. 解压后可离线切换中英文和阅读模式，同类案例可并排阅读，查看上游源码需要联网。

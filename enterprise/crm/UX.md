@@ -1,29 +1,43 @@
-# CRM · Duplicate review · 重复线索甄别
+# CRM / Odoo · Merge opportunities · 商机合并向导
 
-[Enterprise · 企业应用](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-crm)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-crm)
 
-## Decision · 用户判断
+> Who owns the result when several salespeople are involved?　合并不同销售人员的商机时，归属如何决定？
 
-A coordinator needs one owner for the same customer while keeping two colleagues at the same company distinct.
+[odoo/odoo · 29b724d9](https://github.com/odoo/odoo/tree/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db) · [File change · 文件变更 2026-02-13](https://github.com/odoo/odoo/commit/22d286b70edb6ecfe4814a2a3a8231998552d6d8) · [Project reference · 项目参考](https://github.com/odoo/odoo/tree/HEAD/addons/crm)
 
-**给参与者的任务**　同一家公司来了三条线索。整理重复联系，指出保留了谁的跟进记录，谁仍是独立联系人。
+## Interaction proposals · 体验建议
 
-## Interaction and trade-off · 交互与取舍
+### Merge dialog　候选对照
 
-Do not select every same-domain lead by default. Compare the mailbox and owner separately, show which activity moves and require a distinct confirmation of the surviving ID.
+The wizard presents ownership and contact columns in one dialog.　向导在同一窗口展示归属和联系人列。
 
-只匹配公司域名时保留两人。切换候选后同步更新匹配依据。合并前可取消，合并后提示哪些记录保留，不提供虚假撤销。
+[crm_merge_opportunities_views.xml · L8–37](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/crm/wizard/crm_merge_opportunities_views.xml#L8-L37)　`user_id` `team_id` `opportunity_ids` `contact_name` `email_from` `stage_id`
 
-## Evaluation · 验证
+**Proposal · 建议**　Keep ownership visible while scrolling long candidate lists.　滚动候选时保留归属栏，防止把某行负责人当成合并结果。
 
-L-17 keeps Jo and two activities. L-43 remains separate. If users cite the domain alone as evidence, revisit the comparison.
+### Eligibility　可选范围
 
-Observe the task without naming controls first. Repeat after a reset in the other mode. These are proposed checks, with fictional data and no participant results.
+Default selection filters out won opportunities.　默认选择排除已赢单商机。
 
-**Same step · 截图节点**　Select L-42 as the candidate
+[crm_merge_opportunities.py · L20–33](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/crm/wizard/crm_merge_opportunities.py#L20-L33)　`active_ids` `won_status` `opportunity_ids`
 
-| DESIGN.md | DESIGN.md + UX.md |
-| --- | --- |
-| ![CRM · DESIGN.md](design.png) | ![CRM · DESIGN.md + UX.md](design-ux.png) |
+**Proposal · 建议**　Explain exclusions before asking the reviewer to confirm.　确认前说明排除原因，允许返回核对原选集。
 
-Identity fields line up and name the surviving owner. 逐字段核对邮箱与保留的负责人。
+### Assignment　合并后归属
+
+A single shared salesperson can carry over. Changing the owner can recompute the team.　唯一的共同负责人可自动带入，修改负责人时可能重新选择团队。
+
+[crm_merge_opportunities.py · L46–62](https://github.com/odoo/odoo/blob/29b724d9d1df2da6df07f9e6b79a7bdefc40a8db/addons/crm/wizard/crm_merge_opportunities.py#L46-L62)　`user_in_team` `team_id` `user_id`
+
+**Proposal · 建议**　Flag a recomputed team and ask for review before merging.　突出联动改变的团队，提交前允许复核。
+
+**Verify in source · 源码复核**　Find the won filter and the rule for multiple owners.　找出赢单过滤与多负责人时的归属规则。
+
+**Scope · 边界**　No customer data or merge operation is included.　未读取客户记录或执行合并。
+
+These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
+
+![Odoo · Merge opportunities · 商机合并向导 · DESIGN.md](design.png)
+
+![Odoo · Merge opportunities · 商机合并向导 · DESIGN.md + UX.md](design-ux.png)

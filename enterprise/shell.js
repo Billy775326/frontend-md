@@ -1,108 +1,125 @@
+'use strict'
 const apps = new Map()
-const audiences = [
-  ['Employee self-service · 员工自助', ['hrm']],
-  ['Operations · 业务后台', ['erp','oa','crm','scm','plm','qms','bi']],
-  ['Shop floor & warehouse · 现场作业', ['wms','mes']],
-  ['Administration · 系统管理', ['admin']],
-]
 const main = document.querySelector('main')
-const byId = id => document.getElementById(id)
-const escapeText = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;').replaceAll('"', '&quot;')
-const action = (id, text, style = '') =>
-  `<button type="button" class="${style}" data-act="${id}">${text}</button>`
-const submit = label => `<button type="submit" class="primary">${label}</button>`
-const field = (name, label, value, mode = 'numeric') =>
-  `<label>${label}<input name="${name}" inputmode="${mode}" value="${escapeText(value)}" autocomplete="off"></label>`
-const note = text => `<p class="note">${text}</p>`
-const whole = value => /^\d+$/.test(value) && Number.isSafeInteger(Number(value))
-const fail = (field, message) => ({field, message})
-const meter = (value, total, label) =>
-  `<div class="meter" aria-hidden="true"><i style="width:${100 * value / total}%"></i></div><small>${label}</small>`
-const ledger = (fields, rows) => `<div class="scroll"><table><thead><tr>${fields.map(f => `<th scope="col">${f}</th>`).join('')}</tr></thead>
-  <tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+const select = document.querySelector('#workflow')
+const language = document.querySelector('#language')
+const modes = document.querySelector('#modes')
+let lang = 1
+let enhanced = false
+const t = (en, zh) => lang ? zh : en
+const label = item => item.category + ' · ' + item.project + ' / ' + item.title[lang]
 
-let current, enhanced = true
-const sessions = new Map()
-function draw(focus = 'h1') {
-  const app = apps.get(current)
-  byId('modes').hidden = !app
-  byId('workflow').value = current
-  main.className = current
-  if (!app) {
-    main.innerHTML = `<h1>Enterprise workflows</h1><p>Practice one decision in each system. <span lang="zh-CN">选择业务场景，在同一步切换两种实现。</span></p>
-      ${audiences.map(([label,keys]) => `<h2>${label}</h2><div class="directory">${keys.map(key =>
-        `<a class="${key}" href="#${key}"><b>${key.toUpperCase()} ↗</b>${apps.get(key).title}<span lang="zh-CN">${apps.get(key).zh}</span></a>`).join('')}</div>`).join('')}`
+function element(parent, tag, text, attrs = {}) {
+  const node = document.createElement(tag)
+  if (text != null) node.textContent = text
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value)
+  parent.append(node)
+  return node
+}
+
+function source(parent, name, href) {
+  return element(parent, 'a', name + ' ↗', { href, target: '_blank', rel: 'noopener noreferrer' })
+}
+
+function directory(groups) {
+  element(main, 'small', t('PROJECT INDEX', '项目索引'))
+  element(main, 'h1', t('Enterprise workflows', '企业应用与管理后台'))
+  const count = new Set([...apps.values()].map(item => item.repo)).size
+  element(main, 'p', t(`${count} repositories · ${groups.size} categories · ${apps.size} source studies`,
+    `${count} 个开源仓库　/　${groups.size} 个分类　/　${apps.size} 个源码案例`))
+  element(main, 'p', t('Read the source, compare UX proposals and open the upstream files online. No business records are included.',
+    '离线阅读项目规则与体验建议，联网可打开上游源码。案例不含业务记录。'))
+  const grid = element(main, 'div', null, { class: 'grid' })
+  for (const [name, entries] of groups) {
+    const group = element(grid, 'section')
+    element(group, 'h2', name)
+    for (const [id, item] of entries) {
+      const link = element(group, 'a', item.project, { href: '#' + id })
+      element(link, 'span', item.title[lang] + ' →')
+    }
+  }
+}
+
+function study(panel, id, item) {
+  const repo = 'https://github.com/' + item.repo
+  const line = element(panel, 'div', null, { class: 'meta' })
+  element(line, 'small', item.category + '  /  ' + item.project)
+  source(line, item.repo + ' @ ' + item.revision.slice(0, 8), repo + '/tree/' + item.revision)
+  element(panel, 'h2', item.title[lang])
+  element(panel, 'p', item.question[lang], { class: 'question' })
+  element(panel, 'p', item.layout[lang])
+  for (const s of item.sections) {
+    const section = element(panel, 'section', null, { class: 'rule' })
+    const content = element(section, 'div')
+    element(content, 'h3', s.title[lang])
+    source(content, s.path.split('/').at(-1) + ` · L${s.start}–${s.end}`,
+      repo + '/blob/' + item.revision + '/' + s.path + `#L${s.start}-L${s.end}`)
+    const details = element(section, 'div')
+    element(details, 'p', s.fact[lang])
+    const fields = element(details, 'div', null, { class: 'keys' })
+    for (const key of s.keys) element(fields, 'code', key)
+    if (enhanced) {
+      const note = element(details, 'aside')
+      element(note, 'strong', t('UX proposal', 'UX 建议'))
+      element(note, 'span', s.proposal[lang])
+    }
+  }
+  if (enhanced) {
+    const task = element(panel, 'div', null, { class: 'task' })
+    element(task, 'strong', t('Check', '复核'))
+    element(task, 'span', item.verify[lang])
+  }
+  element(panel, 'p', item.limit[lang], { class: 'limit' })
+  const links = element(panel, 'div', null, { class: 'links' })
+  source(links, t('Project reference', '项目参考'), item.guide)
+  source(links, t('File history', '文件变更') + ' · ' + item.date + ' / ' + item.change.slice(0, 8), repo + '/commit/' + item.change)
+  for (const file of ['DESIGN', 'UX', 'WORKFLOW']) source(links, file + '.md', id + '/' + file + '.md')
+}
+
+function render() {
+  const [id, requested] = location.hash.slice(1).split('+')
+  const current = apps.get(id)
+  const groups = Map.groupBy([...apps], ([, item]) => item.category)
+  document.documentElement.lang = t('en', 'zh-CN')
+  language.textContent = t('简体中文', 'English')
+  select.replaceChildren(new Option(t('All cases', '全部案例'), 'all'))
+  for (const entries of groups.values()) {
+    for (const [key, item] of entries) select.add(new Option(label(item), key))
+  }
+  select.value = current ? id : 'all'
+  modes.hidden = !current
+  for (const button of modes.children) button.setAttribute('aria-pressed', (button.id === 'ux') === enhanced)
+  main.replaceChildren()
+  document.title = (current ? label(current) : 'Enterprise') + ' · frontend-md'
+  if (!current) return directory(groups)
+  const peers = groups.get(current.category).filter(([key]) => key !== id)
+  const compare = peers.find(([key]) => key === requested)
+  const bar = element(main, 'div', null, { class: 'bar' })
+  element(bar, 'h1', t('Source review · No business records', '源码解读 · 不含业务记录'))
+  if (compare) {
+    element(bar, 'a', t('Single view', '单页阅读'), { href: '#' + id })
   } else {
-    if (!sessions.has(current)) sessions.set(current, app.initial())
-    const state = sessions.get(current)
-    for (const mode of ['base', 'ux']) byId(mode).setAttribute('aria-pressed', (mode === 'ux') === enhanced)
-    main.innerHTML = `<section class="workspace">
-      <div class="brand"><strong>${current.toUpperCase()}　 /　 ${app.area}</strong><span>${app.role}</span></div>
-      <div class="paper"><h1>${app.title}</h1>
-        <form novalidate>${app.view(state, enhanced)}</form>
-      </div></section>
-      <aside><b lang="zh-CN">${app.zh}</b>　<span lang="zh-CN">${app.task}</span>
-      <p>${['DESIGN', 'UX', 'WORKFLOW'].map(file => `<a href="./${current}/${file}.md">${file}.md</a>`).join('　')}</p></aside>`
-    const error = state.error
-    if (error) {
-      const control = main.querySelector('[name="' + error.field + '"]')
-      control.setAttribute('aria-invalid', 'true')
-      control.setAttribute('aria-describedby', 'error')
-      control.closest('label').insertAdjacentHTML('afterend', `<p id="error" role="alert">${escapeText(error.message)}</p>`)
-      if (focus) focus = '[aria-invalid]'
+    for (const [key, peer] of peers) {
+      element(bar, 'a', t('Compare with ', '对照阅读　') + peer.title[lang] + ' ⇄', { href: '#' + id + '+' + key })
     }
   }
-  const heading = main.querySelector('h1')
-  heading.tabIndex = -1
-  document.title = heading.textContent + ' · frontend-md'
-  if (focus) (main.querySelector(focus) || heading).focus()
+  const panels = element(main, 'div', null, { class: compare ? 'panels compare' : 'panels' })
+  study(element(panels, 'article'), id, current)
+  if (compare) study(element(panels, 'article'), ...compare)
 }
-function dispatch(id) {
-  const state = sessions.get(current)
-  state.error = apps.get(current).act(state, id, enhanced)
-  const target = main.querySelector('[data-act="' + id + '"]')
-  const next = target?.dataset.keep ? '[data-act="' + id + '"]' : 'h1'
-  draw(apps.get(current).focus?.(state, id) || next)
-}
+
 function start() {
-  const select = byId('workflow')
-  for (const [name, keys] of audiences) {
-    const group = document.createElement('optgroup')
-    group.label = name
-    for (const key of keys) group.append(new Option(key.toUpperCase() + ' · ' + apps.get(key).zh, key))
-    select.append(group)
-  }
   select.onchange = () => { location.hash = select.value }
-  const route = () => {
-    const key = location.hash.slice(1)
-    current = apps.has(key) ? key : 'all'
-    draw()
+  modes.onclick = event => {
+    if (event.target.tagName !== 'BUTTON') return
+    enhanced = event.target.id === 'ux'
+    render()
   }
-  window.addEventListener('hashchange', route)
-  for (const mode of ['base', 'ux']) byId(mode).onclick = () => {
-    enhanced = mode === 'ux'
-    draw(null)
+  language.onclick = () => { lang = 1 - lang; render() }
+  window.onhashchange = () => {
+    render()
+    main.focus({ preventScroll: true })
+    scrollTo(0, 0)
   }
-  byId('reset').onclick = () => { sessions.delete(current); draw() }
-  main.oninput = event => {
-    const control = event.target
-    if (!control.name) return
-    const state = sessions.get(current)
-    state[control.name] = control.value
-    if (state.error?.field === control.name) {
-      delete state.error
-      byId('error').remove()
-      control.removeAttribute('aria-invalid')
-      control.removeAttribute('aria-describedby')
-    }
-    const projection = main.querySelector('output')
-    if (projection) projection.innerHTML = apps.get(current).project(state)
-  }
-  main.onsubmit = event => { event.preventDefault(); dispatch('submit') }
-  main.onclick = event => {
-    const button = event.target.closest('[data-act]')
-    if (button) dispatch(button.dataset.act)
-  }
-  route()
+  render()
 }

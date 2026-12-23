@@ -1,29 +1,43 @@
-# SCM · Delay scenarios · 缺料交期推演
+# SCM / frePPLe · Purchase order status · 采购计划与入库
 
-[Enterprise · 企业应用](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scm)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scm)
 
-## Decision · 用户判断
+> When does completion imply a stock increase?　采购执行完成时，库存是否已经增加？
 
-A planner must identify which customer promise still needs intervention after expediting the same component.
+[frePPLe/frepple · 23f2924b](https://github.com/frePPLe/frepple/tree/23f2924b4978361597c660ad411ae989cbf38b52) · [File change · 文件变更 2026-10-21](https://github.com/frePPLe/frepple/commit/884aea0c58e3d296289a950e9ecfc655d98c6c44) · [Project reference · 项目参考](https://frepple.com/docs/current/model-reference/purchase-orders.html)
 
-**给参与者的任务**　试算加急运输能挽回哪张订单。向主管提交方案，并说明还有谁会晚收到货。
+## Interaction proposals · 体验建议
 
-## Interaction and trade-off · 交互与取舍
+### Order identity　订单定位
 
-Moving the forecast into the promise cell would erase the basis of comparison. Recalculate each delay while retaining both original dates.
+Stock urgency and supplier are separate columns.　库存紧急度与供应商分别成列。
 
-标准运输与加急共用承诺日期。切换时同时更新到料、可交付日期和逐单影响。提交只生成待审方案，不修改客户约定。
+[purchasing.py · L795–836](https://github.com/frePPLe/frepple/blob/23f2924b4978361597c660ad411ae989cbf38b52/freppledb/input/views/purchasing.py#L795-L836)　`reference` `computed_color` `item` `location` `supplier`
 
-## Evaluation · 验证
+**Proposal · 建议**　Keep reference visible horizontally and add text for urgency.　横向滚动时固定引用号，紧急度补文字。
 
-SC-14 forecasts June 16. SO-18 is one day late and SO-21 is on time. Both original promises remain.
+### Ordering and receipt　发出与接收
 
-Observe the task without naming controls first. Repeat after a reset in the other mode. These are proposed checks, with fictional data and no participant results.
+Ordering and receipt dates have different column labels.　计划发出与接收是两列日期。
 
-**Same step · 截图节点**　Select Express for R-88
+[purchasing.py · L837–858](https://github.com/frePPLe/frepple/blob/23f2924b4978361597c660ad411ae989cbf38b52/freppledb/input/views/purchasing.py#L837-L858)　`startdate` `enddate` `quantity` `status`
 
-| DESIGN.md | DESIGN.md + UX.md |
-| --- | --- |
-| ![SCM · DESIGN.md](design.png) | ![SCM · DESIGN.md + UX.md](design-ux.png) |
+**Proposal · 建议**　Show both labels when comparing delivery windows.　比较交货窗口时保留两种日期标签，避免只写开始和结束。
 
-One late order remains visible beside the recovered order. 加急后仍晚一天的订单单独标明。
+### Stock effect　库存影响
+
+Completed means executed before the stock increase. Closed includes delivery and stock increase.　completed 表示已执行且尚未增加库存，closed 表示已交付且库存已增加。
+
+[purchase-orders.rst · L29–44](https://github.com/frePPLe/frepple/blob/23f2924b4978361597c660ad411ae989cbf38b52/doc/model-reference/purchase-orders.rst#L29-L44)　`proposed` `approved` `confirmed` `completed` `closed`
+
+**Proposal · 建议**　Explain the stock consequence beside the status instead of relying on color.　状态旁直写库存影响，避免只凭颜色推断已入库。
+
+**Verify in source · 源码复核**　Find the distinction between completed and closed in the model.　从模型定义解释 completed 与 closed 对库存的不同含义。
+
+**Scope · 边界**　The model describes semantics. No supplier lead times are available.　模型描述状态语义，此处没有供应商实际交期。
+
+These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
+
+![frePPLe · Purchase order status · 采购计划与入库 · DESIGN.md](design.png)
+
+![frePPLe · Purchase order status · 采购计划与入库 · DESIGN.md + UX.md](design-ux.png)

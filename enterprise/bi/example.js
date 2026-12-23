@@ -1,34 +1,103 @@
-const delays = {
-  May: {East: [4,8,3], West: [2,4], South: [3,6]},
-  June: {East: [1,3], West: [5,4,3], South: [4,4]}
-}
 apps.set('bi', {
-  title: 'Trace delivery delays', area: 'Analytics · Fulfilment', role: 'Regional analyst',
-  zh: '指标下钻与返回', task: '切到六月，找出累计延迟天数最多的区域，下钻核对每笔贡献后返回。',
-  initial: () => ({month:'May',region:''}),
-  focus: (s,id) => id === 'back' ? '[data-act="' + s.last + '"]' : null,
-  view(s,ux) {
-    const groups = delays[s.month]
-    const sum = values => values.reduce((a,b)=>a+b,0)
-    const scope = `<h2>${s.month} 2026　 /　 Late orders</h2>`
-    if (s.region) {
-      const orders = groups[s.region]
-      return `${scope}<div class="row"><b>${s.region} · ${orders.length} orders</b><div class="value">${sum(orders)} days</div></div>
-        ${ledger(['Order','Region','Late days'],orders.map((d,i)=>['SO-'+s.month[0]+s.region[0]+(i+1),s.region,d]))}
-        ${ux ? meter(sum(orders),sum(Object.values(groups).flat()),'Share of total late days') : ''}
-        ${ux ? note(`${orders.join(' + ')} = ${sum(orders)} days out of ${sum(Object.values(groups).flat())} across all regions in ${s.month}.`) : ''}
-        <div class="actions">${action('back','Back to regions','primary')}</div>`
-    }
-    return `<div class="row">${scope}<div class="actions">${Object.keys(delays).map(m=>`<button type="button" data-act="${m}" aria-pressed="${s.month === m}">${m}</button>`).join('')}</div></div>
-      <div class="value">${sum(Object.values(groups).flat())} days</div>
-      <p>Total late days · Select a region to inspect orders</p>
-      ${Object.entries(groups).map(([name,values])=>`<button type="button" data-act="${name}" class="bar"><b>${name}${ux && s.last === name ? " ✓" : ""}</b>
-        <span class="meter"><i style="width:${sum(values)/15*100}%"></i></span><b>${sum(values)} ↗</b></button>`).join('')}
-      ${ux ? '<small>Each order contributes its late days once. The scale runs from 0 to 15 in both months.</small>' : ''}`
+  "category": "BI",
+  "project": "Apache Superset",
+  "title": [
+    "Drill to detail",
+    "图表明细下钻"
+  ],
+  "repo": "apache/superset",
+  "revision": "52aab02771d89f73f9f73beff8f95a5009ea7ce4",
+  "change": "a77fec68d405227f2dfceb176b0285d946fdfbec",
+  "date": "2026-05-12",
+  "guide": "https://github.com/apache/superset",
+  "files": {
+    "superset-frontend/src/components/Chart/DrillDetail/DrillDetailModal.tsx": "65b6375cc8617682d4aadd10ed381b2c9ec2cd328c8ecbb6562a817624d49bb7",
+    "superset-frontend/src/components/Chart/DrillDetail/DrillDetailPane.tsx": "7e9547f46f20e24abd899f71b81f3e2223dc9415a18b418c1d1434c606cf43d9",
+    "superset-frontend/src/components/Chart/DrillDetail/DrillDetailTableControls.tsx": "226b7dcac4a9623f7b4513fa7bd778d8e059c76603b58256e44b964736dc83c9"
   },
-  act(s,id) {
-    if (id === 'back') { s.last = s.region; s.region = '' }
-    else if (Object.hasOwn(delays,id)) { s.month = id; s.last = '' }
-    else if (Object.hasOwn(delays[s.month],id)) s.region = id
-  }
+  "question": [
+    "What changes when an analyst adjusts the page size?",
+    "分析师调整明细页大小后哪些状态会改变？"
+  ],
+  "layout": [
+    "Keep chart context in the modal header and filter tags above the paged results.",
+    "图表上下文留在弹窗标题，过滤标签位于分页结果上方。"
+  ],
+  "sections": [
+    {
+      "title": [
+        "Chart context",
+        "图表上下文"
+      ],
+      "path": "superset-frontend/src/components/Chart/DrillDetail/DrillDetailModal.tsx",
+      "start": 138,
+      "end": 165,
+      "keys": [
+        "maskClosable"
+      ],
+      "fact": [
+        "The detail modal restricts dismissal via the backdrop.",
+        "明细弹窗限制点击遮罩关闭。"
+      ],
+      "proposal": [
+        "Return focus to the originating chart after closing.",
+        "关闭后焦点回到发起图表，保留其过滤状态。"
+      ]
+    },
+    {
+      "title": [
+        "Pagination",
+        "分页重算"
+      ],
+      "path": "superset-frontend/src/components/Chart/DrillDetail/DrillDetailPane.tsx",
+      "start": 374,
+      "end": 451,
+      "keys": [
+        "responseError",
+        "resultsPage",
+        "setPageSize",
+        "setResultsPages",
+        "setPageIndex"
+      ],
+      "fact": [
+        "Page size changes clear cached pages and restart at index zero. Error and empty states differ.",
+        "切换页大小会清除分页缓存并返回第一页，错误与空结果分开处理。"
+      ],
+      "proposal": [
+        "Announce the first-page return and retain filter tags through reload.",
+        "播报已回到第一页，重载时保留过滤标签以便核对。"
+      ]
+    },
+    {
+      "title": [
+        "Data controls",
+        "明细操作"
+      ],
+      "path": "superset-frontend/src/components/Chart/DrillDetail/DrillDetailTableControls.tsx",
+      "start": 113,
+      "end": 175,
+      "keys": [
+        "filterTags",
+        "totalCount",
+        "canDownload",
+        "copyEnabled"
+      ],
+      "fact": [
+        "Download and clipboard controls have distinct conditions.",
+        "下载和复制分别检查可用条件。"
+      ],
+      "proposal": [
+        "Explain each unavailable action near its control.",
+        "分别解释下载与复制的不可用原因，避免以为数据为空。"
+      ]
+    }
+  ],
+  "verify": [
+    "Identify the cache reset and the separate copy and download gates.",
+    "定位分页缓存清空、复制与下载的独立条件。"
+  ],
+  "limit": [
+    "No dashboard, query results or measured latency is included.",
+    "未接入实际仪表盘、查询结果或延迟指标。"
+  ]
 })

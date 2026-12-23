@@ -10,11 +10,11 @@
 
 ## 企业应用与管理员端
 
-[按角色选型](../enterprise/README.md) · [Wiki 效果对照](https://github.com/Billy775326/frontend-md/wiki/Enterprise) · [管理员授权与审计](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)
+[按角色选型](../enterprise/README.md) · [Wiki 源码案例](https://github.com/Billy775326/frontend-md/wiki/Enterprise) · [管理员角色映射](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)
 
-另有 10 类企业应用和 1 套管理员演示。可从 [ERP 三单匹配](https://github.com/Billy775326/frontend-md/wiki/Enterprise-erp)、[HRM 员工请假](https://github.com/Billy775326/frontend-md/wiki/Enterprise-hrm)、[WMS 库位扫描与短拣](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms)、[MES 工序报工](https://github.com/Billy775326/frontend-md/wiki/Enterprise-mes)、[OA 审批退回](https://github.com/Billy775326/frontend-md/wiki/Enterprise-oa) 开始。CRM、SCM、PLM、QMS、BI 分别覆盖线索甄别、交期推演、变更评审、来料抽检和指标下钻。
+企业区收录 16 个公开仓库的 25 个页面案例，覆盖 14 个分类。可对照 [OpenBoxes 出库拣货](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms)与 [Odoo 调拨预留](https://github.com/Billy775326/frontend-md/wiki/Enterprise-pick)，或比较 [Keycloak 角色来源](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)与[芋道部门权限](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scope)。
 
-解压后打开 `enterprise/index.html`。每套有 DESIGN.md、UX.md、WORKFLOW.md 和一条可操作的业务流程。管理员权限与审计使用本地数据模拟。企业案例与 134 套视觉参考独立计数。
+解压后打开 `enterprise/index.html`。每个案例都有 DESIGN.md、UX.md 和 WORKFLOW.md。图片展示源码阅读器，分开标注上游实现与体验建议，不含企业业务记录。运行 `npm run enterprise:sources` 可联网核对文件摘要与引用标识符。企业案例与 134 套视觉参考独立计数。
 
 ## 按业务任务选型
 

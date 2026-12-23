@@ -1,30 +1,104 @@
 apps.set('crm', {
-  title: 'Resolve similar leads', area: 'Sales · Lead hygiene', role: 'Sales coordinator',
-  zh: '重复线索甄别', task: '同域名的两条线索中，哪条属于同一人？预览合并，确认保留的负责人和跟进记录。',
-  initial: () => ({candidate:'L-43', step:'choose'}),
-  view(s,ux) {
-    const match = s.candidate === 'L-42'
-    if (s.step === 'merged') return '<div class="receipt"><h2>L-17 · Ari Chen</h2>Owner Jo · 2 activities · Demo request and follow-up call retained. L-43 remains separate.</div>'
-    const original = '<div class="panel stack"><b>Original · L-17</b><h2>Ari Chen</h2><p>ari@nova.example<br>Jo · 07 May · Demo request</p></div>'
-    const compare = match ? 'Same address. Keep L-17 with Jo and add the follow-up call from L-42.' : 'Only the domain matches. These people have different names and addresses.'
-    if (s.step === 'review') return `${original}<h2>Merge L-42 into L-17?</h2><p>Jo keeps both activities. The separate lead L-42 will be removed. This cannot be undone.</p>
-      <div class="actions">${action('back','Cancel merge')}${action('merge','Merge two leads','primary')}</div>`
-    return `<div class="split"><div class="stack"><h2>Nova · Two candidates</h2>
-      ${[['L-42','Ari Chen','ari','Sam · 09 May · Follow-up call'],['L-43','Eli Park','eli','Sam · 10 May · Pricing request']].map(([key,name,mail,activity]) =>
-        `<button type="button" class="contact" data-act="${key}" aria-pressed="${key === s.candidate}">${key}　 ${name}<span>${mail}@nova.example · ${activity}</span></button>`).join('')}</div>${original}</div>
-      ${ux ? ledger(['Field','Original',s.candidate],[
-        ['Mailbox','ari',match ? 'ari' : 'eli'],['Owner','Jo','Sam'],['Domain','nova.example','nova.example']]) : ''}
-      ${ux || s.block ? note(compare) : ''}
-      <div class="actions">${action('preview','Review merge','primary')}</div>`
+  "category": "CRM",
+  "project": "Odoo",
+  "title": [
+    "Merge opportunities",
+    "商机合并向导"
+  ],
+  "repo": "odoo/odoo",
+  "revision": "29b724d9d1df2da6df07f9e6b79a7bdefc40a8db",
+  "change": "22d286b70edb6ecfe4814a2a3a8231998552d6d8",
+  "date": "2026-02-13",
+  "guide": "https://github.com/odoo/odoo/tree/HEAD/addons/crm",
+  "files": {
+    "addons/crm/wizard/crm_merge_opportunities_views.xml": "e8eaf53dc4d862fae8361e6914f724cbff80668721c79b681e34b7fc0211b97f",
+    "addons/crm/wizard/crm_merge_opportunities.py": "1c446b44c2bb8ad8768326f896654137c3493836c9f43e5c4a08fdd2fc3060ab"
   },
-  act(s,id) {
-    s.block = false
-    if (id.startsWith('L-')) s.candidate = id
-    if (id === 'preview') {
-      if (s.candidate === 'L-42') s.step = 'review'
-      else s.block = true
+  "question": [
+    "Who owns the result when several salespeople are involved?",
+    "合并不同销售人员的商机时，归属如何决定？"
+  ],
+  "layout": [
+    "Read the salesperson and team above the candidates, then compare contact and pipeline stage.",
+    "在候选清单上方查看负责人和团队，逐条对照联系人与阶段。"
+  ],
+  "sections": [
+    {
+      "title": [
+        "Merge dialog",
+        "候选对照"
+      ],
+      "path": "addons/crm/wizard/crm_merge_opportunities_views.xml",
+      "start": 8,
+      "end": 37,
+      "keys": [
+        "user_id",
+        "team_id",
+        "opportunity_ids",
+        "contact_name",
+        "email_from",
+        "stage_id"
+      ],
+      "fact": [
+        "The wizard presents ownership and contact columns in one dialog.",
+        "向导在同一窗口展示归属和联系人列。"
+      ],
+      "proposal": [
+        "Keep ownership visible while scrolling long candidate lists.",
+        "滚动候选时保留归属栏，防止把某行负责人当成合并结果。"
+      ]
+    },
+    {
+      "title": [
+        "Eligibility",
+        "可选范围"
+      ],
+      "path": "addons/crm/wizard/crm_merge_opportunities.py",
+      "start": 20,
+      "end": 33,
+      "keys": [
+        "active_ids",
+        "won_status",
+        "opportunity_ids"
+      ],
+      "fact": [
+        "Default selection filters out won opportunities.",
+        "默认选择排除已赢单商机。"
+      ],
+      "proposal": [
+        "Explain exclusions before asking the reviewer to confirm.",
+        "确认前说明排除原因，允许返回核对原选集。"
+      ]
+    },
+    {
+      "title": [
+        "Assignment",
+        "合并后归属"
+      ],
+      "path": "addons/crm/wizard/crm_merge_opportunities.py",
+      "start": 46,
+      "end": 62,
+      "keys": [
+        "user_in_team",
+        "team_id",
+        "user_id"
+      ],
+      "fact": [
+        "A single shared salesperson can carry over. Changing the owner can recompute the team.",
+        "唯一的共同负责人可自动带入，修改负责人时可能重新选择团队。"
+      ],
+      "proposal": [
+        "Flag a recomputed team and ask for review before merging.",
+        "突出联动改变的团队，提交前允许复核。"
+      ]
     }
-    if (id === 'back') s.step = 'choose'
-    if (id === 'merge' && s.candidate === 'L-42' && s.step === 'review') s.step = 'merged'
-  }
+  ],
+  "verify": [
+    "Find the won filter and the rule for multiple owners.",
+    "找出赢单过滤与多负责人时的归属规则。"
+  ],
+  "limit": [
+    "No customer data or merge operation is included.",
+    "未读取客户记录或执行合并。"
+  ]
 })

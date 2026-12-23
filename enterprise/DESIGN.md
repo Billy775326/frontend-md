@@ -1,19 +1,23 @@
-# Enterprise example design
+# Enterprise source reader · 企业源码阅读器
 
-[Role index](README.md) · [Styles](styles.css) · [Interaction defaults](../UX.md)
+[Case index](README.md) · [Styles](styles.css) · [Reader](shell.js) · [Browser checks](../tests/enterprise.mjs)
 
-The examples serve employees, operations teams, field workers and administrators. Use the role heading and record identity to establish who is acting on what. Keep version controls outside the business workspace. Each module owns its visual hierarchy, palette and decision. Compare both modes at the same task step with the same records.
+The reader helps product designers, developers and operators compare decisions in public projects. Each DESIGN.md identifies a page structure and the source that defines it. Each UX.md separates suggested changes from upstream behavior. Each WORKFLOW.md provides a path through that evidence.
 
-## Layout and type
+阅读器供产品设计、开发与业务人员核对实际页面规则。DESIGN.md 说明结构与阅读顺序，UX.md 区分实现和建议，WORKFLOW.md 提供源码核对路径。
 
-Use the system font, 16 px body text, 14 px metadata, tabular numbers and a 26–40 px fluid heading. Individual modules can override heading and counter typography. The workspace fits 1,140 px. A 700 px media query stacks split views and turns horizontal sequences into lists. Keep wide numeric tables in their own scroll area. The warehouse lane stays within 720 px even on a desktop.
+## Reading and comparison · 阅读与对照
 
-## States
+- Group cases by domain. Use the project and page title together. Keep the same category, source revision and fields visible across both reading modes.
+- In DESIGN.md mode show source observations and exact identifiers. In DESIGN.md + UX.md mode add the proposal immediately after the affected evidence and end with a source check. Use text labels and color together.
+- Keep the reader visually distinct from vendor products. The screenshots show the reading modes. Never populate a business interface with invented, private or unlicensed records.
+- Source links include line ranges. Open them in a separate tab to preserve position. A historical file change can predate the pinned revision.
+- A hash identifies a page or comparison. Preserve language and mode during navigation. Keep keyboard focus on the mode switch and move focus to the main content after route changes.
 
-Use a native labeled field for input. Put errors with the relevant field, retain entered values and focus the error target. A primary button commits only the named step. Show a textual result and stable reference on completion. Never treat a visible selection as saved data. Keep pressed state available to assistive technology. Use a visible keyboard outline, with a dark focus color against the yellow warehouse controls.
+同类案例可并排阅读。两版共用同一版本的字段与来源，增加体验建议时就近标注，保留判断依据。图片只展示阅读器。外链另开标签，保留阅读位置。历史提交与当前引用版本分开标明。
 
-The shell stays light. The production station is deliberately dark in both modes. Fixed palettes make the two screenshots comparable. No animation, external font or third-party asset is needed. Validate task completion at 320 px and around the layout change. Test scanners, gloves, glare, translated controls and high zoom in the target environment before adoption.
+## Display · 显示
 
-## 设计边界
+Use the system font, 16px body text and 14px source identifiers. Use semantic light and dark colors from styles.css. At 940px and below, stack the comparison panels and source columns. Long identifiers must wrap. Keyboard controls have visible focus rings. Nothing depends on hover or animation.
 
-角色和业务对象始终可辨。自助表单让申请人能改回原值，后台列表对齐可比字段，现场作业优先当前步骤，管理员先预览生效范围。按钮语义、校验和权限边界在两版中保持一致。每个子目录的 DESIGN.md 记录具体布局、配色与模式参考。
+正文使用系统字体，深浅主题跟随系统。窄屏纵向排列，长标识换行。验收覆盖中英文、键盘切换、源码锚点、同类对照和无网络加载。

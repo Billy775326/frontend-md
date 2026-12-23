@@ -1,25 +1,35 @@
-# ADMIN · Scoped access · 管理员授权与审计
+# ADMIN / Keycloak · Role mappings · 直接与继承角色
 
-[Enterprise · 企业应用](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)
 
-## Evidence · 业务依据
+> Can the administrator remove an inherited role from this table?　管理员能在当前表格中直接移除继承角色吗？
 
-[Microsoft Entra · Role assignment scope](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices)
+[keycloak/keycloak · 7557281e](https://github.com/keycloak/keycloak/tree/7557281e499c75097a37051a31d3b201ce0b3d7d) · [File change · 文件变更 2026-09-15](https://github.com/keycloak/keycloak/commit/f9e4f7587dde73476999a541d780f1f172d1b9b8) · [Project reference · 项目参考](https://www.keycloak.org/docs/latest/server_admin/)
 
-Role guidance emphasizes permission, scope and time. The fixture simulates one direct grant for a single session without inheritance or real identity integration.
+## Review path · 核对路径
 
-## State and handoff · 流程与交接
+Role origins　角色来源 → Selection rules　选择限制 → Assignment scope　授权范围
 
-AC-62 → scope validation → review → grant → simulate → revoke. The same admin cannot delegate West. No user account, token or server policy changes.
+### Role origins　角色来源
 
-**Try offline · 离线试走**　Open [the examples](../index.html#admin) locally and follow the English control labels. 从解压目录打开 `enterprise/index.html#admin`，先按路径操作，切换版本可保留当前步骤。
+The mapping can expose direct and inherited instances separately.　映射逻辑能分别显示直接和继承的角色实例。
 
-West → Preview grant → East → Preview grant → Cancel → Preview grant → Grant reader → Read East → Adjust East → Read West → Review revocation → Revoke reader → Read East
+[RoleMapping.tsx · L43–109](https://github.com/keycloak/keycloak/blob/7557281e499c75097a37051a31d3b201ce0b3d7d/js/apps/admin-ui/src/components/role-mapping/RoleMapping.tsx#L43-L109)　`assignedRoles` `effectiveRoles` `isInherited` `effectiveCount`
 
-**Acceptance · 验收**　West is blocked. After granting, only East read works. After revocation it fails too. The blocked, granted and revoked events remain until reset.
+### Selection rules　选择限制
 
-## Deployment considerations · 真实接入边界
+Inherited rows cannot be selected. Assignment actions depend on manager status.　继承行不可选，授权操作受管理身份条件约束。
 
-接入时在服务端逐次校验管理员权限、租户、目标账号、组织范围与授权有效期。合并继承权限后返回实际结果，写入审计记录并核对撤销是否传播。离线界面不提供安全保证。
+[RoleMapping.tsx · L235–282](https://github.com/keycloak/keycloak/blob/7557281e499c75097a37051a31d3b201ce0b3d7d/js/apps/admin-ui/src/components/role-mapping/RoleMapping.tsx#L235-L282)　`isRowDisabled` `isInherited` `hideInheritedRoles` `isManager` `unAssignRole`
 
-Only the in-memory example runs here. [Browser tests](../../tests/enterprise.mjs) cover the local flow. Verify permissions, persistence and concurrent changes separately when integrating a service.
+### Assignment scope　授权范围
+
+The picker checks realm-role visibility separately.　选择器单独检查领域角色的可见条件。
+
+[AddRoleMappingModal.tsx · L95–118](https://github.com/keycloak/keycloak/blob/7557281e499c75097a37051a31d3b201ce0b3d7d/js/apps/admin-ui/src/components/role-mapping/AddRoleMappingModal.tsx#L95-L118)　`canViewRealmRoles`
+
+**Verify in source · 源码复核**　Find the inherited-row guard and the distinct manager condition.　分别找出继承行禁选条件和管理动作显示条件。
+
+**Scope · 边界**　The client view cannot certify effective permissions or revocation.　客户端视图无法证明实际生效权限或撤权结果。
+
+[Download ZIP · 下载仓库](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html`. Read offline in English or Chinese. Follow source links online. 解压后可离线切换中英文和阅读模式，同类案例可并排阅读，查看上游源码需要联网。

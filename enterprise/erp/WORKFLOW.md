@@ -1,25 +1,35 @@
-# ERP · Invoice matching · 采购三单匹配
+# ERP / ERPNext · Purchase invoice sources · 采购发票取数
 
-[Enterprise · 企业应用](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-erp)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-erp)
 
-## Evidence · 业务依据
+> Which source supplies the invoice lines?　应付会计如何确定取数来源和日期口径？
 
-[Microsoft Dynamics 365 · Three-way matching](https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching)
+[frappe/erpnext · fc7d31b2](https://github.com/frappe/erpnext/tree/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3) · [File change · 文件变更 2026-12-05](https://github.com/frappe/erpnext/commit/32171d72e3f02ef71dff71ede4e84b249d35a902) · [Project reference · 项目参考](https://docs.frappe.io/erpnext/purchase-invoice)
 
-The matching model compares ordered price and invoice price, plus received and invoiced quantities. This fixture fixes prices and isolates one quantity mismatch.
+## Review path · 核对路径
 
-## State and handoff · 流程与交接
+Invoice header　发票抬头 → Purchase order　采购订单 → Purchase receipt　采购收货
 
-INV-408 / PO-719 → hold on line 02 → receipt GR-513 → receiving query RQ-18. Returning from the receipt preserves 1 of 3 lines. No ledger entry is created.
+### Invoice header　发票抬头
 
-**Try offline · 离线试走**　Open [the examples](../index.html#erp) locally and follow the English control labels. 从解压目录打开 `enterprise/index.html#erp`，先按路径操作，切换版本可保留当前步骤。
+The posting date and supplier bill date are separate fields.　过账日与供应商发票日期是两个字段。
 
-Exceptions only → Check receipt GR-513 → Back to match → Check receipt GR-513 → Send query to Receiving
+[purchase_invoice.json · L230–650](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/accounts/doctype/purchase_invoice/purchase_invoice.json#L230-L650)　`supplier` `company` `posting_date` `bill_no` `bill_date` `items`
 
-**Acceptance · 验收**　RQ-18 references line 02. USD 96 remains on hold. Reject the design if someone reads USD 1,392 as the disputed amount.
+### Purchase order　采购订单
 
-## Deployment considerations · 真实接入边界
+The picker filters submitted orders by company and billing progress and excludes closed or held orders.　订单入口按公司和开票进度过滤已提交订单，排除关闭和暂停状态。
 
-审批阈值与三单匹配容差由财务管理员配置。生产环境重新核对凭证版本、单位与币种。已有并发收货时重新匹配，不能沿用旧差额。
+[purchase_invoice.js · L169–193](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/accounts/doctype/purchase_invoice/purchase_invoice.js#L169-L193)　`schedule_date` `per_billed` `supplier` `company`
 
-Only the in-memory example runs here. [Browser tests](../../tests/enterprise.mjs) cover the local flow. Verify permissions, persistence and concurrent changes separately when integrating a service.
+### Purchase receipt　采购收货
+
+The receipt picker uses posting date and excludes returns and certain terminal states.　收货入口按过账日期查询，排除退货及部分终态单据。
+
+[purchase_invoice.js · L195–218](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/accounts/doctype/purchase_invoice/purchase_invoice.js#L195-L218)　`posting_date` `is_return` `qty` `amount` `billed_amt`
+
+**Verify in source · 源码复核**　Verify the date key for each picker and identify the return exclusion.　核对两个入口的日期键，并指出收货入口的退货排除条件。
+
+**Scope · 边界**　The picker alone cannot establish three-way matching or posting authority.　取数条件无法证明系统已完成三单匹配或允许过账。
+
+[Download ZIP · 下载仓库](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html`. Read offline in English or Chinese. Follow source links online. 解压后可离线切换中英文和阅读模式，同类案例可并排阅读，查看上游源码需要联网。

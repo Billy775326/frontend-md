@@ -1,41 +1,89 @@
-# Enterprise workflows · 企业应用
+# Enterprise source studies · 企业应用源码案例
 
-[Project](../README.md) · [中文说明](../docs/README.zh-CN.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Enterprise) · [Shared design](DESIGN.md) · [Interactive examples](index.html)
+[Project](../README.md) · [中文说明](../docs/README.zh-CN.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise) · [Reader design](DESIGN.md) · [Offline reader](index.html)
 
-Choose by actor and decision. These ten application examples and one administrator example use independently authored visual systems and synthetic records. Each covers a single workflow across multiple views. The original [134 visual references](../profiles/README.md) remain separately indexed.
+16 repositories · 14 categories · 25 page studies　/　16 个公开仓库，14 个分类，25 个页面案例
 
-按角色选型。10 类企业应用各演示一条业务流程，另有一个跨系统的管理员示例。每套可单独读取视觉规则、体验设计和状态变化。控件使用英文，任务与设计说明提供中文。示例没有接入生产系统。
+Each case covers a specific page or form at a pinned revision. A repository may contribute several cases. 同一项目可覆盖多个业务页面，分类数量不限制项目数量。
 
-| Audience · 角色 | Walkthrough · 任务 | Documents · 方案 |
-| --- | --- | --- |
-| Administration · 系统管理 | [ADMIN · Scoped access · 管理员授权与审计](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin) | [DESIGN](admin/DESIGN.md) · [UX](admin/UX.md) · [Workflow](admin/WORKFLOW.md) |
-| Field · 现场作业 | [WMS · Short picking · 库位扫描与短拣](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms) | [DESIGN](wms/DESIGN.md) · [UX](wms/UX.md) · [Workflow](wms/WORKFLOW.md) |
-| Field · 现场作业 | [MES · Production reporting · 工序报工](https://github.com/Billy775326/frontend-md/wiki/Enterprise-mes) | [DESIGN](mes/DESIGN.md) · [UX](mes/UX.md) · [Workflow](mes/WORKFLOW.md) |
-| Operations · 业务后台 | [ERP · Invoice matching · 采购三单匹配](https://github.com/Billy775326/frontend-md/wiki/Enterprise-erp) | [DESIGN](erp/DESIGN.md) · [UX](erp/UX.md) · [Workflow](erp/WORKFLOW.md) |
-| Operations · 业务后台 | [OA · Return for revision · 串行审批与退回](https://github.com/Billy775326/frontend-md/wiki/Enterprise-oa) | [DESIGN](oa/DESIGN.md) · [UX](oa/UX.md) · [Workflow](oa/WORKFLOW.md) |
-| Operations · 业务后台 | [CRM · Duplicate review · 重复线索甄别](https://github.com/Billy775326/frontend-md/wiki/Enterprise-crm) | [DESIGN](crm/DESIGN.md) · [UX](crm/UX.md) · [Workflow](crm/WORKFLOW.md) |
-| Operations · 业务后台 | [SCM · Delay scenarios · 缺料交期推演](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scm) | [DESIGN](scm/DESIGN.md) · [UX](scm/UX.md) · [Workflow](scm/WORKFLOW.md) |
-| Operations · 业务后台 | [PLM · Engineering change · 物料清单版本评审](https://github.com/Billy775326/frontend-md/wiki/Enterprise-plm) | [DESIGN](plm/DESIGN.md) · [UX](plm/UX.md) · [Workflow](plm/WORKFLOW.md) |
-| Operations · 业务后台 | [QMS · Incoming inspection · 来料抽检与隔离](https://github.com/Billy775326/frontend-md/wiki/Enterprise-qms) | [DESIGN](qms/DESIGN.md) · [UX](qms/UX.md) · [Workflow](qms/WORKFLOW.md) |
-| Operations · 业务后台 | [BI · Drillthrough · 指标下钻与返回](https://github.com/Billy775326/frontend-md/wiki/Enterprise-bi) | [DESIGN](bi/DESIGN.md) · [UX](bi/UX.md) · [Workflow](bi/WORKFLOW.md) |
-| Self-service · 员工自助 | [HRM · Leave request · 员工请假](https://github.com/Billy775326/frontend-md/wiki/Enterprise-hrm) | [DESIGN](hrm/DESIGN.md) · [UX](hrm/UX.md) · [Workflow](hrm/WORKFLOW.md) |
+These images show our source reader. UX proposals have not been tested with participants. 对照图展示本项目的源码解读与 UX 建议，未采集产品运行截图、用户研究结果或业务记录。
 
-## Try a workflow · 离线操作
+[Download ZIP · 下载仓库](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html`. Read offline in English or Chinese. Follow source links online. 解压后可离线切换中英文和阅读模式，同类案例可并排阅读，查看上游源码需要联网。
 
-Download and extract the repository. Open `enterprise/index.html` and pick a workflow. Change modes at the same step. Each workflow keeps its own draft until **Reset** or reload. A reset affects the selected workflow. Reload clears all examples, including local audit history. The page makes no network requests. Open the Markdown files in your editor for the full guidance.
+<a name="operations"></a>
 
-下载解压后双击 `enterprise/index.html`，也可在本地文件地址末尾加 `#wms` 或 `#admin`。两版共用虚构数据和业务约束。切换工作流后返回会恢复上次输入。Reset 只重置当前场景，刷新清除所有示例状态。仓库授权演示与现场拣货使用独立样本，不会互相修改。
+## Operations · 业务后台
 
-For example, try a short pick as a warehouse worker. Then use the admin demo to test whether a reviewer can adjust stock. These are separate simulated identities. Access checks in a browser cannot enforce a real policy.
+| Area · 领域 | Case · 源码案例 |
+| --- | --- |
+|ERP | [Odoo · Request for quotation · 询价转采购订单](https://github.com/Billy775326/frontend-md/wiki/Enterprise-buy)<br>[ERPNext · Purchase invoice sources · 采购发票取数](https://github.com/Billy775326/frontend-md/wiki/Enterprise-erp) |
+|SCM | [frePPLe · Purchase order status · 采购计划与入库](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scm)<br>[Odoo · Replenishment rules · 补货规则](https://github.com/Billy775326/frontend-md/wiki/Enterprise-supply) |
+|CRM | [Odoo · Merge opportunities · 商机合并向导](https://github.com/Billy775326/frontend-md/wiki/Enterprise-crm)<br>[Frappe CRM · Lead sync failures · 线索同步失败](https://github.com/Billy775326/frontend-md/wiki/Enterprise-sales) |
+|OA | [芋道 Yudao · Leave workflow · 请假发起与修订](https://github.com/Billy775326/frontend-md/wiki/Enterprise-apply)<br>[芋道 Yudao · Task decisions · 审批退回与拒绝](https://github.com/Billy775326/frontend-md/wiki/Enterprise-oa) |
+|HRM | [Frappe HR · Leave application · 移动端请假](https://github.com/Billy775326/frontend-md/wiki/Enterprise-hrm)<br>[Odoo · Time off review · 休假审批卡片](https://github.com/Billy775326/frontend-md/wiki/Enterprise-leave) |
+|QMS | [ERPNext · Inspection criteria · 质检判定规则](https://github.com/Billy775326/frontend-md/wiki/Enterprise-qms)<br>[ERPNext · Quality action · 纠正与预防措施](https://github.com/Billy775326/frontend-md/wiki/Enterprise-quality) |
+|PLM | [InvenTree · Compare bills of materials · 装配物料清单对比](https://github.com/Billy775326/frontend-md/wiki/Enterprise-inv)<br>[DocDokuPLM · BOM check-in · 物料清单级联签入](https://github.com/Billy775326/frontend-md/wiki/Enterprise-plm) |
+|BI | [Apache Superset · Drill to detail · 图表明细下钻](https://github.com/Billy775326/frontend-md/wiki/Enterprise-bi)<br>[Metabase · Question alerts · 查询提醒](https://github.com/Billy775326/frontend-md/wiki/Enterprise-met) |
 
-## Coverage · 范围
+<a name="field"></a>
 
-An ERP receipt query does not post an invoice. HRM stops at a pending request. A short pick has no scanner or inventory integration. A production report does not operate equipment. OA illustrates the return branch. CRM merges only a predefined pair. SCM submits a proposal. PLM stops before release. QMS records an inspection. BI uses two months of fixture data. The access example has one grant and no server.
+## Field · 现场作业
 
-本批没有覆盖整套进销存、薪酬、人事档案、仓库出入库全链、设备联动、全部审批分支或组织权限继承。每份 WORKFLOW.md 都列出实际边界与接入时需要单独验证的规则。
+| Area · 领域 | Case · 源码案例 |
+| --- | --- |
+|WMS | [Odoo · Transfer validation · 调拨预留与确认](https://github.com/Billy775326/frontend-md/wiki/Enterprise-pick)<br>[OpenBoxes · Outbound picking · 出库拣货分配](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms) |
+|MES | [Odoo · Manufacturing order · 制造单排程与生产](https://github.com/Billy775326/frontend-md/wiki/Enterprise-make)<br>[KTG MES · Production feedback · 生产报工审核](https://github.com/Billy775326/frontend-md/wiki/Enterprise-mes) |
+
+<a name="administration"></a>
+
+## Administration · 系统管理
+
+| Area · 领域 | Case · 源码案例 |
+| --- | --- |
+|ADMIN | [Keycloak · Role mappings · 直接与继承角色](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)<br>[芋道 Yudao · Department access · 角色部门数据范围](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scope) |
+
+<a name="service"></a>
+
+## Service · 服务与协作
+
+| Area · 领域 | Case · 源码案例 |
+| --- | --- |
+|ITSM | [GLPI · Ticket priority · 服务工单优先级](https://github.com/Billy775326/frontend-md/wiki/Enterprise-serv) |
+|Support | [Frappe Helpdesk · Bulk replies · 批量回复工单](https://github.com/Billy775326/frontend-md/wiki/Enterprise-ticket) |
+|PM | [Redmine · Issue assignment · 问题状态与分派](https://github.com/Billy775326/frontend-md/wiki/Enterprise-pm) |
+
+## Local documents · 本地文档
+
+- Keycloak · Role mappings · 直接与继承角色　[DESIGN](admin/DESIGN.md) · [UX](admin/UX.md) · [Workflow](admin/WORKFLOW.md)
+- 芋道 Yudao · Department access · 角色部门数据范围　[DESIGN](scope/DESIGN.md) · [UX](scope/UX.md) · [Workflow](scope/WORKFLOW.md)
+- 芋道 Yudao · Leave workflow · 请假发起与修订　[DESIGN](apply/DESIGN.md) · [UX](apply/UX.md) · [Workflow](apply/WORKFLOW.md)
+- 芋道 Yudao · Task decisions · 审批退回与拒绝　[DESIGN](oa/DESIGN.md) · [UX](oa/UX.md) · [Workflow](oa/WORKFLOW.md)
+- Apache Superset · Drill to detail · 图表明细下钻　[DESIGN](bi/DESIGN.md) · [UX](bi/UX.md) · [Workflow](bi/WORKFLOW.md)
+- Metabase · Question alerts · 查询提醒　[DESIGN](met/DESIGN.md) · [UX](met/UX.md) · [Workflow](met/WORKFLOW.md)
+- Odoo · Request for quotation · 询价转采购订单　[DESIGN](buy/DESIGN.md) · [UX](buy/UX.md) · [Workflow](buy/WORKFLOW.md)
+- ERPNext · Purchase invoice sources · 采购发票取数　[DESIGN](erp/DESIGN.md) · [UX](erp/UX.md) · [Workflow](erp/WORKFLOW.md)
+- Odoo · Merge opportunities · 商机合并向导　[DESIGN](crm/DESIGN.md) · [UX](crm/UX.md) · [Workflow](crm/WORKFLOW.md)
+- Frappe CRM · Lead sync failures · 线索同步失败　[DESIGN](sales/DESIGN.md) · [UX](sales/UX.md) · [Workflow](sales/WORKFLOW.md)
+- Frappe HR · Leave application · 移动端请假　[DESIGN](hrm/DESIGN.md) · [UX](hrm/UX.md) · [Workflow](hrm/WORKFLOW.md)
+- Odoo · Time off review · 休假审批卡片　[DESIGN](leave/DESIGN.md) · [UX](leave/UX.md) · [Workflow](leave/WORKFLOW.md)
+- InvenTree · Compare bills of materials · 装配物料清单对比　[DESIGN](inv/DESIGN.md) · [UX](inv/UX.md) · [Workflow](inv/WORKFLOW.md)
+- DocDokuPLM · BOM check-in · 物料清单级联签入　[DESIGN](plm/DESIGN.md) · [UX](plm/UX.md) · [Workflow](plm/WORKFLOW.md)
+- Odoo · Manufacturing order · 制造单排程与生产　[DESIGN](make/DESIGN.md) · [UX](make/UX.md) · [Workflow](make/WORKFLOW.md)
+- KTG MES · Production feedback · 生产报工审核　[DESIGN](mes/DESIGN.md) · [UX](mes/UX.md) · [Workflow](mes/WORKFLOW.md)
+- Odoo · Transfer validation · 调拨预留与确认　[DESIGN](pick/DESIGN.md) · [UX](pick/UX.md) · [Workflow](pick/WORKFLOW.md)
+- OpenBoxes · Outbound picking · 出库拣货分配　[DESIGN](wms/DESIGN.md) · [UX](wms/UX.md) · [Workflow](wms/WORKFLOW.md)
+- Redmine · Issue assignment · 问题状态与分派　[DESIGN](pm/DESIGN.md) · [UX](pm/UX.md) · [Workflow](pm/WORKFLOW.md)
+- ERPNext · Inspection criteria · 质检判定规则　[DESIGN](qms/DESIGN.md) · [UX](qms/UX.md) · [Workflow](qms/WORKFLOW.md)
+- ERPNext · Quality action · 纠正与预防措施　[DESIGN](quality/DESIGN.md) · [UX](quality/UX.md) · [Workflow](quality/WORKFLOW.md)
+- frePPLe · Purchase order status · 采购计划与入库　[DESIGN](scm/DESIGN.md) · [UX](scm/UX.md) · [Workflow](scm/WORKFLOW.md)
+- Odoo · Replenishment rules · 补货规则　[DESIGN](supply/DESIGN.md) · [UX](supply/UX.md) · [Workflow](supply/WORKFLOW.md)
+- GLPI · Ticket priority · 服务工单优先级　[DESIGN](serv/DESIGN.md) · [UX](serv/UX.md) · [Workflow](serv/WORKFLOW.md)
+- Frappe Helpdesk · Bulk replies · 批量回复工单　[DESIGN](ticket/DESIGN.md) · [UX](ticket/UX.md) · [Workflow](ticket/WORKFLOW.md)
 
 ## Maintain · 维护
 
-After [browser setup](../README.md#verification), run `npm run enterprise:check` at the repository root. Run `npm run enterprise:refresh` to recapture the paired PNGs and stage the native Wiki pages in `wiki-preview/`. Review both sides before publishing. These commands never update GitHub.
+Edit the case metadata in `<id>/example.js`. Include the upstream commit, SHA-256 of each cited file, line ranges, identifiers, behavior, proposed changes and limits. Register its script in `index.html`. For new categories update the role index in `scripts/enterprise-docs.mjs`.
 
-Every workflow has a public source in WORKFLOW.md and a pattern reference in DESIGN.md. Adapt the underlying decision to the local product. The fixtures, controls, palettes and screenshots are original proposals. No vendor endorsement or measured usability improvement is implied.
+After [browser setup](../README.md#verification), run `npm run enterprise:sources` online to verify source files and identifiers. Run `npm run enterprise:refresh` to rebuild documents, images and the local Wiki preview. Run `npm run enterprise:check` to check the result. Review the behavior and proposals manually before publication.
+
+编辑案例目录中的 `example.js`，登记固定版本与行号，区分源码行为和建议。联网校验仅核对文件与标识符，业务含义需人工复核。刷新命令只生成本地文件。

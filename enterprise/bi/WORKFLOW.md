@@ -1,25 +1,35 @@
-# BI · Drillthrough · 指标下钻与返回
+# BI / Apache Superset · Drill to detail · 图表明细下钻
 
-[Enterprise · 企业应用](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-bi)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-bi)
 
-## Evidence · 业务依据
+> What changes when an analyst adjusts the page size?　分析师调整明细页大小后哪些状态会改变？
 
-[Power BI · Drillthrough](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough)
+[apache/superset · 52aab027](https://github.com/apache/superset/tree/52aab02771d89f73f9f73beff8f95a5009ea7ce4) · [File change · 文件变更 2026-05-12](https://github.com/apache/superset/commit/a77fec68d405227f2dfceb176b0285d946fdfbec) · [Project reference · 项目参考](https://github.com/apache/superset)
 
-Drillthrough carries a selected context to a detail page. The fixture sums late days across distinct late orders in a month.
+## Review path · 核对路径
 
-## State and handoff · 流程与交接
+Chart context　图表上下文 → Pagination　分页重算 → Data controls　明细操作
 
-Monthly late orders → selected region → order detail → same month. No user can change orders through a report.
+### Chart context　图表上下文
 
-**Try offline · 离线试走**　Open [the examples](../index.html#bi) locally and follow the English control labels. 从解压目录打开 `enterprise/index.html#bi`，先按路径操作，切换版本可保留当前步骤。
+The detail modal restricts dismissal via the backdrop.　明细弹窗限制点击遮罩关闭。
 
-June → West → Back to regions → May
+[DrillDetailModal.tsx · L138–165](https://github.com/apache/superset/blob/52aab02771d89f73f9f73beff8f95a5009ea7ce4/superset-frontend/src/components/Chart/DrillDetail/DrillDetailModal.tsx#L138-L165)　`maskClosable`
 
-**Acceptance · 验收**　June West contributes 12 of 24 late days. Returning keeps June selected. Switching months clears the prior check mark.
+### Pagination　分页重算
 
-## Deployment considerations · 真实接入边界
+Page size changes clear cached pages and restart at index zero. Error and empty states differ.　切换页大小会清除分页缓存并返回第一页，错误与空结果分开处理。
 
-报表管理员配置指标口径与数据范围。服务端按授权计算分母和明细。无权、无采样与真实零值需要独立显示。
+[DrillDetailPane.tsx · L374–451](https://github.com/apache/superset/blob/52aab02771d89f73f9f73beff8f95a5009ea7ce4/superset-frontend/src/components/Chart/DrillDetail/DrillDetailPane.tsx#L374-L451)　`responseError` `resultsPage` `setPageSize` `setResultsPages` `setPageIndex`
 
-Only the in-memory example runs here. [Browser tests](../../tests/enterprise.mjs) cover the local flow. Verify permissions, persistence and concurrent changes separately when integrating a service.
+### Data controls　明细操作
+
+Download and clipboard controls have distinct conditions.　下载和复制分别检查可用条件。
+
+[DrillDetailTableControls.tsx · L113–175](https://github.com/apache/superset/blob/52aab02771d89f73f9f73beff8f95a5009ea7ce4/superset-frontend/src/components/Chart/DrillDetail/DrillDetailTableControls.tsx#L113-L175)　`filterTags` `totalCount` `canDownload` `copyEnabled`
+
+**Verify in source · 源码复核**　Identify the cache reset and the separate copy and download gates.　定位分页缓存清空、复制与下载的独立条件。
+
+**Scope · 边界**　No dashboard, query results or measured latency is included.　未接入实际仪表盘、查询结果或延迟指标。
+
+[Download ZIP · 下载仓库](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html`. Read offline in English or Chinese. Follow source links online. 解压后可离线切换中英文和阅读模式，同类案例可并排阅读，查看上游源码需要联网。

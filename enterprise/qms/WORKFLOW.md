@@ -1,25 +1,35 @@
-# QMS · Incoming inspection · 来料抽检与隔离
+# QMS / ERPNext · Inspection criteria · 质检判定规则
 
-[Enterprise · 企业应用](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-qms)
+[Index · 索引](../README.md) · [DESIGN.md](DESIGN.md) · [UX.md](UX.md) · [WORKFLOW.md](WORKFLOW.md) · [example.js](example.js) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Enterprise-qms)
 
-## Evidence · 业务依据
+> Which inspection decisions are manual and which are calculated?　哪些检验结果由人工指定，哪些自动判定？
 
-[ERPNext · Quality inspection](https://docs.frappe.io/erpnext/quality-inspection)
+[frappe/erpnext · fc7d31b2](https://github.com/frappe/erpnext/tree/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3) · [File change · 文件变更 2026-12-15](https://github.com/frappe/erpnext/commit/a0630a896a3804c585bba488d9c027c72cae0b40) · [Project reference · 项目参考](https://docs.frappe.io/erpnext/quality-inspection)
 
-Numeric quality checks can use minimum and maximum readings. This study holds a lot for review when any sampled piece is outside the inclusive range.
+## Review path · 核对路径
 
-## State and handoff · 流程与交接
+Inspection　检验来源 → Decision scope　判定层级 → Numeric limits　数值边界
 
-Two existing samples + one measured shaft → syntax check → inclusive range comparison → record inspection. Disposition stays with Quality.
+### Inspection　检验来源
 
-**Try offline · 离线试走**　Open [the examples](../index.html#qms) locally and follow the English control labels. 从解压目录打开 `enterprise/index.html#qms`，先按路径操作，切换版本可保留当前步骤。
+Inspection type, reference and sample size belong to the inspection.　检验类型、来源单据与抽样量属于检验单。
 
-Try 10.05 → Check measurement → Correct reading → enter 10.08 → Check measurement → Record inspection
+[quality_inspection.json · L69–140](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/stock/doctype/quality_inspection/quality_inspection.json#L69-L140)　`inspection_type` `reference_type` `reference_name` `item_code` `sample_size`
 
-**Acceptance · 验收**　QI-09 holds S-41 for review. Both 9.95 and 10.05 pass. A missing reading must not be interpreted as a zero measurement.
+### Decision scope　判定层级
 
-## Deployment considerations · 真实接入边界
+Manual checks apply separately to rows and the document. A rejected row affects automatic document status.　行和整单分别检查人工判定开关，拒绝行影响整单自动判定。
 
-质检管理员维护抽样方案、量具和公差版本。生产环境校核量具有效期与单位。更正已提交数据应追加记录并保留原值。
+[quality_inspection.py · L387–404](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/stock/doctype/quality_inspection/quality_inspection.py#L387-L404)　`manual_inspection` `formula_based_criteria` `readings` `Rejected`
 
-Only the in-memory example runs here. [Browser tests](../../tests/enterprise.mjs) cover the local flow. Verify permissions, persistence and concurrent changes separately when integrating a service.
+### Numeric limits　数值边界
+
+The range check requires a nonblank reading and uses inclusive limits.　区间判断至少需要一个非空读数，包含上下界。
+
+[quality_inspection.py · L447–473](https://github.com/frappe/erpnext/blob/fc7d31b2946d8ea1de6681c01f6b3935e05abdf3/erpnext/stock/doctype/quality_inspection/quality_inspection.py#L447-L473)　`has_reading` `min_value` `max_value` `parse_float`
+
+**Verify in source · 源码复核**　Locate both manual switches and explain the all-blank case.　定位两层人工判断与全空读数的判定分支。
+
+**Scope · 边界**　No thresholds, lots or disposition outcomes are supplied.　未提供质检阈值、批次或处置结论。
+
+[Download ZIP · 下载仓库](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip) → `enterprise/index.html`. Read offline in English or Chinese. Follow source links online. 解压后可离线切换中英文和阅读模式，同类案例可并排阅读，查看上游源码需要联网。
