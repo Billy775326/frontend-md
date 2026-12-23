@@ -23,7 +23,7 @@
 
 - The second gallery page now demonstrates a task-specific decision. Wiki images show the resulting state and include the control names to reproduce and reverse it.
 
-- Compare two pages side by side in the Wiki, expand the interaction instructions and open any screenshot as a full-size PNG. Each walkthrough links to its visual reference and sample data.
+- Expand and collapse both Wiki screenshots in place using a thumbnail or the keyboard. Jump to a template within a category and return to its comparison from the walkthrough. Separate links open the original PNGs.
 - The project now uses the name frontend-md. UX.md remains the standalone interaction guide. IBM and Linear moved into category folders with links at their previous paths.
 
 ### Fixed

@@ -4,7 +4,7 @@
 
 **面向 AI 辅助前端开发的设计决策指南。** 从用户要完成的事出发，辨认产品应保留的视觉语言，选择交互方式，验证用户能否完成任务、发现错误并恢复。
 
-每份 UX.md 都说明用户目标、连续操作、恢复方式和验证问题。两版使用同一批虚构数据，在同一步截图。可以先看[五套精选](FRONTEND.zh-CN.md#五套完整流程)，也可以从 [11 个分类](https://github.com/Billy775326/frontend-md/wiki/Gallery)选择业务场景。设计假设仍需真实用户验证。
+每份 UX.md 都说明用户目标、连续操作、恢复方式和验证问题。两版使用同一批虚构数据，在同一步截图。可以先看[五套精选](FRONTEND.zh-CN.md#五套完整流程)，也可以从 [11 个分类](https://github.com/Billy775326/frontend-md/wiki/Gallery#user-content-categories)选择业务场景。在 Wiki 中点任一缩略图就能原位展开两版截图，再点一次收起。设计假设仍需真实用户验证。
 
 **编辑入口放在哪里？** [高频状态更新](../profiles/productivity/monday.md)可以直接放在单元格里。[采购审批](../profiles/productivity/sap.md)需要先核对金额和例外。监测列表要跨行对比数据，低频修改可以放到详情。同一个动作在不同任务里有不同安排。
 

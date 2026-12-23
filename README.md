@@ -4,7 +4,7 @@
 
 **A design decision guide for AI-assisted frontend development.** Start with a user goal, preserve the product’s visual language, choose how the interaction works and check that people can finish and recover.
 
-Each of the [134 journeys](ux/README.md) pairs a visual reference with a user decision, a multi-step exercise, a way back and a proposed usability check. The two screenshots capture the same action on the same fictional records. Start with [five examples](FRONTEND.md#five-user-journeys) or [compare across 11 categories](https://github.com/Billy775326/frontend-md/wiki/Gallery). The examples are design proposals awaiting participant feedback.
+Each of the [134 journeys](ux/README.md) pairs a visual reference with a user decision, a multi-step exercise, a way back and a proposed usability check. The two screenshots capture the same action on the same fictional records. Start with [five examples](FRONTEND.md#five-user-journeys) or [compare across 11 categories](https://github.com/Billy775326/frontend-md/wiki/Gallery#user-content-categories). In the Wiki, select either thumbnail to expand both screenshots in place. The examples are design proposals awaiting participant feedback.
 
 **Where should an edit action go?** Put a frequent [status change](profiles/productivity/monday.md) in its cell. Show the amount and exceptions before a [purchase approval](profiles/productivity/sap.md). In a comparison table, give the space to data and move infrequent edits into detail. The same operation can need different controls.
 

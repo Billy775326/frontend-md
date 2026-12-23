@@ -23,9 +23,9 @@ Open the [task UX.md index](../../ux/README.md) for the visual basis, decision a
 
 [体验设计与取舍目录](../../ux/README.md)记录视觉依据、设计决策和异常恢复。134 套的每组图都在同一步截图。另开一轮按页面下方的路径连续操作，中途不用重置。以 Cohere 为例，先选 **Compare recall**，再选 **Support tickets**。由于 B 缺测，原先的分差会消失。
 
-In a Wiki walkthrough, each version includes its own action and expected result. Expand **Text version after the action** to read what the offline demo displays, or use **Full image** to open the screenshot in the repository.
+In the [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery#user-content-categories), select a template name in the category index to jump to its comparison. Select either thumbnail to expand both screenshots in place. Select the same row again to collapse it, or use Enter or Space with the row focused. **Open PNG** opens the original separately. Each walkthrough includes a text version of each result and links to the files on GitHub.
 
-在 Wiki 详情中，每版都有自己的操作和预期结果。图片没有显示时，展开“查看操作结果（文字版）”可阅读演示内容，也可以点击“整页截图”打开仓库中的图片文件。
+在 [Wiki 图库](https://github.com/Billy775326/frontend-md/wiki/Gallery#user-content-categories)选择分类，点模板名定位到本页的对照图。点任一缩略图就地展开两张大图，再点缩略图收起。键盘聚焦到缩略图组后可按 Enter 或空格切换。“打开原图”单独打开 PNG。图片无法加载时，进入完整案例查看每版的操作结果文字或仓库截图。
 
 **Full page** hides the catalog. Use **Esc** to close an open preview or return from details before exiting full page. **Reset** clears local changes. Switching versions keeps the current task step and drafts.
 
@@ -56,4 +56,4 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 The refresh command only writes local files. It leaves the remote Wiki untouched. The [gallery styles](gallery.css), [shared renderers](components.js), [catalog](catalog.js) and [category scenarios](scenes) are plain browser files. The markup helpers accept only repository-authored text. User drafts are restored as input values.
 
-Edit the dedicated UX.md by hand when the task changes. The gallery check verifies the interaction text and leaves the file intact. To refresh only the Markdown after editing navigation, run `node scripts/gallery-docs.mjs --write` from the repository root with Chromium installed. Review the changes to the profiles and the staged `Gallery*.md`, `Example-*.md` and `UX-Questions.md` pages. Keep the Wiki home pages, tutorials, sidebar and footer under manual control. Preserve the `Example-` page names when editing headings so profile links keep working.
+Edit the dedicated UX.md by hand when the task changes. The gallery check verifies the interaction text and leaves the file intact. To refresh only the Markdown after editing navigation, run `node scripts/gallery-docs.mjs --write` from the repository root with Chromium installed. Review the changes to the profiles and the staged `Gallery*.md`, `Example-*.md` and `UX-Questions.md` pages. Keep the Wiki home pages, tutorials, sidebar and footer under manual control. For preview changes, verify that GitHub keeps both images inside the summary without wrapping them in links. Check pointer and keyboard toggling, the jump back to the thumbnails and the category return link on desktop and mobile. Preserve the `Example-` page names when editing headings so profile links keep working.
