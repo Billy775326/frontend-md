@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L301) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L169)
-
-[UX.md · 体验设计与取舍](../../ux/developer-tools/svelte/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L219)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/svelte/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-svelte) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A learner wants to reset the counter example without resetting a separate greeting experiment.
 
-**给参与者的任务**　把计数示例恢复到起点，但保留自己写的问候语。你能说明两段练习各自处于什么状态吗？
-
-**试走路径**　恢复计数器初值，预览问候语默认值，再找回自己的问候语和计数。
-
-Both images follow **Reset counter**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L136)　`Reset counter` → `Preview default greeting` → `Recover my greeting` → `Restore local edits`
+**Same action · 同一步操作**　`Reset counter` → `Count · 0`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Svelte · DESIGN.md](../../docs/gallery/svelte-design.png)](../../docs/gallery/svelte-design.png) | [![Svelte · DESIGN.md + UX.md](../../docs/gallery/svelte-design-ux.png)](../../docs/gallery/svelte-design-ux.png) |
 
-**UX.md**　`Preview default greeting` → `Starter · Good morning`　·　Undo / 返回　`Recover my greeting`
-
 Allow the greeting exercise to load its own starting value without touching the counter. Reverse that action to recover the learner’s text. 问候语单独预览初始值，再切回自己的内容，重置计数器不影响该练习。
 
-**Try · 试一试**　`Reset counter` → `Count · 0`
+### Try it · 试一试
 
-[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-svelte)
+**给参与者的任务**　把计数示例恢复到起点，但保留自己写的问候语。你能说明两段练习各自处于什么状态吗？
+
+**试走路径**　恢复计数器初值，预览问候语默认值，再找回自己的问候语和计数。
+
+`Reset counter` → `Preview default greeting` → `Recover my greeting` → `Restore local edits`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Preview default greeting` → `Starter · Good morning`　·　Undo / 返回　`Recover my greeting`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L301) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L169) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L219) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L136)
+
+</details>
 
 <!-- gallery:end -->
 

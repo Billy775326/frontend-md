@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L605) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L192)
-
-[UX.md · 体验设计与取舍](../../ux/productivity/zapier/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L237)
+[UX.md · 体验设计与取舍](../../ux/productivity/zapier/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-zapier) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 An automation owner changes an input field and needs to know which downstream checks are stale.
 
-**给参与者的任务**　表单改用工作邮箱后，哪些结果还能信任？在通知发出前需要重新测试哪一段？
-
-**试走路径**　显示依赖，替换来源字段，找出暂停步骤，恢复测试过的映射。
-
-Both images follow **Change source field**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L142)　`Trace dependencies` → `Change source field` → `Restore tested mapping`
+**Same action · 同一步操作**　`Change source field` → `Retest required`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Zapier · DESIGN.md](../../docs/gallery/zapier-design.png)](../../docs/gallery/zapier-design.png) | [![Zapier · DESIGN.md + UX.md](../../docs/gallery/zapier-design-ux.png)](../../docs/gallery/zapier-design-ux.png) |
 
-**UX.md**　`Trace dependencies` → `Email → Map`　·　Undo / 返回　`Hide dependency path`
-
 Follow the source field through the mapping before notifying. Mark stale downstream steps and suspend notification until the new mapping passes. 沿来源字段查看受影响步骤，改字段后旧测试失效，通知等待重测。
 
-**Try · 试一试**　`Change source field` → `Retest required`
+### Try it · 试一试
 
-[UX.md · 10. Asynchronous work](../../UX.md#10-asynchronous-work) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-zapier)
+**给参与者的任务**　表单改用工作邮箱后，哪些结果还能信任？在通知发出前需要重新测试哪一段？
+
+**试走路径**　显示依赖，替换来源字段，找出暂停步骤，恢复测试过的映射。
+
+`Trace dependencies` → `Change source field` → `Restore tested mapping`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Trace dependencies` → `Email → Map`　·　Undo / 返回　`Hide dependency path`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 10. Asynchronous work](../../UX.md#10-asynchronous-work)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L605) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L192) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L237) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L142)
+
+</details>
 
 <!-- gallery:end -->
 

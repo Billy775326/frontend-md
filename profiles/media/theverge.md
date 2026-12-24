@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L949) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L150)
-
-[UX.md · 体验设计与取舍](../../ux/media/theverge/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L190)
+[UX.md · 体验设计与取舍](../../ux/media/theverge/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-theverge) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A reader saving a morning story wants to find it after the lead changes.
 
-**给参与者的任务**　收藏上午九点十八分的旧闻。头条更换后，怎样确定收藏没有被新头条替代？
-
-**试走路径**　收藏九点十八分文章，刷新头条，找回收藏并还原旧版头条。
-
-Both images follow **Refresh lead**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L110)　`Save 09:18 story` → `Refresh lead` → `Older lead`
+**Same action · 同一步操作**　`Refresh lead` → `New lead`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![The Verge · DESIGN.md](../../docs/gallery/theverge-design.png)](../../docs/gallery/theverge-design.png) | [![The Verge · DESIGN.md + UX.md](../../docs/gallery/theverge-design-ux.png)](../../docs/gallery/theverge-design-ux.png) |
 
-**UX.md**　`Save 09:18 story` → `Saved · 09:18`　·　Undo / 返回　`Remove saved story`
-
 Pin a story by its publication time in the reading list. Keep it reachable even as the large cover headline changes. 把时间流中正在看的文章加入稍后阅读，头条更新时保留原标题与时间。
 
-**Try · 试一试**　`Refresh lead` → `New lead`
+### Try it · 试一试
 
-[UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-theverge)
+**给参与者的任务**　收藏上午九点十八分的旧闻。头条更换后，怎样确定收藏没有被新头条替代？
+
+**试走路径**　收藏九点十八分文章，刷新头条，找回收藏并还原旧版头条。
+
+`Save 09:18 story` → `Refresh lead` → `Older lead`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Save 09:18 story` → `Saved · 09:18`　·　Undo / 返回　`Remove saved story`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L949) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L150) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L190) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L110)
+
+</details>
 
 <!-- gallery:end -->
 

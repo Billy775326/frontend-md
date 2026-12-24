@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L469) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L208)
-
-[UX.md · 体验设计与取舍](../../ux/infrastructure/snowflake/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L262)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/snowflake/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-snowflake) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A warehouse analyst reconciling overnight usage needs to place a spike on the right local day.
 
-**给参与者的任务**　这次导入跨了午夜。东八区的同事要查哪天、几点的记录？用量会改变吗？
-
-**试走路径**　展开跨日峰值，切到东八区再切回，核对时间变动和用量不变。
-
-Both images follow **Inspect spike**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L153)　`Inspect spike` → `Use UTC+08` → `Return to UTC`
+**Same action · 同一步操作**　`Inspect spike` → `May 03`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Snowflake · DESIGN.md](../../docs/gallery/snowflake-design.png)](../../docs/gallery/snowflake-design.png) | [![Snowflake · DESIGN.md + UX.md](../../docs/gallery/snowflake-design-ux.png)](../../docs/gallery/snowflake-design-ux.png) |
 
-**UX.md**　`Use UTC+08` → `06:00`　·　Undo / 返回　`Return to UTC`
-
 Translate the whole cross-midnight interval to a single explicit offset. Keep the job ID and usage fixed while labels roll to the next date. 对整段跨日数据统一换算时区，日期随偏移更新，任务号和用量不变。
 
-**Try · 试一试**　`Inspect spike` → `May 03`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-snowflake)
+**给参与者的任务**　这次导入跨了午夜。东八区的同事要查哪天、几点的记录？用量会改变吗？
+
+**试走路径**　展开跨日峰值，切到东八区再切回，核对时间变动和用量不变。
+
+`Inspect spike` → `Use UTC+08` → `Return to UTC`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Use UTC+08` → `06:00`　·　Undo / 返回　`Return to UTC`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L469) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L208) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L262) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L153)
+
+</details>
 
 <!-- gallery:end -->
 

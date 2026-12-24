@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L365) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L49)
-
-[UX.md · 体验设计与取舍](../../ux/infrastructure/composio/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L47)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/composio/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-composio) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A workspace owner wants to back out of a calendar authorization without granting even partial access.
 
-**给参与者的任务**　想看日历连接会索取哪些权限，但暂时不授予。退出后对方能读到什么？
-
-**试走路径**　检查读取范围，取消授权，重新查看账号，核对实际授权状态。
-
-Both images follow **Cancel authorization**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L28)　`Review permission scope` → `Cancel authorization` → `Review access`
+**Same action · 同一步操作**　`Cancel authorization` → `Disconnected`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Composio · DESIGN.md](../../docs/gallery/composio-design.png)](../../docs/gallery/composio-design.png) | [![Composio · DESIGN.md + UX.md](../../docs/gallery/composio-design-ux.png)](../../docs/gallery/composio-design-ux.png) |
 
-**UX.md**　`Review permission scope` → `Read requested`　·　Undo / 返回　`Hide scope`
-
 Translate requested access into a read and write summary beside the target account. After cancellation show that neither permission was granted. 按读写分解本次授权，取消后显示未授予任何权限，防止把申请当成已连接。
 
-**Try · 试一试**　`Cancel authorization` → `Disconnected`
+### Try it · 试一试
 
-[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-composio)
+**给参与者的任务**　想看日历连接会索取哪些权限，但暂时不授予。退出后对方能读到什么？
+
+**试走路径**　检查读取范围，取消授权，重新查看账号，核对实际授权状态。
+
+`Review permission scope` → `Cancel authorization` → `Review access`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Review permission scope` → `Read requested`　·　Undo / 返回　`Hide scope`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L365) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L49) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L47) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L28)
+
+</details>
 
 <!-- gallery:end -->
 

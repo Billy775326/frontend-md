@@ -8,29 +8,38 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L853) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/apple.js#L1)
-
-[UX.md · 体验设计与取舍](../../ux/media/apple/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/apple.js#L1)
+[UX.md · 体验设计与取舍](../../ux/media/apple/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-apple) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 Choose 512 GB, inspect the finish, open the review and return to the gallery. Verify the storage and finish together.
 
-**给参与者的任务**　选一台容量为基础款两倍的设备，检查背面再复核。回到展台后选项还在吗？发生了购买吗？
-
-**试走路径**　选 512 GB，查看两档的差异，切到背面后复核配置。返回时验证机身角度、银色和容量都保留。
-
-Both images follow **512 GB**. 两版截图对应同一步操作。
+**Same action · 同一步操作**　`512 GB` → `512 GB selected`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Apple · DESIGN.md](../../docs/gallery/apple-design.png)](../../docs/gallery/apple-design.png) | [![Apple · DESIGN.md + UX.md](../../docs/gallery/apple-design-ux.png)](../../docs/gallery/apple-design-ux.png) |
 
-**UX.md**　`Compare storage` → `Twice the space`　·　Undo / 返回　`Close storage comparison`
-
 Compare storage without repeating shared finishes and screen specifications. Keep the chosen capacity next to its relative size. 仅对比存储容量，屏幕和银色外观合并为共同项，选择变化时更新高亮。
 
-**Try · 试一试**　`512 GB` → `512 GB selected`
+### Try it · 试一试
 
-[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-apple)
+**给参与者的任务**　选一台容量为基础款两倍的设备，检查背面再复核。回到展台后选项还在吗？发生了购买吗？
+
+**试走路径**　选 512 GB，查看两档的差异，切到背面后复核配置。返回时验证机身角度、银色和容量都保留。
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Compare storage` → `Twice the space`　·　Undo / 返回　`Close storage comparison`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L853) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/apple.js#L1)
+
+</details>
 
 <!-- gallery:end -->
 

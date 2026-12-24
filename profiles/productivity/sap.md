@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L581) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L150)
-
-[UX.md · 体验设计与取舍](../../ux/productivity/sap/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L179)
+[UX.md · 体验设计与取舍](../../ux/productivity/sap/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-sap) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A delegated approver needs to determine the authority gap before routing a purchase.
 
-**给参与者的任务**　这张采购申请是否在你的权限内？差额是多少，应由谁接手？
-
-**试走路径**　进入申请，计算超出额度的部分，返回队列前说明由谁处理。
-
-Both images follow **Review request**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L111)　`Review request` → `Check approval gap` → `Close calculation` → `Return to queue`
+**Same action · 同一步操作**　`Review request` → `Outside your limit`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![SAP · DESIGN.md](../../docs/gallery/sap-design.png)](../../docs/gallery/sap-design.png) | [![SAP · DESIGN.md + UX.md](../../docs/gallery/sap-design-ux.png)](../../docs/gallery/sap-design-ux.png) |
 
-**UX.md**　`Check approval gap` → `$1,620 over limit`　·　Undo / 返回　`Close calculation`
-
 Show the approval gap on the request before opening review. Route the exception to finance and keep requester and amount together. 打开审批前先算出超额部分，列明申请方和财务转交路径，超限不允许直接批准。
 
-**Try · 试一试**　`Review request` → `Outside your limit`
+### Try it · 试一试
 
-[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-sap)
+**给参与者的任务**　这张采购申请是否在你的权限内？差额是多少，应由谁接手？
+
+**试走路径**　进入申请，计算超出额度的部分，返回队列前说明由谁处理。
+
+`Review request` → `Check approval gap` → `Close calculation` → `Return to queue`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Check approval gap` → `$1,620 over limit`　·　Undo / 返回　`Close calculation`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L581) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L150) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L179) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L111)
+
+</details>
 
 <!-- gallery:end -->
 

@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L741) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L103)
-
-[UX.md · 体验设计与取舍](../../ux/finance/ramp/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L148)
+[UX.md · 体验设计与取舍](../../ux/finance/ramp/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-ramp) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A traveler wants to retry one failed upload without touching receipts that already succeeded.
 
-**给参与者的任务**　火车票已上传，酒店凭据失败。再次处理后为什么失败列表空了？
-
-**试走路径**　筛选失败收据，重试酒店发票，查看空结果，再还原失败场景。
-
-Both images follow **Retry hotel**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L80)　`Failed receipts only` → `Retry hotel` → `Replay upload`
+**Same action · 同一步操作**　`Retry hotel` → `Hotel receipt attached`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Ramp · DESIGN.md](../../docs/gallery/ramp-design.png)](../../docs/gallery/ramp-design.png) | [![Ramp · DESIGN.md + UX.md](../../docs/gallery/ramp-design-ux.png)](../../docs/gallery/ramp-design-ux.png) |
 
-**UX.md**　`Failed receipts only` → `1 file needs attention`　·　Undo / 返回　`Show all expenses`
-
 Filter the queue to failed files while retaining the affected expense. On successful retry replace the empty queue with an explicit completion state. 只处理失败的酒店凭证，重试成功时显示队列已清空，退出筛选核对火车票。
 
-**Try · 试一试**　`Retry hotel` → `Hotel receipt attached`
+### Try it · 试一试
 
-[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-ramp)
+**给参与者的任务**　火车票已上传，酒店凭据失败。再次处理后为什么失败列表空了？
+
+**试走路径**　筛选失败收据，重试酒店发票，查看空结果，再还原失败场景。
+
+`Failed receipts only` → `Retry hotel` → `Replay upload`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Failed receipts only` → `1 file needs attention`　·　Undo / 返回　`Show all expenses`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L741) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L103) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L148) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L80)
+
+</details>
 
 <!-- gallery:end -->
 

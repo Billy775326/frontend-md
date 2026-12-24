@@ -1,32 +1,38 @@
-# frontend-md
+<a id="frontend-md"></a>
+![frontend-md · DESIGN.md + UX.md](wiki/masthead.svg)
 
-[134 套体验设计与取舍](../ux/README.md) · [English](../README.md) · [中文 Wiki](https://github.com/Billy775326/frontend-md/wiki/Home-zh-CN) · [快速入门](https://github.com/Billy775326/frontend-md/wiki/Getting-Started-zh-CN) · [按交互问题查找](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [全部交互对照](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [六个设计问题](FRONTEND.zh-CN.md) · [中文交互规范](UX.zh-CN.md)
+<p align="center"><a href="../README.md">English</a> · <a href="https://github.com/Billy775326/frontend-md/wiki/Home-zh-CN">Wiki</a> · <a href="#按业务任务选型">分类</a> · <a href="https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip">下载</a> · <a href="#如何接入">接入项目</a></p>
 
-**面向 AI 辅助前端开发的设计决策指南。** 从用户要完成的事出发，辨认产品应保留的视觉语言，选择交互方式，验证用户能否完成任务、发现错误并恢复。
+**frontend-md** 帮助前端团队和编程助手把视觉规范落实到具体操作。这里收录 **12 个分类、163 个案例**。每组对照使用相同任务和模拟数据，展示 `DESIGN.md` 和 `DESIGN.md + UX.md` 在同一步操作后的效果。
 
-每份 UX.md 都说明用户目标、连续操作、恢复方式和验证问题。两版使用同一批虚构数据，在同一步截图。可以先看[五套精选](FRONTEND.zh-CN.md#五套完整流程)，也可以从 [全部分类](https://github.com/Billy775326/frontend-md/wiki/Gallery#user-content-categories)选择业务场景。在 Wiki 中点任一缩略图就能原位展开两版截图，再点一次收起。设计假设仍需真实用户验证。
+## 哪个批次还没跑完？
 
-**编辑入口放在哪里？** [高频状态更新](../profiles/productivity/monday.md)可以直接放在单元格里。[采购审批](../profiles/productivity/sap.md)需要先核对金额和例外。监测列表要跨行对比数据，低频修改可以放到详情。同一个动作在不同任务里有不同安排。
-
-## 企业应用与管理员端
-
-[按角色选型](../enterprise/README.zh-CN.md) · [Wiki 交互对照](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN) · [管理员角色映射](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN#user-content-example-admin)
-
-在[统一索引](https://github.com/Billy775326/frontend-md/wiki/Gallery-Index)按任务查找。解压后打开 `enterprise/index.html`，组合筛选参考项目、岗位、业务流程与设计语言。切换中英文时会保留草稿。可对照[批次分配](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN#user-content-example-wms)与[扫码拣货](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN#user-content-example-scan)，或试用[批量休假审批](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN#user-content-example-days)。
-
-每套均提供 DESIGN.md、UX.md 和 WORKFLOW.md。两版使用相同的模拟数据，项目仅作设计参考。输入只保留在本地内存，刷新后重置。执行 `npm run enterprise:sources` 可联网核对参考项目文件和标识符。
-
-## 按业务任务选型
-
-[完整目录](catalog.zh-CN.md)覆盖固定版本中的全部 134 套视觉参考。根目录 UX.md 负责通用规则。按任务挑一份[体验设计与取舍](../ux/README.md)，配对文首的 DESIGN.md，再按自己的业务调整验收条件。
-
-同属 [AI](../ux/README.md#ai)，[Claude](../ux/ai/claude/UX.md) 在采纳前提供段落连读，[Gemini](../ux/ai/gemini/UX.md) 允许单独重试一个失败附件，[Midjourney](../ux/ai/midjourney/UX.md) 让参考图和候选图同步缩放。每套包含中文场景摘要、英文分析、设计来源、建议交互、取舍理由和验收用例。每套均提供[两版整页对照](https://github.com/Billy775326/frontend-md/wiki/Gallery)和[本地可操作示例](../examples/gallery/README.md)。两套监测布局另有完整编辑与恢复流程。
+在 [IBM 案例](https://github.com/Billy775326/frontend-md/wiki/Example-ibm)里点开 **Search visibility**。两版都显示任务 #2 正在运行，已完成 4 / 12。第二版直接显示还剩 8 题，列出一道样题，并支持按模型筛选。
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
-| [![IBM · DESIGN.md](gallery/ibm-design.png)](gallery/ibm-design.png) | [![IBM · DESIGN.md + UX.md](gallery/ibm-design-ux.png)](gallery/ibm-design-ux.png) |
+| [![任务 2 正在运行，已完成 4 题，共 12 题](gallery/ibm-design.png)](gallery/ibm-design.png) | [![同一任务显示剩余 8 题和一道样题](gallery/ibm-design-ux.png)](gallery/ibm-design-ux.png) |
 
-两图均为点击 **Search visibility** 后的任务 #2。第二版在详情中显示剩余题数和样题。第二版点击 **Show remaining questions** 可直接比较剩余题数，也可以按模型筛选并清空无结果的搜索。点击图片查看大图，下载后可在同一页面切换版本。
+[在 Wiki 原位看图](https://github.com/Billy775326/frontend-md/wiki/Example-ibm#user-content-example-ibm) · [阅读设计取舍](../ux/media/ibm/UX.md) · [离线试用](#体验和验证)
+
+## 体验和验证
+
+[下载并解压项目](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip)，用浏览器打开下面任一文件。无需构建、启动服务或登录。刷新页面会重置示例数据。
+
+**交互图库**　`examples/gallery/index.html`<br>
+搜索并打开 **IBM**，切到 **DESIGN.md + UX.md**，点击 **Show remaining questions**。运行中的任务应显示 **8 left**。
+
+**企业流程**　`enterprise/index.html`<br>
+切换到中文，找到“批量休假审批”。保留 Noah，勾选 Ivy，对照两版。第二版点击“仅保留待审批”后，应只选中 Noah。
+
+**失败恢复**　`examples/queue/index.html`<br>
+在中文界面搜索“移动端”，勾选“模拟下一次保存失败”。重命名已完成的任务 #3，失败后重试，核对名称和编号。
+
+[快速入门](https://github.com/Billy775326/frontend-md/wiki/Getting-Started-zh-CN) · [按参考项目查找](https://github.com/Billy775326/frontend-md/wiki/Gallery-Index) · [按 16 个交互问题查找](https://github.com/Billy775326/frontend-md/wiki/UX-Questions)
+
+## 按业务任务选型
+
+[视觉参考目录](catalog.zh-CN.md)收录 11 类、134 套方案。[企业应用与管理后台](../enterprise/README.zh-CN.md)另有 29 个以开源项目为参考的业务流程。先看用户要做的判断，再选合适的设计语言。
 
 | 分类 | 数量 | 业务场景示例 |
 | --- | ---: | --- |
@@ -41,70 +47,76 @@
 | [企业与咨询](catalog.zh-CN.md#enterprise) | 3 | [McKinsey](../profiles/enterprise/mckinsey.md) · 研究图表核验 |
 | [汽车](catalog.zh-CN.md#automotive) | 7 | [BMW](../profiles/automotive/bmw.md) · 车型配置级别对比 |
 | [复古网页](catalog.zh-CN.md#retro) | 2 | [Dell (1996)](../profiles/retro/dell-1996.md) · 复古产品目录导航 |
+| [企业应用与管理后台](../enterprise/README.zh-CN.md) | 29 | [OrangeHRM](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN#user-content-example-days) · 批量休假审批 |
 
-## 同一批数据，两种任务
+<a id="企业应用与管理员端"></a>
 
-| 跨行比较最近批次 | 连续审阅监测计划 |
+### 企业应用与管理后台
+
+在离线示例中按岗位、参考项目和设计语言筛选。同样是拣货员，[分配批次](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN#user-content-example-wms)和[扫码核对](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN#user-content-example-scan)时关注的信息也不同。权限管理可以看管理员怎样[区分直接与继承角色](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN#user-content-example-admin)。每个案例的 [WORKFLOW.md](../enterprise/days/WORKFLOW.md) 都记录了参考项目版本、文件和行号。[查看全部企业案例](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN)。
+
+### 同一批数据，两种任务
+
+跨行比较时，[表格](../profiles/media/ibm.md)让完成数上下对齐。连续审阅时，[常驻详情](../profiles/productivity/linear.app.md)让计划随选中项更新。两种布局都能点任务名进入详情，重命名和移至回收站也放在详情中。
+
+<details>
+<summary>展开查看两种监测布局</summary>
+
+| 比较批次 | 连续审阅计划 |
 | --- | --- |
-| [![按列对齐的监测表格](table.png)](../profiles/media/ibm.md) | [![列表和常驻详情面板](split.png)](../profiles/productivity/linear.app.md) |
-| [IBM 风格表格](../profiles/media/ibm.md)让完成数对齐，点任务名查看详情。 | [Linear 风格队列](../profiles/productivity/linear.app.md)保留详情区，切换选中项即可继续审阅。 |
+| [![筛选列表中对齐的完成数](previews/compare-zh.png)](previews/compare-zh.png) | [![选中任务 3，右侧显示计划](previews/review-zh.png)](previews/review-zh.png) |
 
-任务名已经能打开结果，重复的“进入任务”会挤占比较空间。示例把重命名和移至回收站放在详情里。若用户的主要任务变成连续修改多条记录，应验证行内编辑是否更顺手。增删查改放在规范附录，最后检查遗漏。
+[查看手机布局](https://github.com/Billy775326/frontend-md/wiki/UI-zh-CN) · [体验保存失败与恢复](https://github.com/Billy775326/frontend-md/wiki/UX-zh-CN)
+
+</details>
 
 ## 如何接入
 
-1. 先阅读项目的 DESIGN.md、共享组件和相邻流程。把[中文版规范](UX.zh-CN.md)复制为项目根目录的 UX.md，或将适用规则合入现有规范。保留项目已有决策。
-2. 根据[流程模板](../templates/ui.md)记录用户要做的判断、设计依据、操作对象、入口位置和放弃另一种布局的原因。可参考[完整示例](ui.md)。
-3. 把[协作规则](../templates/AGENTS.md)合入已有 AGENTS.md，在真实浏览器验证主要路径和异常恢复。
-
-可直接给编程助手的任务示例
-
-> 阅读 DESIGN.md、UX.md 和 docs/ui.md。走一遍运营人员找到异常批次、检查结果并返回原筛选列表的路径。解释哪些操作要保留在列表上及原因。复用现有组件实现，并验证键盘操作和窄屏布局。
+1. **保留视觉特色。** 阅读项目的 DESIGN.md 和相邻页面，用[六个设计问题](FRONTEND.zh-CN.md)找出用户依靠哪些线索判断当前位置和任务状态。
+2. **选择合适的交互。** 从[通用规范](UX.zh-CN.md)和一份[任务 UX.md](../ux/README.md)开始。频繁[更新状态](../ux/productivity/monday/UX.md)可以直接在单元格里操作，[采购审批](../ux/productivity/sap/UX.md)则需要先核对金额和例外。
+3. **写出验收条件。** 参考[已填写的示例](ui.md)，完成[流程工作表](../templates/ui.md)，按需合并[编程助手协作规则](../templates/AGENTS.md)。确定操作位置后，用[增删查改附录](UX.zh-CN.md#crud)检查遗漏。
 
 ### 把设计选择写成验收用例
 
-假设任务列表用侧栏显示详情。修改任务 A 的标题，先不保存，直接选择任务 B。此时草稿应该怎么处理？
+可以把下面的任务交给编程助手。
 
-- 如果侧栏保留草稿，打开 B 时应显示 B 自己的标题。回到 A，检查刚才的修改是否还在。
-- 如果放弃修改前需要确认，取消切换后，检查列表是否仍选中 A，标题能否继续编辑。
+> 阅读项目的 DESIGN.md、UX.md 和业务流程说明。参考 [Slack 案例](https://github.com/Billy775326/frontend-md/wiki/Example-slack)，在 Launch plan 中写一条未发送的回复，切到 Sprint notes，再切回来。复用项目现有组件实现这段流程。核对两条讨论各自保留草稿，切换时关闭频道分享预览。再用键盘和窄屏分别走一遍。
 
-实现前把选定的行为填进工作表。再用键盘走一遍，核对焦点落在哪个任务上。
+这些案例是设计提案。浏览器测试可以核对操作结果。要了解用户是否理解这些变化，还需[观察用户完成任务](FRONTEND.zh-CN.md#如何验证体验假设)。
 
-## 体验和验证
+## 目录导航
 
-下载并解压仓库，用浏览器打开 [examples/gallery/index.html](../examples/gallery/index.html)，可以搜索和操作全部 134 套示例。要体验完整的监测流程，打开 [examples/queue/index.html](../examples/queue/index.html)。无需构建或启动服务。可切换中英文和布局，搜索“移动端”，查看任务、模拟保存失败、移至回收站并恢复。刷新后重置全部示例数据。
+| 需要解决的问题 | 从这里开始 |
+| --- | --- |
+| 查视觉依据和被舍弃的方案 | [方案目录](catalog.zh-CN.md) · [来源与致谢](../THIRD_PARTY_NOTICES.md) |
+| 设计操作步骤、异常和返回路径 | [五套完整流程](FRONTEND.zh-CN.md#五套完整流程) · [体验设计与取舍](../ux/README.md) |
+| 查看可运行的实现 | [案例图库](../examples/gallery/README.md) · [监测示例设计](../DESIGN.md) · [企业示例设计](../enterprise/DESIGN.md) |
+| 维护案例库 | [项目边界](spec.md) · [Wiki 指南](wiki/README.md) · [贡献指南](../AGENTS.md) · [更新记录](../CHANGELOG.md) |
 
-贡献者使用 Node.js 22 或更高版本和 npm，在仓库根目录执行以下命令。浏览器测试需要 Playwright Chromium 及其系统依赖。
+## 贡献者验证
+
+在仓库根目录使用 Node.js 22 或更高版本和 npm。浏览器测试需要 Chromium 及其系统依赖。
 
 ```sh
 npm ci
+npm run check
 npx playwright install chromium --only-shell
 npm test
 ```
 
-维护 Wiki 时，请将 Wiki 仓库放在同级目录 `../frontend-md.wiki`，运行 `npm run wiki:check` 比对生成页面和本地 Wiki。详见 [Wiki 编写指南](wiki/README.md)。
+`npm run check` 检查本地文档、双语目录和自动生成的企业文档。`npm test` 还覆盖[监测流程](../tests/queue.mjs)、[五套完整流程](../tests/journeys.mjs)、[任务路径](../tests/routes.mjs)、[图库](../tests/gallery.mjs)和[企业案例](../tests/enterprise.mjs)。
 
-运行 `npm run check` 检查本地链接、双语目录和方案结构。[图库检查](../tests/gallery.mjs)对照全部 134 套的两种版本。[任务路径](../tests/routes.mjs)与[独立流程](../tests/journeys.mjs)在额外宽度下验证连续操作、状态保持与恢复。[监测测试](../tests/queue.mjs)另行覆盖完整管理示例。服务端保障和真实偏好需要另行验证。
+<details>
+<summary>核对 Wiki 和上游来源</summary>
 
-核对上游时，把示例路径替换为包含 `990a5dc` 提交的 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 本地 Git 仓库。检查只读取 Git 对象，保留两边工作区。
-
-```sh
-npm run check:sources -- ../awesome-design-md
-```
-
-## 目录导航
-
-| 路径 | 用途 |
+| 命令 | 前提 |
 | --- | --- |
-| [FRONTEND.md](FRONTEND.zh-CN.md) | 从设计依据到验收的六个问题 |
-| [UX.md](UX.zh-CN.md) | 可独立使用的交互规则 |
-| [profiles/](catalog.zh-CN.md) | 按 11 类检索具体业务场景 |
-| [templates/](../templates) | 业务流程与编程助手接入模板 |
-| [examples/](../examples/queue) 和 [tests/](../tests) | 134 套交互图库、监测示例及验证 |
-| [DESIGN.md](../DESIGN.md) 和 [docs/](spec.md) | 示例视觉规范与项目边界 |
+| `npm run wiki:check` | 同级目录 `../frontend-md.wiki` 存放 Wiki 仓库。详见 [Wiki 维护指南](wiki/README.md)。 |
+| `npm run check:sources -- ../awesome-design-md` | 本地 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 仓库包含 `990a5dc` 提交。按实际位置替换路径。 |
+| `npm run enterprise:sources` | 需要联网读取指定版本的参考项目文件，核对文件哈希和标识符。 |
 
-[贡献指南](../AGENTS.md) · [更新记录](../CHANGELOG.md)
+</details>
 
 ## 开源许可与致谢
 
-原创内容采用 [MIT 许可证](../LICENSE)，版权归 Billy775326（2026）所有。感谢 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 及贡献者提供视觉参考。[第三方声明](../THIRD_PARTY_NOTICES.md)保留了上游版本、原始版权与 MIT 许可全文。交互方案由本项目独立设计，与涉及的品牌无隶属关系。
+原创内容采用 [MIT 许可证](../LICENSE)，版权归 Billy775326（2026）所有。感谢 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 及贡献者提供视觉参考。[第三方声明](../THIRD_PARTY_NOTICES.md)记录了上游版本、原始许可和企业项目来源。交互方案由本项目独立设计。

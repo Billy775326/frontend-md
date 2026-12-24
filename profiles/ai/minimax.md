@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L101) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L107)
-
-[UX.md · 体验设计与取舍](../../ux/ai/minimax/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L178)
+[UX.md · 体验设计与取舍](../../ux/ai/minimax/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-minimax) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A producer needs an uninterrupted twelve-second shot and cannot hide a shortfall with a cut.
 
-**给参与者的任务**　需要一段不能剪接的十二秒镜头。哪种模型可以交付，剩下的余量是多少？
-
-**试走路径**　设定十二秒连续镜头，核对两种模型的余量，清除限定后说明谁仍然不够。
-
-Both images follow **Require 12 seconds**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L99)　`Require 12 seconds` → `Check 12 s shot` → `Hide shot check` → `Clear duration`
+**Same action · 同一步操作**　`Require 12 seconds` → `Limit exceeded`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Minimax · DESIGN.md](../../docs/gallery/minimax-design.png)](../../docs/gallery/minimax-design.png) | [![Minimax · DESIGN.md + UX.md](../../docs/gallery/minimax-design-ux.png)](../../docs/gallery/minimax-design-ux.png) |
 
-**UX.md**　`Check 12 s shot` → `4 s short`　·　Undo / 返回　`Hide shot check`
-
 Translate the shot duration into remaining capacity for each model. Expose the exact shortfall so a creator can change the model or shorten the take. 把镜头时长换算成可用余量，明确哪一款需要缩短几秒，保留不兼容项供比较。
 
-**Try · 试一试**　`Require 12 seconds` → `Limit exceeded`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-minimax)
+**给参与者的任务**　需要一段不能剪接的十二秒镜头。哪种模型可以交付，剩下的余量是多少？
+
+**试走路径**　设定十二秒连续镜头，核对两种模型的余量，清除限定后说明谁仍然不够。
+
+`Require 12 seconds` → `Check 12 s shot` → `Hide shot check` → `Clear duration`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Check 12 s shot` → `4 s short`　·　Undo / 返回　`Hide shot check`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L101) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L107) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L178) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L99)
+
+</details>
 
 <!-- gallery:end -->
 

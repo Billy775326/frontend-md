@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L837) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L1)
-
-[UX.md · 体验设计与取舍](../../ux/media/1win/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L1)
+[UX.md · 体验设计与取舍](../../ux/media/1win/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-1win) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A spectator following one pitch needs to stay on that fixture when another score changes.
 
-**给参与者的任务**　你在关注二号场地。其他场次比分变动后，如何确定你看的仍是原来的比赛？
-
-**试走路径**　刷新比分，锁定二号场地，重放开场数据，确认关注对象没有跟随名次移动。
-
-Both images follow **Refresh scores**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L1)　`Refresh scores` → `Follow pitch 02` → `Replay scores`
+**Same action · 同一步操作**　`Refresh scores` → `Orchard 2`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![1win · DESIGN.md](../../docs/gallery/1win-design.png)](../../docs/gallery/1win-design.png) | [![1win · DESIGN.md + UX.md](../../docs/gallery/1win-design-ux.png)](../../docs/gallery/1win-design-ux.png) |
 
-**UX.md**　`Follow pitch 02` → `Pitch 02 · 63′`　·　Undo / 返回　`All fixtures`
-
 Follow one fixture by pitch ID through a score update. Let the reader isolate City and Park without losing the surrounding schedule. 按场次锁定 02 号球场，比分刷新后保留关注对象，退出后恢复全场赛程。
 
-**Try · 试一试**　`Refresh scores` → `Orchard 2`
+### Try it · 试一试
 
-[UX.md · 10. Asynchronous work](../../UX.md#10-asynchronous-work) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-1win)
+**给参与者的任务**　你在关注二号场地。其他场次比分变动后，如何确定你看的仍是原来的比赛？
+
+**试走路径**　刷新比分，锁定二号场地，重放开场数据，确认关注对象没有跟随名次移动。
+
+`Refresh scores` → `Follow pitch 02` → `Replay scores`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Follow pitch 02` → `Pitch 02 · 63′`　·　Undo / 返回　`All fixtures`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 10. Asynchronous work](../../UX.md#10-asynchronous-work)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L837) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L1) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L1) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L1)
+
+</details>
 
 <!-- gallery:end -->
 

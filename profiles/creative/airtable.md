@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L613) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L1)
-
-[UX.md · 体验设计与取舍](../../ux/creative/airtable/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L1)
+[UX.md · 体验设计与取舍](../../ux/creative/airtable/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-airtable) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 An editor moves between a grid and gallery while approving a single asset.
 
-**给参与者的任务**　在表格里批准 Orbit，再换一种视图撤回。另一个作品的状态有没有一起变化？
-
-**试走路径**　批准 Orbit，切为画廊，撤回批准，再回表格核对记录编号。
-
-Both images follow **Gallery**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L1)　`Approve Orbit` → `Gallery` → `Undo approval` → `Grid`
+**Same action · 同一步操作**　`Gallery` → `Gallery view`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Airtable · DESIGN.md](../../docs/gallery/airtable-design.png)](../../docs/gallery/airtable-design.png) | [![Airtable · DESIGN.md + UX.md](../../docs/gallery/airtable-design-ux.png)](../../docs/gallery/airtable-design-ux.png) |
 
-**UX.md**　`Approve Orbit` → `Approved`　·　Undo / 返回　`Undo approval`
-
 Edit the stage on record 31 itself. Both the row and the illustrated card must show that edit, even after switching views. 直接改第 31 条的阶段，表格与画廊共享同一记录，切换后能撤回。
 
-**Try · 试一试**　`Gallery` → `Gallery view`
+### Try it · 试一试
 
-[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-airtable)
+**给参与者的任务**　在表格里批准 Orbit，再换一种视图撤回。另一个作品的状态有没有一起变化？
+
+**试走路径**　批准 Orbit，切为画廊，撤回批准，再回表格核对记录编号。
+
+`Approve Orbit` → `Gallery` → `Undo approval` → `Grid`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Approve Orbit` → `Approved`　·　Undo / 返回　`Undo approval`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L613) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L1) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L1) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L1)
+
+</details>
 
 <!-- gallery:end -->
 

@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L893) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L59)
-
-[UX.md · 体验设计与取舍](../../ux/media/nvidia/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L84)
+[UX.md · 体验设计与取舍](../../ux/media/nvidia/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-nvidia) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A workstation buyer wants to compare frame rates without rewarding a lower resolution.
 
-**给参与者的任务**　现在可以用帧率直接判断哪台设备更快吗？请找出需要对齐的测试条件。
-
-**试走路径**　先算差距，切换到不同分辨率，确认排名暂停，再恢复相同条件。
-
-Both images follow **Compare 4K**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L45)　`Calculate FPS gap` → `Compare 4K` → `Match resolution`
+**Same action · 同一步操作**　`Compare 4K` → `Different resolutions`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![NVIDIA · DESIGN.md](../../docs/gallery/nvidia-design.png)](../../docs/gallery/nvidia-design.png) | [![NVIDIA · DESIGN.md + UX.md](../../docs/gallery/nvidia-design-ux.png)](../../docs/gallery/nvidia-design-ux.png) |
 
-**UX.md**　`Calculate FPS gap` → `9 fps`　·　Undo / 返回　`Hide gap`
-
 Calculate a frame-rate gap only at matched resolution. Suspend the result while showing why a mixed-resolution ranking would mislead. 同分辨率才显示帧率差，切到 4K 后立即撤下旧差值并说明条件不一致。
 
-**Try · 试一试**　`Compare 4K` → `Different resolutions`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-nvidia)
+**给参与者的任务**　现在可以用帧率直接判断哪台设备更快吗？请找出需要对齐的测试条件。
+
+**试走路径**　先算差距，切换到不同分辨率，确认排名暂停，再恢复相同条件。
+
+`Calculate FPS gap` → `Compare 4K` → `Match resolution`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Calculate FPS gap` → `9 fps`　·　Undo / 返回　`Hide gap`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L893) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L59) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L84) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L45)
+
+</details>
 
 <!-- gallery:end -->
 

@@ -9,6 +9,7 @@ import {
   comparison,
   enterprise,
   guide,
+  previewTable,
   references as referenceHeading,
   sectionLinks,
   seeAlso,
@@ -83,47 +84,57 @@ for (const [id, item] of cases) {
       ? 'Clear the region and restore the original page size or select Reset. 清除区域并恢复原页大小，也可重置。'
       : 'Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。'
   const run = offline + ' → `#' + id + '` · ' + name(item)
-  const nav =
-    '[Index · 索引](../README.md) · ' +
-    paths.map((d) => `[${d}](${d})`).join(' · ') +
-    ` · [Wiki](${wiki}/Enterprise-${id})`
-  const previews = screenshots.en.map(
-    (file, i) => `![${name(item)} · ${i ? 'DESIGN + UX' : 'DESIGN'}](${file})`
-  )
-  const head = [heading, nav, context, question, note]
-  const references = ['## Reference project · 参考项目', sources, evidence]
+  const head = (current) => [
+    heading,
+    [
+      '[Index · 索引](../README.md#' + areaId(both(item.area)) + ')',
+      ...paths.map((file) => (file === current ? `**${file}**` : `[${file}](${file})`)),
+      `[Wiki](${wiki}/Enterprise-${id})`,
+    ].join(' · '),
+    question,
+    context,
+  ]
+  const exampleTable = previewTable(name(item), screenshots.en)
+  const walkthrough = ['## Walkthrough · 操作流程', run, task, recovery]
+  const references = ['## Reference project · 参考项目', sources, note]
   output(
     id + '/DESIGN.md',
     join([
-      ...head,
+      ...head('DESIGN.md'),
       '## Layout · 版面',
       both(item.layout),
       step,
-      previews[0],
+      exampleTable,
       delta,
-      previews[1],
       run,
-      sources,
+      ...references,
     ])
   )
   output(
     id + '/UX.md',
     join([
-      ...head,
-      step,
+      ...head('UX.md'),
       delta,
-      task,
-      recovery,
+      step,
+      exampleTable,
+      ...walkthrough,
       '## Adaptation notes · 接入其他项目时的建议',
       ...item.sections.map((s) => `**${both(s.title)}**　${both(s.proposal)}`),
-      run,
-      ...previews,
-      sources,
+      ...references,
     ])
   )
   output(
     id + '/WORKFLOW.md',
-    join([...head, run, step, ...previews, task, delta, recovery, ...references, both(item.limit)])
+    join([
+      ...head('WORKFLOW.md'),
+      step,
+      exampleTable,
+      delta,
+      ...walkthrough,
+      ...references,
+      evidence,
+      both(item.limit),
+    ])
   )
   const pngs = Object.values(screenshots)
     .flat()
@@ -214,30 +225,37 @@ const contents = [...areaGroups]
 showcase('Enterprise', enterprise, [...areaGroups.values()].flat(), contents)
 
 const directory = [...areaGroups].map(([area, entries]) => {
-  const rows = entries.map(
-    ([id, item]) =>
-      `| [${item.category}](${categoryURL(item.category)}) | ${link(id, item)} | ${both(item.role)} | ${both(item.pattern)} | ${item.project} |`
-  )
-  return `<a name="${areaId(area)}"></a>\n\n## ${area}\n\n| Area · 分类 | Workflow · 业务流程 | Role · 岗位 | Design · 设计语言 | Reference · 参考项目 |\n| --- | --- | --- | --- | --- |\n${rows.join('\n')}`
+  const rows = entries.map(([id, item]) => {
+    const docs = paths
+      .map((file) => `[${file.replace(/\.md$/, '')}](${id}/${file})`)
+      .join(' · ')
+    return `| ${link(id, item)}<br>${both(item.role)}<br>${docs} | ${item.project} · [${item.category}](${categoryURL(item.category)})<br>${both(item.pattern)} |`
+  })
+  return [
+    `<a name="${areaId(area)}"></a>`,
+    '## ' + area,
+    ['| Task and role · 任务与岗位 | Reference and pattern · 参考与交互 |', '| --- | --- |', ...rows].join(
+      '\n'
+    ),
+    '[↑ Index · 目录](#workflows)',
+  ].join('\n\n')
 })
-const summary = `${cases.size} workflows · ${categories.size} categories · ${repositories.size} reference repositories　/　${cases.size} 个方案，${categories.size} 个分类，${repositories.size} 个参考仓库`
-const title = '# Enterprise workflows · 企业应用与管理后台'
-const intro =
-  'Filter by workflow, project, role and design language in the offline gallery. Switch modes without losing the draft. 离线版可组合筛选业务流程、参考项目、岗位和设计语言，切换版本会保留输入，同类方案可以两两对照。'
+const summary = `${cases.size} workflows across ${categories.size} business areas draw on ${repositories.size} public repositories. Select a task to compare both versions in the Wiki.`
 output(
   'README.md',
   join([
-    title,
+    '# Enterprise workflows · 企业应用与管理后台',
     gallery,
     summary,
-    intro,
-    note,
+    `按岗位选任务，点任务名查看两版操作对照。${cases.size} 个流程覆盖 ${categories.size} 个业务领域，参考了 ${repositories.size} 个开源仓库。`,
+    '<a name="workflows"></a>',
+    [...areaGroups].map(([area, entries]) => `[${area}](#${areaId(area)}) (${entries.length})`).join(' · '),
     offline,
-    ...directory,
+    'Filter by role, project and design language. Switch modes without losing the draft. 离线版可组合筛选，切换版本时保留草稿，也可以并排对照同类任务。',
+    note,
     '## Local documents · 本地文档',
-    [...cases]
-      .map(([id, item]) => `- ${name(item)}　${paths.map((file) => `[${file}](${id}/${file})`).join(' · ')}`)
-      .join('\n'),
+    'Use **DESIGN** for layout, **UX** for decisions and recovery, and **WORKFLOW** for pinned sources and implementation limits. 每个任务目录都提供版面、交互和流程依据。打开同目录的 `demo.js` 查看交互实现。',
+    ...directory,
     '## Maintain · 维护',
     'Add a stable folder per distinct decision. For a new domain, define bilingual labels and scope in [categories.json](categories.json). No quota applies to projects, categories or variants. Provide a real reference at a pinned revision, a role, workflow, design language, UX question and observable trial. Keep simulated records separate from source observations.',
     'Edit `example.js` for bilingual metadata and `demo.js` for local behavior, fictional inputs and the shared screenshot action. Run `npm run enterprise:sources` online to verify upstream hashes and identifiers. After [browser setup](../README.md#verification), run `npm run enterprise:refresh` to discover folders, capture both modes in both languages and stage Wiki pages in `wiki-preview/`. Run `npm run enterprise:check` and review the changes before publishing.',
@@ -267,11 +285,12 @@ function chineseGuide(onWiki) {
         `**${workflowCategory(item.category).zh}**　·　${item.role[1]}　·　${item.pattern[1]}`,
         item.question[1],
         `**同一步操作**　${item.action[1]}`,
-        ...(onWiki
-          ? [pair(id, item, 'zh')]
-          : screenshots.zh.map(
-              (file, i) => `![${item.title[1]} · ${i ? 'DESIGN.md + UX.md' : 'DESIGN.md'}](${id}/${file})`
-            )),
+        onWiki
+          ? pair(id, item, 'zh')
+          : previewTable(
+              item.title[1],
+              screenshots.zh.map((file) => id + '/' + file)
+            ),
         item.delta[1],
         `**试一试**　${item.trial[1]}`,
         `[${item.project} · 完整案例](${wiki}/Enterprise-${id}) · [UX.md](${repo}/blob/main/enterprise/${id}/UX.md) · [↑ 目录](#${prefix}examples)`,

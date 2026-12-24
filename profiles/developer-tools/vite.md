@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L325) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L209)
-
-[UX.md · 体验设计与取舍](../../ux/developer-tools/vite/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L260)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/vite/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-vite) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A performance engineer must identify the dominant plugin by share and verify its absolute cost.
 
-**给参与者的任务**　要优化构建用时，先查哪个插件？说明它花了多少毫秒，约占全程多少。
-
-**试走路径**　切换耗时占比，查看转换插件，再换回毫秒核对真实耗时。
-
-Both images follow **Inspect transform**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L173)　`Show time shares` → `Inspect transform` → `Use durations`
+**Same action · 同一步操作**　`Inspect transform` → `plugin: styles`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Vite · DESIGN.md](../../docs/gallery/vite-design.png)](../../docs/gallery/vite-design.png) | [![Vite · DESIGN.md + UX.md](../../docs/gallery/vite-design-ux.png)](../../docs/gallery/vite-design-ux.png) |
 
-**UX.md**　`Show time shares` → `76.4%`　·　Undo / 返回　`Use durations`
-
 Normalize each build stage against total build time. Let developers inspect the longest stage without losing the relative cost. 以总构建耗时为分母换算各段占比，打开插件明细时保留比例。
 
-**Try · 试一试**　`Inspect transform` → `plugin: styles`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-vite)
+**给参与者的任务**　要优化构建用时，先查哪个插件？说明它花了多少毫秒，约占全程多少。
+
+**试走路径**　切换耗时占比，查看转换插件，再换回毫秒核对真实耗时。
+
+`Show time shares` → `Inspect transform` → `Use durations`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Show time shares` → `76.4%`　·　Undo / 返回　`Use durations`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L325) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L209) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L260) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L173)
+
+</details>
 
 <!-- gallery:end -->
 

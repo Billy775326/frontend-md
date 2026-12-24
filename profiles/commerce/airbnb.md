@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L781) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L1)
-
-[UX.md · 体验设计与取舍](../../ux/commerce/airbnb/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L1)
+[UX.md · 体验设计与取舍](../../ux/commerce/airbnb/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-airbnb) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 Two guests comparing a short stay need to match a map pin to the total for their dates.
 
-**给参与者的任务**　两人住两晚。请从地图回到刚才的房源，并分清每晚均价和整次住宿费用。
-
-**试走路径**　展开每晚均价，切地图找 12 号房源，再回列表核对人数与两晚总价。
-
-Both images follow **Map view**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/commerce.js#L1)　`Show nightly average` → `Map view` → `Return to list`
+**Same action · 同一步操作**　`Map view` → `Pin 12 selected`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Airbnb · DESIGN.md](../../docs/gallery/airbnb-design.png)](../../docs/gallery/airbnb-design.png) | [![Airbnb · DESIGN.md + UX.md](../../docs/gallery/airbnb-design-ux.png)](../../docs/gallery/airbnb-design-ux.png) |
 
-**UX.md**　`Show nightly average` → `$140 / night`　·　Undo / 返回　`Totals only`
-
 Give both listings the same nightly price basis. Keep the stay total, dates and selected pin together when moving to the map. 两晚总价旁可切换均价，打开地图后保留日期、人数、选中房源和总价。
 
-**Try · 试一试**　`Map view` → `Pin 12 selected`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-airbnb)
+**给参与者的任务**　两人住两晚。请从地图回到刚才的房源，并分清每晚均价和整次住宿费用。
+
+**试走路径**　展开每晚均价，切地图找 12 号房源，再回列表核对人数与两晚总价。
+
+`Show nightly average` → `Map view` → `Return to list`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Show nightly average` → `$140 / night`　·　Undo / 返回　`Totals only`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L781) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L1) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L1) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/commerce.js#L1)
+
+</details>
 
 <!-- gallery:end -->
 

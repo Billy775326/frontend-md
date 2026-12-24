@@ -45,6 +45,13 @@ export function categoryIntro({ en, zh, summary, description }, shortcuts, rows)
   ]
 }
 
+// Repository Markdown links to the original files. Wiki comparisons expand in place.
+export function previewTable(label, files) {
+  const modes = ['DESIGN.md', 'DESIGN.md + UX.md']
+  const images = files.map((file, i) => `[![${label} · ${modes[i]}](${file})](${file})`)
+  return ['| DESIGN.md | DESIGN.md + UX.md |', '| --- | --- |', '| ' + images.join(' | ') + ' |'].join('\n')
+}
+
 // A plain picture inside summary stays on the current Wiki page when selected.
 export function comparison(label, target, files, locale) {
   const caption = (en, zh) => (locale === 'zh' ? zh : locale === 'en' ? en : en + ' · ' + zh)

@@ -10,29 +10,38 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L885) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/ibm.js#L1)
-
-[UX.md · 体验设计与取舍](../../ux/media/ibm/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/ibm.js#L1)
+[UX.md · 体验设计与取舍](../../ux/media/ibm/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-ibm) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 Compare both batches, filter to Atlas, open the completed task and cancel a rename. Clear the filter and inspect the running task.
 
-**给参与者的任务**　哪批采样还没结束？试着给已经完成的任务换个名字，先不要保存。返回时你还在看哪批任务？
-
-**试走路径**　先比较剩余题数，再筛选 Atlas。打开已完成的任务，清空名称触发校验，取消并返回。核对原名、查询条件和焦点，再验证运行中任务没有改名按钮。
-
-Both images follow **Search visibility**. 两版截图对应同一步操作。
+**Same action · 同一步操作**　`Search visibility` → `Task #2`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![IBM · DESIGN.md](../../docs/gallery/ibm-design.png)](../../docs/gallery/ibm-design.png) | [![IBM · DESIGN.md + UX.md](../../docs/gallery/ibm-design-ux.png)](../../docs/gallery/ibm-design-ux.png) |
 
-**UX.md**　`Show remaining questions` → `8 left`　·　Undo / 返回　`Show progress`
-
 Keep task names as the row entry and compare planned versus remaining work by model. Leave editing out of running rows. 用任务名进入详情，在表格原位切换剩余题数。运行中不放编辑和删除入口。
 
-**Try · 试一试**　`Search visibility` → `Task #2`
+### Try it · 试一试
 
-[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-ibm)
+**给参与者的任务**　哪批采样还没结束？试着给已经完成的任务换个名字，先不要保存。返回时你还在看哪批任务？
+
+**试走路径**　先比较剩余题数，再筛选 Atlas。打开已完成的任务，清空名称触发校验，取消并返回。核对原名、查询条件和焦点，再验证运行中任务没有改名按钮。
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Show remaining questions` → `8 left`　·　Undo / 返回　`Show progress`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L885) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/ibm.js#L1)
+
+</details>
 
 <!-- gallery:end -->
 

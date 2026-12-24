@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L509) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L39)
-
-[UX.md · 体验设计与取舍](../../ux/productivity/gamma/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L50)
+[UX.md · 体验设计与取舍](../../ux/productivity/gamma/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-gamma) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A presenter moving a section needs its Timeline slide to remain second inside that section.
 
-**给参与者的任务**　把发布章节提前，同时让时间线仍在该章第二页。恢复原顺序后它在哪里？
-
-**试走路径**　先定位时间线，再上移整章并还原，观察章序改变而页序不变。
-
-Both images follow **Move section up**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L27)　`Locate Timeline` → `Move section up` → `Move section down`
+**Same action · 同一步操作**　`Move section up` → `02 · Market`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Gamma · DESIGN.md](../../docs/gallery/gamma-design.png)](../../docs/gallery/gamma-design.png) | [![Gamma · DESIGN.md + UX.md](../../docs/gallery/gamma-design-ux.png)](../../docs/gallery/gamma-design-ux.png) |
 
-**UX.md**　`Locate Timeline` → `02 / Launch / 02`　·　Undo / 返回　`Hide location`
-
 Show the selected page’s outline address outside the gradient preview. Recompute the parent section number after a move and keep the page order. 在预览上方标明选中页路径，章节移动后只更新父级编号，子页次序保持。
 
-**Try · 试一试**　`Move section up` → `02 · Market`
+### Try it · 试一试
 
-[UX.md · 14. Accessibility](../../UX.md#14-accessibility) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-gamma)
+**给参与者的任务**　把发布章节提前，同时让时间线仍在该章第二页。恢复原顺序后它在哪里？
+
+**试走路径**　先定位时间线，再上移整章并还原，观察章序改变而页序不变。
+
+`Locate Timeline` → `Move section up` → `Move section down`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Locate Timeline` → `02 / Launch / 02`　·　Undo / 返回　`Hide location`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 14. Accessibility](../../UX.md#14-accessibility)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L509) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L39) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L50) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L27)
+
+</details>
 
 <!-- gallery:end -->
 

@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L285) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L140)
-
-[UX.md · 体验设计与取舍](../../ux/developer-tools/storybook/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L186)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/storybook/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-storybook) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A designer reporting an upload bug must share the failing state at the correct preview width.
 
-**给参与者的任务**　把上传失败时的窄屏画面交给同事复现。如何确认切换宽度后链接仍指向失败状态？
-
-**试走路径**　扩大画布，选错误变体，缩回窄屏，核对链接中仍然是错误状态。
-
-Both images follow **Error variant**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L118)　`Use 640 px canvas` → `Error variant` → `Use 360 px canvas`
+**Same action · 同一步操作**　`Error variant` → `Retry upload`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Storybook · DESIGN.md](../../docs/gallery/storybook-design.png)](../../docs/gallery/storybook-design.png) | [![Storybook · DESIGN.md + UX.md](../../docs/gallery/storybook-design-ux.png)](../../docs/gallery/storybook-design-ux.png) |
 
-**UX.md**　`Use 640 px canvas` → `w=640`　·　Undo / 返回　`Use 360 px canvas`
-
 Change the canvas width independently of upload state. Encode both in the share query, including when reproducing the error. 画布宽度独立于上传状态，切换变体后分享链接同时携带状态和宽度。
 
-**Try · 试一试**　`Error variant` → `Retry upload`
+### Try it · 试一试
 
-[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-storybook)
+**给参与者的任务**　把上传失败时的窄屏画面交给同事复现。如何确认切换宽度后链接仍指向失败状态？
+
+**试走路径**　扩大画布，选错误变体，缩回窄屏，核对链接中仍然是错误状态。
+
+`Use 640 px canvas` → `Error variant` → `Use 360 px canvas`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Use 640 px canvas` → `w=640`　·　Undo / 返回　`Use 360 px canvas`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L285) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L140) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L186) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L118)
+
+</details>
 
 <!-- gallery:end -->
 

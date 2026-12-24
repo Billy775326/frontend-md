@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L109) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L121)
-
-[UX.md · 体验设计与取舍](../../ux/ai/mistral.ai/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L198)
+[UX.md · 体验设计与取舍](../../ux/ai/mistral.ai/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-mistral-ai) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 An infrastructure buyer needs to identify who provisions hardware before choosing a hosting path.
 
-**给参与者的任务**　如果把服务迁回自己的机房，团队要多负责哪些准备工作？交给托管平台后还有哪些选择？
-
-**试走路径**　切换自托管，核对内存和磁盘，再选托管，确认清单改为区域要求。
-
-Both images follow **Self-managed**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L108)　`Self-managed` → `Review requirements` → `Hosted`
+**Same action · 同一步操作**　`Self-managed` → `Local prerequisites`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Mistral AI · DESIGN.md](../../docs/gallery/mistral.ai-design.png)](../../docs/gallery/mistral.ai-design.png) | [![Mistral AI · DESIGN.md + UX.md](../../docs/gallery/mistral.ai-design-ux.png)](../../docs/gallery/mistral.ai-design-ux.png) |
 
-**UX.md**　`Review requirements` → `Select region`　·　Undo / 返回　`Close checklist`
-
 Keep the choice of hosting upstream of the checklist. Replace region and access checks with hardware checks as soon as the path changes. 日落色条下先选托管方式，再按路径切换清单，避免沿用另一种部署的准备条件。
 
-**Try · 试一试**　`Self-managed` → `Local prerequisites`
+### Try it · 试一试
 
-[UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-mistral-ai)
+**给参与者的任务**　如果把服务迁回自己的机房，团队要多负责哪些准备工作？交给托管平台后还有哪些选择？
+
+**试走路径**　切换自托管，核对内存和磁盘，再选托管，确认清单改为区域要求。
+
+`Self-managed` → `Review requirements` → `Hosted`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Review requirements` → `Select region`　·　Undo / 返回　`Close checklist`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L109) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L121) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L198) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L108)
+
+</details>
 
 <!-- gallery:end -->
 

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
+import { cases as workflows } from '../scripts/enterprise-data.mjs'
 
 const source = process.argv[2]
 const read = path => readFileSync(path, 'utf8')
@@ -14,7 +15,21 @@ const keys = files.map(file => file.split('/')[1].slice(0, -3))
 assert.equal(files.length, 134)
 assert.equal(new Set(keys).size, files.length)
 for (const [home, catalog] of [['README.md', 'profiles/README.md'], ['docs/README.zh-CN.md', 'docs/catalog.zh-CN.md']]) {
+  const overview = read(home)
   const index = read(catalog)
+  const zh = home.startsWith('docs/')
+  const total = files.length + workflows.size
+  const groups = folders.length + 1
+  const summary = zh ? groups + ' 个分类、' + total + ' 个案例' : total + ' examples in ' + groups + ' categories'
+  assert(overview.includes(summary), home + ' needs updated totals')
+  const rows = [...overview.matchAll(/^\| \[.*?\]\(([^)]+)\) \| (\d+) \|/gm)]
+  assert.equal(rows.length, groups, home + ' category count')
+  const enterprise = zh ? '../enterprise/README.zh-CN.md' : 'enterprise/README.md'
+  assert(rows.some(([, path, count]) => path === enterprise && +count === workflows.size), home + ' enterprise')
+  for (const layout of ['compare', 'review']) {
+    const preview = 'previews/' + layout + (zh ? '-zh' : '') + '.png'
+    assert(overview.includes(preview), home + ' missing ' + preview)
+  }
   const links = [...index.matchAll(/^\| \[([^\]]+)\]\((?:\.\.\/profiles\/)?([^)]+)\)/gm)]
   assert.deepEqual(links.map(m => m[2]).sort(), files, catalog)
   for (const [, name, path] of links) {
@@ -23,9 +38,10 @@ for (const [home, catalog] of [['README.md', 'profiles/README.md'], ['docs/READM
   for (const { name } of folders) {
     assert(index.includes('<a id="' + name + '"></a>'), catalog + ' ' + name)
     const count = files.filter(path => path.startsWith(name + '/')).length
-    assert(read(home).includes('#' + name + ') | ' + count + ' |'), home + ' ' + name)
+    assert(overview.includes('#' + name + ') | ' + count + ' |'), home + ' ' + name)
+    assert(index.includes('](#' + name + ')'), catalog + ' missing category shortcut ' + name)
   }
-  assert(read(home).includes('[Slack]('))
+  assert(overview.includes('[Slack]('))
 }
 const cases = new Set()
 for (const [i, file] of files.entries()) {

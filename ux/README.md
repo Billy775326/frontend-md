@@ -1,14 +1,18 @@
 # UX.md by task · 体验设计与取舍
 
-[Enterprise workflows · 业务后台、现场作业与管理员端](../enterprise/README.md)
+[Visual profiles](../profiles/README.md) · [中文选型目录](../docs/catalog.zh-CN.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Enterprise workflows · 企业应用与管理后台](../enterprise/README.md)
 
-Choose one task and read its UX.md with the linked DESIGN.md. Adapt the decisions and run the acceptance case with real users. All examples use fictional data.
+Find the decision your user faces. Read the task's UX.md alongside the linked DESIGN.md. Check how the user enters, what changes, what survives an interruption and what evidence would make you reconsider the design.
 
-按业务选择一套，配合其中链接的 DESIGN.md 使用。原型以虚构数据演示，接入真实业务后还需验证异常路径和可用性。
+先找用户面临的判断，再读对应的 UX.md 和文首链接的 DESIGN.md。重点核对入口、操作结果、中断后保留的内容，以及哪些用户反馈会改变设计选择。
 
-[Five starting points](../FRONTEND.md#five-user-journeys) · [五套精选](../docs/FRONTEND.zh-CN.md#五套完整流程) · [Review process](../FRONTEND.md#review-a-template) · [逐套评审方法](../docs/FRONTEND.zh-CN.md#逐套评审)
+[Five examples](../FRONTEND.md#five-user-journeys) · [五套精选](../docs/FRONTEND.zh-CN.md#五套完整流程) · [Review process](../FRONTEND.md#review-a-template) · [评审流程](../docs/FRONTEND.zh-CN.md#逐套评审) · [Shared rules](../UX.md) · [通用规范](../docs/UX.zh-CN.md)
 
-[Interaction defaults](../UX.md) · [中文通用规范](../docs/UX.zh-CN.md) · [Gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery)
+<a id="categories"></a>
+
+**Categories · 分类**
+
+[AI](#ai) · [Developer tools](#developer-tools) · [Infrastructure](#infrastructure) · [Productivity](#productivity) · [Design](#creative) · [Finance](#finance) · [Commerce](#commerce) · [Media](#media) · [Consulting](#enterprise) · [Automotive](#automotive) · [Retro](#retro)
 
 <a id="ai"></a>
 
@@ -44,6 +48,8 @@ Follow the user's decision. A conversation needs control over what is kept, a ge
 | [VoltAgent](ai/voltagent/UX.md) | Inspect agent events · 智能体事件排查 | 深色日志用亮绿定位当前事件，查看旧失败时暂停跟随并提示新增数量。 |
 | [xAI](ai/x.ai/UX.md) | Read model release notes · 模型版本变更阅读 | 深色页面用描边选项切换版本，兼容性说明紧跟变化项，便于核对迁移影响。 |
 
+[↑ Categories · 分类](#categories)
+
 <a id="developer-tools"></a>
 
 ## Developer Tools & IDEs (18)
@@ -72,6 +78,8 @@ Make the active revision, environment or command unambiguous before changing any
 | [Vercel](developer-tools/vercel/UX.md) | Compare preview deployments · 预览环境比对 | 黑白层级突出环境与提交，预览和上线分离，切换版本后先核对目标。 |
 | [Vite](developer-tools/vite/UX.md) | Identify a slow build step · 构建耗时分析 | 暗色分格按统一刻度展示耗时，键盘选中分段后核对插件与明细。 |
 | [Warp](developer-tools/warp/UX.md) | Reuse a terminal command · 历史命令复用 | 暖灰终端按命令分块，历史记录先填入编辑区，检查当前路径后再运行。 |
+
+[↑ Categories · 分类](#categories)
 
 <a id="infrastructure"></a>
 
@@ -102,6 +110,8 @@ Preserve resource identity as telemetry changes. Distinguish a requested operati
 | [Snowflake](infrastructure/snowflake/UX.md) | Inspect compute usage · 计算用量核对 | 冷灰分区按时间对齐用量，跨日峰值展开时标明日期和时区。 |
 | [Supabase](infrastructure/supabase/UX.md) | Edit a database row · 数据库单行编辑 | 绿色保存只作用于当前主键，表格重新排序不改变编辑对象。 |
 
+[↑ Categories · 分类](#categories)
+
 <a id="productivity"></a>
 
 ## Productivity & SaaS (16)
@@ -129,6 +139,8 @@ Follow the working object across views. Keep drafts with the right person, threa
 | [Todoist](productivity/todoist/UX.md) | Capture a task quickly · 快速记录待办 | 暖白底单一红色入口优先记录标题，移除识别出的日期不破坏原文。 |
 | [Zapier](productivity/zapier/UX.md) | Test an automation step · 自动化步骤验证 | 暖色步骤区展示输入、映射与结果，上游修改后标出待重测的下游步骤。 |
 
+[↑ Categories · 分类](#categories)
+
 <a id="creative"></a>
 
 ## Design & Creative Tools (8)
@@ -147,6 +159,8 @@ Keep the artwork in view. Give each edit a clear target, a preview and a way to 
 | [Miro](creative/miro/UX.md) | Facilitate a board vote · 白板投票主持 | 亮黄会话栏显示余票，投票绑定白板对象，移动后票数不变。 |
 | [Sketch](creative/sketch/UX.md) | Compare symbol overrides · 组件覆盖值比较 | 灰底等比例并排展示母版与实例，单独重置文案时保留间距与图标。 |
 | [Webflow](creative/webflow/UX.md) | Check a site before publishing · 站点发布检查 | 深色边栏列出阻塞项，点击定位白色预览中的元素，修复后保留其他问题。 |
+
+[↑ Categories · 分类](#categories)
 
 <a id="finance"></a>
 
@@ -172,6 +186,8 @@ Make identity, units, timing and commitment visible together. Separate calculati
 | [Stripe](finance/stripe/UX.md) | Investigate webhook delivery · 事件投递排查 | 靛色重试入口绑定具体端点，成功目标不重复投递。 |
 | [Wise](finance/wise/UX.md) | Review a transfer quote · 转账报价复核 | 粗体并列两端金额，过期保留输入，更新费用后重新核对。 |
 
+[↑ Categories · 分类](#categories)
+
 <a id="commerce"></a>
 
 ## E-commerce & Retail (7)
@@ -189,6 +205,8 @@ Help people compare compatible options without losing preferences. Recheck avail
 | [Saint Laurent](commerce/ysl/UX.md) | Inspect garment details · 服装细节查看 | 方正留白让服装图优先，放大控件避开细节，关闭后保留尺码配色。 |
 | [Shopify](commerce/shopify/UX.md) | Preview a storefront theme · 店铺主题试装 | 深色画廊选主题，浅色预览验证真实商品长度，试装不改变线上主题。 |
 | [Starbucks](commerce/starbucks/UX.md) | Customize a pickup order · 自取饮品定制 | 暖白分组定制饮品，绿色摘要保留门店与规格，切店只提示失效选项。 |
+
+[↑ Categories · 分类](#categories)
 
 <a id="media"></a>
 
@@ -220,6 +238,8 @@ Keep the reader, viewer or shopper oriented when content changes. Preserve the c
 | [Vodafone](media/vodafone/UX.md) | Check mobile plan allowances · 通信套餐余量核对 | 白底分列流量、分钟与漫游额度，各自显示单位和重置日期。 |
 | [WIRED](media/wired/UX.md) | Read a long feature · 长篇专题阅读 | 黑白杂志标题配章节锚点，放大插图后回到引用段落。 |
 
+[↑ Categories · 分类](#categories)
+
 <a id="enterprise"></a>
 
 ## Enterprise & Consulting (3)
@@ -233,6 +253,8 @@ Tie decisions to the supporting record. Keep ownership, routing and evidence ava
 | [Deloitte](enterprise/deloitte/UX.md) | Find an industry specialist · 行业顾问匹配 | 深色导航逐层选择行业与地区，咨询表沿用已选服务，返回保留筛选。 |
 | [McKinsey](enterprise/mckinsey/UX.md) | Inspect a research exhibit · 研究图表核验 | 轻量大标题引入报告，编号图表就近展示口径与来源，返回时保留时期。 |
 | [Palantir](enterprise/palantir/UX.md) | Investigate an operations exception · 运营异常研判 | 标题直述异常，证据链接到时间线，转交后保留原案例与依据。 |
+
+[↑ Categories · 分类](#categories)
 
 <a id="automotive"></a>
 
@@ -252,6 +274,8 @@ Keep the vehicle or event identifiable as the viewer changes angle, specificatio
 | [Renault](automotive/renault/UX.md) | Build a compatible option set · 选装组合配置 | 黄色标记已选套件，冲突先预览替换范围，取消后保留原组合。 |
 | [Tesla](automotive/tesla/UX.md) | Resume a vehicle configuration · 车辆配置续选 | 全屏展台固定简短摘要，回到首步修改后保留兼容的后续选择。 |
 
+[↑ Categories · 分类](#categories)
+
 <a id="retro"></a>
 
 ## Retro Web (2)
@@ -264,3 +288,5 @@ Keep the period styling but make every destination available through labels, key
 | --- | --- | --- |
 | [Dell (1996)](retro/dell-1996/UX.md) | Navigate an archival catalogue · 复古产品目录导航 | 复古色带配文本目录，关闭图片仍可按型号查找和键盘访问。 |
 | [Nintendo.com (2001)](retro/nintendo-2001/UX.md) | Browse a retro media library · 复古媒体库浏览 | 金属面板配琥珀色选中态和文字标识，减少动效时仍能用键盘切换。 |
+
+[↑ Categories · 分类](#categories)

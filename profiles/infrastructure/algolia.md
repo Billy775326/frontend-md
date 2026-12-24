@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L341) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L1)
-
-[UX.md · 体验设计与取舍](../../ux/infrastructure/algolia/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L1)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/algolia/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-algolia) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A merchandiser needs to know who loses visibility when a title boost promotes one product.
 
-**给参与者的任务**　提高标题权重后，哪件商品受益，谁往后移了？这是否已经改变了线上排序？
-
-**试走路径**　显示位次变化，调高标题权重，找出上升两位的结果，再恢复原排序。
-
-Both images follow **Boost title**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L1)　`Show movement` → `Boost title` → `Use baseline`
+**Same action · 同一步操作**　`Boost title` → `Moved up 2`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Algolia · DESIGN.md](../../docs/gallery/algolia-design.png)](../../docs/gallery/algolia-design.png) | [![Algolia · DESIGN.md + UX.md](../../docs/gallery/algolia-design-ux.png)](../../docs/gallery/algolia-design-ux.png) |
 
-**UX.md**　`Show movement` → `No rank changes`　·　Undo / 返回　`Hide movement`
-
 Keep the original ranks fixed and expose directional changes for all hits. A boost should reveal displaced products as well as the winner. 按原排名对齐每项变化，调权后同时看出提升项和被挤下去的结果。
 
-**Try · 试一试**　`Boost title` → `Moved up 2`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-algolia)
+**给参与者的任务**　提高标题权重后，哪件商品受益，谁往后移了？这是否已经改变了线上排序？
+
+**试走路径**　显示位次变化，调高标题权重，找出上升两位的结果，再恢复原排序。
+
+`Show movement` → `Boost title` → `Use baseline`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Show movement` → `No rank changes`　·　Undo / 返回　`Hide movement`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L341) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L1) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L1) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L1)
+
+</details>
 
 <!-- gallery:end -->
 

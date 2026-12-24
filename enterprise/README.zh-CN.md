@@ -33,9 +33,9 @@
 
 **同一步操作**　显示继承角色
 
-![直接与继承角色 · DESIGN.md](admin/design.png)
-
-![直接与继承角色 · DESIGN.md + UX.md](admin/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![直接与继承角色 · DESIGN.md](admin/design.png)](admin/design.png) | [![直接与继承角色 · DESIGN.md + UX.md](admin/design-ux.png)](admin/design-ux.png) |
 
 解释继承行禁选与撤权范围。
 
@@ -53,9 +53,9 @@
 
 **同一步操作**　查看身份源同步
 
-![组织成员角色 · DESIGN.md](org/design.png)
-
-![组织成员角色 · DESIGN.md + UX.md](org/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![组织成员角色 · DESIGN.md](org/design.png)](org/design.png) | [![组织成员角色 · DESIGN.md + UX.md](org/design-ux.png)](org/design-ux.png) |
 
 直接展示锁定原因，无需悬停。
 
@@ -73,9 +73,9 @@
 
 **同一步操作**　选择自定义部门
 
-![角色部门数据范围 · DESIGN.md](scope/design.png)
-
-![角色部门数据范围 · DESIGN.md + UX.md](scope/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![角色部门数据范围 · DESIGN.md](scope/design.png)](scope/design.png) | [![角色部门数据范围 · DESIGN.md + UX.md](scope/design-ux.png)](scope/design-ux.png) |
 
 区分展开与选择，说明实际提交范围。
 
@@ -117,9 +117,9 @@
 
 **同一步操作**　切换到修订
 
-![请假发起与修订 · DESIGN.md](apply/design.png)
-
-![请假发起与修订 · DESIGN.md + UX.md](apply/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![请假发起与修订 · DESIGN.md](apply/design.png)](apply/design.png) | [![请假发起与修订 · DESIGN.md + UX.md](apply/design-ux.png)](apply/design-ux.png) |
 
 保留输入并标出实际变动字段。
 
@@ -137,9 +137,9 @@
 
 **同一步操作**　切换每页条数
 
-![图表明细下钻 · DESIGN.md](bi/design.png)
-
-![图表明细下钻 · DESIGN.md + UX.md](bi/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![图表明细下钻 · DESIGN.md](bi/design.png)](bi/design.png) | [![图表明细下钻 · DESIGN.md + UX.md](bi/design-ux.png)](bi/design-ux.png) |
 
 保留过滤条件，提示返回第一页。
 
@@ -157,9 +157,9 @@
 
 **同一步操作**　查看待批准动作
 
-![询价转采购订单 · DESIGN.md](buy/design.png)
-
-![询价转采购订单 · DESIGN.md + UX.md](buy/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![询价转采购订单 · DESIGN.md](buy/design.png)](buy/design.png) | [![询价转采购订单 · DESIGN.md + UX.md](buy/design-ux.png)](buy/design-ux.png) |
 
 明确交接对象，单独放置批准动作。
 
@@ -177,9 +177,9 @@
 
 **同一步操作**　复核归属
 
-![商机合并向导 · DESIGN.md](crm/design.png)
-
-![商机合并向导 · DESIGN.md + UX.md](crm/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![商机合并向导 · DESIGN.md](crm/design.png)](crm/design.png) | [![商机合并向导 · DESIGN.md + UX.md](crm/design-ux.png)](crm/design-ux.png) |
 
 改负责人时优先检查团队归属。
 
@@ -197,9 +197,9 @@
 
 **同一步操作**　保留 Noah 并勾选 Ivy
 
-![批量休假审批 · DESIGN.md](days/design.png)
-
-![批量休假审批 · DESIGN.md + UX.md](days/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![批量休假审批 · DESIGN.md](days/design.png)](days/design.png) | [![批量休假审批 · DESIGN.md + UX.md](days/design-ux.png)](days/design-ux.png) |
 
 只保留共同动作并解释缺失项。
 
@@ -217,9 +217,9 @@
 
 **同一步操作**　切换到采购收货
 
-![采购发票取数 · DESIGN.md](erp/design.png)
-
-![采购发票取数 · DESIGN.md + UX.md](erp/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![采购发票取数 · DESIGN.md](erp/design.png)](erp/design.png) | [![采购发票取数 · DESIGN.md + UX.md](erp/design-ux.png)](erp/design-ux.png) |
 
 在取数时标明日期口径及退货限制。
 
@@ -237,9 +237,9 @@
 
 **同一步操作**　选择半天假
 
-![移动端请假 · DESIGN.md](hrm/design.png)
-
-![移动端请假 · DESIGN.md + UX.md](hrm/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![移动端请假 · DESIGN.md](hrm/design.png)](hrm/design.png) | [![移动端请假 · DESIGN.md + UX.md](hrm/design-ux.png)](hrm/design-ux.png) |
 
 根据起止日期约束半天日期。
 
@@ -257,9 +257,9 @@
 
 **同一步操作**　仅查看差异
 
-![装配物料清单对比 · DESIGN.md](inv/design.png)
-
-![装配物料清单对比 · DESIGN.md + UX.md](inv/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![装配物料清单对比 · DESIGN.md](inv/design.png)](inv/design.png) | [![装配物料清单对比 · DESIGN.md + UX.md](inv/design-ux.png)](inv/design-ux.png) |
 
 比较数量时保留两侧位号。
 
@@ -277,9 +277,9 @@
 
 **同一步操作**　切换到核准阶段
 
-![休假审批卡片 · DESIGN.md](leave/design.png)
-
-![休假审批卡片 · DESIGN.md + UX.md](leave/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![休假审批卡片 · DESIGN.md](leave/design.png)](leave/design.png) | [![休假审批卡片 · DESIGN.md + UX.md](leave/design-ux.png)](leave/design-ux.png) |
 
 把审核阶段与可用决策放在一起。
 
@@ -297,9 +297,9 @@
 
 **同一步操作**　选择低于目标
 
-![查询提醒 · DESIGN.md](met/design.png)
-
-![查询提醒 · DESIGN.md + UX.md](met/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![查询提醒 · DESIGN.md](met/design.png)](met/design.png) | [![查询提醒 · DESIGN.md + UX.md](met/design-ux.png)](met/design-ux.png) |
 
 在保存前一并复核方向与检查频率。
 
@@ -317,9 +317,9 @@
 
 **同一步操作**　选择退回
 
-![审批退回与拒绝 · DESIGN.md](oa/design.png)
-
-![审批退回与拒绝 · DESIGN.md + UX.md](oa/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![审批退回与拒绝 · DESIGN.md](oa/design.png)](oa/design.png) | [![审批退回与拒绝 · DESIGN.md + UX.md](oa/design-ux.png)](oa/design-ux.png) |
 
 展示退回目标并分开拒绝与修订。
 
@@ -337,9 +337,9 @@
 
 **同一步操作**　打开级联签入
 
-![物料清单级联签入 · DESIGN.md](plm/design.png)
-
-![物料清单级联签入 · DESIGN.md + UX.md](plm/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![物料清单级联签入 · DESIGN.md](plm/design.png)](plm/design.png) | [![物料清单级联签入 · DESIGN.md + UX.md](plm/design-ux.png)](plm/design-ux.png) |
 
 区分取消签入与跳过说明。
 
@@ -357,9 +357,9 @@
 
 **同一步操作**　检查缺失读数
 
-![质检判定规则 · DESIGN.md](qms/design.png)
-
-![质检判定规则 · DESIGN.md + UX.md](qms/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![质检判定规则 · DESIGN.md](qms/design.png)](qms/design.png) | [![质检判定规则 · DESIGN.md + UX.md](qms/design-ux.png)](qms/design-ux.png) |
 
 判定上下界前先定位缺失值。
 
@@ -377,9 +377,9 @@
 
 **同一步操作**　选择预防措施
 
-![纠正与预防措施 · DESIGN.md](quality/design.png)
-
-![纠正与预防措施 · DESIGN.md + UX.md](quality/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![纠正与预防措施 · DESIGN.md](quality/design.png)](quality/design.png) | [![纠正与预防措施 · DESIGN.md + UX.md](quality/design-ux.png)](quality/design-ux.png) |
 
 分开措施类型与只读状态。
 
@@ -397,9 +397,9 @@
 
 **同一步操作**　检查重试条件
 
-![线索同步失败 · DESIGN.md](sales/design.png)
-
-![线索同步失败 · DESIGN.md + UX.md](sales/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![线索同步失败 · DESIGN.md](sales/design.png)](sales/design.png) | [![线索同步失败 · DESIGN.md + UX.md](sales/design-ux.png)](sales/design-ux.png) |
 
 分离原因和技术详情，限制重复重试。
 
@@ -417,9 +417,9 @@
 
 **同一步操作**　选择已执行
 
-![采购计划与入库 · DESIGN.md](scm/design.png)
-
-![采购计划与入库 · DESIGN.md + UX.md](scm/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![采购计划与入库 · DESIGN.md](scm/design.png)](scm/design.png) | [![采购计划与入库 · DESIGN.md + UX.md](scm/design-ux.png)](scm/design-ux.png) |
 
 在时间线上区分已执行与库存已增加。
 
@@ -437,9 +437,9 @@
 
 **同一步操作**　开启自动补货
 
-![补货规则 · DESIGN.md](supply/design.png)
-
-![补货规则 · DESIGN.md + UX.md](supply/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![补货规则 · DESIGN.md](supply/design.png)](supply/design.png) | [![补货规则 · DESIGN.md + UX.md](supply/design-ux.png)](supply/design-ux.png) |
 
 说明数量锁定原因并保留手动值。
 
@@ -470,9 +470,9 @@
 
 **同一步操作**　核对无组件生产
 
-![制造单排程与生产 · DESIGN.md](make/design.png)
-
-![制造单排程与生产 · DESIGN.md + UX.md](make/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![制造单排程与生产 · DESIGN.md](make/design.png)](make/design.png) | [![制造单排程与生产 · DESIGN.md + UX.md](make/design-ux.png)](make/design-ux.png) |
 
 继续之前可以直接回到组件核对。
 
@@ -490,9 +490,9 @@
 
 **同一步操作**　核对报工数量
 
-![生产报工审核 · DESIGN.md](mes/design.png)
-
-![生产报工审核 · DESIGN.md + UX.md](mes/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![生产报工审核 · DESIGN.md](mes/design.png)](mes/design.png) | [![生产报工审核 · DESIGN.md + UX.md](mes/design-ux.png)](mes/design-ux.png) |
 
 在两项旁显示合计，定位未填数量。
 
@@ -510,9 +510,9 @@
 
 **同一步操作**　查看预留步骤
 
-![调拨预留与确认 · DESIGN.md](pick/design.png)
-
-![调拨预留与确认 · DESIGN.md + UX.md](pick/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![调拨预留与确认 · DESIGN.md](pick/design.png)](pick/design.png) | [![调拨预留与确认 · DESIGN.md + UX.md](pick/design-ux.png)](pick/design-ux.png) |
 
 区分预留库存与确认移动。
 
@@ -530,9 +530,9 @@
 
 **同一步操作**　开启手动拣货
 
-![扫码拣货 · DESIGN.md](scan/design.png)
-
-![扫码拣货 · DESIGN.md + UX.md](scan/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![扫码拣货 · DESIGN.md](scan/design.png)](scan/design.png) | [![扫码拣货 · DESIGN.md + UX.md](scan/design-ux.png)](scan/design-ux.png) |
 
 说明扫描能否新增行以及数量去向。
 
@@ -550,9 +550,9 @@
 
 **同一步操作**　查看已签发状态
 
-![调拨完结 · DESIGN.md](stock/design.png)
-
-![调拨完结 · DESIGN.md + UX.md](stock/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![调拨完结 · DESIGN.md](stock/design.png)](stock/design.png) | [![调拨完结 · DESIGN.md + UX.md](stock/design-ux.png)](stock/design-ux.png) |
 
 保留分配上下文并显示完结条件。
 
@@ -570,9 +570,9 @@
 
 **同一步操作**　修改批次分配
 
-![出库拣货分配 · DESIGN.md](wms/design.png)
-
-![出库拣货分配 · DESIGN.md + UX.md](wms/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![出库拣货分配 · DESIGN.md](wms/design.png)](wms/design.png) | [![出库拣货分配 · DESIGN.md + UX.md](wms/design-ux.png)](wms/design-ux.png) |
 
 在改数量时保持批次和效期对齐。
 
@@ -600,9 +600,9 @@
 
 **同一步操作**　查看指派给我
 
-![问题状态与分派 · DESIGN.md](pm/design.png)
-
-![问题状态与分派 · DESIGN.md + UX.md](pm/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![问题状态与分派 · DESIGN.md](pm/design.png)](pm/design.png) | [![问题状态与分派 · DESIGN.md + UX.md](pm/design-ux.png)](pm/design-ux.png) |
 
 显示可分派条件并保留优先级。
 
@@ -620,9 +620,9 @@
 
 **同一步操作**　调整影响范围
 
-![服务工单优先级 · DESIGN.md](serv/design.png)
-
-![服务工单优先级 · DESIGN.md + UX.md](serv/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![服务工单优先级 · DESIGN.md](serv/design.png)](serv/design.png) | [![服务工单优先级 · DESIGN.md + UX.md](serv/design-ux.png)](serv/design-ux.png) |
 
 显示演示优先级矩阵，方便核对联动结果。
 
@@ -640,9 +640,9 @@
 
 **同一步操作**　核对回复范围
 
-![批量回复工单 · DESIGN.md](ticket/design.png)
-
-![批量回复工单 · DESIGN.md + UX.md](ticket/design-ux.png)
+| DESIGN.md | DESIGN.md + UX.md |
+| --- | --- |
+| [![批量回复工单 · DESIGN.md](ticket/design.png)](ticket/design.png) | [![批量回复工单 · DESIGN.md + UX.md](ticket/design-ux.png)](ticket/design-ux.png) |
 
 复用草稿前先核对接收范围。
 

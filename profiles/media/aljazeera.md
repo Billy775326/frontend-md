@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L845) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L16)
-
-[UX.md · 体验设计与取舍](../../ux/media/aljazeera/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L18)
+[UX.md · 体验设计与取舍](../../ux/media/aljazeera/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-aljazeera) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A commuter reading an earlier dispatch wants to see what happened next without losing the update they were reading.
 
-**给参与者的任务**　先读十点半的报道，再补看后来的三条消息。回来后从哪条继续？
-
-**试走路径**　标记十点半消息，载入三条更新，找回标记并收起新增内容。
-
-Both images follow **Show 3 updates**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L10)　`Mark 10:30` → `Show 3 updates` → `Hide new entries`
+**Same action · 同一步操作**　`Show 3 updates` → `10:45`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Al Jazeera · DESIGN.md](../../docs/gallery/aljazeera-design.png)](../../docs/gallery/aljazeera-design.png) | [![Al Jazeera · DESIGN.md + UX.md](../../docs/gallery/aljazeera-design-ux.png)](../../docs/gallery/aljazeera-design-ux.png) |
 
-**UX.md**　`Mark 10:30` → `Marked · 10:30`　·　Undo / 返回　`Remove marker`
-
 Let a reader mark the current bulletin before loading updates. Keep the earlier headline directly reachable as newer entries arrive. 先记住 10:30 的报道，再加载积压消息，仍可在原文旁找到阅读标记。
 
-**Try · 试一试**　`Show 3 updates` → `10:45`
+### Try it · 试一试
 
-[UX.md · 10. Asynchronous work](../../UX.md#10-asynchronous-work) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-aljazeera)
+**给参与者的任务**　先读十点半的报道，再补看后来的三条消息。回来后从哪条继续？
+
+**试走路径**　标记十点半消息，载入三条更新，找回标记并收起新增内容。
+
+`Mark 10:30` → `Show 3 updates` → `Hide new entries`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Mark 10:30` → `Marked · 10:30`　·　Undo / 返回　`Remove marker`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 10. Asynchronous work](../../UX.md#10-asynchronous-work)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L845) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L16) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L18) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L10)
+
+</details>
 
 <!-- gallery:end -->
 

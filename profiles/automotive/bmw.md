@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1013) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L1)
-
-[UX.md · 体验设计与取舍](../../ux/automotive/bmw/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L1)
+[UX.md · 体验设计与取舍](../../ux/automotive/bmw/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-bmw) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A shopper comparing two electric trims wants only differing equipment in a familiar unit.
 
-**给参与者的任务**　只看两种电动车配置的差别，再用毫米核对。哪些共同配置仍然保留？
-
-**试走路径**　切换毫米，筛到差异项，回到全表后核对动力选择。
-
-Both images follow **Differences only**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/automotive.js#L1)　`Use millimetres` → `Differences only` → `Show all equipment`
+**Same action · 同一步操作**　`Differences only` → `1 difference`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![BMW · DESIGN.md](../../docs/gallery/bmw-design.png)](../../docs/gallery/bmw-design.png) | [![BMW · DESIGN.md + UX.md](../../docs/gallery/bmw-design-ux.png)](../../docs/gallery/bmw-design-ux.png) |
 
-**UX.md**　`Use millimetres` → `457.2 mm`　·　Undo / 返回　`Use inches`
-
 Give wheel sizes a shared unit switch above the comparison. Preserve the powertrain and both trims across filtering. 两列同步换算轮径，只看差异时保留单位和两款电动车型。
 
-**Try · 试一试**　`Differences only` → `1 difference`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-bmw)
+**给参与者的任务**　只看两种电动车配置的差别，再用毫米核对。哪些共同配置仍然保留？
+
+**试走路径**　切换毫米，筛到差异项，回到全表后核对动力选择。
+
+`Use millimetres` → `Differences only` → `Show all equipment`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Use millimetres` → `457.2 mm`　·　Undo / 返回　`Use inches`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1013) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L1) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L1) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/automotive.js#L1)
+
+</details>
 
 <!-- gallery:end -->
 

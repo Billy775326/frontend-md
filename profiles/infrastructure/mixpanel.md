@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L397) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L95)
-
-[UX.md · 体验设计与取舍](../../ux/infrastructure/mixpanel/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L115)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/mixpanel/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-mixpanel) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A growth analyst needs to compare abandonment across cohorts of unequal sizes.
 
-**给参与者的任务**　回访人群的完成率基于多少访客？请解释分母和时间窗，再对比新访客。
-
-**试走路径**　看流失人数，切换到回访用户，核对七天窗口和分母，再切回。
-
-Both images follow **Returning**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L67)　`Show drop-offs` → `Returning` → `New visitors`
+**Same action · 同一步操作**　`Returning` → `96 / 120`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Mixpanel · DESIGN.md](../../docs/gallery/mixpanel-design.png)](../../docs/gallery/mixpanel-design.png) | [![Mixpanel · DESIGN.md + UX.md](../../docs/gallery/mixpanel-design-ux.png)](../../docs/gallery/mixpanel-design-ux.png) |
 
-**UX.md**　`Show drop-offs` → `240 before start`　·　Undo / 返回　`Hide drop-offs`
-
 Show loss at each transition alongside overall conversion. Recalculate drop-offs from the selected cohort within the same seven days. 按漏斗相邻步骤计算流失人数，切换访客群后分母和流失值一起变化。
 
-**Try · 试一试**　`Returning` → `96 / 120`
+### Try it · 试一试
 
-[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-mixpanel)
+**给参与者的任务**　回访人群的完成率基于多少访客？请解释分母和时间窗，再对比新访客。
+
+**试走路径**　看流失人数，切换到回访用户，核对七天窗口和分母，再切回。
+
+`Show drop-offs` → `Returning` → `New visitors`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Show drop-offs` → `240 before start`　·　Undo / 返回　`Hide drop-offs`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L397) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L95) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L115) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L67)
+
+</details>
 
 <!-- gallery:end -->
 

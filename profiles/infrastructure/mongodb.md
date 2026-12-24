@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L405) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L107)
-
-[UX.md · 体验设计与取舍](../../ux/infrastructure/mongodb/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L134)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/mongodb/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-mongodb) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A developer needs to identify the second shipping item without accidentally addressing the first object.
 
-**给参与者的任务**　取第二个订单项目中的城市。换一种路径写法后怎样证明仍指向同一个值？
-
-**试走路径**　展开第二项，切为 JSON Pointer，收起再展开，核对数组下标和城市。
-
-Both images follow **Expand item 1**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L75)　`Expand item 1` → `Use JSON Pointer` → `Use dot path` → `Collapse` → `Expand item 1`
+**Same action · 同一步操作**　`Expand item 1` → `items[1].city`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![MongoDB · DESIGN.md](../../docs/gallery/mongodb-design.png)](../../docs/gallery/mongodb-design.png) | [![MongoDB · DESIGN.md + UX.md](../../docs/gallery/mongodb-design-ux.png)](../../docs/gallery/mongodb-design-ux.png) |
 
-**UX.md**　`Use JSON Pointer` → `/items/1`　·　Undo / 返回　`Use dot path`
-
 Switch the field path between dot syntax and JSON Pointer. Preserve the selected array position when descending into city. 在点路径与 JSON Pointer 间切换，展开数组对象后保留下标与字段名。
 
-**Try · 试一试**　`Expand item 1` → `items[1].city`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-mongodb)
+**给参与者的任务**　取第二个订单项目中的城市。换一种路径写法后怎样证明仍指向同一个值？
+
+**试走路径**　展开第二项，切为 JSON Pointer，收起再展开，核对数组下标和城市。
+
+`Expand item 1` → `Use JSON Pointer` → `Use dot path` → `Collapse` → `Expand item 1`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Use JSON Pointer` → `/items/1`　·　Undo / 返回　`Use dot path`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L405) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L107) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L134) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L75)
+
+</details>
 
 <!-- gallery:end -->
 

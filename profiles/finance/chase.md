@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L685) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L16)
-
-[UX.md · 体验设计与取舍](../../ux/finance/chase/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L12)
+[UX.md · 体验设计与取舍](../../ux/finance/chase/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-chase) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A visitor comparing fictional accounts wants to check the selected minimum before proceeding.
 
-**给参与者的任务**　同一组样例里，哪种账户有余额门槛？切换选择后你看到的条件属于哪一种？
-
-**试走路径**　查看基础账户门槛，切到 Plus，核对条件，再切回无需最低额的选项。
-
-Both images follow **Everyday Plus**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L10)　`Review account minimum` → `Everyday Plus` → `Everyday`
+**Same action · 同一步操作**　`Everyday Plus` → `Plus selected`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Chase · DESIGN.md](../../docs/gallery/chase-design.png)](../../docs/gallery/chase-design.png) | [![Chase · DESIGN.md + UX.md](../../docs/gallery/chase-design-ux.png)](../../docs/gallery/chase-design-ux.png) |
 
-**UX.md**　`Review account minimum` → `Everyday · No minimum`　·　Undo / 返回　`Close requirements`
-
 Compare the minimum requirement before opening an application. Retain the selected product and show its threshold again at review. 按当前账户类型核对最低余额门槛，切换产品时复核内容跟着更新。
 
-**Try · 试一试**　`Everyday Plus` → `Plus selected`
+### Try it · 试一试
 
-[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-chase)
+**给参与者的任务**　同一组样例里，哪种账户有余额门槛？切换选择后你看到的条件属于哪一种？
+
+**试走路径**　查看基础账户门槛，切到 Plus，核对条件，再切回无需最低额的选项。
+
+`Review account minimum` → `Everyday Plus` → `Everyday`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Review account minimum` → `Everyday · No minimum`　·　Undo / 返回　`Close requirements`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L685) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L16) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L12) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L10)
+
+</details>
 
 <!-- gallery:end -->
 

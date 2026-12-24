@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L629) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L36)
-
-[UX.md · 体验设计与取舍](../../ux/creative/dribbble/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L26)
+[UX.md · 体验设计与取舍](../../ux/creative/dribbble/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-dribbble) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A curator building a shortlist wants to check the author without losing a second saved design.
 
-**给参与者的任务**　再收藏一件作品，看看作者的其他设计，回来后只撤销刚才那次收藏。
-
-**试走路径**　收藏 Orbit，查看 Arun 的作品集，再返回并取消这次收藏。
-
-Both images follow **Save Orbit**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L19)　`Save Orbit` → `View Arun` → `Back to results` → `Remove Orbit`
+**Same action · 同一步操作**　`Save Orbit` → `2 saved`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Dribbble · DESIGN.md](../../docs/gallery/dribbble-design.png)](../../docs/gallery/dribbble-design.png) | [![Dribbble · DESIGN.md + UX.md](../../docs/gallery/dribbble-design-ux.png)](../../docs/gallery/dribbble-design-ux.png) |
 
-**UX.md**　`View Arun` → `Arun · Identity portfolio`　·　Undo / 返回　`Back to results`
-
 Let the artist credit open from the work without losing the shortlist. Keep the saved count in view during the detour. 从作品署名进入作者视图，返回时保留搜索和收藏数量。
 
-**Try · 试一试**　`Save Orbit` → `2 saved`
+### Try it · 试一试
 
-[UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-dribbble)
+**给参与者的任务**　再收藏一件作品，看看作者的其他设计，回来后只撤销刚才那次收藏。
+
+**试走路径**　收藏 Orbit，查看 Arun 的作品集，再返回并取消这次收藏。
+
+`Save Orbit` → `View Arun` → `Back to results` → `Remove Orbit`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`View Arun` → `Arun · Identity portfolio`　·　Undo / 返回　`Back to results`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L629) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L36) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L26) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L19)
+
+</details>
 
 <!-- gallery:end -->
 

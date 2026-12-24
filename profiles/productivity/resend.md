@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L573) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L133)
-
-[UX.md · 体验设计与取舍](../../ux/productivity/resend/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L160)
+[UX.md · 体验设计与取舍](../../ux/productivity/resend/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-resend) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A sender must retry a failed address without sending a duplicate to the successful recipient.
 
-**给参与者的任务**　两位收件人中只有一位需要重发。现在他已经收到邮件了吗？另一位经历了几次投递？
-
-**试走路径**　先预览重试名单，再重试失败地址，重放后核对成功地址的次数。
-
-Both images follow **Retry failed recipient**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L102)　`Preview retry list` → `Retry failed recipient` → `Replay delivery`
+**Same action · 同一步操作**　`Retry failed recipient` → `Attempt 2 queued`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Resend · DESIGN.md](../../docs/gallery/resend-design.png)](../../docs/gallery/resend-design.png) | [![Resend · DESIGN.md + UX.md](../../docs/gallery/resend-design-ux.png)](../../docs/gallery/resend-design-ux.png) |
 
-**UX.md**　`Preview retry list` → `1 eligible · b@example.org`　·　Undo / 返回　`Close list`
-
 Preview the retry envelope using the message ID. Remove delivered addresses and distinguish a queued attempt from a confirmed delivery. 按邮件编号预览实际重发名单，剔除已成功收件人，排队后仍待确认。
 
-**Try · 试一试**　`Retry failed recipient` → `Attempt 2 queued`
+### Try it · 试一试
 
-[UX.md · 09. Errors and recovery](../../UX.md#09-errors-and-recovery) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-resend)
+**给参与者的任务**　两位收件人中只有一位需要重发。现在他已经收到邮件了吗？另一位经历了几次投递？
+
+**试走路径**　先预览重试名单，再重试失败地址，重放后核对成功地址的次数。
+
+`Preview retry list` → `Retry failed recipient` → `Replay delivery`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Preview retry list` → `1 eligible · b@example.org`　·　Undo / 返回　`Close list`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 09. Errors and recovery](../../UX.md#09-errors-and-recovery)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L573) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L133) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L160) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L102)
+
+</details>
 
 <!-- gallery:end -->
 

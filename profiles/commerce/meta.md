@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L789) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L13)
-
-[UX.md · 体验设计与取舍](../../ux/commerce/meta/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L19)
+[UX.md · 体验设计与取舍](../../ux/commerce/meta/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-meta) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A customer with an existing dock needs to check a second-generation device before choosing an accessory.
 
-**给参与者的任务**　老底座配新一代设备还能直接用吗？把两代接口条件分别说清楚。
-
-**试走路径**　对照接口再切第二代，找出转接需求，切回第一代复核。
-
-Both images follow **Generation 2**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/commerce.js#L10)　`Compare connectors` → `Generation 2` → `Generation 1`
+**Same action · 同一步操作**　`Generation 2` → `Adapter required`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Meta · DESIGN.md](../../docs/gallery/meta-design.png)](../../docs/gallery/meta-design.png) | [![Meta · DESIGN.md + UX.md](../../docs/gallery/meta-design-ux.png)](../../docs/gallery/meta-design-ux.png) |
 
-**UX.md**　`Compare connectors` → `Studio II · Adapter`　·　Undo / 返回　`Close matrix`
-
 Place a connector matrix under the product image. Highlight the selected generation while leaving the alternative visible for comparison. 在产品图下按代际对齐充电底座接口，换代时高亮当前行并提示所需转接件。
 
-**Try · 试一试**　`Generation 2` → `Adapter required`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-meta)
+**给参与者的任务**　老底座配新一代设备还能直接用吗？把两代接口条件分别说清楚。
+
+**试走路径**　对照接口再切第二代，找出转接需求，切回第一代复核。
+
+`Compare connectors` → `Generation 2` → `Generation 1`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Compare connectors` → `Studio II · Adapter`　·　Undo / 返回　`Close matrix`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L789) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L13) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L19) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/commerce.js#L10)
+
+</details>
 
 <!-- gallery:end -->
 

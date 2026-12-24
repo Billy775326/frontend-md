@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L917) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L104)
-
-[UX.md · 体验设计与取舍](../../ux/media/playstation/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L126)
+[UX.md · 体验设计与取舍](../../ux/media/playstation/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-playstation) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A returning player wants to know whether a premium edition includes usable content on an older console.
 
-**给参与者的任务**　给上一代主机选版本。哪些内容能用，哪些即使选更贵的版本也无法使用？
-
-**试走路径**　只看版本差别，换成旧主机，核对扩展支持情况，再切回。
-
-Both images follow **Previous console**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L77)　`Edition differences` → `Previous console` → `Current console`
+**Same action · 同一步操作**　`Previous console` → `Expansion unavailable`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![PlayStation · DESIGN.md](../../docs/gallery/playstation-design.png)](../../docs/gallery/playstation-design.png) | [![PlayStation · DESIGN.md + UX.md](../../docs/gallery/playstation-design-ux.png)](../../docs/gallery/playstation-design-ux.png) |
 
-**UX.md**　`Edition differences` → `Expansion only`　·　Undo / 返回　`Full contents`
-
 Let a buyer focus on edition differences. Preserve hardware selection and explain when the extra content cannot run. 比较版本时隐藏相同内容，切换旧主机后不能把不兼容扩展算成增值内容。
 
-**Try · 试一试**　`Previous console` → `Expansion unavailable`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-playstation)
+**给参与者的任务**　给上一代主机选版本。哪些内容能用，哪些即使选更贵的版本也无法使用？
+
+**试走路径**　只看版本差别，换成旧主机，核对扩展支持情况，再切回。
+
+`Edition differences` → `Previous console` → `Current console`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Edition differences` → `Expansion only`　·　Undo / 返回　`Full contents`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L917) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L104) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L126) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L77)
+
+</details>
 
 <!-- gallery:end -->
 

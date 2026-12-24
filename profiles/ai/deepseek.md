@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L45) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L17)
-
-[UX.md · 体验设计与取舍](../../ux/ai/deepseek/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L41)
+[UX.md · 体验设计与取舍](../../ux/ai/deepseek/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-deepseek) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A commuter on intermittent Wi-Fi needs to revise a question after losing the connection without sending it twice.
 
-**给参与者的任务**　通勤时网络中断了。把问题换个说法再试一次，说明现在有几份问题、分别在哪里。
-
-**试走路径**　保存初稿，尝试发送，离线时改写再重试，分清本地排队和已收到回答。
-
-Both images follow **Send question**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L30)　`Save a draft here` → `Send question` → `Retry`
+**Same action · 同一步操作**　`Send question` → `Offline`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![DeepSeek · DESIGN.md](../../docs/gallery/deepseek-design.png)](../../docs/gallery/deepseek-design.png) | [![DeepSeek · DESIGN.md + UX.md](../../docs/gallery/deepseek-design-ux.png)](../../docs/gallery/deepseek-design-ux.png) |
 
-**UX.md**　`Save a draft here` → `Saved in this preview`　·　Undo / 返回　`Remove saved copy`
-
 Offer a locally saved draft before sending. Keep the cobalt action for submitting and leave the editable question in place during an offline retry. 在输入框里先保存草稿，断网后可继续修改和重试。中文输入法选词时不能误发。
 
-**Try · 试一试**　`Send question` → `Offline`
+### Try it · 试一试
 
-[UX.md · 05. Forms and drafts](../../UX.md#05-forms-and-drafts) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-deepseek)
+**给参与者的任务**　通勤时网络中断了。把问题换个说法再试一次，说明现在有几份问题、分别在哪里。
+
+**试走路径**　保存初稿，尝试发送，离线时改写再重试，分清本地排队和已收到回答。
+
+`Save a draft here` → `Send question` → `Retry`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Save a draft here` → `Saved in this preview`　·　Undo / 返回　`Remove saved copy`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 05. Forms and drafts](../../UX.md#05-forms-and-drafts)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L45) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L17) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L41) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L30)
+
+</details>
 
 <!-- gallery:end -->
 

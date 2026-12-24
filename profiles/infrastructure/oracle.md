@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L421) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L133)
-
-[UX.md · 体验设计与取舍](../../ux/infrastructure/oracle/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L159)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/oracle/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-oracle) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 An accounts clerk wants to reconcile a cable invoice with the quantity actually received.
 
-**给参与者的任务**　账单数量能否由收货凭证支持？请指出有争议的物品、数量和对应凭证。
-
-**试走路径**　只看例外，查看收货凭证，再关闭凭证核对缺口是否仍有四件。
-
-Both images follow **Inspect mismatch**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L99)　`Only exceptions` → `Inspect mismatch` → `Close receipt`
+**Same action · 同一步操作**　`Inspect mismatch` → `Receipt R-12`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Oracle · DESIGN.md](../../docs/gallery/oracle-design.png)](../../docs/gallery/oracle-design.png) | [![Oracle · DESIGN.md + UX.md](../../docs/gallery/oracle-design-ux.png)](../../docs/gallery/oracle-design-ux.png) |
 
-**UX.md**　`Only exceptions` → `4 cables outstanding`　·　Undo / 返回　`All items`
-
 Restrict reconciliation to rows with unequal quantities. Show the outstanding unit count beside each exception before inspecting its receipt. 只列出数量不一致的货品，带上差额再核对收货单，退出后恢复原清单。
 
-**Try · 试一试**　`Inspect mismatch` → `Receipt R-12`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-oracle)
+**给参与者的任务**　账单数量能否由收货凭证支持？请指出有争议的物品、数量和对应凭证。
+
+**试走路径**　只看例外，查看收货凭证，再关闭凭证核对缺口是否仍有四件。
+
+`Only exceptions` → `Inspect mismatch` → `Close receipt`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Only exceptions` → `4 cables outstanding`　·　Undo / 返回　`All items`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L421) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L133) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L159) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L99)
+
+</details>
 
 <!-- gallery:end -->
 

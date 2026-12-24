@@ -28,6 +28,16 @@ Trace arrival, orientation, decision, interruption and return. Name the importan
 
 Merge entries that have the same intent, scope and destination. Explain any retained shortcut. Place destructive actions by consequence. Decide how the action changes on touch, keyboard, narrow layouts and long translations.
 
+## Interruption and return
+
+Choose one interruption that could change the outcome. Replace this example with the product's behavior.
+
+| Starting state | Interruption | Keep | Explain | Next action |
+| --- | --- | --- | --- | --- |
+| Editing a filtered record | Save fails before the write | Record ID, query and input | The previous value is still saved | Correct the field or retry the same record |
+
+If a write might already have succeeded, specify how the application checks its outcome before offering a retry.
+
 ## Acceptance
 
 - What must remain on screen? Which redundant controls must be absent?

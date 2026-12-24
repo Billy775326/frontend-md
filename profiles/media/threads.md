@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L957) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L164)
-
-[UX.md · 体验设计与取舍](../../ux/media/threads/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L201)
+[UX.md · 体验设计与取舍](../../ux/media/threads/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-threads) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A participant replying to Robin wants to read older contributions without retargeting the draft.
 
-**给参与者的任务**　给 Robin 起草回复，再读上方更早的两条发言。现在回复对象是谁？
-
-**试走路径**　起草给 Robin 的回复，展开前文再收起，核对草稿对象。
-
-Both images follow **Show earlier replies**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L119)　`Reply to Robin` → `Show earlier replies` → `Hide earlier replies`
+**Same action · 同一步操作**　`Show earlier replies` → `Nora replied`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Threads · DESIGN.md](../../docs/gallery/threads-design.png)](../../docs/gallery/threads-design.png) | [![Threads · DESIGN.md + UX.md](../../docs/gallery/threads-design-ux.png)](../../docs/gallery/threads-design-ux.png) |
 
-**UX.md**　`Reply to Robin` → `Draft for Robin`　·　Undo / 返回　`Hide reply`
-
 Attach the composer to Robin’s reply. Keep the author and the in-progress text together when older replies expand above it. 把回复框绑定 Robin，展开上方旧回复后保留收件人和草稿。
 
-**Try · 试一试**　`Show earlier replies` → `Nora replied`
+### Try it · 试一试
 
-[UX.md · 01. Information architecture](../../UX.md#01-information-architecture) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-threads)
+**给参与者的任务**　给 Robin 起草回复，再读上方更早的两条发言。现在回复对象是谁？
+
+**试走路径**　起草给 Robin 的回复，展开前文再收起，核对草稿对象。
+
+`Reply to Robin` → `Show earlier replies` → `Hide earlier replies`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Reply to Robin` → `Draft for Robin`　·　Undo / 返回　`Hide reply`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 01. Information architecture](../../UX.md#01-information-architecture)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L957) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L164) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L201) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L119)
+
+</details>
 
 <!-- gallery:end -->
 

@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L269) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L113)
-
-[UX.md · 体验设计与取舍](../../ux/developer-tools/replit/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L147)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/replit/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-replit) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A student needs to retry a busy port without creating a second development workspace.
 
-**给参与者的任务**　首次运行遇到端口占用。重新跑通后，请指出当前端口以及原来的工作区是否还在。
-
-**试走路径**　重试首次启动，检查两次端口记录，重现失败后核对环境编号。
-
-Both images follow **Retry first run**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L100)　`Retry first run` → `Show launch history` → `Replay failure`
+**Same action · 同一步操作**　`Retry first run` → `Running on port 3000`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Replit · DESIGN.md](../../docs/gallery/replit-design.png)](../../docs/gallery/replit-design.png) | [![Replit · DESIGN.md + UX.md](../../docs/gallery/replit-design-ux.png)](../../docs/gallery/replit-design-ux.png) |
 
-**UX.md**　`Show launch history` → `Attempt 1`　·　Undo / 返回　`Hide history`
-
 Keep the workspace identity next to a first-run log. On retry append the recovered port so a failed launch cannot look like a lost workspace. 按工作区查看首次运行记录，重试后追加新端口，区分环境就绪和应用启动。
 
-**Try · 试一试**　`Retry first run` → `Running on port 3000`
+### Try it · 试一试
 
-[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-replit)
+**给参与者的任务**　首次运行遇到端口占用。重新跑通后，请指出当前端口以及原来的工作区是否还在。
+
+**试走路径**　重试首次启动，检查两次端口记录，重现失败后核对环境编号。
+
+`Retry first run` → `Show launch history` → `Replay failure`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Show launch history` → `Attempt 1`　·　Undo / 返回　`Hide history`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L269) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L113) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L147) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L100)
+
+</details>
 
 <!-- gallery:end -->
 

@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L525) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L65)
-
-[UX.md · 体验设计与取舍](../../ux/productivity/intercom/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L79)
+[UX.md · 体验设计与取舍](../../ux/productivity/intercom/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-intercom) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A support agent reconsidering a handoff must keep the private summary separate from the customer reply.
 
-**给参与者的任务**　先写一段内部交接信息和一段给客户的回复。放弃交接后，哪些内容可能让客户看到？
-
-**试走路径**　取消转交，预览客户会看到的内容，再回到转交界面核对草稿。
-
-Both images follow **Cancel transfer**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L48)　`Cancel transfer` → `Preview customer message` → `Back to handoff` → `Review transfer`
+**Same action · 同一步操作**　`Cancel transfer` → `Transfer canceled`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Intercom · DESIGN.md](../../docs/gallery/intercom-design.png)](../../docs/gallery/intercom-design.png) | [![Intercom · DESIGN.md + UX.md](../../docs/gallery/intercom-design-ux.png)](../../docs/gallery/intercom-design-ux.png) |
 
-**UX.md**　`Preview customer message` → `Customer preview`　·　Undo / 返回　`Back to handoff`
-
 Isolate the customer view from the internal handoff. Render only the current unsent customer reply and restore both drafts on return. 切到客户可见预览时只显示对外回复，内部联系摘要留在原处，返回后分别恢复。
 
-**Try · 试一试**　`Cancel transfer` → `Transfer canceled`
+### Try it · 试一试
 
-[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-intercom)
+**给参与者的任务**　先写一段内部交接信息和一段给客户的回复。放弃交接后，哪些内容可能让客户看到？
+
+**试走路径**　取消转交，预览客户会看到的内容，再回到转交界面核对草稿。
+
+`Cancel transfer` → `Preview customer message` → `Back to handoff` → `Review transfer`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Preview customer message` → `Customer preview`　·　Undo / 返回　`Back to handoff`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L525) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L65) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L79) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L48)
+
+</details>
 
 <!-- gallery:end -->
 

@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L813) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L49)
-
-[UX.md · 体验设计与取舍](../../ux/commerce/ysl/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L109)
+[UX.md · 体验设计与取舍](../../ux/commerce/ysl/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-ysl) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A shopper wants to inspect the fabric of a saved jacket without losing size or finish.
 
-**给参与者的任务**　近看夹克的织纹，再返回整套造型。请指出刚才查看的颜色与尺码。
-
-**试走路径**　记住当前造型，进入面料细节，回到外套，核对颜色与尺码后取消记录。
-
-Both images follow **Inspect weave**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/commerce.js#L35)　`Remember this look` → `Inspect weave` → `Back to jacket` → `Forget look`
+**Same action · 同一步操作**　`Inspect weave` → `Linen detail`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Saint Laurent · DESIGN.md](../../docs/gallery/ysl-design.png)](../../docs/gallery/ysl-design.png) | [![Saint Laurent · DESIGN.md + UX.md](../../docs/gallery/ysl-design-ux.png)](../../docs/gallery/ysl-design-ux.png) |
 
-**UX.md**　`Remember this look` → `Look 08 saved`　·　Undo / 返回　`Forget look`
-
 Keep a minimal fitting note below the image. Carry color and size into the fabric inspection without covering the weave. 把试穿记录放在照片外，切换织物细节时保留色号和尺码。
 
-**Try · 试一试**　`Inspect weave` → `Linen detail`
+### Try it · 试一试
 
-[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-ysl)
+**给参与者的任务**　近看夹克的织纹，再返回整套造型。请指出刚才查看的颜色与尺码。
+
+**试走路径**　记住当前造型，进入面料细节，回到外套，核对颜色与尺码后取消记录。
+
+`Remember this look` → `Inspect weave` → `Back to jacket` → `Forget look`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Remember this look` → `Look 08 saved`　·　Undo / 返回　`Forget look`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L813) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/commerce.js#L49) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/commerce.js#L109) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/commerce.js#L35)
+
+</details>
 
 <!-- gallery:end -->
 

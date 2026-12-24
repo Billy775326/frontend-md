@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L869) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L34)
-
-[UX.md · 体验设计与取舍](../../ux/media/ghost/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L49)
+[UX.md · 体验设计与取舍](../../ux/media/ghost/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-ghost) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 An editor testing a newsletter needs confirmation that subscribers have yet to receive it.
 
-**给参与者的任务**　正式发给订阅者之前先给编辑看一封。现在分别有多少人收到了邮件？
-
-**试走路径**　发送测试邮件，核对正式受众计数，再重置测试。
-
-Both images follow **Send test**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L28)　`Send test` → `Audit recipients` → `Close audit` → `Reset test`
+**Same action · 同一步操作**　`Send test` → `Preview sent to editor`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Ghost · DESIGN.md](../../docs/gallery/ghost-design.png)](../../docs/gallery/ghost-design.png) | [![Ghost · DESIGN.md + UX.md](../../docs/gallery/ghost-design-ux.png)](../../docs/gallery/ghost-design-ux.png) |
 
-**UX.md**　`Audit recipients` → `0 of 1,208`　·　Undo / 返回　`Close audit`
-
 Separate test delivery from the subscriber count. Keep the full audience visibly pending after the editor receives the test. 核对测试与正式收件范围，试发后订阅者投递数仍为零。
 
-**Try · 试一试**　`Send test` → `Preview sent to editor`
+### Try it · 试一试
 
-[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-ghost)
+**给参与者的任务**　正式发给订阅者之前先给编辑看一封。现在分别有多少人收到了邮件？
+
+**试走路径**　发送测试邮件，核对正式受众计数，再重置测试。
+
+`Send test` → `Audit recipients` → `Close audit` → `Reset test`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Audit recipients` → `0 of 1,208`　·　Undo / 返回　`Close audit`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L869) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L34) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L49) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L28)
+
+</details>
 
 <!-- gallery:end -->
 

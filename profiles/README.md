@@ -1,13 +1,16 @@
 # Choose a workflow
 
-[Enterprise workflows and administration](../enterprise/README.md) · Browse by role
+[Project guide](../README.md) · [中文选型目录](../docs/catalog.zh-CN.md) · [Task specifications](../ux/README.md) · [Wiki comparisons](https://github.com/Billy775326/frontend-md/wiki/Gallery)
 
-[Task-specific UX.md](../ux/README.md) · [中文选型目录](../docs/catalog.zh-CN.md) · [Project guide](../README.md) · [Interaction rules](../UX.md)
+Choose a task from **134 visual references**. Each profile shows the same action in two versions, explains one rejected alternative and gives an acceptance case. Open **UX.md** in the profile for the full journey. Follow **Layout** and **Components** to inspect the original design.
 
-Choose by task first. Each of the 134 profiles pairs a visual reference with one proposed workflow, a rejected alternative and an acceptance case. A visual system can support several workflows. Each example has a [two-page comparison](https://github.com/Billy775326/frontend-md/wiki/Gallery), a [local simulation](../examples/gallery/README.md) and browser checks for the shared task and the dedicated interaction. Broader acceptance cases remain review prompts.
+For approvals, inventory or access control, [browse enterprise workflows by role](../enterprise/README.md). To try a task, follow the [offline guide](../examples/gallery/README.md). Record your own constraints in the [worksheet](../templates/ui.md).
 
-Use the links inside a profile to check the exact upstream layout and component guidance. Adapt the proposal using the [worksheet](../templates/ui.md) and the project's existing controls. The [source notice](../THIRD_PARTY_NOTICES.md) identifies the pinned collection.
+<a id="categories"></a>
 
+**Categories**
+
+[AI](#ai) · [Developer tools](#developer-tools) · [Infrastructure](#infrastructure) · [Productivity](#productivity) · [Design](#creative) · [Finance](#finance) · [Commerce](#commerce) · [Media](#media) · [Consulting](#enterprise) · [Automotive](#automotive) · [Retro](#retro)
 
 <a id="ai"></a>
 
@@ -39,6 +42,8 @@ Use the links inside a profile to check the exact upstream layout and component 
 | [VoltAgent](ai/voltagent.md) | Inspect agent events | Reserve green for the selected trace cursor. Pair each event with an explicit outcome and pause following the live tail during inspection. |
 | [xAI](ai/x.ai.md) | Read model release notes | Use a version selector above a compact change summary. Put compatibility notes beside the affected feature and link to the prior version. |
 
+[↑ Categories](#categories)
+
 <a id="developer-tools"></a>
 
 ## Developer Tools & IDEs (18)
@@ -63,6 +68,8 @@ Use the links inside a profile to check the exact upstream layout and component 
 | [Vercel](developer-tools/vercel.md) | Compare preview deployments | Keep branch, commit and destination beside each preview link. Isolate promotion behind a target review. |
 | [Vite](developer-tools/vite.md) | Identify a slow build step | Align timings on a shared scale. Select a segment for the plugin and elapsed time, with a textual breakdown below. |
 | [Warp](developer-tools/warp.md) | Reuse a terminal command | Keep command and output in a block. Copy a prior command into an editable prompt showing the current directory. |
+
+[↑ Categories](#categories)
 
 <a id="infrastructure"></a>
 
@@ -89,6 +96,8 @@ Use the links inside a profile to check the exact upstream layout and component 
 | [Snowflake](infrastructure/snowflake.md) | Inspect compute usage | Align usage intervals with warehouse names. Let a selected interval reveal contributing queries and units. |
 | [Supabase](infrastructure/supabase.md) | Edit a database row | Open a row editor with a pinned primary key and a diff of changed fields. Use one save action for that record. |
 
+[↑ Categories](#categories)
+
 <a id="productivity"></a>
 
 ## Productivity & SaaS (16)
@@ -112,6 +121,8 @@ Use the links inside a profile to check the exact upstream layout and component 
 | [Todoist](productivity/todoist.md) | Capture a task quickly | Focus the task name first. Offer date and project as optional chips, with a preview of interpreted dates. |
 | [Zapier](productivity/zapier.md) | Test an automation step | Show a sample input, mapping and test result in the selected step. Mark dependent previews stale after upstream edits. |
 
+[↑ Categories](#categories)
+
 <a id="creative"></a>
 
 ## Design & Creative Tools (8)
@@ -126,6 +137,8 @@ Use the links inside a profile to check the exact upstream layout and component 
 | [Miro](creative/miro.md) | Facilitate a board vote | Pin a session strip with time and remaining votes. Put vote controls on eligible objects with keyboard alternatives. |
 | [Sketch](creative/sketch.md) | Compare symbol overrides | Pair the master and instance at equal scale. Reset individual overrides beside their values. |
 | [Webflow](creative/webflow.md) | Check a site before publishing | Keep the preview white and group outstanding issues in the surrounding frame. Link each issue to its exact element. |
+
+[↑ Categories](#categories)
 
 <a id="finance"></a>
 
@@ -147,6 +160,8 @@ Use the links inside a profile to check the exact upstream layout and component 
 | [Stripe](finance/stripe.md) | Investigate webhook delivery | Group attempts under one event identifier. Show response status and endpoint beside a scoped retry control. |
 | [Wise](finance/wise.md) | Review a transfer quote | Show sending and receiving amounts together with labeled fees and expiry. Require review of changed terms. |
 
+[↑ Categories](#categories)
+
 <a id="commerce"></a>
 
 ## E-commerce & Retail (7)
@@ -160,6 +175,8 @@ Use the links inside a profile to check the exact upstream layout and component 
 | [Saint Laurent](commerce/ysl.md) | Inspect garment details | Put zoom and material information outside the garment image. Retain the chosen size while examining alternate views. |
 | [Shopify](commerce/shopify.md) | Preview a storefront theme | Separate theme browsing from previewing the merchant's own inventory. Label the live theme and the draft throughout. |
 | [Starbucks](commerce/starbucks.md) | Customize a pickup order | Keep size, substitutions and selected store in a running order summary. Explain unavailable options after store changes. |
+
+[↑ Categories](#categories)
 
 <a id="media"></a>
 
@@ -187,6 +204,8 @@ Use the links inside a profile to check the exact upstream layout and component 
 | [Vodafone](media/vodafone.md) | Check mobile plan allowances | Use distinct labeled meters for data, minutes and roaming. Keep the reset date adjacent to each allowance. |
 | [WIRED](media/wired.md) | Read a long feature | Use a readable body column with section anchors. Place extended captions beside figures with a route back into the argument. |
 
+[↑ Categories](#categories)
+
 <a id="enterprise"></a>
 
 ## Enterprise & Consulting (3)
@@ -196,6 +215,8 @@ Use the links inside a profile to check the exact upstream layout and component 
 | [Deloitte](enterprise/deloitte.md) | Find an industry specialist | Narrow by industry, service and region. Keep the chosen practice visible when opening an inquiry form. |
 | [McKinsey](enterprise/mckinsey.md) | Inspect a research exhibit | Pair each exhibit with a numbered reference, method and source. Offer an accessible data view within the article. |
 | [Palantir](enterprise/palantir.md) | Investigate an operations exception | Lead with a concise exception statement and link its evidence to a timeline. Show ownership before reassignment. |
+
+[↑ Categories](#categories)
 
 <a id="automotive"></a>
 
@@ -211,6 +232,8 @@ Use the links inside a profile to check the exact upstream layout and component 
 | [Renault](automotive/renault.md) | Build a compatible option set | Show dependencies next to each package and preview any displaced options before accepting a change. |
 | [Tesla](automotive/tesla.md) | Resume a vehicle configuration | Anchor a compact summary beside the next step. Provide direct links back to earlier choices without restarting. |
 
+[↑ Categories](#categories)
+
 <a id="retro"></a>
 
 ## Retro Web (2)
@@ -219,3 +242,5 @@ Use the links inside a profile to check the exact upstream layout and component 
 | --- | --- | --- |
 | [Dell (1996)](retro/dell-1996.md) | Navigate an archival catalogue | Keep a text index and model identifiers inside the period styling. Stack categories in reading order when space is narrow. |
 | [Nintendo.com (2001)](retro/nintendo-2001.md) | Browse a retro media library | Pair the illuminated section with a text label and visible focus. Offer direct links to categories without animation. |
+
+[↑ Categories](#categories)

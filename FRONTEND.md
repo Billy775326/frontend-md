@@ -46,6 +46,18 @@ Open the [gallery](examples/gallery/README.md) and select **5 highlights**. Read
 | [IBM](ux/media/ibm/UX.md) · Compare batches | Flat aligned columns and a single task link | Can an operator compare outstanding work and cancel a rename without losing the filter? |
 | [Apple](ux/media/apple/UX.md) · Review a configuration | Product imagery, generous space and a short headline | Does changing the view or returning from review preserve capacity and finish? |
 
+## Enterprise decisions
+
+When the work depends on roles or record state, [choose a workflow by role](enterprise/README.md). The source project, the local design and the acceptance case answer different questions.
+
+| Question | Bulk leave review |
+| --- | --- |
+| What did the reference implement? | [WORKFLOW.md](enterprise/days/WORKFLOW.md) links the selection and action checks to the exact source revision. |
+| What should remain visible? | [DESIGN.md](enterprise/days/DESIGN.md) keeps the selection count beside the list of requests. |
+| What could go wrong? | [UX.md](enterprise/days/UX.md) asks the reviewer to distinguish scheduled and pending leave. Removing the scheduled request makes approval available. |
+
+Try the [comparison](https://github.com/Billy775326/frontend-md/wiki/Enterprise-days). Before removing Ivy from the selection, ask which requests would change. Verify the remaining identity before confirming and again after undo.
+
 ## Adapt a decision to a product
 
 Use [shared UX defaults](UX.md) for recovery and access. Find the recurring problem in a [category](ux/README.md), then read one template’s journey alongside its DESIGN.md. Carry the decision into the [project worksheet](templates/ui.md) with the actual permissions, devices, data volume and failure costs. If a queue changes into a comparison task, revisit which values need to stay visible. For example, the IBM and Linear studies share two records but differ in what the operator must remember between actions.
@@ -58,4 +70,4 @@ Record each observation separately from the original hypothesis. Watch for a rec
 
 ## Review prompt
 
-> Read the local instructions, DESIGN.md and UX.md. Choose the closest task in the profile catalog and read its companion ux/<category>/<template>/UX.md. State what is known from the product, what you infer and one alternative you rejected. Implement the smallest complete flow. Verify the outcome and recovery in a browser, then report what remains untested.
+> Read the local instructions, DESIGN.md and UX.md. Choose the closest task in the profile catalog and read its companion `ux/<category>/<template>/UX.md`. State what is known from the product, what you infer and one alternative you rejected. Implement the smallest complete flow. Verify the outcome and recovery in a browser, then report what remains untested.

@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L165) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L204)
-
-[UX.md · 体验设计与取舍](../../ux/ai/together.ai/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L316)
+[UX.md · 体验设计与取舍](../../ux/ai/together.ai/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-together-ai) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A capacity planner wants to compare two concurrency levels without confusing minute and hour rates.
 
-**给参与者的任务**　负责人问增加并发后每小时能多处理多少请求。请说明你使用的基准和单位。
-
-**试走路径**　加倍并发，切为小时吞吐量，再重置场景并观察基线。
-
-Both images follow **Double concurrency**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L182)　`Double concurrency` → `Use hourly rates` → `Reset scenario`
+**Same action · 同一步操作**　`Double concurrency` → `16 workers`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Together AI · DESIGN.md](../../docs/gallery/together.ai-design.png)](../../docs/gallery/together.ai-design.png) | [![Together AI · DESIGN.md + UX.md](../../docs/gallery/together.ai-design-ux.png)](../../docs/gallery/together.ai-design-ux.png) |
 
-**UX.md**　`Use hourly rates` → `4,800 requests / h`　·　Undo / 返回　`Use minute rates`
-
 Show the assumptions behind capacity alongside comparable time units. Recompute both estimates on every concurrency change. 切换分钟与小时口径，基线和方案一起换算。调整并发时只改变方案。
 
-**Try · 试一试**　`Double concurrency` → `16 workers`
+### Try it · 试一试
 
-[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-together-ai)
+**给参与者的任务**　负责人问增加并发后每小时能多处理多少请求。请说明你使用的基准和单位。
+
+**试走路径**　加倍并发，切为小时吞吐量，再重置场景并观察基线。
+
+`Double concurrency` → `Use hourly rates` → `Reset scenario`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Use hourly rates` → `4,800 requests / h`　·　Undo / 返回　`Use minute rates`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L165) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L204) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L316) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L182)
+
+</details>
 
 <!-- gallery:end -->
 

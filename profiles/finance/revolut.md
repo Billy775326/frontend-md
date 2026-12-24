@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L749) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L117)
-
-[UX.md · 体验设计与取舍](../../ux/finance/revolut/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L171)
+[UX.md · 体验设计与取舍](../../ux/finance/revolut/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-revolut) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A traveler sharing a screen needs to switch accounts without disclosing balances or line amounts.
 
-**给参与者的任务**　正在共享屏幕，请换到旅行账户但别露出任何金额。如何确认没有进错账户？
-
-**试走路径**　隐藏金额，切换欧元旅行账户，回到英镑账户再显示金额。
-
-Both images follow **Travel · EUR**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L88)　`Hide amounts` → `Travel · EUR` → `Daily · GBP` → `Reveal amounts`
+**Same action · 同一步操作**　`Travel · EUR` → `€820.00`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Revolut · DESIGN.md](../../docs/gallery/revolut-design.png)](../../docs/gallery/revolut-design.png) | [![Revolut · DESIGN.md + UX.md](../../docs/gallery/revolut-design-ux.png)](../../docs/gallery/revolut-design-ux.png) |
 
-**UX.md**　`Hide amounts` → `••••`　·　Undo / 返回　`Reveal amounts`
-
 Offer a discreet balance view while retaining account and currency labels. Keep amounts masked during account changes and restore the active ledger only. 在公共场合隐藏余额和流水金额，切换账户时继续隐藏，恢复后显示当前币种。
 
-**Try · 试一试**　`Travel · EUR` → `€820.00`
+### Try it · 试一试
 
-[UX.md · 14. Accessibility](../../UX.md#14-accessibility) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-revolut)
+**给参与者的任务**　正在共享屏幕，请换到旅行账户但别露出任何金额。如何确认没有进错账户？
+
+**试走路径**　隐藏金额，切换欧元旅行账户，回到英镑账户再显示金额。
+
+`Hide amounts` → `Travel · EUR` → `Daily · GBP` → `Reveal amounts`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Hide amounts` → `••••`　·　Undo / 返回　`Reveal amounts`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 14. Accessibility](../../UX.md#14-accessibility)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L749) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L117) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L171) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L88)
+
+</details>
 
 <!-- gallery:end -->
 

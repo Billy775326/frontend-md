@@ -1,36 +1,40 @@
-# frontend-md
+<a id="frontend-md"></a>
+![frontend-md · DESIGN.md + UX.md](docs/wiki/masthead.svg)
 
-[134 task-specific UX.md files](ux/README.md) · [简体中文](docs/README.zh-CN.md) · [Wiki](https://github.com/Billy775326/frontend-md/wiki) · [Getting started](https://github.com/Billy775326/frontend-md/wiki/Getting-Started) · [Find by UX question](https://github.com/Billy775326/frontend-md/wiki/UX-Questions) · [Workflow gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Six design decisions](FRONTEND.md) · [UX.md](UX.md)
+<p align="center"><a href="docs/README.zh-CN.md">中文</a> · <a href="https://github.com/Billy775326/frontend-md/wiki">Wiki</a> · <a href="#browse-by-task">Catalog</a> · <a href="https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip">Download</a> · <a href="#use-in-a-project">Setup</a></p>
 
-**A design decision guide for AI-assisted frontend development.** Start with a user goal, preserve the product’s visual language, choose how the interaction works and check that people can finish and recover.
+**frontend-md** helps frontend teams and coding agents turn a visual specification into a working interaction. Explore **163 examples in 12 categories**. Each pair shows the same task with the same fictional data, first with `DESIGN.md` and then with `DESIGN.md + UX.md`.
 
-Each of the [134 journeys](ux/README.md) pairs a visual reference with a user decision, a multi-step exercise, a way back and a proposed usability check. The two screenshots capture the same action on the same fictional records. Start with [five examples](FRONTEND.md#five-user-journeys) or [browse by category](https://github.com/Billy775326/frontend-md/wiki/Gallery#user-content-categories). In the Wiki, select either thumbnail to expand both screenshots in place. The examples are design proposals awaiting participant feedback.
+## Which batch still needs attention?
 
-**Where should an edit action go?** Put a frequent [status change](profiles/productivity/monday.md) in its cell. Show the amount and exceptions before a [purchase approval](profiles/productivity/sap.md). In a comparison table, give the space to data and move infrequent edits into detail. The same operation can need different controls.
-
-## Enterprise workflows
-
-[Browse by role](enterprise/README.md) · [Wiki comparisons](https://github.com/Billy775326/frontend-md/wiki/Enterprise) · [Administrator access](https://github.com/Billy775326/frontend-md/wiki/Enterprise-admin)
-
-Use the [shared index](https://github.com/Billy775326/frontend-md/wiki/Gallery-Index) to find a workflow. Open `enterprise/index.html` after extraction to filter by reference project, role, process and design language. Switch between English and Chinese without losing your draft. Compare [lot allocation](https://github.com/Billy775326/frontend-md/wiki/Enterprise-wms) with [barcode picking](https://github.com/Billy775326/frontend-md/wiki/Enterprise-scan), or try [bulk leave approval](https://github.com/Billy775326/frontend-md/wiki/Enterprise-days). Both modes use the same fictional records. Project names identify references. Inputs stay local and reset on reload.
-
-## Choose a UX.md
-
-Use the root [UX.md](UX.md) for shared interaction rules. Choose one [task specification](ux/README.md) and pair it with the DESIGN.md linked at its top. Adapt its acceptance case to your product.
-
-Even within [AI](ux/README.md#ai), [Claude](ux/ai/claude/UX.md) lets the author read an edit in context before accepting it. [Gemini](ux/ai/gemini/UX.md) retries a failed upload independently. [Midjourney](ux/ai/midjourney/UX.md) keeps reference and candidate crops at the same scale.
-
-## Browse by task
-
-The [catalog](profiles/README.md) covers all 134 visual references in the pinned collection. Each profile cites the source, proposes an interaction, explains a trade-off and gives a testable scenario. Each has a [full-page comparison](https://github.com/Billy775326/frontend-md/wiki/Gallery) and a [local interactive example](examples/gallery/README.md). The two monitoring layouts below also have a longer workflow with editing and recovery.
+Open **Search visibility** in the [IBM example](https://github.com/Billy775326/frontend-md/wiki/Example-ibm). Both views show task #2 running with 4 of 12 questions complete. The second shows **8 questions remaining**, includes a sample question and lets you filter by model.
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
-| [![IBM · DESIGN.md](docs/gallery/ibm-design.png)](docs/gallery/ibm-design.png) | [![IBM · DESIGN.md + UX.md](docs/gallery/ibm-design-ux.png)](docs/gallery/ibm-design-ux.png) |
+| [![Task 2 is running with 4 of 12 questions complete](docs/gallery/ibm-design.png)](docs/gallery/ibm-design.png) | [![The same task shows 8 remaining and a sample question](docs/gallery/ibm-design-ux.png)](docs/gallery/ibm-design-ux.png) |
 
-Both images show task #2 after selecting **Search visibility**. The second page shows how many questions remain and why editing is locked. In the second, choose **Show remaining questions** to compare unfinished work. Filter by Orion and check that clearing a failed search restores the rows. Select a screenshot to inspect it or switch versions offline.
+[Compare in the Wiki](https://github.com/Billy775326/frontend-md/wiki/Example-ibm#user-content-example-ibm) · [Read the design decision](ux/media/ibm/UX.md) · [Try it offline](#try-the-example)
 
-| Collection | Profiles | Example task |
+## Try the example
+
+[Download and extract the ZIP](https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip). Open one of the files below in a browser. No build, server or account is required. Reloading resets the sample data.
+
+**Gallery**　`examples/gallery/index.html`<br>
+Search for **IBM**, open the result, select **DESIGN.md + UX.md** and choose **Show remaining questions**. Check that the running row reads **8 left**.
+
+**Enterprise**　`enterprise/index.html`<br>
+Open **Bulk leave review**, select Ivy alongside Noah and compare modes. Choose **Keep pending only** in the UX version. Check that only Noah remains selected.
+
+**Recovery**　`examples/queue/index.html`<br>
+Search for **Mobile**, rename completed task #3 with **Simulate one failed save** enabled, then retry. Check the saved name and ID.
+
+[Step-by-step guide](https://github.com/Billy775326/frontend-md/wiki/Getting-Started) · [Find a project](https://github.com/Billy775326/frontend-md/wiki/Gallery-Index) · [Browse 16 UX questions](https://github.com/Billy775326/frontend-md/wiki/UX-Questions)
+
+## Browse by task
+
+The [visual catalog](profiles/README.md) covers 134 references in 11 categories. The [enterprise collection](enterprise/README.md) adds 29 workflows based on public projects. Choose the decision closest to your own.
+
+| Category | Count | Example task |
 | --- | ---: | --- |
 | [AI & LLM Platforms](profiles/README.md#ai) | 23 | [Perplexity](profiles/ai/perplexity.md) · Check answer citations |
 | [Developer Tools & IDEs](profiles/README.md#developer-tools) | 18 | [Raycast](profiles/developer-tools/raycast.md) · Launch a keyboard command |
@@ -43,72 +47,76 @@ Both images show task #2 after selecting **Search visibility**. The second page 
 | [Enterprise & Consulting](profiles/README.md#enterprise) | 3 | [McKinsey](profiles/enterprise/mckinsey.md) · Inspect a research exhibit |
 | [Automotive](profiles/README.md#automotive) | 7 | [BMW](profiles/automotive/bmw.md) · Compare vehicle trims |
 | [Retro Web](profiles/README.md#retro) | 2 | [Dell (1996)](profiles/retro/dell-1996.md) · Navigate an archival catalogue |
+| [Enterprise apps & admin](enterprise/README.md) | 29 | [OrangeHRM](enterprise/days/UX.md) · Review leave requests in bulk |
 
-## Same records, two workflows
+### Enterprise workflows
 
-| Compare run totals | Review plans in sequence |
+Filter by role, project and design language in the offline gallery. Compare two tasks for the same picker, [allocating lots](enterprise/wms/UX.md) and [scanning barcodes](enterprise/scan/UX.md). For a permissions example, see how an administrator [reviews inherited roles](enterprise/admin/UX.md). Each case links the design to a [source record](enterprise/days/WORKFLOW.md) with pinned references. [Browse all enterprise comparisons](https://github.com/Billy775326/frontend-md/wiki/Enterprise).
+
+### Same records, two workflows
+
+A [comparison table](profiles/media/ibm.md) keeps counts aligned. A [persistent inspector](profiles/productivity/linear.app.md) keeps the plan visible while you move between records. In both layouts the task name opens the record. Rename and removal belong in its details.
+
+<details>
+<summary>Compare the two monitoring layouts</summary>
+
+| Compare batches | Review plans |
 | --- | --- |
-| [![Flat comparison table with one task link per row](docs/table.png)](profiles/media/ibm.md) | [![Compact queue with a persistent inspector](docs/split.png)](profiles/productivity/linear.app.md) |
-| [IBM-inspired table](profiles/media/ibm.md) keeps counts aligned. Select the name for detail. | [Linear-inspired queue](profiles/productivity/linear.app.md) keeps one plan open while the selection changes. |
+| [![Aligned counts in the filtered list](docs/previews/compare.png)](docs/previews/compare.png) | [![Task 3 selected beside its plan](docs/previews/review.png)](docs/previews/review.png) |
 
-The task name already opens the run. A duplicate entry link would take space from the information people compare. Rename and Move to trash belong to the inspected task in this example. If frequent inline changes are the main job, test an inline editor. Use the CRUD appendix to check coverage after choosing the interaction.
+[Inspect the phone layout](https://github.com/Billy775326/frontend-md/wiki/UI) · [Follow a failed save through recovery](https://github.com/Billy775326/frontend-md/wiki/UX)
+
+</details>
 
 ## Use in a project
 
-1. Read the existing DESIGN.md, shared components and adjacent flows. Copy [UX.md](UX.md) to the project root or merge relevant rules into existing guidance. Preserve local work.
-2. Complete the [workflow worksheet](templates/ui.md) for the page. Link the visual reference, name the decision a person needs to make and map each action to an object and place. See the [filled example](docs/ui.md).
-3. Merge the [agent instructions](templates/AGENTS.md) into the project's AGENTS.md. Check the main path and a recovery in a real browser.
+### Choose a UX.md
 
-Example request for a coding agent
-
-> Read DESIGN.md, UX.md and docs/ui.md. Trace how an operator finds a failed run and returns to the same filtered list. Explain which actions stay visible and why. Reuse existing components, implement the flow and verify it by keyboard and on a narrow screen.
+1. **Keep your visual language.** Read your project's DESIGN.md and neighboring screens. Use the [six design decisions](FRONTEND.md) to identify which details users rely on.
+2. **Choose a task.** Start with the [shared rules](UX.md) and one [task-specific UX.md](ux/README.md). A frequent [status change](ux/productivity/monday/UX.md) can stay in its cell. A [purchase approval](ux/productivity/sap/UX.md) needs the amount and exceptions in view.
+3. **Write the acceptance case.** Complete the [worksheet](templates/ui.md) using the [worked example](docs/ui.md). Merge relevant [agent instructions](templates/AGENTS.md) into your project. Check the [CRUD appendix](UX.md#crud) for missing operations after deciding where each action belongs.
 
 ### Turn a design choice into a test
 
-Suppose a list opens each task in a side panel. Edit the title of task A, leave it unsaved and select task B. What should happen to the draft?
+Give your coding agent a task with an observable outcome.
 
-- If the panel keeps drafts, B must open with its own title. Return to A and check that the draft is still there.
-- If the panel asks before discarding edits, cancel the switch. Check that A stays selected and the title is still editable.
+> Read DESIGN.md, UX.md and the workflow notes. In the [Slack example](https://github.com/Billy775326/frontend-md/wiki/Example-slack), write an unsent reply in Launch plan, switch to Sprint notes and return. Adapt this behavior to our existing components. Verify that each thread keeps its own draft and switching closes any channel preview. Repeat with the keyboard and on a narrow screen.
 
-Choose the behavior in the worksheet before implementation. Repeat the switch with the keyboard and check which task has focus.
+The examples are design proposals. Browser tests check specified outcomes. To assess whether people understand a decision, [observe them trying the task](FRONTEND.md#evaluate-the-claim).
 
-## Try the example
+## Repository guide
 
-Download and extract the repository. Open [examples/gallery/index.html](examples/gallery/index.html) to search all 134 examples and compare the layouts. Open [examples/queue/index.html](examples/queue/index.html) from disk. No build or server is required. Change layouts, search for Mobile, inspect a record, simulate a failed save and restore a removed task. Reload resets all sample data.
+| When you need to… | Open |
+| --- | --- |
+| Check the visual source or a rejected layout | [Profiles](profiles/README.md) · [Source credits](THIRD_PARTY_NOTICES.md) |
+| Plan the steps, failure and return path | [Five journeys](FRONTEND.md#five-user-journeys) · [UX specifications](ux/README.md) |
+| Trace a working implementation | [Gallery](examples/gallery/README.md) · [Monitoring design](DESIGN.md) · [Enterprise design](enterprise/DESIGN.md) |
+| Maintain the collection | [Project boundaries](docs/spec.md) · [Wiki guide](docs/wiki/README.md) · [Contributing](AGENTS.md) · [Changes](CHANGELOG.md) |
 
 ## Verification
 
-Use Node.js 22 or newer and npm from the repository root. The example has no build step. Browser tests require Chromium and its system libraries.
+For contributors, run these commands at the repository root with Node.js 22 or newer and npm. Browser tests need Chromium and its system libraries.
 
 ```sh
 npm ci
+npm run check
 npx playwright install chromium --only-shell
 npm test
 ```
 
-For Wiki changes, follow the [Wiki editing guide](docs/wiki/README.md). Run `npm run wiki:check` with the Wiki checked out alongside this repository to compare the generated pages with the local Wiki.
+`npm run check` validates local documents, bilingual catalogs and generated enterprise files. `npm test` also exercises the [monitoring flow](tests/queue.mjs), [five journeys](tests/journeys.mjs), [task paths](tests/routes.mjs), [gallery](tests/gallery.mjs) and [enterprise cases](tests/enterprise.mjs).
 
-Run `npm run check` for local links, bilingual coverage and profile structure. Run `npm run enterprise:sources` online to verify enterprise file hashes and cited identifiers. Use `npm run enterprise:check` for the enterprise examples, or `npm test` for all browser suites. [Gallery checks](tests/gallery.mjs) compare all 134 pairs on desktop and mobile. [Task paths](tests/routes.mjs) and [custom workflows](tests/journeys.mjs) exercise sequences, state retention and recovery at additional widths. The [monitoring tests](tests/queue.mjs) cover the management example. Server guarantees and user preferences require separate verification.
+<details>
+<summary>Check Wiki parity and original sources</summary>
 
-To compare against the original collection, replace the example path with a local Git checkout of [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) containing commit `990a5dc`. The check reads Git objects and leaves both working trees untouched.
-
-```sh
-npm run check:sources -- ../awesome-design-md
-```
-
-## Repository guide
-
-| Path | Purpose |
+| Command | Prerequisite |
 | --- | --- |
-| [FRONTEND.md](FRONTEND.md) | Make six decisions from evidence through acceptance. |
-| [UX.md](UX.md) | Reuse interaction rules independently of the catalog. |
-| [profiles/](profiles/README.md) | Select by task across 11 categories. |
-| [templates/](templates) | Adapt workflow notes and agent instructions to a product. |
-| [examples/](examples/queue) and [tests/](tests) | Explore the gallery, the monitoring workflow and their checks. |
-| [DESIGN.md](DESIGN.md) and [docs/](docs/spec.md) | Understand the sample design and project boundaries. |
+| `npm run wiki:check` | A sibling checkout at `../frontend-md.wiki`. See [Wiki maintenance](docs/wiki/README.md). |
+| `npm run check:sources -- ../awesome-design-md` | A local [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) checkout containing `990a5dc`. Substitute your path as needed. |
+| `npm run enterprise:sources` | Network access to the pinned project files for hash and identifier checks. |
 
-[Contributing](AGENTS.md) · [Changes](CHANGELOG.md)
+</details>
 
 ## License and acknowledgments
 
-Original work is available under the [MIT License](LICENSE) © 2026 Billy775326. Thanks to [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) and its contributors for the visual references. See [third-party notices](THIRD_PARTY_NOTICES.md) for the pinned source, original copyright and full MIT terms. The proposed workflows are independent of the referenced brands.
+Original work © 2026 Billy775326, released under the [MIT License](LICENSE). Thanks to [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) and its contributors for the visual references. [Third-party notices](THIRD_PARTY_NOTICES.md) include the pinned revision, original license and enterprise references. The proposed interactions are independent of the referenced projects.

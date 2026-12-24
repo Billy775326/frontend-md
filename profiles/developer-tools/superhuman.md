@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L293) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L155)
-
-[UX.md · 体验设计与取舍](../../ux/developer-tools/superhuman/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L204)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/superhuman/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-superhuman) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A bookkeeper archives the last invoice and needs to know where it went before undoing.
 
-**给参与者的任务**　归档最后一封发票后列表空了。说明发票去了哪里，再把它放回原处。
-
-**试走路径**　归档最后一封账单，在全部邮件确认位置，撤销并检查发件人。
-
-Both images follow **Archive**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L128)　`Archive` → `Check All mail` → `Undo archive`
+**Same action · 同一步操作**　`Archive` → `No invoices left`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Superhuman · DESIGN.md](../../docs/gallery/superhuman-design.png)](../../docs/gallery/superhuman-design.png) | [![Superhuman · DESIGN.md + UX.md](../../docs/gallery/superhuman-design-ux.png)](../../docs/gallery/superhuman-design-ux.png) |
 
-**UX.md**　`Check All mail` → `All mail · North Studio`　·　Undo / 返回　`Back to invoices`
-
 Expose the archived message in All mail even when the current invoice list is empty. Undo must restore its unread place. 归档后可在全部邮件中找回原信，列表清空时也保留撤销入口。
 
-**Try · 试一试**　`Archive` → `No invoices left`
+### Try it · 试一试
 
-[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-superhuman)
+**给参与者的任务**　归档最后一封发票后列表空了。说明发票去了哪里，再把它放回原处。
+
+**试走路径**　归档最后一封账单，在全部邮件确认位置，撤销并检查发件人。
+
+`Archive` → `Check All mail` → `Undo archive`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Check All mail` → `All mail · North Studio`　·　Undo / 返回　`Back to invoices`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L293) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L155) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L204) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L128)
+
+</details>
 
 <!-- gallery:end -->
 

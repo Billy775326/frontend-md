@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L381) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L73)
-
-[UX.md · 体验设计与取舍](../../ux/infrastructure/docker/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L85)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/docker/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-docker) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A developer pulling a sample image for an ARM laptop needs its matching immutable digest.
 
-**给参与者的任务**　换到 ARM 设备后要重新准备镜像。你怎样确认当前命令和摘要对应这台设备？
-
-**试走路径**　先核对目标架构，切到 ARM64，再回 AMD64，检查摘要和命令始终对应。
-
-Both images follow **ARM64**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L49)　`Inspect target` → `ARM64` → `AMD64`
+**Same action · 同一步操作**　`ARM64` → `sha256:1f9d`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Docker · DESIGN.md](../../docs/gallery/docker-design.png)](../../docs/gallery/docker-design.png) | [![Docker · DESIGN.md + UX.md](../../docs/gallery/docker-design-ux.png)](../../docs/gallery/docker-design-ux.png) |
 
-**UX.md**　`Inspect target` → `amd64 · 7c23`　·　Undo / 返回　`Close target`
-
 Inspect the architecture and digest as one pull target. Flag abbreviated digests as previews so the sample cannot be mistaken for a runnable command. 架构和摘要成对核对，切换平台后更新两者，截断摘要只用于预览。
 
-**Try · 试一试**　`ARM64` → `sha256:1f9d`
+### Try it · 试一试
 
-[UX.md · 03. Control selection](../../UX.md#03-control-selection) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-docker)
+**给参与者的任务**　换到 ARM 设备后要重新准备镜像。你怎样确认当前命令和摘要对应这台设备？
+
+**试走路径**　先核对目标架构，切到 ARM64，再回 AMD64，检查摘要和命令始终对应。
+
+`Inspect target` → `ARM64` → `AMD64`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Inspect target` → `amd64 · 7c23`　·　Undo / 返回　`Close target`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 03. Control selection](../../UX.md#03-control-selection)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L381) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L73) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L85) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L49)
+
+</details>
 
 <!-- gallery:end -->
 

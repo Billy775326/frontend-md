@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L597) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L182)
-
-[UX.md · 体验设计与取舍](../../ux/productivity/todoist/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L219)
+[UX.md · 体验设计与取舍](../../ux/productivity/todoist/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-todoist) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A writer uses Friday in the title of a recurring report without intending to set a due date.
 
-**给参与者的任务**　标题写的是周五简报，但你还没定截止日。怎样保留这几个字并取消日程安排？
-
-**试走路径**　去掉自动日期，预览任务，恢复建议后核对标题中的 Friday 没有丢。
-
-Both images follow **Remove date**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L134)　`Remove date` → `Preview task` → `Edit task` → `Restore suggestion`
+**Same action · 同一步操作**　`Remove date` → `No due date`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Todoist · DESIGN.md](../../docs/gallery/todoist-design.png)](../../docs/gallery/todoist-design.png) | [![Todoist · DESIGN.md + UX.md](../../docs/gallery/todoist-design-ux.png)](../../docs/gallery/todoist-design-ux.png) |
 
-**UX.md**　`Preview task` → `Due · Friday`　·　Undo / 返回　`Edit task`
-
 Review the exact typed title and inferred date as separate values. Removing the suggestion should leave the word Friday in the original text. 把识别到的日期与标题分开复核，移除提醒不会删掉标题里的星期五。
 
-**Try · 试一试**　`Remove date` → `No due date`
+### Try it · 试一试
 
-[UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-todoist)
+**给参与者的任务**　标题写的是周五简报，但你还没定截止日。怎样保留这几个字并取消日程安排？
+
+**试走路径**　去掉自动日期，预览任务，恢复建议后核对标题中的 Friday 没有丢。
+
+`Remove date` → `Preview task` → `Edit task` → `Restore suggestion`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Preview task` → `Due · Friday`　·　Undo / 返回　`Edit task`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L597) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L182) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L219) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L134)
+
+</details>
 
 <!-- gallery:end -->
 

@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1077) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/retro.js#L14)
-
-[UX.md · 体验设计与取舍](../../ux/retro/nintendo-2001/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/retro.js#L15)
+[UX.md · 体验设计与取舍](../../ux/retro/nintendo-2001/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-nintendo-2001) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A visitor using a keyboard wants to locate the controller manual without playing a clip.
 
-**给参与者的任务**　只使用键盘找到控制器设置说明。它有几页？切换到短片后如何确认所在栏目？
-
-**试走路径**　打开文字菜单，切到手册，核对第七份说明的页数，再回到短片。
-
-Both images follow **Manuals**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/retro.js#L13)　`Text menu` → `Manuals` → `Clips`
+**Same action · 同一步操作**　`Manuals` → `Guide 07`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Nintendo.com (2001) · DESIGN.md](../../docs/gallery/nintendo-2001-design.png)](../../docs/gallery/nintendo-2001-design.png) | [![Nintendo.com (2001) · DESIGN.md + UX.md](../../docs/gallery/nintendo-2001-design-ux.png)](../../docs/gallery/nintendo-2001-design-ux.png) |
 
-**UX.md**　`Text menu` → `Selected · Clips`　·　Undo / 返回　`Show artwork`
-
 Use a quiet text mode for the console menu. Preserve the selected media, its item code and duration or page count when artwork is hidden. 切到纯文字菜单，保留当前媒体编号、时长或页数，不依赖动效辨认选中态。
 
-**Try · 试一试**　`Manuals` → `Guide 07`
+### Try it · 试一试
 
-[UX.md · 14. Accessibility](../../UX.md#14-accessibility) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-nintendo-2001)
+**给参与者的任务**　只使用键盘找到控制器设置说明。它有几页？切换到短片后如何确认所在栏目？
+
+**试走路径**　打开文字菜单，切到手册，核对第七份说明的页数，再回到短片。
+
+`Text menu` → `Manuals` → `Clips`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Text menu` → `Selected · Clips`　·　Undo / 返回　`Show artwork`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 14. Accessibility](../../UX.md#14-accessibility)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1077) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/retro.js#L14) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/retro.js#L15) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/retro.js#L13)
+
+</details>
 
 <!-- gallery:end -->
 

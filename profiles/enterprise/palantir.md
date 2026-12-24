@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1005) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/enterprise.js#L33)
-
-[UX.md · 体验设计与取舍](../../ux/enterprise/palantir/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/enterprise.js#L26)
+[UX.md · 体验设计与取舍](../../ux/enterprise/palantir/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-palantir) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 An intake analyst needs to transfer an inventory discrepancy with its evidence attached.
 
-**给参与者的任务**　把库存差异交给运营。接手的人要查哪两条证据？移交是否意味着数量已对上？
-
-**试走路径**　准备交接，分派给运营，再退回受理，检查案例编号和差额。
-
-Both images follow **Assign to operations**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/enterprise.js#L19)　`Prepare handoff` → `Assign to operations` → `Return to intake`
+**Same action · 同一步操作**　`Assign to operations` → `Owner · Operations`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Palantir · DESIGN.md](../../docs/gallery/palantir-design.png)](../../docs/gallery/palantir-design.png) | [![Palantir · DESIGN.md + UX.md](../../docs/gallery/palantir-design-ux.png)](../../docs/gallery/palantir-design-ux.png) |
 
-**UX.md**　`Prepare handoff` → `80 − 68 = 12`　·　Undo / 返回　`Close summary`
-
 Prepare an evidence summary tied to the case number. Update the handoff owner independently of the two original scan events. 转交时用案例号绑定两次扫描与差额，只变更责任人，保留原证据。
 
-**Try · 试一试**　`Assign to operations` → `Owner · Operations`
+### Try it · 试一试
 
-[UX.md · 01. Information architecture](../../UX.md#01-information-architecture) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-palantir)
+**给参与者的任务**　把库存差异交给运营。接手的人要查哪两条证据？移交是否意味着数量已对上？
+
+**试走路径**　准备交接，分派给运营，再退回受理，检查案例编号和差额。
+
+`Prepare handoff` → `Assign to operations` → `Return to intake`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Prepare handoff` → `80 − 68 = 12`　·　Undo / 返回　`Close summary`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 01. Information architecture](../../UX.md#01-information-architecture)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1005) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/enterprise.js#L33) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/enterprise.js#L26) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/enterprise.js#L19)
+
+</details>
 
 <!-- gallery:end -->
 

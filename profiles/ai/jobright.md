@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L77) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L65)
-
-[UX.md · 体验设计与取舍](../../ux/ai/jobright/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L117)
+[UX.md · 体验设计与取舍](../../ux/ai/jobright/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-jobright) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A candidate screening hybrid roles wants to reconsider a dismissal after checking evidence from a portfolio.
 
-**给参与者的任务**　有个混合办公的职位想再考虑一下。找回它并指出作品集中哪项经验能证明匹配。
-
-**试走路径**　检查无障碍作品匹配项，忽略职位，再撤销并确认匹配依据仍在。
-
-Both images follow **Dismiss**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L66)　`Check portfolio fit` → `Dismiss` → `Undo dismissal`
+**Same action · 同一步操作**　`Dismiss` → `1 job hidden`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Jobright · DESIGN.md](../../docs/gallery/jobright-design.png)](../../docs/gallery/jobright-design.png) | [![Jobright · DESIGN.md + UX.md](../../docs/gallery/jobright-design-ux.png)](../../docs/gallery/jobright-design-ux.png) |
 
-**UX.md**　`Check portfolio fit` → `Accessible forms`　·　Undo / 返回　`Hide criteria`
-
 Show which portfolio evidence supports each recommendation. Hiding a role must remove its explanation and undo must restore the original rank. 按职位展开匹配证据，忽略后同步移除该条依据，撤销时按原排序恢复。
 
-**Try · 试一试**　`Dismiss` → `1 job hidden`
+### Try it · 试一试
 
-[UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-jobright)
+**给参与者的任务**　有个混合办公的职位想再考虑一下。找回它并指出作品集中哪项经验能证明匹配。
+
+**试走路径**　检查无障碍作品匹配项，忽略职位，再撤销并确认匹配依据仍在。
+
+`Check portfolio fit` → `Dismiss` → `Undo dismissal`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Check portfolio fit` → `Accessible forms`　·　Undo / 返回　`Hide criteria`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L77) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L65) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L117) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L66)
+
+</details>
 
 <!-- gallery:end -->
 

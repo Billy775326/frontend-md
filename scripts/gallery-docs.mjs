@@ -4,7 +4,7 @@ import { chromium } from 'playwright'
 import { cases } from './enterprise-data.mjs'
 import { home } from './wiki-home.mjs'
 import {
-  categoryIntro, comparison, enterprise, guide, references, sectionLinks, seeAlso, topics, wiki,
+  categoryIntro, comparison, enterprise, guide, previewTable, references, sectionLinks, seeAlso, topics, wiki,
   categoryLink as gallery,
 } from './wiki-style.mjs'
 
@@ -83,19 +83,6 @@ const headings = read('UX.md').match(/^## \d\d\. .+$/gm)
 function ruleAnchor(heading) {
   return heading.toLowerCase().replace(/[^a-z0-9 ]/g, '').replaceAll(' ', '-')
 }
-function screenshot(item, prefix, mode) {
-  const alt = item.name + ' · ' + (mode === 'design' ? 'DESIGN.md' : 'DESIGN.md + UX.md')
-  const url = prefix + item.id + '-' + mode + '.png'
-  return `[![${alt}](${url})](${url})`
-}
-
-function preview(item, prefix) {
-  return [
-    '| DESIGN.md | DESIGN.md + UX.md |',
-    '| --- | --- |',
-    '| ' + screenshot(item, prefix, 'design') + ' | ' + screenshot(item, prefix, 'design-ux') + ' |',
-  ].join('\n')
-}
 const link = (label, url) => `[${label}](${url})`
 const start = '<!-- gallery:start -->'
 const end = '<!-- gallery:end -->'
@@ -166,27 +153,35 @@ for (const sample of examples) {
   sample.tradeOff = firstLine('Trade-off')
   sample.acceptance = firstLine('Acceptance case')
   checkSpec(sample)
+  const sources = [
+    link('Page data · 页面数据', sample.pageSource),
+    link('Interaction · 交互', sample.dataSource),
+    sample.uxCode !== sample.dataSource && link('UX code · 交互实现', sample.uxCode),
+    sample.routeCode && link('Journey · 流程实现', sample.routeCode),
+  ].filter(Boolean)
   const section = [
     start,
     '## UI and UX example',
-    'Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](' + sample.pageSource + ') · [Interaction · 交互](' + sample.dataSource + ')',
-    '[UX.md · 体验设计与取舍](../../ux/' + group + '/' + id + '/UX.md) · [UX code · 交互实现](' + sample.uxCode + ')',
+    [
+      link('UX.md · 体验设计与取舍', '../../ux/' + group + '/' + id + '/UX.md'),
+      link('Wiki walkthrough · 操作演示', exampleURL(sample)),
+      link('Run locally · 离线试用', '../../examples/gallery/README.md'),
+    ].join(' · '),
     sample.path,
+    '**Same action · 同一步操作**　`' + action + '` → `' + outcome + '`',
+    previewTable(name, ['design', 'design-ux'].map(mode => '../../docs/gallery/' + id + '-' + mode + '.png')),
+    sample.difference + ' ' + sample.change,
+    '### Try it · 试一试',
     '**给参与者的任务**　' + sample.prompt,
     '**试走路径**　' + sample.exercise,
-    'Both images follow **' + action + '**. 两版截图对应同一步操作。',
-    ...(sample.steps ? [link('Journey code · 流程实现', sample.routeCode) + '　' + sample.steps] : []),
-    preview(sample, '../../docs/gallery/'),
+    ...(sample.steps ? [sample.steps] : []),
+    '**Reset for a separate trial · 重置后另试**',
     sample.caption,
-    sample.difference + ' ' + sample.change,
-    '**Try · 试一试**　`' + action + '` → `' + outcome + '`',
-    '[UX.md · ' +
-      heading +
-      '](../../UX.md#' +
-      anchor +
-      ') · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](' +
-      exampleURL(sample) +
-      ')',
+    disclosure('Implementation and rules · 实现与规范', [
+      'Both views use the same fictional data. 两版使用相同的模拟数据。',
+      link('UX.md · ' + heading, '../../UX.md#' + anchor),
+      sources.join(' · '),
+    ].join('\n\n')),
     end,
   ].join('\n\n')
   const next = original.includes(start)

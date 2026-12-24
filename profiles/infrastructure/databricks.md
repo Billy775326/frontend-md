@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L373) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L62)
-
-[UX.md · 体验设计与取舍](../../ux/infrastructure/databricks/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L67)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/databricks/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-databricks) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A steward investigating a sales discrepancy needs the exact raw ancestor of a cleaned table.
 
-**给参与者的任务**　从清洗好的订单表追溯到原始记录。哪次作业连接两个版本，回来时在哪个版本？
-
-**试走路径**　追到原始订单，查看两段作业，再回到清洗表第四版核对路径。
-
-Both images follow **Trace upstream**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L36)　`Trace upstream` → `Show job path` → `Back to clean_orders · v4`
+**Same action · 同一步操作**　`Trace upstream` → `orders_raw`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Databricks · DESIGN.md](../../docs/gallery/databricks-design.png)](../../docs/gallery/databricks-design.png) | [![Databricks · DESIGN.md + UX.md](../../docs/gallery/databricks-design-ux.png)](../../docs/gallery/databricks-design-ux.png) |
 
-**UX.md**　`Show job path` → `28 → sales_daily`　·　Undo / 返回　`Hide job path`
-
 Turn the lineage path into a versioned job trace. Preserve the original dataset revision as earlier ancestors come into view. 沿血缘逐层查任务，固定目标数据版本，返回上一层时收起更早的链路。
 
-**Try · 试一试**　`Trace upstream` → `orders_raw`
+### Try it · 试一试
 
-[UX.md · 02. Navigation](../../UX.md#02-navigation) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-databricks)
+**给参与者的任务**　从清洗好的订单表追溯到原始记录。哪次作业连接两个版本，回来时在哪个版本？
+
+**试走路径**　追到原始订单，查看两段作业，再回到清洗表第四版核对路径。
+
+`Trace upstream` → `Show job path` → `Back to clean_orders · v4`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Show job path` → `28 → sales_daily`　·　Undo / 返回　`Hide job path`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 02. Navigation](../../UX.md#02-navigation)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L373) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L62) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L67) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L36)
+
+</details>
 
 <!-- gallery:end -->
 

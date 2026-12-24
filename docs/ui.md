@@ -1,8 +1,12 @@
 # Monitoring example workflow
 
-[All 134 examples](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Preview the layouts](https://github.com/Billy775326/frontend-md/wiki/UI)
+[Workflow gallery](https://github.com/Billy775326/frontend-md/wiki/Gallery) · [Preview the layouts](https://github.com/Billy775326/frontend-md/wiki/UI) · [Recovery walkthrough](https://github.com/Billy775326/frontend-md/wiki/UX) · [Blank worksheet](../templates/ui.md)
 
 One operator reviews synthetic tasks during a single page visit. A task has a stable ID, name, optional plan, latest sample counts and a run state. The example keeps all writes in memory. Reloading resets tasks and trash. There is no account, backend, scheduler or permanent delete.
+
+## Decision to test
+
+An operator needs to identify the unfinished batch before telling the team that work is complete. The running task stays readable and gives a reason for the edit restriction. A second link to the same record adds a stop for keyboard users. Keep one entry per task unless a shortcut leads to a different object or scope.
 
 ## Choose the surface
 
@@ -19,6 +23,15 @@ A person comparing completion counts benefits from [aligned fields](../profiles/
 | Trash item · recover | Restore in trash detail | Keep the original ID and order. Return to tasks to see it again. |
 
 The running task supports inspection only. Search matches the current language's title, preserves the query during inspection and clears on switching collections. Switching layouts preserves the selected record when it still matches. A filter that hides it selects the first match or clears the inspector. Closing an editor with changes raises a discard confirmation. Escape backs out of the top decision. A save in progress guards repeated submission until it resolves.
+
+## What survives an interruption
+
+| Starting point | Interruption | Expected result |
+| --- | --- | --- |
+| Task #3 is open in Review | Resize from 761 to 760 CSS pixels | The persistent inspector disappears. The task name opens a dialog. Closing it returns focus to the task. |
+| An edited name is unsaved | Simulate one failed save | The editor retains the draft. A retry updates the same ID. |
+| The query is `Mobile` | Save the name `Support review` | The saved record falls outside the filter. The confirmation offers to reveal it. |
+| A completed record is in Trash | Restore before reloading | Its original ID and position are available in the task list. |
 
 ## Manual review
 

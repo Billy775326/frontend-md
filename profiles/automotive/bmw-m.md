@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1021) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L14)
-
-[UX.md · 体验设计与取舍](../../ux/automotive/bmw-m/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L15)
+[UX.md · 体验设计与取舍](../../ux/automotive/bmw-m/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-bmw-m) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A circuit analyst wants the second sector duration without confusing elapsed lap time with split time.
 
-**给参与者的任务**　查看第四圈的第二段。该段实际用了多长时间，为什么和结束时刻不同？
-
-**试走路径**　定位第二段，显示分段计时，切回第一段核对边界。
-
-Both images follow **Sector 2**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/automotive.js#L11)　`Sector 2` → `Show splits` → `Sector 1`
+**Same action · 同一步操作**　`Sector 2` → `00:34 — 01:02`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![BMW M · DESIGN.md](../../docs/gallery/bmw-m-design.png)](../../docs/gallery/bmw-m-design.png) | [![BMW M · DESIGN.md + UX.md](../../docs/gallery/bmw-m-design-ux.png)](../../docs/gallery/bmw-m-design-ux.png) |
 
-**UX.md**　`Show splits` → `34 seconds`　·　Undo / 返回　`Hide splits`
-
 Scrub between sectors using the numbered controls. Put elapsed time beside the selected interval so a driver need not subtract timestamps. 在赛段时间轴上同时核对单段用时和起止时间，换段后更新定位。
 
-**Try · 试一试**　`Sector 2` → `00:34 — 01:02`
+### Try it · 试一试
 
-[UX.md · 03. Control selection](../../UX.md#03-control-selection) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-bmw-m)
+**给参与者的任务**　查看第四圈的第二段。该段实际用了多长时间，为什么和结束时刻不同？
+
+**试走路径**　定位第二段，显示分段计时，切回第一段核对边界。
+
+`Sector 2` → `Show splits` → `Sector 1`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Show splits` → `34 seconds`　·　Undo / 返回　`Hide splits`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 03. Control selection](../../UX.md#03-control-selection)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1021) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L14) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L15) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/automotive.js#L11)
+
+</details>
 
 <!-- gallery:end -->
 

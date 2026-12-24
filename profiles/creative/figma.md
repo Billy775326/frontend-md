@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L637) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L47)
-
-[UX.md · 体验设计与取舍](../../ux/creative/figma/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L42)
+[UX.md · 体验设计与取舍](../../ux/creative/figma/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-figma) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A collaborator needs to resolve one comment on a heading at high zoom and find it again.
 
-**给参与者的任务**　处理标题上的第三条批注。缩小画布后又想讨论，能否找到同一条意见？
-
-**试走路径**　放大到第三条批注，解决后缩回画板，再打开同一条。
-
-Both images follow **Zoom to pin 3**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L28)　`Zoom to pin 3` → `Resolve pin 03` → `Fit artboard` → `Reopen pin 03`
+**Same action · 同一步操作**　`Zoom to pin 3` → `200% · Heading`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Figma · DESIGN.md](../../docs/gallery/figma-design.png)](../../docs/gallery/figma-design.png) | [![Figma · DESIGN.md + UX.md](../../docs/gallery/figma-design-ux.png)](../../docs/gallery/figma-design-ux.png) |
 
-**UX.md**　`Resolve pin 03` → `03 ✓`　·　Undo / 返回　`Reopen pin 03`
-
 Bind resolution to pin 03 on the heading layer. Carry the state into close-up and allow reopening the discussion from the same pin. 把解决状态绑定到标题图层的 03 号批注，缩放后仍可重开该条讨论。
 
-**Try · 试一试**　`Zoom to pin 3` → `200% · Heading`
+### Try it · 试一试
 
-[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-figma)
+**给参与者的任务**　处理标题上的第三条批注。缩小画布后又想讨论，能否找到同一条意见？
+
+**试走路径**　放大到第三条批注，解决后缩回画板，再打开同一条。
+
+`Zoom to pin 3` → `Resolve pin 03` → `Fit artboard` → `Reopen pin 03`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Resolve pin 03` → `03 ✓`　·　Undo / 返回　`Reopen pin 03`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L637) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L47) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L42) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L28)
+
+</details>
 
 <!-- gallery:end -->
 

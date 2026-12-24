@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L725) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L80)
-
-[UX.md · 体验设计与取舍](../../ux/finance/nerdwallet/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L112)
+[UX.md · 体验设计与取舍](../../ux/finance/nerdwallet/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-nerdwallet) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A reader comparing sample plans needs to tell a monthly gap from a full-year difference.
 
-**给参与者的任务**　按同样的使用假设，两档方案全年相差多少？请说明它和单月差额的关系。
-
-**试走路径**　展开月差额，切换十二个月，核对年差额后回到单月。
-
-Both images follow **12 months**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L62)　`Calculate difference` → `12 months` → `1 month`
+**Same action · 同一步操作**　`12 months` → `12-month totals`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![NerdWallet · DESIGN.md](../../docs/gallery/nerdwallet-design.png)](../../docs/gallery/nerdwallet-design.png) | [![NerdWallet · DESIGN.md + UX.md](../../docs/gallery/nerdwallet-design-ux.png)](../../docs/gallery/nerdwallet-design-ux.png) |
 
-**UX.md**　`Calculate difference` → `1 × $4 = $4`　·　Undo / 返回　`Hide calculation`
-
 Compare the difference using the same term for both plans. Include the multiplier so switching periods cannot hide a change of units. 两方案按同一周期算差额，同时列出月差额和月份乘数。
 
-**Try · 试一试**　`12 months` → `12-month totals`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-nerdwallet)
+**给参与者的任务**　按同样的使用假设，两档方案全年相差多少？请说明它和单月差额的关系。
+
+**试走路径**　展开月差额，切换十二个月，核对年差额后回到单月。
+
+`Calculate difference` → `12 months` → `1 month`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Calculate difference` → `1 × $4 = $4`　·　Undo / 返回　`Hide calculation`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L725) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L80) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L112) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L62)
+
+</details>
 
 <!-- gallery:end -->
 

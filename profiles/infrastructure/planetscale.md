@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L429) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L148)
-
-[UX.md · 体验设计与取舍](../../ux/infrastructure/planetscale/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L173)
+[UX.md · 体验设计与取舍](../../ux/infrastructure/planetscale/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-planetscale) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A schema reviewer needs to catch a change that becomes destructive when branch direction reverses.
 
-**给参与者的任务**　调换两条分支的比较方向，哪个方向可能丢失已有地区数据？
-
-**试走路径**　查看两侧字段，交换源与目标，解释删除风险，再恢复方向。
-
-Both images follow **Swap branches**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L108)　`Compare schemas` → `Swap branches` → `Reset branches`
+**Same action · 同一步操作**　`Swap branches` → `DROP COLUMN`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![PlanetScale · DESIGN.md](../../docs/gallery/planetscale-design.png)](../../docs/gallery/planetscale-design.png) | [![PlanetScale · DESIGN.md + UX.md](../../docs/gallery/planetscale-design-ux.png)](../../docs/gallery/planetscale-design-ux.png) |
 
-**UX.md**　`Compare schemas` → `region absent`　·　Undo / 返回　`Hide schemas`
-
 Keep an explicit before and after schema beside the diff. Reversing branches must also reverse which side would lose values. 在差异下核对源和目标字段，交换分支时列的存在状态和数据风险同时翻转。
 
-**Try · 试一试**　`Swap branches` → `DROP COLUMN`
+### Try it · 试一试
 
-[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-planetscale)
+**给参与者的任务**　调换两条分支的比较方向，哪个方向可能丢失已有地区数据？
+
+**试走路径**　查看两侧字段，交换源与目标，解释删除风险，再恢复方向。
+
+`Compare schemas` → `Swap branches` → `Reset branches`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Compare schemas` → `region absent`　·　Undo / 返回　`Hide schemas`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L429) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/infrastructure.js#L148) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/infrastructure.js#L173) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/infrastructure.js#L108)
+
+</details>
 
 <!-- gallery:end -->
 

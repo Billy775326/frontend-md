@@ -10,29 +10,38 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L533) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/linear.app.js#L1)
-
-[UX.md · 体验设计与取舍](../../ux/productivity/linear.app/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/linear.app.js#L1)
+[UX.md · 体验设计与取舍](../../ux/productivity/linear.app/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-linear-app) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 Review the two mobile plans with the arrow keys. Mark a plan reviewed, filter to running tasks and reverse the review.
 
-**给参与者的任务**　审阅客服计划，再只查还在执行的工作。现在回去撤销那次审阅，哪条计划仍在运行？
-
-**试走路径**　切换到 Atlas，标记已审，再只看运行中。核对计划、问题与按钮同步切到 Orion。恢复全部后只撤销 Atlas 的审阅。
-
-Both images follow **Mobile support answers**. 两版截图对应同一步操作。
+**Same action · 同一步操作**　`Mobile support answers` → `#3 · Complete`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Linear · DESIGN.md](../../docs/gallery/linear.app-design.png)](../../docs/gallery/linear.app-design.png) | [![Linear · DESIGN.md + UX.md](../../docs/gallery/linear.app-design-ux.png)](../../docs/gallery/linear.app-design-ux.png) |
 
-**UX.md**　`Inspect question plan` → `Orion · 8 pending`　·　Undo / 返回　`Hide plan`
-
 Move between the two selected plans without leaving the split view. Recalculate remaining questions from the active result and retain the mobile scope. 在常驻详情中核对剩余问题，切换任务时更新对应计划和题数，保留移动端范围。
 
-**Try · 试一试**　`Mobile support answers` → `#3 · Complete`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-linear-app)
+**给参与者的任务**　审阅客服计划，再只查还在执行的工作。现在回去撤销那次审阅，哪条计划仍在运行？
+
+**试走路径**　切换到 Atlas，标记已审，再只看运行中。核对计划、问题与按钮同步切到 Orion。恢复全部后只撤销 Atlas 的审阅。
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Inspect question plan` → `Orion · 8 pending`　·　Undo / 返回　`Hide plan`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L533) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/journeys/linear.app.js#L1)
+
+</details>
 
 <!-- gallery:end -->
 

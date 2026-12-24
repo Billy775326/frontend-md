@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1045) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L48)
-
-[UX.md · 体验设计与取舍](../../ux/automotive/lamborghini/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L74)
+[UX.md · 体验设计与取舍](../../ux/automotive/lamborghini/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-lamborghini) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A buyer needs to isolate paint color from lighting or angle changes.
 
-**给参与者的任务**　在同一角度和光照下看两种涂装。结束对照后车身最终选的是哪一种？
-
-**试走路径**　选冰川蓝，打开同角度对照，返回金色检查光照条件。
-
-Both images follow **Glacier blue**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/automotive.js#L37)　`Glacier blue` → `Compare paints` → `Solar gold` → `Single car`
+**Same action · 同一步操作**　`Glacier blue` → `Blue selected`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Lamborghini · DESIGN.md](../../docs/gallery/lamborghini-design.png)](../../docs/gallery/lamborghini-design.png) | [![Lamborghini · DESIGN.md + UX.md](../../docs/gallery/lamborghini-design-ux.png)](../../docs/gallery/lamborghini-design-ux.png) |
 
-**UX.md**　`Compare paints` → `Fixed lighting`　·　Undo / 返回　`Single car`
-
 Put both finishes under the same studio light for comparison. Leave the selection and camera independent of comparison mode. 在同一机位并排看两种车漆，切换选择不会改变光照或取景。
 
-**Try · 试一试**　`Glacier blue` → `Blue selected`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-lamborghini)
+**给参与者的任务**　在同一角度和光照下看两种涂装。结束对照后车身最终选的是哪一种？
+
+**试走路径**　选冰川蓝，打开同角度对照，返回金色检查光照条件。
+
+`Glacier blue` → `Compare paints` → `Solar gold` → `Single car`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Compare paints` → `Fixed lighting`　·　Undo / 返回　`Single car`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L1045) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/automotive.js#L48) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/automotive.js#L74) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/automotive.js#L37)
+
+</details>
 
 <!-- gallery:end -->
 

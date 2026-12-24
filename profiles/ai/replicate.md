@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L149) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L184)
-
-[UX.md · 体验设计与取舍](../../ux/ai/replicate/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L285)
+[UX.md · 体验设计与取舍](../../ux/ai/replicate/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-replicate) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A designer tweaking a seed wants to send a colleague the parameters that produced the saved image.
 
-**给参与者的任务**　你改了下次实验的种子，但同事想重现已经保存的那幅山景。该把哪套参数发给他？
-
-**试走路径**　改变种子，对比快照与草稿，再还原并确认没有差异。
-
-Both images follow **Change seed to 92**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L164)　`Change seed to 92` → `Diff parameters` → `Revert to 41`
+**Same action · 同一步操作**　`Change seed to 92` → `Unsaved seed 92`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Replicate · DESIGN.md](../../docs/gallery/replicate-design.png)](../../docs/gallery/replicate-design.png) | [![Replicate · DESIGN.md + UX.md](../../docs/gallery/replicate-design-ux.png)](../../docs/gallery/replicate-design-ux.png) |
 
-**UX.md**　`Diff parameters` → `No changes`　·　Undo / 返回　`Close diff`
-
 Keep the saved run immutable. Compare pending parameters against the snapshot and flag exactly what a new run would change. 把已生成图片的参数锁定为快照，调整种子后可逐项比较，恢复后差异归零。
 
-**Try · 试一试**　`Change seed to 92` → `Unsaved seed 92`
+### Try it · 试一试
 
-[UX.md · 11. State retention](../../UX.md#11-state-retention) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-replicate)
+**给参与者的任务**　你改了下次实验的种子，但同事想重现已经保存的那幅山景。该把哪套参数发给他？
+
+**试走路径**　改变种子，对比快照与草稿，再还原并确认没有差异。
+
+`Change seed to 92` → `Diff parameters` → `Revert to 41`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Diff parameters` → `No changes`　·　Undo / 返回　`Close diff`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 11. State retention](../../UX.md#11-state-retention)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L149) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L184) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L285) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L164)
+
+</details>
 
 <!-- gallery:end -->
 

@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L237) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L61)
-
-[UX.md · 体验设计与取舍](../../ux/developer-tools/jenkins/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L86)
+[UX.md · 体验设计与取舍](../../ux/developer-tools/jenkins/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-jenkins) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A build owner wants a stable failure line while a log continues to grow.
 
-**给参与者的任务**　构建日志还在增长。找到最初缺少的文件，读完最新输出后再回到那一行。
-
-**试走路径**　定位第 82 行并固定，返回最新日志，再用阶段入口核对文件名。
-
-Both images follow **Jump to error**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L54)　`Jump to error` → `Pin failure` → `Back to latest` → `Jump to error`
+**Same action · 同一步操作**　`Jump to error` → `Line 082`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Jenkins · DESIGN.md](../../docs/gallery/jenkins-design.png)](../../docs/gallery/jenkins-design.png) | [![Jenkins · DESIGN.md + UX.md](../../docs/gallery/jenkins-design-ux.png)](../../docs/gallery/jenkins-design-ux.png) |
 
-**UX.md**　`Pin failure` → `082 · missing sample.csv`　·　Undo / 返回　`Remove bookmark`
-
 Bookmark the failed line independently of the latest output. Preserve line numbers when switching between the error and the tail. 把失败行固定为书签，切回实时日志后仍保留原行号和错误上下文。
 
-**Try · 试一试**　`Jump to error` → `Line 082`
+### Try it · 试一试
 
-[UX.md · 02. Navigation](../../UX.md#02-navigation) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-jenkins)
+**给参与者的任务**　构建日志还在增长。找到最初缺少的文件，读完最新输出后再回到那一行。
+
+**试走路径**　定位第 82 行并固定，返回最新日志，再用阶段入口核对文件名。
+
+`Jump to error` → `Pin failure` → `Back to latest` → `Jump to error`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Pin failure` → `082 · missing sample.csv`　·　Undo / 返回　`Remove bookmark`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 02. Navigation](../../UX.md#02-navigation)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L237) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/developer-tools.js#L61) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/developer-tools.js#L86) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/developer-tools.js#L54)
+
+</details>
 
 <!-- gallery:end -->
 

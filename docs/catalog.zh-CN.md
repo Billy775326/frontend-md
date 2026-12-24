@@ -1,13 +1,16 @@
 # 按业务任务选择交互方案
 
-[企业应用 · 员工自助、业务后台、现场作业与系统管理](../enterprise/README.md)
+[项目首页](README.zh-CN.md) · [English catalog](../profiles/README.md) · [体验设计与取舍](../ux/README.md) · [Wiki 对照图](https://github.com/Billy775326/frontend-md/wiki/Gallery)
 
-[体验设计与取舍目录](../ux/README.md) · [English catalog](../profiles/README.md) · [项目首页](README.zh-CN.md) · [中文交互规范](UX.zh-CN.md)
+从 **11 类、134 套视觉参考**中找出最接近的任务。点击名称查看同一步操作的两版效果、舍弃另一种布局的原因和验收条件。打开案例中的 **UX.md** 可查看连续操作，**Layout** 和 **Components** 指向原始设计依据。
 
-11 类共 134 套。先找最接近的任务，再看视觉语言是否适合当前页面。点击名称查看英文方案、原始设计依据、取舍理由和验收场景。每套只示范一种用法，同一视觉风格可以支持多种业务流程。
+审批、库存和权限管理可[按岗位选企业案例](../enterprise/README.zh-CN.md)。选定后[离线试用](../examples/gallery/README.md)，用[流程工作表](../templates/ui.md)记录自己项目的约束。
 
-下表是本项目的设计提案。每套都有[DESIGN.md 与 DESIGN.md + UX.md 两版整页对照](https://github.com/Billy775326/frontend-md/wiki/Gallery)、[本地交互示例](../examples/gallery/README.md)及主任务和专属交互的浏览器检查。完整验收场景仍需结合实际产品验证。采用前请对照项目现有组件，使用[流程模板](../templates/ui.md)记录实际决策。[来源与许可](../THIRD_PARTY_NOTICES.md)
+<a id="categories"></a>
 
+**分类**
+
+[AI](#ai) · [开发工具](#developer-tools) · [基础设施](#infrastructure) · [生产力](#productivity) · [设计](#creative) · [金融](#finance) · [电商](#commerce) · [媒体](#media) · [企业咨询](#enterprise) · [汽车](#automotive) · [复古网页](#retro)
 
 <a id="ai"></a>
 
@@ -39,6 +42,8 @@
 | [VoltAgent](../profiles/ai/voltagent.md) | 智能体事件排查 | 深色日志用亮绿定位当前事件，查看旧失败时暂停跟随并提示新增数量。 |
 | [xAI](../profiles/ai/x.ai.md) | 模型版本变更阅读 | 深色页面用描边选项切换版本，兼容性说明紧跟变化项，便于核对迁移影响。 |
 
+[↑ 分类](#categories)
+
 <a id="developer-tools"></a>
 
 ## 开发工具与 IDE（18）
@@ -63,6 +68,8 @@
 | [Vercel](../profiles/developer-tools/vercel.md) | 预览环境比对 | 黑白层级突出环境与提交，预览和上线分离，切换版本后先核对目标。 |
 | [Vite](../profiles/developer-tools/vite.md) | 构建耗时分析 | 暗色分格按统一刻度展示耗时，键盘选中分段后核对插件与明细。 |
 | [Warp](../profiles/developer-tools/warp.md) | 历史命令复用 | 暖灰终端按命令分块，历史记录先填入编辑区，检查当前路径后再运行。 |
+
+[↑ 分类](#categories)
 
 <a id="infrastructure"></a>
 
@@ -89,6 +96,8 @@
 | [Snowflake](../profiles/infrastructure/snowflake.md) | 计算用量核对 | 冷灰分区按时间对齐用量，跨日峰值展开时标明日期和时区。 |
 | [Supabase](../profiles/infrastructure/supabase.md) | 数据库单行编辑 | 绿色保存只作用于当前主键，表格重新排序不改变编辑对象。 |
 
+[↑ 分类](#categories)
+
 <a id="productivity"></a>
 
 ## 生产力与 SaaS（16）
@@ -112,6 +121,8 @@
 | [Todoist](../profiles/productivity/todoist.md) | 快速记录待办 | 暖白底单一红色入口优先记录标题，移除识别出的日期不破坏原文。 |
 | [Zapier](../profiles/productivity/zapier.md) | 自动化步骤验证 | 暖色步骤区展示输入、映射与结果，上游修改后标出待重测的下游步骤。 |
 
+[↑ 分类](#categories)
+
 <a id="creative"></a>
 
 ## 设计与创意工具（8）
@@ -126,6 +137,8 @@
 | [Miro](../profiles/creative/miro.md) | 白板投票主持 | 亮黄会话栏显示余票，投票绑定白板对象，移动后票数不变。 |
 | [Sketch](../profiles/creative/sketch.md) | 组件覆盖值比较 | 灰底等比例并排展示母版与实例，单独重置文案时保留间距与图标。 |
 | [Webflow](../profiles/creative/webflow.md) | 站点发布检查 | 深色边栏列出阻塞项，点击定位白色预览中的元素，修复后保留其他问题。 |
+
+[↑ 分类](#categories)
 
 <a id="finance"></a>
 
@@ -147,6 +160,8 @@
 | [Stripe](../profiles/finance/stripe.md) | 事件投递排查 | 靛色重试入口绑定具体端点，成功目标不重复投递。 |
 | [Wise](../profiles/finance/wise.md) | 转账报价复核 | 粗体并列两端金额，过期保留输入，更新费用后重新核对。 |
 
+[↑ 分类](#categories)
+
 <a id="commerce"></a>
 
 ## 电商与零售（7）
@@ -160,6 +175,8 @@
 | [Saint Laurent](../profiles/commerce/ysl.md) | 服装细节查看 | 方正留白让服装图优先，放大控件避开细节，关闭后保留尺码配色。 |
 | [Shopify](../profiles/commerce/shopify.md) | 店铺主题试装 | 深色画廊选主题，浅色预览验证真实商品长度，试装不改变线上主题。 |
 | [Starbucks](../profiles/commerce/starbucks.md) | 自取饮品定制 | 暖白分组定制饮品，绿色摘要保留门店与规格，切店只提示失效选项。 |
+
+[↑ 分类](#categories)
 
 <a id="media"></a>
 
@@ -187,6 +204,8 @@
 | [Vodafone](../profiles/media/vodafone.md) | 通信套餐余量核对 | 白底分列流量、分钟与漫游额度，各自显示单位和重置日期。 |
 | [WIRED](../profiles/media/wired.md) | 长篇专题阅读 | 黑白杂志标题配章节锚点，放大插图后回到引用段落。 |
 
+[↑ 分类](#categories)
+
 <a id="enterprise"></a>
 
 ## 企业与咨询（3）
@@ -196,6 +215,8 @@
 | [Deloitte](../profiles/enterprise/deloitte.md) | 行业顾问匹配 | 深色导航逐层选择行业与地区，咨询表沿用已选服务，返回保留筛选。 |
 | [McKinsey](../profiles/enterprise/mckinsey.md) | 研究图表核验 | 轻量大标题引入报告，编号图表就近展示口径与来源，返回时保留时期。 |
 | [Palantir](../profiles/enterprise/palantir.md) | 运营异常研判 | 标题直述异常，证据链接到时间线，转交后保留原案例与依据。 |
+
+[↑ 分类](#categories)
 
 <a id="automotive"></a>
 
@@ -211,6 +232,8 @@
 | [Renault](../profiles/automotive/renault.md) | 选装组合配置 | 黄色标记已选套件，冲突先预览替换范围，取消后保留原组合。 |
 | [Tesla](../profiles/automotive/tesla.md) | 车辆配置续选 | 全屏展台固定简短摘要，回到首步修改后保留兼容的后续选择。 |
 
+[↑ 分类](#categories)
+
 <a id="retro"></a>
 
 ## 复古网页（2）
@@ -219,3 +242,5 @@
 | --- | --- | --- |
 | [Dell (1996)](../profiles/retro/dell-1996.md) | 复古产品目录导航 | 复古色带配文本目录，关闭图片仍可按型号查找和键盘访问。 |
 | [Nintendo.com (2001)](../profiles/retro/nintendo-2001.md) | 复古媒体库浏览 | 金属面板配琥珀色选中态和文字标识，减少动效时仍能用键盘切换。 |
+
+[↑ 分类](#categories)

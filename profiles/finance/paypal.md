@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L733) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L91)
-
-[UX.md · 体验设计与取舍](../../ux/finance/paypal/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L127)
+[UX.md · 体验设计与取舍](../../ux/finance/paypal/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-paypal) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A recipient has two equal requests and must find the one for train tickets by requester and ID.
 
-**给参与者的任务**　两个请求金额相同。找出那笔车票请求，核对请求人和编号，先不付款。
-
-**试走路径**　先核对 91 的请求人，切到 92 找出车票，再回到原请求。
-
-Both images follow **Request 92**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L71)　`Verify requester` → `Request 92` → `Request 91`
+**Same action · 同一步操作**　`Request 92` → `Rina Patel`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![PayPal · DESIGN.md](../../docs/gallery/paypal-design.png)](../../docs/gallery/paypal-design.png) | [![PayPal · DESIGN.md + UX.md](../../docs/gallery/paypal-design-ux.png)](../../docs/gallery/paypal-design-ux.png) |
 
-**UX.md**　`Verify requester` → `Evan Park · #91`　·　Undo / 返回　`Close verification`
-
 Resolve equal amounts by requester and purpose. Show the selected request ID with the currency in the review step, including on phones. 同额请求在复核时把姓名、用途、请求号和币种一起展示，避免选错人。
 
-**Try · 试一试**　`Request 92` → `Rina Patel`
+### Try it · 试一试
 
-[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-paypal)
+**给参与者的任务**　两个请求金额相同。找出那笔车票请求，核对请求人和编号，先不付款。
+
+**试走路径**　先核对 91 的请求人，切到 92 找出车票，再回到原请求。
+
+`Verify requester` → `Request 92` → `Request 91`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Verify requester` → `Evan Park · #91`　·　Undo / 返回　`Close verification`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 04. Actions and consequences](../../UX.md#04-actions-and-consequences)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L733) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L91) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L127) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L71)
+
+</details>
 
 <!-- gallery:end -->
 

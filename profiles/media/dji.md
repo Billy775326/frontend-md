@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L861) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L26)
-
-[UX.md · 体验设计与取舍](../../ux/media/dji/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L29)
+[UX.md · 体验设计与取舍](../../ux/media/dji/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-dji) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A videographer choosing a coastal shot needs the lens details that belong to that frame.
 
-**给参与者的任务**　同事想重拍海岸那一帧。告诉他对应的设备和镜头参数，避免拿到山顶照片的设置。
-
-**试走路径**　切到海岸画面，对照两台设备，回到山顶检查镜头和曝光值。
-
-Both images follow **Coast**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L19)　`Coast` → `Compare shots` → `Summit`
+**Same action · 同一步操作**　`Coast` → `24 mm`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![DJI · DESIGN.md](../../docs/gallery/dji-design.png)](../../docs/gallery/dji-design.png) | [![DJI · DESIGN.md + UX.md](../../docs/gallery/dji-design-ux.png)](../../docs/gallery/dji-design-ux.png) |
 
-**UX.md**　`Compare shots` → `Coast · Air 2`　·　Undo / 返回　`Single frame`
-
 Keep the frame and its capture settings together. Use a contact sheet to compare focal lengths without losing which camera took each shot. 对照样片时把机身和镜头参数固定在各自照片下，当前场景单独标记。
 
-**Try · 试一试**　`Coast` → `24 mm`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-dji)
+**给参与者的任务**　同事想重拍海岸那一帧。告诉他对应的设备和镜头参数，避免拿到山顶照片的设置。
+
+**试走路径**　切到海岸画面，对照两台设备，回到山顶检查镜头和曝光值。
+
+`Coast` → `Compare shots` → `Summit`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Compare shots` → `Coast · Air 2`　·　Undo / 返回　`Single frame`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L861) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L26) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L29) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L19)
+
+</details>
 
 <!-- gallery:end -->
 

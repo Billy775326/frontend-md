@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L693) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L27)
-
-[UX.md · 体验设计与取舍](../../ux/finance/coinbase/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L35)
+[UX.md · 体验设计与取舍](../../ux/finance/coinbase/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-coinbase) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A wallet owner wants to reconcile a pending transfer with the settled balance exactly once.
 
-**给参与者的任务**　待处理的三单位到账后，账面有多少？为什么不能把收据金额再加一次？
-
-**试走路径**　先看待处理凭据，完成转账模拟，核对同一编号和余额，再重放。
-
-Both images follow **Complete transfer**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L19)　`View TR-907 receipt` → `Complete transfer` → `Replay pending status`
+**Same action · 同一步操作**　`Complete transfer` → `Settled balance · 8`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Coinbase · DESIGN.md](../../docs/gallery/coinbase-design.png)](../../docs/gallery/coinbase-design.png) | [![Coinbase · DESIGN.md + UX.md](../../docs/gallery/coinbase-design-ux.png)](../../docs/gallery/coinbase-design-ux.png) |
 
-**UX.md**　`View TR-907 receipt` → `Pending · 3 AUR`　·　Undo / 返回　`Close receipt`
-
 Reconcile the balance by transaction ID. Move the transfer from pending to settled only once and show the arithmetic on the receipt. 打开同一流水凭据，待入账金额单列，完成后核对余额只增加一次。
 
-**Try · 试一试**　`Complete transfer` → `Settled balance · 8`
+### Try it · 试一试
 
-[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-coinbase)
+**给参与者的任务**　待处理的三单位到账后，账面有多少？为什么不能把收据金额再加一次？
+
+**试走路径**　先看待处理凭据，完成转账模拟，核对同一编号和余额，再重放。
+
+`View TR-907 receipt` → `Complete transfer` → `Replay pending status`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`View TR-907 receipt` → `Pending · 3 AUR`　·　Undo / 返回　`Close receipt`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L693) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L27) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L35) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L19)
+
+</details>
 
 <!-- gallery:end -->
 

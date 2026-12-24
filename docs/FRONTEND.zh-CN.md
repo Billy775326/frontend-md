@@ -46,6 +46,18 @@
 | [IBM](../ux/media/ibm/UX.md) 的哪批任务还有余量 | 平面对齐的列，每行只用任务名进入 | 跨行比较进度，取消改名后仍能看到原来的筛选结果 |
 | [Apple](../ux/media/apple/UX.md) 的选配是否正确 | 产品大图、留白与简短标题 | 切换视角、复核并返回，容量和外观保持一致 |
 
+## 企业流程中的判断
+
+涉及岗位权限或记录状态时，先[按岗位选择流程](../enterprise/README.zh-CN.md)。以批量休假审批为例，三份文档分别回答不同的问题。
+
+| 要确认什么 | 从哪里看 |
+| --- | --- |
+| 参考项目实现了什么？ | [WORKFLOW.md](../enterprise/days/WORKFLOW.md) 指向指定版本中处理选择范围和可用操作的源码。 |
+| 哪些信息需要一直看得见？ | [DESIGN.md](../enterprise/days/DESIGN.md) 把勾选数量放在申请列表上方。 |
+| 用户可能误判什么？ | [UX.md](../enterprise/days/UX.md) 区分已排期和待审批的申请。取消勾选已排期的申请后，才可以批准剩余申请。 |
+
+查看[批量休假审批对照](https://github.com/Billy775326/frontend-md/wiki/Enterprise-zh-CN#user-content-example-days)。取消勾选 Ivy 前，先判断操作会影响哪些申请。确认前和撤销后都核对选中的人。
+
 ## 迁移到自己的产品
 
 先用[通用 UX 规则](UX.zh-CN.md)处理可访问性与恢复，再看[分类](../ux/README.md)里有哪些共同难题，结合一套模板的 DESIGN.md 和 UX.md 做选择。最后在[业务文档](../templates/ui.md)里写明真实权限、设备、数据量和出错代价。例如 IBM 与 Linear 使用同两条记录。跨行比较要看齐各项数字，连续审阅则需要随时知道正在看哪个任务。业务目的改变时，重新判断哪些信息必须同时可见。

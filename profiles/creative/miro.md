@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L653) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L74)
-
-[UX.md · 体验设计与取舍](../../ux/creative/miro/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L72)
+[UX.md · 体验设计与取舍](../../ux/creative/miro/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-miro) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A workshop host needs a vote to follow an idea even after cards trade places.
 
-**给参与者的任务**　给想法 B 一票，再把它移到首位。收回一票以后，A 和 B 各有几票？
-
-**试走路径**　投给 B，移到第一格，撤回一票再还原布局，核对票没有留在位置上。
-
-Both images follow **Move idea B**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L64)　`Vote for B` → `Move idea B` → `Withdraw vote` → `Undo move`
+**Same action · 同一步操作**　`Move idea B` → `now in slot 1`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![Miro · DESIGN.md](../../docs/gallery/miro-design.png)](../../docs/gallery/miro-design.png) | [![Miro · DESIGN.md + UX.md](../../docs/gallery/miro-design-ux.png)](../../docs/gallery/miro-design-ux.png) |
 
-**UX.md**　`Vote for B` → `B · 5 votes`　·　Undo / 返回　`Withdraw vote`
-
 Tie each ballot to the idea ID. Moving B changes only its slot, while undoing the vote returns exactly one credit. 投票绑定想法 B，移动位置不丢票，撤票时返还一次额度。
 
-**Try · 试一试**　`Move idea B` → `now in slot 1`
+### Try it · 试一试
 
-[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-miro)
+**给参与者的任务**　给想法 B 一票，再把它移到首位。收回一票以后，A 和 B 各有几票？
+
+**试走路径**　投给 B，移到第一格，撤回一票再还原布局，核对票没有留在位置上。
+
+`Vote for B` → `Move idea B` → `Withdraw vote` → `Undo move`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Vote for B` → `B · 5 votes`　·　Undo / 返回　`Withdraw vote`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L653) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/creative.js#L74) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/creative.js#L72) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/creative.js#L64)
+
+</details>
 
 <!-- gallery:end -->
 

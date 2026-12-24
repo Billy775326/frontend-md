@@ -8,31 +8,40 @@
 
 ## UI and UX example
 
-Same task and fictional data · 两版使用相同的演示数据　[Page · 页面](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L517) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L51)
-
-[UX.md · 体验设计与取舍](../../ux/productivity/gitbook/UX.md) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L61)
+[UX.md · 体验设计与取舍](../../ux/productivity/gitbook/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-gitbook) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
 A maintainer reading older documentation needs a valid ancestor when the selected topic is missing.
 
-**给参与者的任务**　你维护的旧版缺少当前章节。找到旧版最接近的可用说明，再回新版原主题。
-
-**试走路径**　切到旧版，打开导入概览，回到主题并恢复新版，核对原路径。
-
-Both images follow **Version 1**. 两版截图对应同一步操作。
-
-[Journey code · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L39)　`Version 1` → `Open Imports overview` → `Return to topic` → `Return to v2`
+**Same action · 同一步操作**　`Version 1` → `Unavailable in v1`
 
 | DESIGN.md | DESIGN.md + UX.md |
 | --- | --- |
 | [![GitBook · DESIGN.md](../../docs/gallery/gitbook-design.png)](../../docs/gallery/gitbook-design.png) | [![GitBook · DESIGN.md + UX.md](../../docs/gallery/gitbook-design-ux.png)](../../docs/gallery/gitbook-design-ux.png) |
 
-**UX.md**　`Open Imports overview` → `Imports overview · v2`　·　Undo / 返回　`Return to topic`
-
 Open the nearest shared parent when a version lacks the topic. Keep the requested path so returning to v2 can recover the example. 旧版缺页时查看最近的共有父级，返回新版仍定位到原章节。
 
-**Try · 试一试**　`Version 1` → `Unavailable in v1`
+### Try it · 试一试
 
-[UX.md · 02. Navigation](../../UX.md#02-navigation) · [Run locally](../../examples/gallery/README.md) · [Wiki gallery](https://github.com/Billy775326/frontend-md/wiki/Example-gitbook)
+**给参与者的任务**　你维护的旧版缺少当前章节。找到旧版最接近的可用说明，再回新版原主题。
+
+**试走路径**　切到旧版，打开导入概览，回到主题并恢复新版，核对原路径。
+
+`Version 1` → `Open Imports overview` → `Return to topic` → `Return to v2`
+
+**Reset for a separate trial · 重置后另试**
+
+**UX.md**　`Open Imports overview` → `Imports overview · v2`　·　Undo / 返回　`Return to topic`
+
+<details>
+<summary>Implementation and rules · 实现与规范</summary>
+
+Both views use the same fictional data. 两版使用相同的模拟数据。
+
+[UX.md · 02. Navigation](../../UX.md#02-navigation)
+
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L517) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/productivity.js#L51) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/productivity.js#L61) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/productivity.js#L39)
+
+</details>
 
 <!-- gallery:end -->
 
