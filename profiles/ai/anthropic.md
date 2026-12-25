@@ -28,7 +28,7 @@ Anchor the study limits to Finding 03. Keep the passage on screen so readers can
 
 **Reset for a separate trial · 重置后另试**
 
-**UX.md**　`Check study scope` → `12 desktop sessions`　·　Undo / 返回　`Hide scope`
+**UX.md**　`Check phone evidence` → `No phone sessions`　·　Undo / 返回　`Show desktop result`
 
 <details>
 <summary>Implementation and rules · 实现与规范</summary>

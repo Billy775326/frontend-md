@@ -69,6 +69,62 @@
   #scene .paper button { min-height:42px }
 }
 
+/* Keep the abstract and its actions in place while checking another audience. */
+#scene .reading-brief .paper-heading { padding-block:clamp(28px,3.25cqw,56px) }
+#scene .reading-brief .folio { word-spacing:normal; letter-spacing:.04em }
+#scene .reading-brief .abstract { display:grid; margin:20px 0 24px }
+#scene .reading-brief .abstract p { grid-area:1/1; max-width:38ch; text-wrap:pretty; font-size:clamp(19px,1.82cqw,27px); line-height:1.38 }
+#scene .reading-brief .abstract [aria-hidden=true] { visibility:hidden }
+#scene .reading-brief .abstract strong { font-weight:600 }
+#scene .reading-brief .byline { margin-top:15px; min-height:0; font:14px/1.5 Arial,sans-serif }
+#scene .reading-brief .lead-actions { display:grid; grid-template-columns:140px 186px; gap:9px; align-items:stretch; max-width:100% }
+#scene .reading-brief .lead-actions button { text-align:center; padding:8px 6px; min-height:40px }
+#scene .reading-brief .lead-actions [data-alternate] { color:#141413; border:1px solid #a09d90; background:transparent }
+#scene .reading-brief .lead-actions [data-alternate]:hover { background:#edeae2 }
+#scene .reading-brief .manuscript { width:min(87.5%,870px); padding-block:10px 50px }
+#scene .reading-brief .finding { grid-template-columns:clamp(38px,5cqw,66px) minmax(0,1fr); padding:20px 0 24px }
+#scene .reading-brief .finding .number { line-height:38px; font-size:15px; font-variant-numeric:tabular-nums }
+#scene .reading-brief .finding-head { display:flex; align-items:baseline; justify-content:space-between; gap:0 16px; flex-wrap:wrap; margin-bottom:4px }
+#scene .reading-brief .finding-head h3 { margin:0; font-size:19px; line-height:38px }
+#scene .reading-brief .finding-head button { margin-left:auto; font-size:15px; white-space:nowrap; text-decoration-color:#939083; min-height:38px }
+#scene .reading-brief .finding-head button[aria-expanded=true] { text-decoration-color:currentColor }
+#scene .reading-brief .finding-head + p { max-width:57ch; text-wrap:pretty }
+#scene .reading-brief .closing { margin-left:clamp(38px,5cqw,66px); text-wrap:pretty }
+#scene .reading-brief .citation { margin-top:18px; padding:clamp(18px,2.5cqw,30px); background:#f2f0e8; border-top:1px solid #cbc8b9 }
+#scene .reading-brief .audience-row { padding:0; border:0; margin:16px 0 0 }
+#scene .reading-brief .evidence-key { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; align-items:center }
+#scene .reading-brief .evidence-key > :last-child { grid-column:1/-1; color:#49483f }
+#scene .reading-brief .wording { padding:15px 0 0; border-top:1px solid #cbc8b9; text-wrap:pretty }
+#scene .reading-brief .citation .text-link { margin-top:10px }
+#scene .reading-brief .note-recovery { font:15px/1.4 Arial,sans-serif; margin-top:14px }
+#scene .reading-brief .brief-note { margin-top:18px }
+#scene .reading-brief .note-recovery button { margin-left:8px }
+@container (max-width:700px) {
+  #scene .reading-brief .paper-heading { display:grid; grid-template-columns:minmax(0,77fr) minmax(0,23fr); gap:0; padding-block:28px }
+  #scene .reading-brief .headline { display:contents }
+  #scene .reading-brief .headline > * { grid-column:1/-1 }
+  #scene .reading-brief .study-plate { grid-area:2/2; width:100%; margin:0 }
+  #scene .reading-brief .headline h2 { grid-area:2/1; margin:20px 0; line-height:1.05 }
+  #scene .reading-brief .abstract { margin-top:0 }
+  #scene .reading-brief .abstract p { max-width:44ch; font-size:clamp(18px,4.8cqw,22px) }
+  #scene .reading-brief .lead-actions { grid-template-columns:minmax(0,4fr) minmax(0,5fr); max-width:356px }
+  #scene .reading-brief .lead-actions button { min-height:44px; font-size:14px; padding-inline:4px }
+  #scene .reading-brief .byline { font-size:13px }
+  #scene .reading-brief .finding { padding:16px 0 20px; grid-template-columns:30px minmax(0,1fr) }
+  #scene .reading-brief .finding-head { gap:0 6px; align-items:center }
+  #scene .reading-brief .finding-head h3 { font-size:16px; line-height:1.3; flex:1; min-width:0; text-wrap:balance }
+  #scene .reading-brief .finding-head button { font-size:14px; padding-inline:0; min-height:44px }
+  #scene .reading-brief .finding .number { line-height:44px; font-size:13px }
+  #scene .reading-brief .closing { margin-left:30px }
+  #scene .reading-brief .citation { margin-left:-30px; font-size:18px }
+  #scene .reading-brief .evidence-key { display:flex; gap:8px 0; align-items:start; flex-direction:column }
+}
+@container (max-width:370px) {
+  #scene .reading-brief .lead-actions { grid-template-columns:1fr }
+  #scene .reading-brief .folio { font-size:11px; letter-spacing:0 }
+  #scene .reading-brief .finding-head h3 { font-size:15px }
+}
+
 /* Manuscript */
 #scene .writer { color:#201e1a; background:#faf9f5 }
 #scene .writer .imprint strong { font:600 26px Georgia,serif }

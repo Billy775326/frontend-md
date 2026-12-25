@@ -90,6 +90,26 @@ try {
       await fits()
     }
 
+    const readingPositions = () =>
+      scene.locator('.finding').evaluateAll(rows => rows.map(row => row.offsetTop))
+    const positions = await readingPositions()
+    await hit('Check phone evidence')
+    assert.deepEqual(await readingPositions(), positions)
+    await hit('Cite limitation')
+    await text('No phone sessions')
+    assert.equal(await button('Phone').getAttribute('aria-pressed'), 'true')
+    await hit('Add to brief')
+    await hit('Desktop')
+    await hit('Replace brief note')
+    await hit('Undo replacement')
+    assert.match(await scene.locator('.brief-note').innerText(), /no phone readers/)
+    await hit('Remove note')
+    await hit('Undo removal')
+    assert.match(await scene.locator('.brief-note').innerText(), /no phone readers/)
+    await page.keyboard.press('Escape')
+    await focus('Cite finding 03')
+    await fits()
+
     await open('claude')
     await hit('Accept revision')
     await hit('Suggestion 2')

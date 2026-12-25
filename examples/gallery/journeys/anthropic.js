@@ -4,32 +4,50 @@ journey('anthropic', {
   outcome: 'Appendix C',
   why: 'Anchor the study limits to Finding 03. Keep the passage on screen so readers can judge whether the evidence applies to them.',
   zh: '在引句旁就能核对样本范围，展开附录时仍看得见论点。',
-  extra: 'Check study scope',
-  undo: 'Hide scope',
-  expected: '12 desktop sessions',
+  extra: 'Check phone evidence',
+  undo: 'Show desktop result',
+  expected: 'No phone sessions',
   journey:
     'Read the third finding, check who was studied and return to the same sentence. Open the second citation to try a failed lookup.',
   journeyZh: '从第三条结论核实样本范围，再回到原句。第二条引用可体验失败重试。',
   act(f, ux, event, key) {
+    if (key === 'cite-lead') {
+      f.source = 3
+      f.fromLead = true
+      return 'citation-title'
+    }
+    if (key === 'undo-note') {
+      f.saved = f.previous
+      f.previous = null
+      return 'saved-note'
+    }
     if (key === 'return' || (f.source && key === 'source-' + f.source)) {
       const source = f.source
       f.source = 0
-      return 'source-' + source
+      const back = ux && f.fromLead && key === 'return' ? 'cite-lead' : 'source-' + source
+      f.fromLead = false
+      return back
     }
     if (key === 'desktop' || key === 'phone') {
-      f.device = key
+      state.alternate = key === 'phone'
       return key
     }
     if (key === 'save-note') {
-      f.saved = f.device || 'desktop'
+      const selected = state.alternate ? 'phone' : 'desktop'
+      if (f.saved !== selected) f.previous = ux ? f.saved : null
+      f.saved = selected
       return 'saved-note'
     }
     if (key === 'remove-note') {
+      f.previous = ux ? f.saved : null
       f.saved = null
       return f.source === 3 ? 'save-note' : 'source-3'
     }
     if (key === 'retry') f.retried = true
-    else f.source = Number(key.slice(-1))
+    else {
+      f.source = Number(key.slice(-1))
+      f.fromLead = false
+    }
     return f.source === 2 && !f.retried ? 'retry' : 'citation-title'
   },
   key(f, ux, event) {
@@ -55,7 +73,7 @@ journey('anthropic', {
     ]
     const source = f.source
     const pending = source === 2 && !f.retried
-    const device = f.device || 'desktop'
+    const device = state.alternate ? 'phone' : 'desktop'
     const wording = {
       desktop: 'In a short desktop report, 8 of 12 readers returned to the passage without help.',
       phone: 'The study included no phone readers. Whether they could return unaided remains unknown.',
@@ -78,11 +96,15 @@ journey('anthropic', {
           pending
             ? '<p role="alert">The note could not be loaded. Your place is saved.</p>' +
               intent('retry', 'Retry note', 'ink-button')
-            : '<p>' + claims[source - 1][2] + '</p>' + (source === 3 ? scope : '')
+            : (ux && source === 3 ? '' : '<p>' + claims[source - 1][2] + '</p>') + (source === 3 ? scope : '')
         }
-        ${intent('return', 'Return to finding 0' + source, 'text-link')}
+        ${intent('return', ux && f.fromLead ? 'Return to summary' : 'Return to finding 0' + source, 'text-link')}
       </section>`
       : ''
+    const recovery =
+      ux && f.previous
+        ? `<div class="note-recovery" role="status">${f.saved ? 'Note replaced.' : 'Note removed.'} ${intent('undo-note', f.saved ? 'Undo replacement' : 'Undo removal', 'text-link')}</div>`
+        : ''
     const note = f.saved
       ? `<section class="brief-note" aria-label="Saved brief note">
       <h4 class="citation-label" data-intent="saved-note" tabindex="-1">Brief note　/　${f.saved === 'phone' ? 'Phone' : 'Desktop'}</h4>
@@ -90,25 +112,35 @@ journey('anthropic', {
       <small>Reading study 03, Appendix C · Illustrative study</small>
       <div><a download="reading-study-03.txt" href="data:text/plain;charset=utf-8,${encodeURIComponent(wording[f.saved] + '\n\nReading study 03, Appendix C · Illustrative study\n')}">Download note ↓</a>
       ${intent('remove-note', 'Remove note', 'text-link')}</div>
-    </section>`
-      : ''
-    return `<div class="paper">
+    ${recovery}</section>`
+      : recovery
+    return `<div class="paper${ux ? ' reading-brief' : ''}">
       <div class="imprint"><strong>Anthropic</strong><span>Research</span>${info}</div>
       <div class="paper-heading"><div class="headline">
         <div class="folio">Field notes　 /　 Reading study　 /　 03</div>
         <h2><b>Can readers</b> trace a claim?</h2>
-        <p>How readers move between a research brief and its sources.</p>
-        <div class="byline">Research desk　 ·　 1 min read ${extra}</div>
-        ${ux && state.alternate ? '<p class="scope-note">12 desktop sessions · Short reports only · Fictional study</p>' : ''}
+        ${
+          ux
+            ? studySummary(extra)
+            : `<p>How readers move between a research brief and its sources.</p>
+        <div class="byline">Research desk　 ·　 1 min read</div>`
+        }
       </div>${studyPlate()}</div>
       <div class="manuscript">
         ${claims
-          .map(
-            ([name, claim], i) => `<section class="finding">
-          <span class="number">0${i + 1}</span><div><h3>${name}</h3><p>${claim}
-          ${intent('source-' + (i + 1), 'Evidence [' + (i + 1) + ']', 'text-link', 'aria-expanded="' + (source === i + 1) + '"' + (source === i + 1 ? ' aria-controls="source-note"' : ''))}</p>
-          ${ux && source === i + 1 ? citation : ''}${ux && i === 2 ? note : ''}</div></section>`,
-          )
+          .map(([name, claim], i) => {
+            const active = source === i + 1
+            const link = intent(
+              'source-' + (i + 1),
+              'Evidence [' + (i + 1) + ']',
+              'text-link',
+              'aria-expanded="' + active + '"' + (active ? ' aria-controls="source-note"' : ''),
+            )
+            return `<section class="finding">
+                <span class="number">0${i + 1}</span><div>
+                ${ux ? `<div class="finding-head"><h3>${name}</h3>${link}</div><p>${claim}</p>` : `<h3>${name}</h3><p>${claim} ${link}</p>`}
+                ${ux && active ? citation : ''}${ux && i === 2 ? note : ''}</div></section>`
+          })
           .join('')}
         <p class="closing">A return to the text tells us where a reader went. It cannot tell us whether they understood the claim.</p>
         ${!ux ? citation + note : ''}
@@ -118,10 +150,23 @@ journey('anthropic', {
   },
 })
 
+function studySummary(extra) {
+  const phone = state.alternate
+  return `<div class="abstract" aria-live="polite" aria-atomic="true">
+    <p aria-hidden="${phone}"><strong>8 of 12</strong> desktop readers returned to the passage unaided. Phones were not studied.</p>
+    <p aria-hidden="${!phone}"><strong>No phone sessions.</strong> We can’t tell how often phone readers would find their way back.</p>
+  </div>
+  <div class="lead-actions">
+    ${intent('cite-lead', phone ? 'Cite limitation' : 'Cite finding 03', 'ink-button')}
+    ${extra}
+  </div>
+  <div class="byline">Research desk · Short reports · 1 min read</div>`
+}
+
 function scopeEvidence(device) {
   if (device === 'phone')
-    return '<div class="evidence-key"><strong>No phone sessions</strong> · The return rate cannot be estimated.</div>'
-  return `<div class="evidence-key"><div class="tally" aria-hidden="true">${'<i></i>'.repeat(12)}</div><strong>8 of 12</strong> returned unaided · 4 did not</div>`
+    return '<div class="evidence-key"><strong>No phone sessions</strong><span>All 12 sessions used short reports on desktop only. A phone return rate cannot be estimated.</span></div>'
+  return `<div class="evidence-key"><div class="tally" aria-hidden="true">${'<i></i>'.repeat(12)}</div><span><strong>8 of 12</strong> returned unaided</span><span>Short reports on desktop only</span></div>`
 }
 
 // Pen lines and cut paper echo the journal's illustrated research covers.
