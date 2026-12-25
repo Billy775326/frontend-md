@@ -66,6 +66,30 @@ try {
     await hit('Return to finding 03')
     await focus('Evidence [3]')
 
+    // Changing the proposed audience must not rewrite a saved citation.
+    for (const mode of ['before', 'after']) {
+      await page.click('#' + mode)
+      await hit('Evidence [3]')
+      assert.equal(await scene.locator('.finding .citation').count(), mode === 'after' ? 1 : 0)
+      await hit('Phone')
+      if (mode === 'after') await text('No phone sessions')
+      assert.equal(await scene.locator('.tally').count(), 0)
+      await hit('Add to brief')
+      await hit('Desktop')
+      const saved = scene.locator('.brief-note')
+      assert.match(await saved.innerText(), /no phone readers/)
+      const note = await saved.getByRole('link').getAttribute('href')
+      assert.match(decodeURIComponent(note), /no phone readers[\s\S]*Appendix C/)
+      if (mode === 'after') assert.equal(await scene.locator('.tally i').count(), 12)
+      await hit('Replace brief note')
+      assert.match(await saved.innerText(), /8 of 12/)
+      await page.keyboard.press('Escape')
+      await focus('Evidence [3]')
+      await hit('Remove note')
+      await focus('Evidence [3]')
+      await fits()
+    }
+
     await open('claude')
     await hit('Accept revision')
     await hit('Suggestion 2')

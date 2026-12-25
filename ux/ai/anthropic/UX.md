@@ -25,6 +25,14 @@ A policy analyst opens a link to a finding while drafting a brief. They need to 
 
 **试走路径**　先问“这项观察适用于手机吗”，再查看第三条引证、回答问题并返回原句。打开第二条引证，重试后核对来源仍是 B。
 
+## Drafting a citation · 引用到简报
+
+Keep the finding, the study population and the wording saved to the brief distinct. In Appendix C, let an editor try **Desktop** and **Phone** against the same study. The desktop tally encodes twelve sessions, eight unaided returns. For phones, remove the tally entirely. An empty sample has no return rate. Offer a sentence that states the limit and keep its appendix reference in the downloaded text.
+
+**复核与落笔**　切换读者群体只改变待引用的句子。选中 **Add to brief** 后才写入笔记。再次切换时，已保存的引文保留到主动替换或移除。关闭附录后，行内笔记留在第三条论点下，方便对照原句。刷新会清除笔记，需要保留时下载文本。
+
+**Browser check · 浏览器实测**　The endnote in the base version follows the closing paragraph. In the UX version, the note opens under the cited sentence. Choosing Phone replaces the desktop tally with “No phone sessions”. Returning restores focus to Evidence [3]. In both versions the downloaded phone note names Appendix C and leaves phone performance unknown.
+
 ## Transfer and evaluation · 迁移与验证
 
 A compliance manual can keep this reading pattern and substitute effective dates and clauses. For two long standards that need parallel reading, test a separate comparison view. The journal rhythm, mixed type lead and quiet links should survive either choice.

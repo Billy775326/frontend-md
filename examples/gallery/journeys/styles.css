@@ -18,24 +18,56 @@
 #scene .journey .rails .filled { background:var(--accent) }
 
 /* Research journal */
-#scene .paper { background:#faf9f5; color:#141413 }
-#scene .paper .imprint strong { letter-spacing:.04em; font-size:16px; text-transform:uppercase }
-#scene .paper .ref, #scene .paper [data-alternate] { background:#edeae2; padding:7px 18px }
-#scene .paper .paper-heading { margin:0 6.25%; padding:clamp(32px,5cqw,76px) 0 23px; border-bottom:1px solid }
-#scene .paper h2 { margin:16px 0; font:400 clamp(36px,5.4cqw,76px)/1.06 Georgia,serif; letter-spacing:-.045em }
-#scene .paper h2 b { font-family:Arial,sans-serif; font-weight:600 }
-#scene .paper-heading p { font:400 clamp(19px,2.3cqw,31px)/1.35 Georgia,serif }
-#scene .paper .byline { color:#51504b; display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:18px; font-size:14px; min-height:42px }
+#scene .paper { --line:#dedcd1; background:#faf9f5; color:#141413 }
+#scene .paper .imprint { padding:14px 6.25%; gap:18px; min-height:72px }
+#scene .paper .imprint strong { letter-spacing:-.055em; font-size:21px; font-weight:800; text-transform:uppercase }
+#scene .paper .imprint span { color:#55534c; font-size:15px; border-left:1px solid #aaa799; padding-left:18px }
+#scene .paper button { border-radius:24px; min-height:36px; padding:7px 15px; font:500 14px/1.4 Arial,sans-serif }
+#scene .paper .ref, #scene .paper [data-alternate], #scene .paper .audience { background:#edeae2 }
+#scene .paper .ink-button, #scene .paper button[aria-pressed=true] { color:#faf9f5; background:#141413 }
+#scene .paper .ink-button:focus-visible, #scene .paper button[aria-pressed=true]:focus-visible { outline-color:#141413 }
+#scene .paper .paper-heading { display:grid; grid-template-columns:56% 42%; gap:2%; align-items:center; margin:0 6.25%; padding:clamp(32px,4cqw,62px) 0; border-bottom:1px solid }
+#scene .paper .study-plate { width:100%; max-width:520px; justify-self:center }
+#scene .paper .folio, #scene .paper .citation-label { margin:0; font:500 12px/1.5 'Courier New',monospace; letter-spacing:.055em; text-transform:uppercase }
+#scene .paper .citation-label { text-transform:none; font:600 14px/1.45 Arial,sans-serif; letter-spacing:0 }
+#scene .paper h2 { margin:22px 0; font:400 clamp(40px,6.6cqw,96px)/.99 Georgia,serif; letter-spacing:-.055em }
+#scene .paper h2 b { display:block; font-family:Arial,sans-serif; font-weight:600; letter-spacing:-.075em }
+#scene .paper-heading p { margin:0; max-width:36ch; font:400 clamp(19px,2cqw,28px)/1.35 Georgia,serif }
+#scene .paper .byline { color:#51504b; display:flex; align-items:center; gap:10px 20px; flex-wrap:wrap; margin-top:22px; font-size:14px; min-height:36px }
 #scene .paper .scope-note { font:15px/1.55 Arial,sans-serif; padding:8px 0 }
-#scene .manuscript { margin:auto; width:min(87.5%,780px); padding:16px 0 42px; font:clamp(18px,1.85cqw,23px)/1.5 Georgia,serif }
-#scene .finding { display:grid; grid-template-columns:9% minmax(0,1fr); padding:22px 0 16px; border-bottom:1px solid var(--line) }
+#scene .manuscript { margin:auto; width:min(87.5%,820px); padding:26px 0 64px; font:clamp(18px,1.85cqw,23px)/1.5 Georgia,serif }
+#scene .finding { display:grid; grid-template-columns:9% minmax(0,1fr); padding:24px 0 18px; border-bottom:1px solid var(--line) }
 #scene .finding .number { font:14px/1.7 monospace; color:#636156 }
-#scene .finding h3 { font:600 17px/1.4 Arial,sans-serif; letter-spacing:-.02em; margin-bottom:6px }
-#scene .paper .closing { margin:24px 0 0 9% }
-#scene .citation { background:#eae6dc; margin:16px auto; width:87.5%; padding:24px; font:18px/1.5 Georgia,serif }
-#scene .finding .citation { width:100%; padding:18px 5%; margin-bottom:0 }
-#scene .citation p { margin:8px 0 }
-#scene .colophon { background:#141413; color:#faf9f5; padding:28px 6%; display:flex; justify-content:space-between; font-size:14px }
+#scene .finding h3 { font:600 18px/1.4 Arial,sans-serif; letter-spacing:-.025em; margin:0 0 6px }
+#scene .paper .finding p { margin:0 }
+#scene .paper .text-link, #scene .brief-note a { padding:5px 3px; border-radius:3px; text-decoration:underline; text-underline-offset:4px; display:inline-block; font:500 14px/1.5 Arial,sans-serif; color:inherit }
+#scene .paper .text-link[aria-expanded=true] { text-decoration-thickness:2px }
+#scene .paper .closing { margin:30px 0 0 9% }
+#scene .paper .citation, #scene .paper .brief-note { background:#f1efe6; margin:24px 0 0; padding:24px; font:19px/1.45 Georgia,serif }
+#scene .paper .brief-note { background:transparent; border-left:2px solid; padding:6px 18px }
+#scene .paper .citation p, #scene .paper .brief-note p { margin:10px 0 }
+#scene .paper .citation h4:focus, #scene .paper .brief-note h4:focus { outline-offset:4px }
+#scene .paper .citation .text-link { margin-top:8px }
+#scene .paper .audience-row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; border-top:1px solid #ccc8b9; margin-top:16px; padding:16px 0 0 }
+#scene .paper .audience-row span, #scene .paper .brief-note small { font:14px/1.5 Arial,sans-serif; margin-right:12px }
+#scene .paper .audience-row [aria-pressed=false] { border:1px solid #aaa798; background:transparent }
+#scene .paper .evidence-key { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin:18px 0; font:15px/1.5 Arial,sans-serif }
+#scene .paper .tally { display:flex; gap:3px; margin-right:10px }
+#scene .paper .tally i { display:block; height:22px; width:7px; border:1px solid #141413 }
+#scene .paper .tally i:nth-child(-n+8) { background:#141413 }
+#scene .paper .scope-review .wording { font-style:italic; margin:16px 0 }
+#scene .paper .brief-note a { margin:10px 18px 0 0 }
+#scene .colophon { background:#141413; color:#faf9f5; padding:32px 6.25%; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; font-size:14px }
+@container (max-width:700px) {
+  #scene .paper .paper-heading { display:block; padding-bottom:20px }
+  #scene .paper .study-plate { display:block; width:min(78%,310px); margin:26px auto 8px }
+  #scene .paper h2 { font-size:clamp(38px,12cqw,70px) }
+  #scene .paper .byline { margin-top:18px }
+  #scene .paper .citation { padding:16px; font-size:18px }
+  #scene .paper .audience-row span { flex-basis:100% }
+  #scene .paper .closing { margin-left:12% }
+  #scene .paper button { min-height:42px }
+}
 
 /* Manuscript */
 #scene .writer { color:#201e1a; background:#faf9f5 }
