@@ -22,6 +22,12 @@ After **Check coverage** look for `6 of 7` · After **Restore reading** look for
 
 For sensor uptime preserve gaps on the time axis. Ask whether Wednesday had a measured value or no sample.
 
+## Control choice and limits · 控件与适用边界
+
+[Live updates · 实时变化](../../../patterns/feedback/live.md)　Let the selected date identify the earthy summary and chart point. Missing measurements need a gap and reason even when neighboring days have values.
+
+日期联动摘要与图点，缺测处断开并说明。
+
 ## Design preservation · 视觉保护
 
 Cream and earth tones with a high-contrast serif support calm narrative summaries.

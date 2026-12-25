@@ -22,6 +22,12 @@ After **Review outline** look for `Planting dates` · After **Review outline** l
 
 For resume templates separate example content from the candidate’s saved details. Check for leaked sample items in the final outline.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Treat a sample in the warm prompt area as a reversible preview. Ask before replacing an outline that the author has already edited.
+
+示例可撤回，覆盖手改提纲前先确认。
+
 ## Design preservation · 视觉保护
 
 A warm parchment ground softens the entry into an unfamiliar creation tool.

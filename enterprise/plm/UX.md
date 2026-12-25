@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Temporary dialog · 临时弹窗](../../patterns/overlays/dialog.md)　List affected assemblies inside the check-in prompt. Cancelling preserves checkout ownership, while skipping the note still requires a named check-in action.
+
+签入弹窗列出级联范围，取消保留签出，跳过说明仍须明确签入。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Component state · 部件状态**　Pair the lock icon with the owner and lifecycle state. · 锁图标旁常显签出人与生命周期状态。

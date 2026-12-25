@@ -22,6 +22,12 @@ After **Compare cycles** look for `+14 GB` · After **April cycle** look for `�
 
 For cloud quotas keep units and renewal dates with each meter. Ask for roaming only and listen for the domestic value.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Keep each allowance beside its own unit and renewal date. Shared family limits need a separate group before individual totals can be read.
+
+各额度独立标明单位和重置日期，家庭共享额度另列。
+
 ## Design preservation · 视觉保护
 
 Large photographic headlines transition to white content bands for practical details.

@@ -22,6 +22,12 @@ After **Keep original city** look for `All resolved` · After **Review again** l
 
 In contact deduplication attribute each field to a source. Ask which supplier value survived and which was declined.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Attach accept to each source-value pair. When fields depend on each other, preview the combined address before committing any part.
+
+按字段采纳来源值，地址等关联字段整组核对。
+
 ## Design preservation · 视觉保护
 
 Rounded headings, saturated feature cards and playful illustrations distinguish inputs on white.

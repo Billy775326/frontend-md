@@ -22,6 +22,12 @@ After **Trace requests** look for `v18 → displayed`.
 
 In collaborative editing compare version tokens before paint. Ask for the version shown after the final network response.
 
+## Control choice and limits · 控件与适用边界
+
+[Selection and detail · 选中与详情](../../../patterns/layout/inspector.md)　Keep the revision badge on the preview side of the dark editor. If the preview lags, retain its own revision until the new render arrives.
+
+预览标明实际渲染版本，迟到响应不能冒充新稿。
+
 ## Design preservation · 视觉保护
 
 A structured near-black working surface leaves room for visually independent content.

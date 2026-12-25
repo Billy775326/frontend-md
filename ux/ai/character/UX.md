@@ -22,6 +22,12 @@ After **Local flavors** look for `Mika suggests`.
 
 In a guest tour keep saved places separate from trial history. Ask which advice survived and whether an account now exists.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Delay account choice until the visitor tries to keep the sample. A private conversation needs an identity check before its first message.
+
+公开试聊可延后登录。私人对话先确认身份。
+
 ## Design preservation · 视觉保护
 
 A pale zinc shell recedes behind a white sign-up card and one near-black pill.

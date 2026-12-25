@@ -1,4 +1,15 @@
 apps.set('scan', {
+  "control": {
+    "path": "forms/draft",
+    "title": [
+      "Scoped input",
+      "输入归属"
+    ],
+    "decision": [
+      "Put the scan mode beside the barcode field and return focus there after processing. An unplanned code must state whether it creates a line before counting units.",
+      "扫码框旁标明模式，计划外条码先说明是否新增，处理后回扫码框。"
+    ]
+  },
   "category": "WMS",
   "project": "ERPNext",
   "area": [

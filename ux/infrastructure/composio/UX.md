@@ -22,6 +22,12 @@ After **Cancel authorization** look for `Disconnected`.
 
 For delegated inbox access name the grant recipient. Ask what the connector may currently read and flag any assumed consent.
 
+## Control choice and limits · 控件与适用边界
+
+[Temporary dialog · 临时弹窗](../../../patterns/overlays/dialog.md)　Return from authorization to the blue connector trigger. If the provider changes the signed-in account, show the new identity before linking it.
+
+取消授权回到连接按钮，服务商换账号后重核身份。
+
 ## Design preservation · 视觉保护
 
 A concentrated electric blue accent separates deliberate actions from dark technical panels.

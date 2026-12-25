@@ -22,6 +22,12 @@ After **Differences only** look for `457.2 mm` · After **Show all equipment** l
 
 For equipment catalogs normalize units before detecting differences. Ask which feature changed between trims.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Keep both model names above the pale specification grid as differences are filtered. A third vehicle needs a fresh check of column legibility.
+
+差异筛选保留双车表头，新增车型先验证列宽。
+
 ## Design preservation · 视觉保护
 
 Cream-tinted surfaces and measured corporate blue support an orderly catalogue.

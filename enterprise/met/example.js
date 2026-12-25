@@ -1,4 +1,15 @@
 apps.set('met', {
+  "control": {
+    "path": "forms/review",
+    "title": [
+      "Review before acting",
+      "操作前复核"
+    ],
+    "decision": [
+      "Let the alert summary read the direction, target and cadence together. A changed query needs a fresh metric check before reusing that threshold.",
+      "提醒摘要同时核对方向、目标与周期，换查询后复核指标。"
+    ]
+  },
   "category": "BI",
   "project": "Metabase",
   "area": [

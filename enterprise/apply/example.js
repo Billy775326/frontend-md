@@ -1,4 +1,15 @@
 apps.set('apply', {
+  "control": {
+    "path": "forms/draft",
+    "title": [
+      "Scoped input",
+      "输入归属"
+    ],
+    "decision": [
+      "Compare revised dates against the submitted leave request. Returning the end date to its original value removes that difference without restarting approval.",
+      "复核修订只看相对原单的变化，日期改回去应消除差异。"
+    ]
+  },
   "category": "OA",
   "project": "芋道 Yudao",
   "projectEn": "Yudao",

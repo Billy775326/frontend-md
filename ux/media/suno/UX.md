@@ -22,6 +22,12 @@ After **Audition from start** look for `00:00 / 00:24` · After **Restore playhe
 
 For video alternates bound each seek to the clip. Ask whether the previous time was valid and listen for overlapping playback in a live player.
 
+## Control choice and limits · 控件与适用边界
+
+[Playback and time · 播放与时间定位](../../../patterns/layout/playhead.md)　Group audition controls by prompt and stop the prior take. If a shorter variant ends before the current offset, show the new start explicitly.
+
+按提示词分组试听，短版本超出时长需明确新起点。
+
 ## Design preservation · 视觉保护
 
 Ivory pills sit on a dark listening surface with expressive cover art.

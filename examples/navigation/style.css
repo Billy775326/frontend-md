@@ -1,0 +1,64 @@
+* { box-sizing: border-box }
+:root { font: 16px/1.5 system-ui, sans-serif; color: #192638; --line: #d9dfe6; --blue: #064fc5 }
+body { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; height: 100dvh }
+header, #brand, nav a, .heading, button { display: flex; align-items: center }
+header { gap: 18px; background: #101f36; color: white; min-height: 56px; padding: 0 24px }
+#brand { font-weight: 700; color: inherit; text-decoration: none; gap: 8px; font-size: 19px }
+#brand svg { color: #81bdff; stroke-width: 3 }
+header span { border-left: 1px solid #576476; padding-left: 18px; font-size: 14px }
+header small { margin-left: auto; color: #d2dced }
+#shell { display: flex; min-height: 0 }
+aside { width: 218px; flex: none; background: #f6f8fa; box-shadow: inset -1px 0 var(--line) }
+nav { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 4px 0 }
+.heading { justify-content: space-between; padding: 6px 10px 6px 20px }
+.heading strong { font-size: 14px; overflow-wrap: anywhere }
+nav a span { overflow-wrap: anywhere }
+button { flex: none; width: 44px; height: 44px; border: none; background: transparent; color: inherit; justify-content: center; cursor: pointer }
+button:hover { background: #e3e7ec }
+svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none }
+#destinations { overflow-y: auto; scrollbar-width: thin }
+nav a { padding: 0 20px; min-height: 46px; gap: 12px; text-decoration: none; color: #334155; font-size: 15px }
+nav > a { border-top: 1px solid var(--line) }
+nav a:hover { background: #e8ecf2 }
+nav [aria-current] { color: #0646ad; font-weight: 650; background: #e1edff; box-shadow: inset 4px 0 var(--blue) }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
+nav :focus-visible { outline-offset: -3px }
+#brand:focus-visible, #menu:focus-visible { outline-color: white }
+main { flex: 1; min-width: 0; overflow: auto; padding: 28px clamp(16px, 3.2vw, 52px) }
+h1 { margin: 0 0 24px; font-size: 30px; letter-spacing: -.03em }
+h2 { font-size: 18px }
+label, legend { display: block; font-size: 14px; font-weight: 600 }
+input, textarea { font: inherit; font-weight: 400; color: inherit; accent-color: var(--blue) }
+input[type=search], textarea { display: block; margin-top: 6px; padding: 10px 12px; border: 1px solid #8190a3; width: min(100%, 370px); font-size: 16px }
+label small { margin-left: 8px; font-size: 13px; font-weight: 400; color: #536378 }
+textarea { width: min(100%, 630px); resize: vertical }
+.table { overflow: auto; margin: 10px 0 30px }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; white-space: nowrap }
+th, td { padding: 15px 16px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums }
+thead { background: #edf0f4; font-size: 14px }
+td b { color: #074cad; font-weight: 550 }
+#notice:empty { display: none }
+#count { font-size: 14px; color: #536378; margin: 18px 0 0 }
+fieldset { max-width: 400px; border: 1px solid var(--line) }
+fieldset label { padding: 12px 0; cursor: pointer }
+#hint { position: fixed; background: #172438; color: white; padding: 6px 10px; font-size: 14px; z-index: 2 }
+#drawer { margin: 0; border: none; padding: 0; width: min(300px, 88vw); height: 100dvh; max-height: none; color: inherit }
+#drawer::backdrop { background: #101d3380 }
+#menu, #close { display: none }
+@media (width >= 1056px) {
+  .compact aside { width: 72px }
+  .compact .heading, .compact nav a { justify-content: center; padding-inline: 0 }
+  .compact nav span, .compact .heading strong { display: none }
+  .compact #toggle svg { transform: rotate(180deg) }
+}
+@media (width < 1056px) {
+  #menu, #close { display: flex }
+  #menu:hover { background: #354760 }
+  aside, #toggle { display: none }
+  header { padding: 0 12px; gap: 8px }
+}
+@media (width < 640px) {
+  header span, header small { display: none }
+  th, td { padding-inline: 10px }
+  h1 { font-size: 26px }
+}

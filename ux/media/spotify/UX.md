@@ -22,6 +22,12 @@ After **Move Echo to next** look for `01:12` · After **Undo move** look for `01
 
 For podcast queues store playback independently of queue position. Ask what plays now and what comes next.
 
+## Control choice and limits · 控件与适用边界
+
+[Queue decisions · 队列处理](../../../patterns/tables/queue.md)　Keep the play bar fixed while reordering the dark queue. When a track ends mid-move, resolve the next item by queue entry ID.
+
+移动队列不中断播放，切歌时按队列条目标识核对。
+
 ## Design preservation · 视觉保护
 
 Album artwork supplies color within layered near-black surfaces.

@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Temporary dialog · 临时弹窗](../../patterns/overlays/dialog.md)　Keep the identity source beside the locked role. A removal dialog names the organization and restores the member row on cancellation.
+
+角色锁定处展示身份来源，移除确认标明组织，取消回成员行。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Role picker · 角色选择**　Keep role scope visible during edits. · 修改时保留角色范围。

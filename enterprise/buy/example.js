@@ -1,4 +1,15 @@
 apps.set('buy', {
+  "control": {
+    "path": "forms/review",
+    "title": [
+      "Review before acting",
+      "操作前复核"
+    ],
+    "decision": [
+      "Give the purchasing approver a distinct decision after the quotation handoff. A pending order can identify its next owner without implying approval.",
+      "询价交接后标明下一处理人，批准独立于转单。"
+    ]
+  },
   "category": "ERP",
   "project": "Odoo",
   "area": [

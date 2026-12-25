@@ -22,6 +22,12 @@ After **Map view** look for `Pin 12 selected` · After **Return to list** look f
 
 In rental search keep mandatory fees in the trip total. Ask which number covers the full stay.
 
+## Control choice and limits · 控件与适用边界
+
+[Return to an item · 原位返回](../../../patterns/navigation/return.md)　Let the map pin and rounded listing share one return target. When dates change, refresh the stay total before restoring the price comparison.
+
+地图与卡片按房源返回，日期变化重算总价。
+
 ## Design preservation · 视觉保护
 
 Soft image cards, a pill search bar and a warm accent put photos and search context together.

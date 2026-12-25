@@ -22,6 +22,12 @@ After **Compare paints** look for `Fixed lighting`.
 
 For finish samples compare under one light source. Ask which paint was selected after closing the pair.
 
+## Control choice and limits · 控件与适用边界
+
+[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Keep named swatches below the car silhouette and hold lighting steady. To review paint under another light, change lighting independently of paint.
+
+色名避开车身，独立切换光照以核对漆面。
+
 ## Design preservation · 视觉保护
 
 A near-black stage isolates illuminated body surfaces and contours.

@@ -31,6 +31,12 @@ An inventory list can reuse aligned totals and a single item entry. If operators
 
 Ask an operator which run needs attention, then ask them to check a proposed name without saving. Record unnecessary detail visits, wrong-record attempts, any lost filter and the final ID. A quick completion with the wrong record is a failure.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Keep batch progress in aligned cells and filters above the grid. Only add a workspace toggle when operators switch modules. It belongs to navigation, outside the action column.
+
+批次进度留在对齐列。只有跨模块工作台才需要侧栏开关，开关归导航标题行。
+
 ## Design preservation · 视觉保护
 
 The [IBM visual reference](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/ibm/DESIGN.md) describes flat tiers, a blue accent, square controls and gray dividers. Its Known Gaps section explicitly leaves out product data tables. The following behavior is our proposal. Use the host application's table, layer and focus conventions.
@@ -50,6 +56,12 @@ Use the task name as the single detail entry. Keep last run, time zone and batch
 ## Access and trust · 可访问性与信任
 
 During rename keep a single editable row identity. Test a long title and a duplicate, then cancel. Announce a cleared search if saving a new name removes its only match.
+
+## Reference and proposed test · 参考依据与验证提案
+
+[Carbon left panel](https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-left-panel/guidelines)　Carbon distinguishes product navigation from a global header. Our comparison page has no module switch. For a larger product, try the [separate navigation exercise](https://github.com/Billy775326/frontend-md/wiki/Workspace-navigation) with a filter and note intact.
+
+表格里无需放工作区开关。跨模块时另验收导航，切换前后核对筛选和备注。
 
 ## Acceptance
 

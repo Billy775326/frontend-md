@@ -22,6 +22,12 @@ After **Compare wheel sets** look for `Sport · Installed` · After **Cancel rep
 
 For hardware bundles identify incompatible parts before changing the basket. Ask which set is installed and which was proposed.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Show the replacement beside the yellow package selection before changing it. If several packages conflict, review the entire removal list together.
+
+黄色选项旁预告替换，多项冲突集中核对移除范围。
+
 ## Design preservation · 视觉保护
 
 A black-and-white base with sharp yellow emphasis gives selected packages a distinct signal.

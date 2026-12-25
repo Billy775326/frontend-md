@@ -22,6 +22,12 @@ After **Show export steps** look for `Open Settings`.
 
 In a service migration separate the notice date from cutover. Ask when access ends and where export starts.
 
+## Control choice and limits · 控件与适用边界
+
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Place migration directly on the dated milestone below the signed letter. An expired route should lead to current instructions with its old date intact.
+
+迁移入口紧邻生效时间，过期指引保留日期并转向现行说明。
+
 ## Design preservation · 视觉保护
 
 A signature band and scalloped transition introduce a serif letter and timeline.

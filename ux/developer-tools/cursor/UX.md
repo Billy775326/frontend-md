@@ -22,6 +22,12 @@ After **Accept first change** look for `All reviewed` · After **Undo first chan
 
 Apply to translation segments with stable IDs. Inspect the final file for an accidental unit replacement.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Offer apply inside the warm diff hunk. Couple related changes when accepting just one would leave an unresolved reference.
+
+按差异块采纳，相互依赖的修改需成组检查。
+
 ## Design preservation · 视觉保护
 
 Warm cream and soft near-black type leave contrast available for code changes.

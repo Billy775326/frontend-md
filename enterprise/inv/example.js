@@ -1,4 +1,15 @@
 apps.set('inv', {
+  "control": {
+    "path": "tables/comparison",
+    "title": [
+      "Aligned comparison",
+      "对齐比较"
+    ],
+    "decision": [
+      "Keep both reference designators beside the quantity delta when filtering BOM differences. Equal counts alone cannot establish interchangeability.",
+      "物料差异同时保留两侧位号，数量相等仍需工程确认。"
+    ]
+  },
   "category": "PLM",
   "project": "InvenTree",
   "area": [

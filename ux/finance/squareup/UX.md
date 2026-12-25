@@ -22,6 +22,12 @@ After **Add one coffee** look for `3 items` · After **Remove extra coffee** loo
 
 For a kitchen ticket distinguish line count and unit count. Ask for the number of physical items to prepare.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Let the receipt preview own delivery options beneath the serif shop name. Changing quantity invalidates the previous delivery preview.
+
+收据预览内选送达方式，改数量后更新待发内容。
+
 ## Design preservation · 视觉保护
 
 A display serif and geometric labels distinguish shop identity from line-item information.

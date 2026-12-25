@@ -22,6 +22,12 @@ After **Search 02** look for `span_b2`.
 
 A trace of database queries needs transaction IDs too. Have the maintainer quote the exact slow span and record any wrong-parent attribution.
 
+## Control choice and limits · 控件与适用边界
+
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Use the call ancestry to disambiguate repeated node names. When a trace forks, return to the selected invocation before traversing another branch.
+
+重复节点按调用链返回，切分支前定位原调用。
+
 ## Design preservation · 视觉保护
 
 An ice-blue graph and timeline stand out on near-black surfaces. Mono labels carry technical identities.

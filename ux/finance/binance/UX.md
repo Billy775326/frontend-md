@@ -22,6 +22,12 @@ After **Compare timestamps** look for `1 minute` · After **Resume feed** look f
 
 For a live arrivals board separate data age from selection. Ask which row trails and by how much.
 
+## Control choice and limits · 控件与适用边界
+
+[Live updates · 实时变化](../../../patterns/feedback/live.md)　Hold the yellow watch selection in place during price updates. Reorder on an explicit sort, then follow the symbol through the move.
+
+行情刷新不移行，主动重排后焦点跟随交易对。
+
 ## Design preservation · 视觉保护
 
 A bright yellow signal on near-black surfaces draws attention within dense numerical rows.

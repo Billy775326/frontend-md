@@ -1,4 +1,15 @@
 apps.set('qms', {
+  "control": {
+    "path": "forms/draft",
+    "title": [
+      "Scoped input",
+      "输入归属"
+    ],
+    "decision": [
+      "Locate the missing sample before applying limits. Keep the exact boundary visible with its unit when recording an inclusive result.",
+      "先定位漏填样本，判定边界时同时显示单位和是否含端点。"
+    ]
+  },
   "category": "QMS",
   "project": "ERPNext",
   "area": [

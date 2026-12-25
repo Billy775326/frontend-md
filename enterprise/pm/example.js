@@ -1,4 +1,15 @@
 apps.set('pm', {
+  "control": {
+    "path": "forms/draft",
+    "title": [
+      "Scoped input",
+      "输入归属"
+    ],
+    "decision": [
+      "Place assignee eligibility near the status selector. A status that prevents reassignment should leave the independent priority choice intact.",
+      "状态影响分派资格，优先级独立保留。"
+    ]
+  },
   "category": "PM",
   "project": "Redmine",
   "area": [

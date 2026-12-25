@@ -1,4 +1,15 @@
 apps.set('oa', {
+  "control": {
+    "path": "forms/review",
+    "title": [
+      "Review before acting",
+      "操作前复核"
+    ],
+    "decision": [
+      "Reveal the destination selector inside the return action. Rejection has different consequences and must never reuse a pending return reason silently.",
+      "仅退回操作展开目标节点，拒绝不能默认沿用退回理由。"
+    ]
+  },
   "category": "OA",
   "project": "芋道 Yudao",
   "projectEn": "Yudao",

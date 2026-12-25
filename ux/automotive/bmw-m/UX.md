@@ -22,6 +22,12 @@ After **Show splits** look for `28 seconds` · After **Sector 1** look for `34 s
 
 For workout intervals distinguish clock position from segment duration. Ask for the duration of sector two in seconds.
 
+## Control choice and limits · 控件与适用边界
+
+[Playback and time · 播放与时间定位](../../../patterns/layout/playhead.md)　Let a sector on the dark track seek the replay. Without a matching lap timestamp, leave timing readable and disable that jump.
+
+赛段联动同圈视频，时间戳缺失时仅展示计时。
+
 ## Design preservation · 视觉保护
 
 White uppercase type over dark motorsport photography highlights event identity.

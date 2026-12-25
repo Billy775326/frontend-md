@@ -22,6 +22,12 @@ After **Move section up** look for `01 / Launch / 02` · After **Move section do
 
 For course modules preserve lesson order when moving units. Ask where the learner will find Timeline after the move.
 
+## Control choice and limits · 控件与适用边界
+
+[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Put keyboard move controls on the gradient chapter in the outline. Detaching a child slide must be a separate operation from moving its parent.
+
+大纲内整章移动，拆出子页需独立操作。
+
 ## Design preservation · 视觉保护
 
 A progression of sky gradients and rounded headings reinforces a sequence of sections.

@@ -22,6 +22,12 @@ After **Swap branches** look for `DROP COLUMN` · After **Reset branches** look 
 
 For folder reconciliation name both endpoints. A prediction of an addition when values would be dropped invalidates the layout.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Place swap between the two branch headings above the monospace diff. Clear pending decisions whose source and destination just reversed.
+
+交换分支时重算增减，清除依赖旧方向的决定。
+
 ## Design preservation · 视觉保护
 
 One-size monospace, dotted rules and ASCII diagrams favor line-by-line inspection.

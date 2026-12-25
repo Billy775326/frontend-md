@@ -22,6 +22,12 @@ After **Set 624 px** look for `78%` · After **Use 800 px** look for `100%`.
 
 For embed testing compare the inner frame to its actual host. Ask for the width loss in pixels and check for confusion with zoom.
 
+## Control choice and limits · 控件与适用边界
+
+[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Place the width input beside the board ruler, clear of the preview. Separate a fixed design width from fit-to-window scaling when the board overflows.
+
+宽度输入跟随标尺，画板溢出时分清设计宽度与显示比例。
+
 ## Design preservation · 视觉保护
 
 White type and an almost black artboard frame give the specimen visual priority.

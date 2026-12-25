@@ -1,4 +1,15 @@
 apps.set('sales', {
+  "control": {
+    "path": "feedback/retry",
+    "title": [
+      "Retry boundary",
+      "重试范围"
+    ],
+    "decision": [
+      "Anchor retry to the failed lead beside its corrected region. Check the last sync result before allowing a repeat after a timeout.",
+      "线索行内修正地区并重试，超时先查上次同步结果。"
+    ]
+  },
   "category": "CRM",
   "project": "Frappe CRM",
   "area": [

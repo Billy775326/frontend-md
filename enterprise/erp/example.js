@@ -1,4 +1,15 @@
 apps.set('erp', {
+  "control": {
+    "path": "forms/draft",
+    "title": [
+      "Scoped input",
+      "输入归属"
+    ],
+    "decision": [
+      "Place the date label in the source picker, keeping order delivery and receipt posting dates separate. Switch sources with the same date in both fields and ask which date filters the lines. Matching and posting require separate checks.",
+      "取数面板区分订单交货日与收货过账日。用同一天切换来源，核对日期含义。匹配与过账另验。"
+    ]
+  },
   "category": "ERP",
   "project": "ERPNext",
   "area": [

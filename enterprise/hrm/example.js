@@ -1,4 +1,15 @@
 apps.set('hrm', {
+  "control": {
+    "path": "forms/draft",
+    "title": [
+      "Scoped input",
+      "输入归属"
+    ],
+    "decision": [
+      "Constrain the phone date picker to the leave interval. If the interval shrinks, flag the old half day and require a valid replacement.",
+      "手机端半天日期受请假区间约束，越界时让申请人重选。"
+    ]
+  },
   "category": "HRM",
   "project": "Frappe HR",
   "area": [

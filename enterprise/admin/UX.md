@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../patterns/forms/review.md)　Keep revoke on the direct grant row and show the inherited route beneath it. To remove inherited access, review the parent assignment and affected members separately.
+
+直接授权可在行内撤回。继承权限须回到来源核对受影响成员。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Role origins · 角色来源**　Show an origin label for each instance, even for matching names. · 同名角色逐行标出来源，避免去重后丢失继承关系。

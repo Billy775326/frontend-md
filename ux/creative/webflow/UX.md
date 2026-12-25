@@ -22,6 +22,12 @@ After **Fix missing title** look for `2 blockers left`.
 
 For accessibility review keep issue identifiers stable when the list shrinks. Ask which two checks still block publishing.
 
+## Control choice and limits · 控件与适用边界
+
+[Workspace navigation · 工作区导航](../../../patterns/navigation/sidebar.md)　Keep the blocker list beside the white preview while navigating multiple faults. A single field error belongs at its input. Return to the next unresolved element after a fix.
+
+多处发布阻塞可用边栏逐项定位，单个字段错误留在原位。
+
 ## Design preservation · 视觉保护
 
 Dark framing contrasts with a white working area and a restrained spectral accent.

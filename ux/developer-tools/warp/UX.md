@@ -22,6 +22,12 @@ After **Compare folders** look for `Directory changed`.
 
 For query history emphasize the active database. Ask which workspace produced the prior result and watch for accidental execution.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Let a history block populate the warm terminal editor. A different working directory calls for a visible path check before execution.
+
+历史命令先回填，路径变化先核对工作目录。
+
 ## Design preservation · 视觉保护
 
 Warm charcoal and clean sans labels distinguish terminal context from dense command output.

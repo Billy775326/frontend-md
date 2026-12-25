@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../patterns/tables/comparison.md)　Keep urgency and impact as the two matrix axes. If policy allows a manual override, record that choice separately from the calculated priority.
+
+紧急度与影响面对应矩阵两轴，人工覆盖单列记录。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Urgency · 紧急度**　Explain when the ticket template locks urgency. · 锁定时说明工单模板限制。

@@ -1,4 +1,15 @@
 apps.set('scm', {
+  "control": {
+    "path": "feedback/live",
+    "title": [
+      "Live updates",
+      "实时变化"
+    ],
+    "decision": [
+      "Keep the inventory change at its own point on the purchase timeline. An executed order awaiting receipt still needs a separate stock event.",
+      "执行与入库分列时间点，未收货时不能提前计入库存。"
+    ]
+  },
   "category": "SCM",
   "project": "frePPLe",
   "area": [

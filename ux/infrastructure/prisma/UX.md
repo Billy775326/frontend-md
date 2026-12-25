@@ -22,6 +22,12 @@ After **Follow manager** look for `Morgan #302` · After **Back to Kai** look fo
 
 In an organizational chart distinguish role from person. Ask for both IDs and watch for repeated visits to the same node.
 
+## Control choice and limits · 控件与适用边界
+
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Expand one relation from a white model card. Self-relations need a breadcrumb back to the previous occurrence, even when labels repeat.
+
+每次展开一层关系，自引用按访问层级返回。
+
 ## Design preservation · 视觉保护
 
 Soft white cards on a subtle paper texture give related objects distinct boundaries.

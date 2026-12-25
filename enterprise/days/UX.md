@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Queue decisions · 队列处理](../../patterns/tables/queue.md)　Put common actions beside the selected count. Narrowing a mixed batch to pending requests must reveal who leaves the selection before approval.
+
+批量工具栏只放共同动作，缩小范围时先说明被排除人员。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Selection · 选集**　Keep the selected scope visible. · 持续显示选择范围。

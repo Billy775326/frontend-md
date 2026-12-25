@@ -22,6 +22,12 @@ After **Sunset** look for `Size 42 unavailable` · After **Slate** look for `Sla
 
 For apparel hold the chosen fit across colors. Verify that nobody interprets an unavailable combination as an unavailable size.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Bind add-to-bag to the size and color pair under the product image. If stock changes on submit, retain the combination for correction.
+
+按尺码配色组合加购，提交时缺货保留原组合。
+
 ## Design preservation · 视觉保护
 
 Oversized campaign photography gives way to a neutral retail grid and filter rail.

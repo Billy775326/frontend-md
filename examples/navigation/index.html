@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldwork · Workspace navigation</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="navigation.js"></script>
+<header>
+  <button id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="drawer">
+    <svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+  </button>
+  <a href="#monitoring" id="brand"><svg viewBox="0 0 24 24"><path d="M4 20V4h16M4 12h11M10 20v-3h5"/></svg>Fieldwork</a>
+  <span>Research operations</span>
+  <small>Demo workspace</small>
+</header>
+<div id="shell">
+  <aside>
+    <nav aria-label="Workspace">
+      <div class="heading">
+        <strong>Workspace</strong>
+        <button id="toggle" aria-controls="destinations" aria-expanded="true" aria-label="Collapse sidebar">
+          <svg viewBox="0 0 24 24"><path d="m11 6-6 6 6 6m7-12-6 6 6 6"/></svg>
+        </button>
+        <button id="close" aria-label="Close navigation" autofocus>
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <div id="destinations">
+        <a href="#monitoring"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span>Monitoring</span></a>
+        <a href="#history"><svg viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 1 8M3 4v5h5M12 7v5l4 2"/></svg><span>Run history</span></a>
+        <a href="#schedule"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 15h4"/></svg><span>Schedule</span></a>
+        <a href="#reports"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 12h6m-6 4h6M14 3v5h5"/></svg><span>Reports</span></a>
+        <a href="#team"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21v-1a7 6 0 0 1 14 0v1M17 5a4 4 0 0 1 0 7m2 3q3 1 3 6"/></svg><span>Team</span></a>
+      </div>
+      <a href="#settings"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span>Settings</span></a>
+    </nav>
+  </aside>
+  <main>
+    <h1 tabindex="-1">Monitoring</h1>
+    <p id="notice" role="status"></p>
+    <section id="monitoring">
+      <label>Filter by project <input type="search" placeholder="Search projects"></label>
+      <p id="count" role="status"></p>
+      <div class="table">
+        <table aria-label="Current research runs">
+          <thead><tr><th>Project</th><th>Status</th><th>Questions</th><th>Owner</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Atlas</th><td><b>Running</b></td><td>4 of 12</td><td>Billy</td></tr>
+            <tr><th scope="row">Harbor</th><td>Complete</td><td>18 of 18</td><td>Maya</td></tr>
+            <tr><th scope="row">Juniper</th><td>Scheduled</td><td>0 of 24</td><td>Noah</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <label>Workspace note <small>Draft for this visit</small>
+        <textarea rows="3" placeholder="Add a question for the next review"></textarea>
+      </label>
+    </section>
+    <section id="history" hidden><h2>Last completed run</h2><p>Harbor · 18 of 18 questions · Maya</p></section>
+    <section id="schedule" hidden><h2>Next run</h2><p>Juniper · 24 questions · Noah</p></section>
+    <section id="reports" hidden><h2>Available reports</h2><p>Harbor · 18 responses ready for review</p></section>
+    <section id="team" hidden><h2>Project owners</h2><p>Atlas · Billy</p><p>Harbor · Maya</p><p>Juniper · Noah</p></section>
+    <section id="settings" hidden>
+      <fieldset>
+        <legend>Desktop sidebar</legend>
+        <label><input type="radio" name="layout" value="full"> Icons and labels</label>
+        <label><input type="radio" name="layout" value="rail"> Icons only</label>
+      </fieldset>
+    </section>
+  </main>
+</div>
+<dialog id="drawer" aria-label="Workspace navigation"></dialog>
+<div id="hint" aria-hidden="true" hidden></div>
+</html>

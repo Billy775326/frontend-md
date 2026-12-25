@@ -22,6 +22,12 @@ After **Show launch history** look for `Attempt 2` · After **Replay failure** l
 
 For hosted notebooks track kernel and cell separately. Ask whether workspace eight was rebuilt during the retry.
 
+## Control choice and limits · 控件与适用边界
+
+[Retry boundary · 重试范围](../../../patterns/feedback/retry.md)　Let the orange launch action progress from environment creation to first run. Rebuild only when the failing step actually invalidates the environment.
+
+首跑失败复用环境，仅在环境失效时重建。
+
 ## Design preservation · 视觉保护
 
 An illuminated prompt and orange actions stand out on cream, with peach tiles for starting points.

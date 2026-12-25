@@ -22,6 +22,12 @@ After **Inspect error** look for `00:42 paused` · After **Return to start** loo
 
 For interview analysis store annotations by media time. Count attempts to find the original moment by scrubbing.
 
+## Control choice and limits · 控件与适用边界
+
+[Playback and time · 播放与时间定位](../../../patterns/layout/playhead.md)　Let an event in the warm side list seek the recording. If that interval is redacted, keep the event available and explain the gap.
+
+事件定位录屏，脱敏区间保留事件并解释缺口。
+
 ## Design preservation · 视觉保护
 
 A cream documentation surface and playful marginal illustrations invite exploration.

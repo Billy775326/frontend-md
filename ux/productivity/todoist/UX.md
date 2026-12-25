@@ -22,6 +22,12 @@ After **Preview task** look for `No due date`.
 
 For travel notes keep extracted destinations independent of prose. Ask which calendar date would actually be set.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Let the red capture action accept a title alone. When date detection is wrong, remove only the interpretation and keep the original phrase.
+
+快速记录只需标题，取消日期识别保留原文。
+
 ## Design preservation · 视觉保护
 
 A single tactile red action stands out on warm neutral surfaces and pastel tiles.

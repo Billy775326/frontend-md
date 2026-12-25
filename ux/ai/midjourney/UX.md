@@ -22,6 +22,12 @@ After **Candidate B** look for `Both crops` · After **Fit pair** look for `Seed
 
 In a print proof lock zoom only for equal page sizes. Record any vote made with unequal crops or a forgotten reference.
 
+## Control choice and limits · 控件与适用边界
+
+[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Pin the reference outside the candidate grid and couple zoom only for comparable crops. Free the two views when aspect ratios hide different regions.
+
+同构图联动缩放。裁切范围不同，允许分别检查边缘。
+
 ## Design preservation · 视觉保护
 
 The indigo ASCII landing treatment gives way to a light workspace that leaves room for image color.
@@ -37,6 +43,12 @@ Lock both crops to the same magnification so the horizon remains comparable as c
 Use one normalized zoom center for both frames. On narrow screens stack the crops with their seed labels or alternate them at the same scale. If a candidate fails to load, retain the reference and identify the missing seed before allowing a comparison.
 
 **交互取舍**　同步放大参考图和候选图，再切换候选图，保持取景和倍率一致，种子跟图走。
+
+## Reference and proposed test · 参考依据与验证提案
+
+[Midjourney inspiration images](https://docs.midjourney.com/hc/en-us/articles/32040250122381-Inspiration-Images)　An inspiration image can influence generation. Pair inspection is a separate proposal. Place a flaw near the edge of a portrait and compare it with a landscape crop. Record whether the reviewer can find the flaw without losing the reference.
+
+参考图可影响生成。把瑕疵放在竖图边缘，与横图对比，观察审阅人能否保留参考图并找到瑕疵。
 
 ## Acceptance
 

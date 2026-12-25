@@ -22,6 +22,12 @@ After **Compare approved value** look for `Approved baseline`.
 
 For a contract bind signatures to a revision. Record any assumption that approving 45 also approved 90.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Keep the blue approval action under the target branch and reviewed revision. Invalidate pending approval when the head changes during review.
+
+批准绑定目标分支和修订，新提交到达后重新审核。
+
 ## Design preservation · 视觉保护
 
 Saturated blue on white singles out a decision. Framed screenshots suggest a bounded comparison area.

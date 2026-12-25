@@ -18,6 +18,6 @@ node scripts/enterprise-docs.mjs --stage
 node scripts/gallery-docs.mjs --wiki
 ```
 
-Review the Markdown in `wiki-preview/` before copying changed pages to the Wiki checkout. Edit the [home page source](../../scripts/wiki-home.mjs), [shared markup](../../scripts/wiki-style.mjs) and [business area labels](../../enterprise/categories.json) in the main repository. Edit the sidebar, footer and Getting Started, UI and UX tutorials in the Wiki checkout.
+Review the Markdown in `wiki-preview/` before copying changed pages to the Wiki checkout. Edit the [home page source](../../scripts/wiki-home.mjs), [shared markup](../../scripts/wiki-style.mjs) and [business area labels](../../enterprise/categories.json) in the main repository. Edit the sidebar, footer, Workspace navigation, Getting Started, UI and UX tutorials in the Wiki checkout. Refresh the three navigation images from the main repository with `node tests/navigation.mjs --capture`. Keep the case decision in the source UX.md or enterprise example.js so the generated review stays in sync.
 
 Run `npm run wiki:check` to regenerate the preview, compare it with the local Wiki and verify navigation, totals and case sections. Differences fail the check. These commands leave the Wiki checkout untouched. Review the rendered pages at desktop and mobile widths, including the language switch, section links and image controls.

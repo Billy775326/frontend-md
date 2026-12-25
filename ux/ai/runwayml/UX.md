@@ -22,6 +22,12 @@ After **Preview range** look for `04–10`.
 
 For podcast edits use audio boundaries instead of frame numbers. Ask for the final duration and note end-time answers of ten seconds.
 
+## Control choice and limits · 控件与适用边界
+
+[Playback and time · 播放与时间定位](../../../patterns/layout/playhead.md)　Anchor in and out controls below the dark frame. For subframe audio edits, change the time scale before allowing finer nudges.
+
+画面下按帧微调，音频精剪先切换时间尺度。
+
 ## Design preservation · 视觉保护
 
 Edge-to-edge film imagery dominates a dark stage with restrained editorial controls.

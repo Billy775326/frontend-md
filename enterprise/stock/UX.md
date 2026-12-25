@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Switching views · 同级视图切换](../../patterns/navigation/tabs.md)　Keep completion available on the allocated view only when the transfer qualifies. Undo should reopen that view with its allocation context.
+
+分配页签保留完结条件，撤销后回到原分配上下文。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Editability · 可编辑状态**　State the lock reason next to the lines. · 在明细旁解释锁定原因。

@@ -22,6 +22,12 @@ After **Retry chart.png** look for `chart.png · Ready`.
 
 In a claims portal badge mandatory documents separately. Ask which files will be sent and check that the report was never reselected.
 
+## Control choice and limits · 控件与适用边界
+
+[Retry boundary · 重试范围](../../../patterns/feedback/retry.md)　Keep retry on the failed attachment chip above the floating composer. If files form a single signed package, validate and retry the package together.
+
+散件逐个重传，签名包按整体校验与重试。
+
 ## Design preservation · 视觉保护
 
 A white rail and floating prompt pill sit against a warm ground with a soft blue glow.

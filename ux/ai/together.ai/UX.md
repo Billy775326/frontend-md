@@ -22,6 +22,12 @@ After **Use hourly rates** look for `9,600` · After **Reset scenario** look for
 
 For warehouse staffing expose shift length. Reject a comparison if a participant attributes a unit change to an increase in capacity.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Keep units beside both estimates in the light calculation area. A change of billing unit requires a new baseline before displaying savings.
+
+同单位保留估算基线，改计费单位后重新建立基线。
+
 ## Design preservation · 视觉保护
 
 Dark introductory bands with a multicolor accent alternate with lighter detail surfaces.

@@ -22,6 +22,12 @@ After **Find notebook** look for `N-220`.
 
 For archival product lists ensure keyboard navigation survives blocked images. Ask for the notebook model instead of its position.
 
+## Control choice and limits · 控件与适用边界
+
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Keep a text model index beneath the retro bands when images fail. For reused model names, add a year before the destination link.
+
+图片不可用仍能按文字查找，同名型号加年份。
+
 ## Design preservation · 视觉保护
 
 A black frame surrounds flat, differently colored category ribbons reminiscent of early web directories.

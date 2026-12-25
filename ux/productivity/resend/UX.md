@@ -22,6 +22,12 @@ After **Retry failed recipient** look for `Attempt 2 queued`.
 
 For notification delivery key attempts by recipient. Ask whether queued means delivered and who received a second attempt.
 
+## Control choice and limits · 控件与适用边界
+
+[Retry boundary · 重试范围](../../../patterns/feedback/retry.md)　Place resend beside failed recipients inside the dark message trail. A revised body needs a new send review even for that same subset.
+
+重发限失败收件人，正文有变则重新复核发送。
+
 ## Design preservation · 视觉保护
 
 Off-white text on black separates compact technical records from a restrained editorial heading.

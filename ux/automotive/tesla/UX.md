@@ -22,6 +22,12 @@ After **Review selections** look for `Cabin · Five seats` · After **Use red** 
 
 For custom hardware retain compatible options when a finish changes. Check which subsequent selections were lost.
 
+## Control choice and limits · 控件与适用边界
+
+[Persistent summary · 常驻摘要](../../../patterns/navigation/topbar.md)　Let the compact summary reopen a completed step without leaving the vehicle stage. At checkout, recheck any dependent options that changed price.
+
+摘要返回已选步骤，进入结算前复核受影响的价格。
+
 ## Design preservation · 视觉保护
 
 A full-viewport showroom image and sparse interface keep focus on one configuration step.

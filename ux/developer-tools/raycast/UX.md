@@ -22,6 +22,12 @@ After **Open calendar** look for `Calendar opened`.
 
 In a desktop launcher separate preview from execution. Ask how many apps were opened and count launches of the wrong match.
 
+## Control choice and limits · 控件与适用边界
+
+[Temporary dialog · 临时弹窗](../../../patterns/overlays/dialog.md)　Keep the active command adjacent to search for rapid keyboard execution. For destructive commands, name the exact target before accepting another Enter.
+
+搜索框旁标明当前命令，危险操作另核对目标。
+
 ## Design preservation · 视觉保护
 
 Thin dark frames and compact command cards put the query and results in one small area.

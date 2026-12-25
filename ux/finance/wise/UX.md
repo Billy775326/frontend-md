@@ -22,6 +22,12 @@ After **Refresh expired quote** look for `€115.20` · After **View expired quo
 
 For time-limited bookings keep the previously quoted total for comparison. Ask which input changed and whether anything was submitted.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Keep quote expiry between the two bold amounts. Preserve the entered side while a replacement rate changes the other side and fee.
+
+汇率过期保留原输入端，另端金额和费用重新复核。
+
 ## Design preservation · 视觉保护
 
 Heavy display numbers and lime accents create a hierarchy for paired amounts.

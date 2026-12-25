@@ -22,6 +22,12 @@ After **Review requirements** look for `16 GB` · After **Hosted** look for `Sel
 
 Apply the split to managed databases only when responsibility moves. Ask who supplies storage on each path.
 
+## Control choice and limits · 控件与适用边界
+
+[Switching views · 同级视图切换](../../../patterns/navigation/tabs.md)　Switch the checklist directly below the hosting choice on the pale surface. When setup creates infrastructure, split provisioning into a confirmed step.
+
+切换托管方式只换清单，实际开通资源单独确认。
+
 ## Design preservation · 视觉保护
 
 Landscape photography and a sunset stripe establish an expressive introduction over warm, light reading surfaces.

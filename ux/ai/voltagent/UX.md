@@ -22,6 +22,12 @@ After **Failures only** look for `1 timeout`.
 
 For a job console preserve stream offsets. Ask whether the feed stopped or only the viewport froze and count lost events.
 
+## Control choice and limits · 控件与适用边界
+
+[Live updates · 实时变化](../../../patterns/feedback/live.md)　Offer resume at the green event marker, with the unread count beside it. During incident export, freeze the selected interval even after following resumes.
+
+在事件处恢复跟随，导出时锁定选中区间。
+
 ## Design preservation · 视觉保护
 
 An electric-green accent on near-black surfaces and editor mockups support concentrated log reading.

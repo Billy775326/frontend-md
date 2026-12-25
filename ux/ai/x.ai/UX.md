@@ -22,6 +22,12 @@ After **v2.1** look for `Structured replies` · After **v2.0** look for `String 
 
 In an event schema migration use a representative consumer. Ask which field breaks parsing before approving the upgrade.
 
+## Control choice and limits · 控件与适用边界
+
+[Switching views · 同级视图切换](../../../patterns/navigation/tabs.md)　Keep the version outline and migration notes in one reading order. Comparing two breaking changes warrants a side-by-side diff with both version names.
+
+切版本就近看迁移说明，跨版本核对改用双列差异。
+
 ## Design preservation · 视觉保护
 
 Outlined light pills sit on near-black pages with sparse dusk accents and geometric headings.

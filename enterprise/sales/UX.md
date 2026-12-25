@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Retry boundary · 重试范围](../../patterns/feedback/retry.md)　Anchor retry to the failed lead beside its corrected region. Check the last sync result before allowing a repeat after a timeout.
+
+线索行内修正地区并重试，超时先查上次同步结果。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Source · 同步来源**　Keep the source and failure type visible after navigation. · 进入详情后保留来源和失败类型。

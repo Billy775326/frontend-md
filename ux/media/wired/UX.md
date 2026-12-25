@@ -22,6 +22,12 @@ After **Compare growth** look for `North +13`.
 
 For a data story keep source units next to the prose. Ask the reader to justify the headline with a value from the exhibit.
 
+## Control choice and limits · 控件与适用边界
+
+[Reading in context · 连续阅读](../../../patterns/layout/reading.md)　Open a figure from its magazine paragraph and return to that reference. When the same plate is cited twice, track the invoking link separately.
+
+放大插图后回到引用段，同图多引时按触发链接返回。
+
 ## Design preservation · 视觉保护
 
 A stark black masthead and narrow display type create a magazine hierarchy on white.

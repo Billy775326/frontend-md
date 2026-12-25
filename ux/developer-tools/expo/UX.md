@@ -22,6 +22,12 @@ After **Android** look for `Internal · Android` · After **iOS** look for `Inte
 
 For a beta download include the distribution track. Compare what was shared with the device in hand.
 
+## Control choice and limits · 控件与适用边界
+
+[Switching views · 同级视图切换](../../../patterns/navigation/tabs.md)　Keep the QR code and text link under one platform heading. A private build should reveal its access requirement before offering either route.
+
+扫码与链接共用平台选择，私有构建先说明权限。
+
 ## Design preservation · 视觉保护
 
 Sky-blue gradients introduce a white surface with distinct ecosystem tiles.

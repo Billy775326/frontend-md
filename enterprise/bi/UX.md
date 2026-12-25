@@ -22,6 +22,12 @@
 
 Clear the region and restore the original page size or select Reset. 清除区域并恢复原页大小，也可重置。
 
+## Control choice and limits · 控件与适用边界
+
+[Return to an item · 原位返回](../../patterns/navigation/return.md)　Keep chart filters above drill-down rows and reset the page when page size changes. Returning to the chart must restore its filter scope.
+
+下钻沿用图表筛选，改页容量回首页，退出保留图表范围。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Chart context · 图表上下文**　Return focus to the originating chart after closing. · 关闭后焦点回到发起图表，保留其过滤状态。

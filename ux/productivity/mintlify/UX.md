@@ -22,6 +22,12 @@ After **Python** look for `10 documents`.
 
 For SDK samples keep parameters independent of syntax. Compare the request bodies for unexpected default changes.
 
+## Control choice and limits · 控件与适用边界
+
+[Switching views · 同级视图切换](../../../patterns/navigation/tabs.md)　Switch code languages inside the parameter example. If a binding lacks an option, keep the entered value and identify the unsupported parameter.
+
+语言切换限于示例，不支持的参数保留输入并说明。
+
 ## Design preservation · 视觉保护
 
 An atmospheric introduction transitions to dense technical documentation.

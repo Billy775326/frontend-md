@@ -22,6 +22,12 @@ After **Compare with q93** look for `67 M more` · After **Sort by time** look f
 
 For slow requests keep duration separate from payload size. Ask which query remained selected after the largest scan moved up.
 
+## Control choice and limits · 控件与适用边界
+
+[Selection and detail · 选中与详情](../../../patterns/layout/inspector.md)　Anchor details to the query ID in the yellow metric view. Aggregate rows need a drill-down to a single execution before exposing its text.
+
+按查询标识打开明细，汇总行先选单次执行。
+
 ## Design preservation · 视觉保护
 
 Bright yellow statistics command attention on near-black surfaces.

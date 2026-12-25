@@ -3,7 +3,9 @@
 
 <p align="center"><a href="../README.md">English</a> · <a href="https://github.com/Billy775326/frontend-md/wiki/Home-zh-CN">Wiki</a> · <a href="#按业务任务选型">分类</a> · <a href="https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip">下载</a> · <a href="#如何接入">接入项目</a></p>
 
-**frontend-md** 帮助前端团队和编程助手把视觉规范落实到具体操作。这里收录 **12 个分类、163 个案例**。每组对照使用相同任务和模拟数据，展示 `DESIGN.md` 和 `DESIGN.md + UX.md` 在同一步操作后的效果。
+**frontend-md** 是面向 AI 辅助开发的前端设计与交互知识库。这里收录 **12 个分类、163 个案例**。每组对照使用相同任务和模拟数据，展示 `DESIGN.md` 和 `DESIGN.md + UX.md` 在同一步操作后的效果。
+
+[按任务选交互模式](../patterns/README.md) · [侧栏开关该放在哪里？](../patterns/navigation/sidebar.md) · [工作区导航示例](https://github.com/Billy775326/frontend-md/wiki/Workspace-navigation)
 
 ## 哪个批次还没跑完？
 
@@ -24,6 +26,9 @@
 
 **企业流程**　`enterprise/index.html`<br>
 切换到中文，找到“批量休假审批”。保留 Noah，勾选 Ivy，对照两版。第二版点击“仅保留待审批”后，应只选中 Noah。
+
+**工作区导航**　`examples/navigation/index.html`<br>
+搜索 Atlas，填写备注后收起侧栏。缩窄窗口，打开再关闭菜单，恢复桌面宽度。核对筛选、草稿和折叠状态。重新加载只保留桌面显示偏好。
 
 **失败恢复**　`examples/queue/index.html`<br>
 在中文界面搜索“移动端”，勾选“模拟下一次保存失败”。重命名已完成的任务 #3，失败后重试，核对名称和编号。
@@ -104,7 +109,7 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
-`npm run check` 检查本地文档、双语目录和自动生成的企业文档。`npm test` 还覆盖[监测流程](../tests/queue.mjs)、[五套完整流程](../tests/journeys.mjs)、[任务路径](../tests/routes.mjs)、[图库](../tests/gallery.mjs)和[企业案例](../tests/enterprise.mjs)。
+`npm run check` 检查交互模式链接、案例取舍重复情况、本地文档、双语目录和自动生成的企业文档。`npm test` 还覆盖[工作区导航](../tests/navigation.mjs)、[监测流程](../tests/queue.mjs)、[五套完整流程](../tests/journeys.mjs)、[任务路径](../tests/routes.mjs)、[图库](../tests/gallery.mjs)和[企业案例](../tests/enterprise.mjs)。
 
 <details>
 <summary>核对 Wiki 和上游来源</summary>

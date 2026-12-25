@@ -22,6 +22,12 @@ After **Sprint notes** look for `Thread 2` · After **Preview channel share** lo
 
 In group support chat keep draft and broadcast intent distinct. Ask who could read each message and count accidental audience switches.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Keep the reply field under its parent message with the purple channel cue in view. Sharing to the channel needs a fresh audience choice on each thread.
+
+回复框归属原消息，切讨论串时分别保存草稿并重新核对分享范围。
+
 ## Design preservation · 视觉保护
 
 Aubergine anchors the workspace, with pale lavender contrast and blue inline references.
@@ -37,6 +43,12 @@ Preview channel sharing for one thread only. Keep each recipient and draft separ
 Scope drafts to workspace, channel and thread. Return a canceled share to the reply box with the original text. On mobile keep the parent excerpt above the composer and make public sharing explicit for every thread.
 
 **交互取舍**　只预览当前讨论串转到频道的内容，切换时关闭预览，分别保留给 Evan 和 Mina 的草稿。
+
+## Reference and proposed test · 参考依据与验证提案
+
+[Slack threads](https://slack.com/help/articles/115000769927-Use-threads-to-organize-discussions)　Threads organize discussion around a parent message. Try two parents with identical opening words. After a switch, ask the writer to identify the intended audience without revealing the thread ID.
+
+用相同开头的两条消息测试。切换后不用编号提示，让撰写人指出接收范围。
 
 ## Acceptance
 

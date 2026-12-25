@@ -20,6 +20,16 @@ Trace arrival, orientation, decision, interruption and return. Name the importan
 - What is missing from the visual reference? Label proposed behavior and explain why it fits the available space and task.
 - Which alternative did you reject? What evidence would reverse the decision?
 
+## Control decision record
+
+Use one row per disputed control. Record demonstrated failures separately from risks. For an example see [workspace navigation](https://github.com/Billy775326/frontend-md/blob/main/patterns/navigation/sidebar.md).
+
+| Context and owner | Placement and reason | Alternative and cost | Reconsider when | Regression |
+| --- | --- | --- | --- | --- |
+| Which task and region? | Where in each state, including narrow widths? | Which competing target or lost context? | Which observed error or changed requirement? | What should stay reachable, focused and intact? |
+
+Check applicability across scope and exclusions, visual cues, hierarchy, layout, navigation, controls, data operations, input, recovery, responsive changes, accessibility and acceptance. Mark irrelevant areas briefly. A reading task can omit editing entirely.
+
 ## Action placement
 
 | User intent | Object and scope | Entry and location | Availability | Result, return and recovery |

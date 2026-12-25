@@ -22,6 +22,12 @@ After **Check approval gap** look for `$1,620`.
 
 For expense policies evaluate currency and role together. Ask who can act and reject any answer that treats review as approval.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Keep the approval decision beside amount and exceptions. When authority is insufficient, replace approval with the eligible escalation route.
+
+金额和例外紧邻审批，越权时提供可用升级路径。
+
 ## Design preservation · 视觉保护
 
 Restrained white panels, gray chrome and a single blue accent favor structured review.

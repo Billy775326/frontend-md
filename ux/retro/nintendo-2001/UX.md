@@ -22,6 +22,12 @@ After **Manuals** look for `Selected · Manuals` · After **Clips** look for `Se
 
 For an archive kiosk keep the selected category legible without animation. Ask for the page count using keys alone.
 
+## Control choice and limits · 控件与适用边界
+
+[Switching views · 同级视图切换](../../../patterns/navigation/tabs.md)　Pair the amber panel highlight with a named keyboard selection. When animation is disabled, show the destination immediately and keep focus on the selector.
+
+琥珀选中态配文字，关闭动画时立即切换并保留焦点。
+
 ## Design preservation · 视觉保护
 
 Beveled periwinkle panels and amber active markers evoke console navigation.

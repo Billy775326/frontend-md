@@ -22,6 +22,12 @@ After **Show 3 updates** look for `Marked · 10:30` · After **Hide new entries*
 
 For live incident notes hold the reader’s anchor until they request fresh items. Count lost positions after insertion.
 
+## Control choice and limits · 控件与适用边界
+
+[Live updates · 实时变化](../../../patterns/feedback/live.md)　Collect arrivals in the orange live strip while the reader is deep in an update. Corrections to that update should appear beside it immediately.
+
+新增消息在直播条排队，当前消息的勘误就地显示。
+
 ## Design preservation · 视觉保护
 
 Dense Roboto headlines sit on white with a single orange section marker.

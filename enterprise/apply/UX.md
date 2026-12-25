@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../patterns/forms/draft.md)　Compare revised dates against the submitted leave request. Returning the end date to its original value removes that difference without restarting approval.
+
+复核修订只看相对原单的变化，日期改回去应消除差异。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Request · 日期校验**　Keep the original interval visible during revision. · 修订时保留原时段供核对。

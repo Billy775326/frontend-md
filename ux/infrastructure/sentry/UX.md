@@ -22,6 +22,12 @@ After **Sort by users** look for `42 users` · After **Sort by events** look for
 
 When triaging support reports deduplicate accounts. Count cases where a frequent issue is mistaken for the widest outage.
 
+## Control choice and limits · 控件与适用边界
+
+[Selection and detail · 选中与详情](../../../patterns/layout/inspector.md)　Let the highlighted issue own its stack trace. When a group splits, require an event choice before attributing the trace to either group.
+
+堆栈跟随问题组，分组拆分后先确认事件归属。
+
 ## Design preservation · 视觉保护
 
 Midnight violet and sharp lime create a strong focal contrast.

@@ -22,6 +22,12 @@ After **Open Imports overview** look for `overview · v1`.
 
 For regional manuals offer the nearest applicable section. Ask if an unavailable topic was mistaken for a loading failure.
 
+## Control choice and limits · 控件与适用边界
+
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Hold the version selector above the white chapter column. Missing chapters return to the closest named parent with a route back to the exact version.
+
+章节缺失回到最近父级，并保留返回原版本的入口。
+
 ## Design preservation · 视觉保护
 
 White paper and a small orange emphasis favor a single reading path.

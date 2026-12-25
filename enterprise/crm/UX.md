@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../patterns/forms/review.md)　Preview the surviving opportunity and owning team together. Changing the assignee requires a fresh membership check before merging.
+
+合并前核对保留商机与团队，更换负责人后重新检查归属。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Merge dialog · 候选对照**　Keep ownership visible while scrolling long candidate lists. · 滚动候选时保留归属栏，防止把某行负责人当成合并结果。

@@ -7,6 +7,10 @@ Read README.md, UX.md and the affected profile. For the demo, read DESIGN.md and
 - For a new profile, name the task, cite the visual reference, explain a rejected layout and give an observable acceptance case. Avoid assigning a universal interaction to a brand.
 - Run npm run check for documentation and npm test for demo changes after the setup in README.md. Review rendered results when changing layout. No build is needed.
 
+## Control decisions
+
+For each case choose a [pattern](patterns/README.md), name its scope and describe a condition that changes the choice. Keep the bilingual control section in the authored UX.md or the enterprise example.js control field. Run `npm run check` and review neighboring cases for copied assumptions. The [navigation example](patterns/navigation/sidebar.md) has an independent browser check.
+
 ## Catalog changes
 
 Read [FRONTEND.md](FRONTEND.md) before editing a workflow. Keep the upstream folder name as the filename under the appropriate category in profiles. Link the matching version of DESIGN.md and the exact layout and component sections. Update both catalogs and README counts. Preserve older public links on moves. Run the [source comparison](README.md#verification) when changing the reference set.

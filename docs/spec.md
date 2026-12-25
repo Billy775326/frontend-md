@@ -6,6 +6,12 @@ The monitoring demonstration uses a static HTML page. Its controller owns the in
 
 A single script keeps the monitoring demonstration runnable from disk. Add a service boundary only if an example needs real persistence or concurrency. Review changes against the [workflow](ui.md) and [browser assertions](../tests/queue.mjs). Automated checks establish specific behaviors. Claims about speed or ease of use require separate observation.
 
+## Interaction patterns
+
+The [pattern index](../patterns/README.md) connects reusable behaviors to tasks. Each authored visual UX.md owns a bilingual control decision. For enterprise cases, the control field in example.js owns its pattern path, title and bilingual decision. Generators carry the decision into the Wiki review. [Pattern checks](../tests/patterns.mjs) reject missing links, incorrect names and identical decisions. Reviewers still check whether the reasoning transfers.
+
+The [navigation sample](../examples/navigation/index.html) is independent of gallery routes. One navigation node moves between the desktop shell and a native modal. The URL owns the destination. Only the desktop preference is written to browser storage, with an in-memory fallback. The document owns the filter and scratch note. No task data leaves the page.
+
 ## Catalog and sources
 
 [FRONTEND.md](../FRONTEND.md) explains how to choose a pattern. The 11 category folders under profiles contain one Markdown file per upstream directory. File stems preserve exact upstream keys, including linear.app, squareup and ysl. The original IBM and Linear paths are compatibility links. English and Chinese catalogs index the same decisions. Keep their links, task summaries and category counts in sync.

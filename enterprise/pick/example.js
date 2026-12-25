@@ -1,4 +1,15 @@
 apps.set('pick', {
+  "control": {
+    "path": "forms/review",
+    "title": [
+      "Review before acting",
+      "操作前复核"
+    ],
+    "decision": [
+      "Give reserved and moved units different labels at the transfer decision. Recount availability if another picker consumes stock before confirmation.",
+      "调拨区分已预留与已移动，并发占用后先复核可用量。"
+    ]
+  },
   "category": "WMS",
   "project": "Odoo",
   "area": [

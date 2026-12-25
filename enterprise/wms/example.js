@@ -1,4 +1,15 @@
 apps.set('wms', {
+  "control": {
+    "path": "forms/draft",
+    "title": [
+      "Scoped input",
+      "输入归属"
+    ],
+    "decision": [
+      "Keep lot, expiry and available count together in the quantity editor. After a lot change, preserve the entered amount for correction instead of silently clipping it.",
+      "批次、效期与可用量在数量框旁对齐，换批后超量保留原值让人修正。"
+    ]
+  },
   "category": "WMS",
   "project": "OpenBoxes",
   "area": [

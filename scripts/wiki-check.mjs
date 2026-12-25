@@ -83,8 +83,15 @@ for (const name of ['Getting-Started', 'UI', 'UX']) {
   )
   assert.deepEqual(images(name + '-zh-CN'), expected, name + ' screenshot language')
 }
+const workspace = pages.get('Workspace-navigation')
+for (const state of ['expanded', 'compact', 'drawer']) {
+  const file = 'docs/previews/navigation-' + state + '.png'
+  assert(readFileSync(file).length > 0 && workspace.includes('/main/' + file), file)
+}
 for (const [name, body] of pages) {
   if (/^(Example|Enterprise)-/.test(name) && name !== 'Enterprise-zh-CN') {
+    assert(body.includes('**Control choice and limits · 控件与适用边界**'), name)
+    assert(body.includes('/blob/main/patterns/'), name)
     const headings = body.match(/^## .+$/gm)
     assert.deepEqual(
       headings,

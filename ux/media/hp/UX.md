@@ -22,6 +22,12 @@ After **Studio 14** look for `14 → 14B` · After **Studio 13** look for `13 �
 
 For peripheral firmware include hardware revision. Ask which package someone would download after switching twice.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Attach the blue lookup action to model and OS together. A detected device may prefill them, but a manual change retires its downloads.
+
+设备和系统共同决定下载，手动换机清空旧结果。
+
 ## Design preservation · 视觉保护
 
 White backgrounds and one electric blue signal give a device lookup clear priority.

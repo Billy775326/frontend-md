@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../patterns/forms/review.md)　Place recipient scope next to the shared reply and attachment. Any selection change invalidates the audience preview before sending.
+
+共享回复和附件旁核对接收人，勾选变化后重新预览。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Draft · 回复草稿**　Flag a change in recipients before reusing a draft. · 重用草稿时提示接收范围是否变化。

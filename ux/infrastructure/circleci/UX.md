@@ -22,6 +22,12 @@ After **Run again** look for `Attempt 2 passed` · After **View first attempt** 
 
 In batch testing bind artifacts to attempt IDs. Count retries people mistake for a code fix.
 
+## Control choice and limits · 控件与适用边界
+
+[Retry boundary · 重试范围](../../../patterns/feedback/retry.md)　Open the previous failure from its pale history row while a retry runs. A new commit starts another comparison group even on the same branch.
+
+重试保留旧失败入口，新提交重新分组。
+
 ## Design preservation · 视觉保护
 
 Light gray bands and deep navy panels create a natural boundary between summary and diagnostics.

@@ -22,6 +22,12 @@ After **Jump to Jo** look for `Linked reply`.
 
 In a design review retain the linked annotation and parent frame. Ask which row was tested and who confirmed it.
 
+## Control choice and limits · 控件与适用边界
+
+[Return to an item · 原位返回](../../../patterns/navigation/return.md)　Open only ancestors of the linked reply in the thin timeline. A deleted parent needs a stable placeholder so the deep link still makes sense.
+
+深链只展开目标回复的祖先，父帖删除保留定位标记。
+
 ## Design preservation · 视觉保护
 
 Fine grid lines frame both bright and dark sections without heavy containers.

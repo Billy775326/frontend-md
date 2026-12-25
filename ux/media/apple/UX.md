@@ -31,6 +31,12 @@ Apply the same separation to a vehicle configurator by keeping viewpoint indepen
 
 Ask someone to pick twice the base storage, inspect the rear enclosure and return from review. Ask them to recall their choices before scrolling. Observe repeated trips to the selector, wrong-capacity reviews and whether they thought an order had been placed.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Keep view controls with the product image and capacity in the configuration group. A review can reopen either choice without committing a purchase.
+
+视角归属产品图，容量归属配置，复核不触发下单。
+
 ## Design preservation · 视觉保护
 
 Alternating light and dark photographic panels frame a product with a small floating bar.

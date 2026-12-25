@@ -1,4 +1,15 @@
 apps.set('serv', {
+  "control": {
+    "path": "tables/comparison",
+    "title": [
+      "Aligned comparison",
+      "对齐比较"
+    ],
+    "decision": [
+      "Keep urgency and impact as the two matrix axes. If policy allows a manual override, record that choice separately from the calculated priority.",
+      "紧急度与影响面对应矩阵两轴，人工覆盖单列记录。"
+    ]
+  },
   "category": "ITSM",
   "project": "GLPI",
   "area": [

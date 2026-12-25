@@ -3,7 +3,9 @@
 
 <p align="center"><a href="docs/README.zh-CN.md">中文</a> · <a href="https://github.com/Billy775326/frontend-md/wiki">Wiki</a> · <a href="#browse-by-task">Catalog</a> · <a href="https://github.com/Billy775326/frontend-md/archive/refs/heads/main.zip">Download</a> · <a href="#use-in-a-project">Setup</a></p>
 
-**frontend-md** helps frontend teams and coding agents turn a visual specification into a working interaction. Explore **163 examples in 12 categories**. Each pair shows the same task with the same fictional data, first with `DESIGN.md` and then with `DESIGN.md + UX.md`.
+**frontend-md** is a frontend design and interaction knowledge base for AI-assisted development. Explore **163 examples in 12 categories**. Each pair shows the same task with the same fictional data, first with `DESIGN.md` and then with `DESIGN.md + UX.md`.
+
+[Choose an interaction pattern](patterns/README.md) · [Where should a sidebar toggle go?](patterns/navigation/sidebar.md) · [Try workspace navigation](https://github.com/Billy775326/frontend-md/wiki/Workspace-navigation)
 
 ## Which batch still needs attention?
 
@@ -24,6 +26,9 @@ Search for **IBM**, open the result, select **DESIGN.md + UX.md** and choose **S
 
 **Enterprise**　`enterprise/index.html`<br>
 Open **Bulk leave review**, select Ivy alongside Noah and compare modes. Choose **Keep pending only** in the UX version. Check that only Noah remains selected.
+
+**Navigation**　`examples/navigation/index.html`<br>
+Filter for Atlas and write a note. Collapse the sidebar, narrow the window, dismiss the menu and widen the window again. Check the filter, note and compact preference. Only the desktop display preference can survive reload.
 
 **Recovery**　`examples/queue/index.html`<br>
 Search for **Mobile**, rename completed task #3 with **Simulate one failed save** enabled, then retry. Check the saved name and ID.
@@ -104,7 +109,7 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
-`npm run check` validates local documents, bilingual catalogs and generated enterprise files. `npm test` also exercises the [monitoring flow](tests/queue.mjs), [five journeys](tests/journeys.mjs), [task paths](tests/routes.mjs), [gallery](tests/gallery.mjs) and [enterprise cases](tests/enterprise.mjs).
+`npm run check` validates pattern links and unique case decisions, local documents, bilingual catalogs and generated enterprise files. `npm test` also exercises [navigation](tests/navigation.mjs), the [monitoring flow](tests/queue.mjs), [five journeys](tests/journeys.mjs), [task paths](tests/routes.mjs), [gallery](tests/gallery.mjs) and [enterprise cases](tests/enterprise.mjs).
 
 <details>
 <summary>Check Wiki parity and original sources</summary>

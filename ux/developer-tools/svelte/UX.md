@@ -22,6 +22,12 @@ After **Preview default greeting** look for `Starter · Good morning`.
 
 For a notebook reset cells by ID. Compare the untouched cell byte for byte before and after reset.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Give each inline code lesson its own reset alongside the output. Shared imports require a list of affected exercises before reset.
+
+单题就地重置，共享依赖先列影响题目。
+
 ## Design preservation · 视觉保护
 
 Serif prose, sans controls and burnt-orange links distinguish instruction from interaction.

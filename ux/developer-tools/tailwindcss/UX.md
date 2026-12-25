@@ -22,6 +22,12 @@ After **Wide · 840 px** look for `72 px above` · After **Small · 360 px** loo
 
 For container queries substitute component width for viewport width. Ask which rule wins at exactly 768 px.
 
+## Control choice and limits · 控件与适用边界
+
+[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Pair drag with a numeric width near the monospace rule list. At a breakpoint, distinguish the active rule from other matching classes.
+
+拖动和数值输入并存，边界处标明实际生效规则。
+
 ## Design preservation · 视觉保护
 
 Faint drafting lines and monospaced utility names link layout geometry to code.

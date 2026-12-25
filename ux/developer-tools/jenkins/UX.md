@@ -22,6 +22,12 @@ After **Back to latest** look for `082 · missing`.
 
 Use the same anchor in long import logs with a run ID. Check whether readers return to the first cause or a later symptom.
 
+## Control choice and limits · 控件与适用边界
+
+[Live updates · 实时变化](../../../patterns/feedback/live.md)　Let the stage index jump to an error line without enabling tail mode. After log rotation, identify the original build before offering newer output.
+
+跳错行时暂停跟随，日志轮换后先标明原构建。
+
 ## Design preservation · 视觉保护
 
 Document-like white pages pair a dark header with a contents list and code listings.

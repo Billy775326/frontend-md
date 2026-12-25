@@ -22,6 +22,12 @@ After **Follow pitch 02** look for `Pitch 02`.
 
 For live tournament boards key selection by fixture. Ask which match changed and which the visitor followed.
 
+## Control choice and limits · 控件与适用边界
+
+[Live updates · 实时变化](../../../patterns/feedback/live.md)　Update the compact score in place under the event name. A rescheduled fixture needs explicit confirmation before carrying a selection to a new event ID.
+
+比分原位更新，改期换赛事号先确认选择。
+
 ## Design preservation · 视觉保护
 
 Dense near-black rails use heavy type with green and blue signals.

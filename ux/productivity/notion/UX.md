@@ -22,6 +22,12 @@ After **Indent launch** look for `Applied`.
 
 In a file tree preserve descendants and their relative paths. Ask which items moved and which stayed at root.
 
+## Control choice and limits · 控件与适用边界
+
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Show the destination parent beside a moving block. For a nested document, prevent choosing one of its descendants as the new parent.
+
+移动时预览目标父级，禁止把块移入自己的子树。
+
 ## Design preservation · 视觉保护
 
 Illustrative note motifs and an assertive navy opening establish a hierarchy of blocks.

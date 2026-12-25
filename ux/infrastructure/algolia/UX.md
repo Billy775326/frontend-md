@@ -22,6 +22,12 @@ After **Boost title** look for `Moved up 2` · After **Use baseline** look for `
 
 For store search freeze the query and inventory. Ask for both a winner and a displaced result to expose one-sided readings.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Keep the query above both ranking columns while tuning weights. A new query resets the reference ranking before any rank movement is shown.
+
+同一查询下调权，换查询先重设排名基线。
+
 ## Design preservation · 视觉保护
 
 Midnight bands separate query context from pale, tightly headed result sections.

@@ -22,6 +22,12 @@ After **Generation 2** look for `Adapter required`.
 
 For camera lenses pair mount and body generation. Ask which combination needs an additional purchase.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Keep the device generation above accessory rows beneath the hero. Require a model number when generation alone cannot establish compatibility.
+
+先选代际再查配件，代际不足以判定时核对型号。
+
 ## Design preservation · 视觉保护
 
 Large photographs alternate with white specification tables and feature icons.

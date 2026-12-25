@@ -1,4 +1,15 @@
 apps.set('crm', {
+  "control": {
+    "path": "forms/review",
+    "title": [
+      "Review before acting",
+      "操作前复核"
+    ],
+    "decision": [
+      "Preview the surviving opportunity and owning team together. Changing the assignee requires a fresh membership check before merging.",
+      "合并前核对保留商机与团队，更换负责人后重新检查归属。"
+    ]
+  },
   "category": "CRM",
   "project": "Odoo",
   "area": [

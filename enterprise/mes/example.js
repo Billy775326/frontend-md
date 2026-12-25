@@ -1,4 +1,15 @@
 apps.set('mes', {
+  "control": {
+    "path": "forms/draft",
+    "title": [
+      "Scoped input",
+      "输入归属"
+    ],
+    "decision": [
+      "Put the reported total beside accepted and rejected units. On an overrun, return to the edited quantity and retain the other count for reconciliation.",
+      "良品与不良品旁展示合计，超计划只定位刚改的数量。"
+    ]
+  },
   "category": "MES",
   "project": "KTG MES",
   "area": [

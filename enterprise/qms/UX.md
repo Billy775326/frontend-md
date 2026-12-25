@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../patterns/forms/draft.md)　Locate the missing sample before applying limits. Keep the exact boundary visible with its unit when recording an inclusive result.
+
+先定位漏填样本，判定边界时同时显示单位和是否含端点。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Inspection · 检验来源**　Keep the source beside the item before entering readings. · 开始录入时同时展示来源单据与物料，减少跨单误录。

@@ -22,6 +22,12 @@ After **ARM64** look for `1f9d` · After **AMD64** look for `7c23`.
 
 For binary downloads include the OS ABI. Compare the copied digest to the selected platform and count stale commands.
 
+## Control choice and limits · 控件与适用边界
+
+[Switching views · 同级视图切换](../../../patterns/navigation/tabs.md)　Let platform and tag own one dark copy block. A digest pinned to another architecture must disappear while its replacement resolves.
+
+架构或标签变化时先撤下旧摘要再换命令。
+
 ## Design preservation · 视觉保护
 
 Off-white surfaces frame contrasting dark bands and mono technical text.

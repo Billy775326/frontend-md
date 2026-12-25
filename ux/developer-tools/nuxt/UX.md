@@ -22,6 +22,12 @@ After **Nuxt 4** look for `Needs version 3` · After **Nuxt 3** look for `legacy
 
 For extensions match host major versions. Flag any attempt to paste the legacy package into a version four install.
 
+## Control choice and limits · 控件与适用边界
+
+[Switching views · 同级视图切换](../../../patterns/navigation/tabs.md)　Maintain one framework version above the dark module grid. If a module only supports a different major, explain that route beside its install command.
+
+框架版本控制整个目录，跨主版本安装就地说明。
+
 ## Design preservation · 视觉保护
 
 Mint accents and fine outlines separate code windows from a dark module catalogue.

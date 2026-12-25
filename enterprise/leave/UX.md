@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../patterns/forms/review.md)　Keep the current approval stage on the leave card when opening an attachment. Recheck reviewer eligibility if the stage advances while reading.
+
+展开附件保留审批阶段，期间流程推进须重核资格。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Duration · 时段**　Keep morning and afternoon explicit on short requests. · 短假保留上下午标识。

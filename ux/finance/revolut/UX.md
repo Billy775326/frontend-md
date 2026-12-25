@@ -22,6 +22,12 @@ After **Travel · EUR** look for `••••`.
 
 For a family dashboard redact dependent totals too. Inspect account names, currency and each visible transaction for leakage.
 
+## Control choice and limits · 控件与适用边界
+
+[Live updates · 实时变化](../../../patterns/feedback/live.md)　Bind the colored account switcher to one balance and activity snapshot. Withhold the prior balance if the new account loads in stages.
+
+余额和流水同属所选账户，分段加载时移除旧余额。
+
 ## Design preservation · 视觉保护
 
 Saturated product colors against black offer distinct account surfaces.

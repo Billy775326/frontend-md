@@ -4,6 +4,8 @@
 
 ### Added
 
+- Follow the control choice and its limits from each of 163 case specifications and Wiki reviews to a reusable interaction pattern. Try the offline workspace example with a keyboard, narrow menu, short viewport and saved desktop preference.
+
 - Explore enterprise simulations in the shared Wiki gallery, task index and UX questions. Filter offline by role, workflow, reference project and design language. New examples include bulk leave decisions, organization membership, barcode picking and transfer completion.
 
 - Follow a multi-step exercise for each of 134 templates. Each UX.md covers the user decision, visual constraints, recovery, adaptation and proposed participant checks.

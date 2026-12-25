@@ -1,4 +1,15 @@
 apps.set('scope', {
+  "control": {
+    "path": "navigation/breadcrumb",
+    "title": [
+      "Ancestry and paths",
+      "层级与路径"
+    ],
+    "decision": [
+      "Give the tree disclosure and department checkbox separate names. A collapsed branch keeps its selection in the submitted scope summary.",
+      "展开与勾选各自命名，折叠分支仍计入提交范围。"
+    ]
+  },
   "category": "ADMIN",
   "project": "芋道 Yudao",
   "projectEn": "Yudao",

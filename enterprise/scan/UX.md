@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../patterns/forms/draft.md)　Put the scan mode beside the barcode field and return focus there after processing. An unplanned code must state whether it creates a line before counting units.
+
+扫码框旁标明模式，计划外条码先说明是否新增，处理后回扫码框。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Stock · 可用库存**　Explain why availability is missing. · 说明库存入口缺失原因。

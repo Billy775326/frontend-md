@@ -22,6 +22,12 @@ After **Reset padding** look for `Icon kept` · After **Restore padding** look f
 
 For inherited email styles reset one property at a time. Ask which instance overrides are still active.
 
+## Control choice and limits · 控件与适用边界
+
+[Selection and detail · 选中与详情](../../../patterns/layout/inspector.md)　Offer reset at the changed text property alongside the master. Reserve a whole-instance reset for an explicit review of all overrides.
+
+只在被改文案旁重置，整实例重置先列出覆盖项。
+
 ## Design preservation · 视觉保护
 
 Soft gray fields frame type samples, with black pill actions separated from serif headings.

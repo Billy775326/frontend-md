@@ -22,6 +22,12 @@ After **Central station** look for `Oat drink unavailable` · After **West end**
 
 For food ordering never substitute a dietary choice silently. Ask which ingredient needs attention and what survived the move.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Make the green summary own the store switch. On a store change, recheck unavailable modifiers before asking for a full drink review.
+
+从摘要换店，仅重新核对失效配料。
+
 ## Design preservation · 视觉保护
 
 Warm cream sections and a strong green identity give customization groups a consistent frame.

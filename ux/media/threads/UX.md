@@ -22,6 +22,12 @@ After **Show earlier replies** look for `Draft for Robin` · After **Hide earlie
 
 For threaded case notes pin the recipient instead of the row index. Ask who would receive the reply after insertion.
 
+## Control choice and limits · 控件与适用边界
+
+[Return to an item · 原位返回](../../../patterns/navigation/return.md)　Preserve the parent marker and visible reply when expanding earlier branches. A link to an unrelated conversation needs its own reading position.
+
+展开上方分支不挤走当前回复，跨讨论独立记忆位置。
+
 ## Design preservation · 视觉保护
 
 System typography and hairline divisions make the post the dominant element.

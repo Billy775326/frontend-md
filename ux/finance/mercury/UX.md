@@ -22,6 +22,12 @@ After **Correct reference** look for `Reference matched` · After **Undo correct
 
 For receipt capture keep originals immutable. Have someone read the full ID aloud and note letter versus digit substitutions.
 
+## Control choice and limits · 控件与适用边界
+
+[Selection and detail · 选中与详情](../../../patterns/layout/inspector.md)　Let each extracted field reveal the matching invoice region. On small screens alternate field and crop, keeping the correction draft through both views.
+
+识别字段定位发票原文，窄屏往返保留更正草稿。
+
 ## Design preservation · 视觉保护
 
 Deep violet framing transitions into pale detail surfaces suited to reading documents.

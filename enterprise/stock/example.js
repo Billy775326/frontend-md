@@ -1,4 +1,15 @@
 apps.set('stock', {
+  "control": {
+    "path": "navigation/tabs",
+    "title": [
+      "Switching views",
+      "同级视图切换"
+    ],
+    "decision": [
+      "Keep completion available on the allocated view only when the transfer qualifies. Undo should reopen that view with its allocation context.",
+      "分配页签保留完结条件，撤销后回到原分配上下文。"
+    ]
+  },
   "category": "WMS",
   "project": "InvenTree",
   "area": [

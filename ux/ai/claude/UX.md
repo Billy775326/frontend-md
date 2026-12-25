@@ -33,6 +33,12 @@ For an AI-generated monitoring summary, review a proposed explanation beside its
 
 Ask a writer to make the passage shorter while retaining first-person narration. Have them predict what remains after leaving preview and undoing their second choice. Check their final text, uncertainty about authorship and unintended changes. The simulation does not save to a server.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Let a writer audition one change against the surrounding serif paragraph. Move to a revision history when overlapping edits make an individual undo ambiguous.
+
+段内试读、逐条撤销。多处修改重叠时改用版本对照。
+
 ## Design preservation · 视觉保护
 
 Cream and serif headings favor reading. Coral stands out against the darker embedded examples.

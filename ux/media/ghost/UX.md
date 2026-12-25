@@ -22,6 +22,12 @@ After **Audit recipients** look for `0 of 1,208`.
 
 For campaign previews log test destinations separately. Any claim of full delivery disqualifies the confirmation.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Put test delivery beside the draft audience summary. Changing to the full list requires an explicit recipient count and a separate send decision.
+
+测试投递紧邻草稿，群发另核对人数与发送意图。
+
 ## Design preservation · 视觉保护
 
 Bold editorial headings and contrasting slate bands separate reading from compact black actions.

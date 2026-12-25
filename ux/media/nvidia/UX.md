@@ -22,6 +22,12 @@ After **Compare 4K** look for `Different resolutions` · After **Match resolutio
 
 For rendering benchmarks require equal quality presets. Count attempted rankings under unmatched conditions.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Keep test conditions beside the bar labels on white. A different test resolution calls for separate groups before reporting a speed ratio.
+
+性能条旁保留测试条件，分辨率不同先分组。
+
 ## Design preservation · 视觉保护
 
 Black chapter headings introduce white detail areas with a sharp green accent.

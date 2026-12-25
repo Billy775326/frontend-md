@@ -1,4 +1,15 @@
 apps.set('org', {
+  "control": {
+    "path": "overlays/dialog",
+    "title": [
+      "Temporary dialog",
+      "临时弹窗"
+    ],
+    "decision": [
+      "Keep the identity source beside the locked role. A removal dialog names the organization and restores the member row on cancellation.",
+      "角色锁定处展示身份来源，移除确认标明组织，取消回成员行。"
+    ]
+  },
   "category": "ADMIN",
   "project": "Grafana",
   "area": [

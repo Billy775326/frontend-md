@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../patterns/forms/review.md)　Let the alert summary read the direction, target and cadence together. A changed query needs a fresh metric check before reusing that threshold.
+
+提醒摘要同时核对方向、目标与周期，换查询后复核指标。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Trigger · 目标方向**　Repeat the selected direction near save. · 保存前重述所选触发方向。

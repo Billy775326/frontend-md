@@ -22,6 +22,12 @@ After **Review removal** look for `cache.legacy` · After **All changes** look f
 
 For a file sync preview label the destination. Ask whether reviewing a removal actually changed the resource.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Keep the complete change totals above the destruction filter. Changing workspaces invalidates that plan even if the resource names match.
+
+筛删除项仍保留全量统计，换工作区后旧计划失效。
+
 ## Design preservation · 视觉保护
 
 Product-specific accents divide a black canvas into recognizable tool contexts.

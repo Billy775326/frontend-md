@@ -22,6 +22,12 @@ After **Finish newer build** look for `Review for #41`.
 
 For document proofs pin comments to the reviewed revision. Ask which version the editor will receive them on.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Keep the build identifier beside the white preview. A newer build can offer a switch, but its review must start with its own evidence.
+
+预览锁定构建，新版本可切换且须独立验收。
+
 ## Design preservation · 视觉保护
 
 Large rounded white stages frame content, with cyan reserved for the strongest action.

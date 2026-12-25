@@ -22,6 +22,12 @@ After **Preview phone** look for `Unpublished draft`.
 
 For campaign editors name the deployed version alongside drafts. Ask a second person which theme visitors currently see.
 
+## Control choice and limits · 控件与适用边界
+
+[Selection and detail · 选中与详情](../../../patterns/layout/inspector.md)　Open sample products inside the light theme preview. Moving a trial onto a live shop requires a separately named publish action and target.
+
+浅色预览内试装，正式发布另核对目标店铺。
+
 ## Design preservation · 视觉保护
 
 Cinematic dark presentation and light product surfaces offer two distinct viewing contexts.

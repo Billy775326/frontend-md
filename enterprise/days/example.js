@@ -1,4 +1,15 @@
 apps.set('days', {
+  "control": {
+    "path": "tables/queue",
+    "title": [
+      "Queue decisions",
+      "队列处理"
+    ],
+    "decision": [
+      "Put common actions beside the selected count. Narrowing a mixed batch to pending requests must reveal who leaves the selection before approval.",
+      "批量工具栏只放共同动作，缩小范围时先说明被排除人员。"
+    ]
+  },
   "category": "HRM",
   "project": "OrangeHRM",
   "area": [

@@ -22,6 +22,12 @@ After **Rowan** look for `Rowan · 00:16` · After **Return to 00:08** look for 
 
 For language lessons synchronize translations by phrase if durations differ. Measure unnecessary seeks after switching speaker.
 
+## Control choice and limits · 控件与适用边界
+
+[Playback and time · 播放与时间定位](../../../patterns/layout/playhead.md)　Place voice choice beside the waveform so one sentence survives a voice change. Comparing timings across different scripts requires independent playheads.
+
+同句换音色沿用试读文本，不同台词分开定位。
+
 ## Design preservation · 视觉保护
 
 Soft photographic gradients distinguish voices on an off-white canvas. The waveform card provides a natural playback target.

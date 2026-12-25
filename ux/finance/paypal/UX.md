@@ -22,6 +22,12 @@ After **Request 92** look for `Rina Patel` · After **Request 91** look for `Eva
 
 In shared expenses expose purpose alongside amount. Ask for the request number and record any reliance on amount alone.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Keep sender and currency against the large amount at phone width. When two requests match, reveal the request ID before any decision.
+
+窄屏金额旁保留请求方和币种，同额同人再核对请求号。
+
 ## Design preservation · 视觉保护
 
 Bold black type on white makes a single amount prominent against occasional colored sections.

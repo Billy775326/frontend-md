@@ -22,6 +22,12 @@ After **Support tickets** look for `No paired score` · After **Product manuals*
 
 For clinical benchmarks match cohorts before showing a rank. Count how often an absent score gets read as zero.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Let the green dataset heading own the metric selector. If query populations differ, replace the winner with coverage counts before the reader can switch indexes.
+
+指标归属数据集。样本不齐时先看覆盖量，取消排名。
+
 ## Design preservation · 视觉保护
 
 Mineral cards and deep green bands divide the white editorial field. A research table supplies a denser comparison surface.

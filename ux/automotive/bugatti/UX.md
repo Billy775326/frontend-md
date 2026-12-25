@@ -22,6 +22,12 @@ After **Inspect wheel** look for `Front alloy` · After **Return to side profile
 
 In a museum viewer keep the object angle with the annotation. Ask which wheel was enlarged without reopening the detail.
 
+## Control choice and limits · 控件与适用边界
+
+[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Use the numbered detail index as a second way into the black stage. A different camera angle invalidates a hotspot unless it has a mapped counterpart.
+
+细节可按编号进入，切视角后只沿用有对应点的标记。
+
 ## Design preservation · 视觉保护
 
 Widely spaced uppercase text and restrained black framing reserve space for vehicle photographs.

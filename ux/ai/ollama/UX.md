@@ -22,6 +22,12 @@ After **Linux** look for `Linux package`.
 
 For a desktop update substitute the build ID. Ask what has actually run on this machine and note any false installation claim.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Put copy under the selected platform and verify in the next terminal step. For managed machines, show the administrator route before offering a local command.
+
+复制后另行验证。受管设备先说明管理员安装路径。
+
 ## Design preservation · 视觉保护
 
 A sparse white page centers a black pill and terminal snippet with almost no decoration.

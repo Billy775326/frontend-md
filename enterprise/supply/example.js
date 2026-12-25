@@ -1,4 +1,15 @@
 apps.set('supply', {
+  "control": {
+    "path": "forms/draft",
+    "title": [
+      "Scoped input",
+      "输入归属"
+    ],
+    "decision": [
+      "Pair the quantity lock with its replenishment mode. Preserve the manual number during automatic calculation and revalidate it on return.",
+      "补货数量锁定说明归属模式，切回手动后复核原值。"
+    ]
+  },
   "category": "SCM",
   "project": "Odoo",
   "area": [

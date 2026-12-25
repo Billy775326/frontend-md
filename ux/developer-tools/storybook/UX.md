@@ -22,6 +22,12 @@ After **Error variant** look for `state=error&w=640` · After **Use 360 px canva
 
 For an email preview encode client and locale too. Give the link to a second person and compare the reproduced state.
 
+## Control choice and limits · 控件与适用边界
+
+[Workspace navigation · 工作区导航](../../../patterns/navigation/sidebar.md)　Scope the catalog toggle to the story tree. Hide the tree in isolated canvas mode while keeping the story and viewport in the share link.
+
+开关归属故事树。独立画布收起目录，链接仍保留变体与视口。
+
 ## Design preservation · 视觉保护
 
 The dark introduction gives way to a bright catalog with thin separators and documentation navigation.

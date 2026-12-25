@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../patterns/forms/review.md)　Reveal the destination selector inside the return action. Rejection has different consequences and must never reuse a pending return reason silently.
+
+仅退回操作展开目标节点，拒绝不能默认沿用退回理由。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Task queue · 待办定位**　Retain the current filters and row when returning from task detail. · 办理后恢复筛选与行位置，移出待办时明确下一条任务。

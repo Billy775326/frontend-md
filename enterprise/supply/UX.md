@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../patterns/forms/draft.md)　Pair the quantity lock with its replenishment mode. Preserve the manual number during automatic calculation and revalidate it on return.
+
+补货数量锁定说明归属模式，切回手动后复核原值。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Forecast · 预测风险**　Keep outstanding receipts visible before ordering. · 下单前就近展示未到货背景。

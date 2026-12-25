@@ -22,6 +22,12 @@ After **Check All mail** look for `Archived` · After **Undo archive** look for 
 
 For support inboxes distinguish resolution from deletion. Ask where a colleague could still find the message.
 
+## Control choice and limits · 控件与适用边界
+
+[Queue decisions · 队列处理](../../../patterns/tables/queue.md)　Keep undo in the reading surface when archiving the final message. Changing mailbox should identify the original mailbox before restoring anything.
+
+末封归档后仍可撤销，跨邮箱时标明恢复位置。
+
 ## Design preservation · 视觉保护
 
 A violet introductory surface gives way to a quiet white reading area with restrained tabs.

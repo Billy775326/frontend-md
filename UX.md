@@ -38,11 +38,17 @@ Group destinations by the user's tasks. Give each object one recognizable name a
 
 ## 02. Navigation
 
-Keep navigation toggles anchored when the shell collapses. Update their accessible names and expanded state. Label icon-only destinations on focus and hover. On narrow screens, let people dismiss the menu with Escape and return focus. Preserve compatible desktop preferences across resizes. Distinguish closing a layer from leaving the page.
+Pick navigation by frequency and hierarchy. A single task may need only a back link. For repeated module switches, group destinations and mark the current page. Keep local detail controls with their object. A workspace preference belongs to the workspace.
 
-**Check** — Collapse, resize, open, dismiss and expand using the keyboard. Keep the active destination and unfinished work intact.
+Anchor a collapse button to the part it changes. Specify the expanded and compact positions relative to that region. Preserve keyboard focus, expose the next action in the label, and update the expanded state. Keep labels available on focus and hover, dismiss hints with Escape and leave essential actions reachable while the middle scrolls.
+
+Treat a narrow menu as temporary. Dismissal restores its opener, navigation focuses the destination heading, and returning to desktop restores the earlier preference. Keep drafts and selection independent of width. Derive dimensions from the product. See the optional [workspace example](https://github.com/Billy775326/frontend-md/blob/main/patterns/navigation/sidebar.md).
+
+**Check** — Start with a filter and unsaved note. Toggle twice by keyboard, scroll the navigation, resize across the breakpoint, dismiss and reopen the menu, then choose a page. Verify each focus target and the retained state. Check that floating controls never intercept another target.
 
 ## 03. Control selection
+
+For a control that has moved repeatedly, name the owner and affected object. Record why this location works, which alternative failed, what new evidence would reopen the decision and one regression check. Distinguish observed failures from anticipated risks.
 
 | Intent | Control and behavior |
 | --- | --- |

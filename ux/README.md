@@ -6,7 +6,7 @@ Find the decision your user faces. Read the task's UX.md alongside the linked DE
 
 先找用户面临的判断，再读对应的 UX.md 和文首链接的 DESIGN.md。重点核对入口、操作结果、中断后保留的内容，以及哪些用户反馈会改变设计选择。
 
-[Five examples](../FRONTEND.md#five-user-journeys) · [五套精选](../docs/FRONTEND.zh-CN.md#五套完整流程) · [Review process](../FRONTEND.md#review-a-template) · [评审流程](../docs/FRONTEND.zh-CN.md#逐套评审) · [Shared rules](../UX.md) · [通用规范](../docs/UX.zh-CN.md)
+[Interaction patterns · 交互模式](../patterns/README.md) · [Five examples](../FRONTEND.md#five-user-journeys) · [五套精选](../docs/FRONTEND.zh-CN.md#五套完整流程) · [Review process](../FRONTEND.md#review-a-template) · [评审流程](../docs/FRONTEND.zh-CN.md#逐套评审) · [Shared rules](../UX.md) · [通用规范](../docs/UX.zh-CN.md)
 
 <a id="categories"></a>
 

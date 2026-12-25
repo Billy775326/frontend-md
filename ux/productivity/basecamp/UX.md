@@ -22,6 +22,12 @@ After **Reply to May 1** look for `May 8 draft` · After **Undo reply** look for
 
 For recurring attendance bind answers to an occurrence. Ask which week still awaits a response.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Bind the yellow answer entry to a dated question. A recurring prompt with identical wording needs a fresh draft each period.
+
+回答绑定提问日期，同文案跨期各自保留草稿。
+
 ## Design preservation · 视觉保护
 
 Pastel paper, blue actions and marker-like yellow highlights give updates a document rhythm.

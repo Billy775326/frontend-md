@@ -22,6 +22,12 @@ After **Show command only** look for `1 line` · After **Show transcript** look 
 
 With a multiline migration script keep continuations intact. Inspect the pasted text for stray prompts and output lines.
 
+## Control choice and limits · 控件与适用边界
+
+[Reading in context · 连续阅读](../../../patterns/layout/reading.md)　Keep the copy target inside each monospace command example. Separate commands that require inspecting previous output before the next step.
+
+只复制可执行行，依赖上一步结果的命令分段确认。
+
 ## Design preservation · 视觉保护
 
 Warm paper and monospaced text echo a manual. A dark terminal sample and bracket markers signal a change of context.

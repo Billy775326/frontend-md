@@ -22,6 +22,12 @@ After **Use JSON Pointer** look for `items/1/city` · After **Expand item 1** lo
 
 For a form binding show index origin explicitly. Test whether a participant selects Oslo after a format switch.
 
+## Control choice and limits · 控件与适用边界
+
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Place copy on the selected tree node with its array index. For a query across all elements, offer a distinct wildcard path.
+
+节点复制保留下标，全数组查询另给通配路径。
+
 ## Design preservation · 视觉保护
 
 Deep teal and green accents give way to white documentation surfaces for dense text.

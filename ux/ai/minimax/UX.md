@@ -22,6 +22,12 @@ After **Check 12 s shot** look for `3 s spare`.
 
 For an audio render distinguish one-take limits from a stitched total. Ask which model can deliver without an edit.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Use gradient tiles to enter a medium, then compare duration within one format. For mixed media, review deliverables by brief instead of sorting them on one scale.
+
+渐变卡先分媒介，同格式比时长，跨媒介按需求验收。
+
 ## Design preservation · 视觉保护
 
 Colored gradient cards differentiate model families. A white comparison matrix can hold exact capability values.

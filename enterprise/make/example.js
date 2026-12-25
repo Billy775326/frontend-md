@@ -1,4 +1,15 @@
 apps.set('make', {
+  "control": {
+    "path": "navigation/breadcrumb",
+    "title": [
+      "Ancestry and paths",
+      "层级与路径"
+    ],
+    "decision": [
+      "Link the production prompt back to components before continuing without them. A scheduling change alone cannot establish completed output.",
+      "无组件提示可返回核对，改排程不代表完工。"
+    ]
+  },
   "category": "MES",
   "project": "Odoo",
   "area": [

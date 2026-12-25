@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Ancestry and paths · 层级与路径](../../patterns/navigation/breadcrumb.md)　Give the tree disclosure and department checkbox separate names. A collapsed branch keeps its selection in the submitted scope summary.
+
+展开与勾选各自命名，折叠分支仍计入提交范围。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Role · 角色定位**　Keep the role code visible while editing a long tree. · 浏览长树时固定角色标识。

@@ -22,6 +22,12 @@ After **Start inquiry** look for `Inquiry draft` · After **Back to matches** lo
 
 For a referral portal keep destination distinct from submission. Ask who would receive the inquiry and whether it was sent.
 
+## Control choice and limits · 控件与适用边界
+
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Carry the dark service trail into the inquiry form. Recheck regional eligibility when a visitor changes industry halfway through.
+
+咨询沿用服务路径，换行业后复核地区资格。
+
 ## Design preservation · 视觉保护
 
 Charcoal navigation, image overlays and a restrained sans ladder separate service areas.

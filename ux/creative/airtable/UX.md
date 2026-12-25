@@ -22,6 +22,12 @@ After **Gallery** look for `#31 · Approved`.
 
 In an asset library use an immutable ID across views. Check whether Valley ever inherits the approval.
 
+## Control choice and limits · 控件与适用边界
+
+[Switching views · 同级视图切换](../../../patterns/navigation/tabs.md)　Let the colored view switcher change presentation around the same record. If a gallery filter excludes an edited row, explain where to find it in the grid.
+
+按记录切视图。被画廊过滤的行可回表格定位。
+
 ## Design preservation · 视觉保护
 
 White editorial space supports dense content while bold colored cards distinguish groups.

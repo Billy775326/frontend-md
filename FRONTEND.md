@@ -17,20 +17,58 @@ Use these six decisions when building or reviewing a front end. Record the ones 
 
 ## Review a template
 
-Use the six decisions above throughout these eight steps. Write the task before looking at the previous example. A recurring problem may justify a shared control. A familiar control alone gives no evidence that the problem recurs.
+Use the six decisions above throughout these ten steps. Start with a blank task description before looking at a neighboring case.
 
 | Step | Evidence to leave for the next reviewer |
 | --- | --- |
-| 1. Inspect the original | Link to layout and component sections in the pinned DESIGN.md. Identify the cues that orient the user and must survive in both versions. |
-| 2. Select a business situation | Start with the [category](ux/README.md). Choose one decision the visual hierarchy supports and a situation in which it would fail. |
-| 3. Describe the person | State the role, immediate need and costly misunderstanding. Mark assumed motivations as hypotheses. |
-| 4. Walk through the task | Follow entry, decision, visible result and interruption. Identify the object and state to restore on return. |
-| 5. Place controls | Decide what needs comparison, what belongs in sequence, what can wait and what to omit. Check available actions for the actual role. |
-| 6. Write UX.md | Explain the trade-off, preservation rules, accessibility, failure handling and transfer limits. Give a participant a task with no hints. |
-| 7. Implement both pages | Share the reference, records and primary action. Keep a working baseline. Capture the same moment and document any additional interactions separately. |
-| 8. Challenge the proposal | Test the sequence by keyboard and at narrow widths. Check a neighboring example for copied assumptions. Decide what observation would send you back to step four. |
+| 1. Inspect the visual source | Link the pinned layout and component sections. Identify what must stay recognizable in both versions. |
+| 2. Check the reference | Look for product instructions, a working flow or source. Mark the boundary between documented behavior and a new proposal. |
+| 3. Limit the task | Name the role, object, costly mistake and a situation where this layout would fail. |
+| 4. Map the page | Follow entry, repeated work and return. Separate global, section and object actions. |
+| 5. Choose a pattern | Compare simultaneous reading with sequential work. Choose from the [pattern index](patterns/README.md) or explain why none fits. |
+| 6. Decide the controls | Record the owner, states, position, rejected alternative and conditions for changing the decision. Check permissions and focus. |
+| 7. Trace interruption | Follow a cancelled edit, stale response or partial result. Specify which object and draft survive. Write the case UX.md. |
+| 8. Implement both pages | Use the same visual cues, fictional records and primary action. Capture the same moment. Separate additional proposals from demonstrated behavior. |
+| 9. Verify the behavior | Test the success path and recovery by keyboard and across content breakpoints. Record the untested participant question. |
+| 10. Compare across cases | Remove a repeated control mentally. If the task still works, justify its cost or remove it. Try swapping two case decisions and explain what breaks. |
 
-**Fourteen review questions** cover the intended experience, user, need, journey, information hierarchy, state transitions, decision principles, cognitive burden, feedback and recovery, access, trust, visual continuity, transfer and evaluation. Use them as prompts. An article might earn trust through evidence, a draft through non-destructive editing, and a retry through a precise recipient list.
+## Working with unfamiliar products
+
+Use these evidence labels to trace a claim. The order guides research. Relevance to the task determines applicability. An observation about one role cannot establish another role’s permissions.
+
+| Evidence | What it can establish |
+| --- | --- |
+| P0 · Direct use or feedback | A specific problem in the observed context. Record the role, conditions and outcome. |
+| P1 · Official design system | Component intent and constraints inside the documented system. |
+| P2 · Product documentation or demo | Supported actions in a described flow. Check version and platform. |
+| P3 · Pinned source | What a given implementation checks or displays. A client check cannot prove server enforcement. |
+| P4 · Visual reference | Visible hierarchy, spacing and component cues. A still image leaves recovery open. |
+| P5 · Analogy | A candidate pattern from a similar task, with the differences stated. |
+| P6 · Proposal | A decision to test. Write a disconfirming observation before implementing it. |
+
+The visual catalog starts with P4 references. The enterprise examples include P3 source ranges. Treat the new control choices as proposals unless separately evidenced. A browser check demonstrates a local behavior. It supplies no participant feedback.
+
+### Six examples of the boundary
+
+| Reference and documented scope | Local decision to challenge |
+| --- | --- |
+| [Carbon left panel](https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-left-panel/guidelines) distinguishes product navigation from the header. | [IBM](ux/media/ibm/UX.md) keeps comparison in the table. The [workspace](patterns/navigation/sidebar.md) adds navigation for repeated module switches. Can someone find expand after scrolling? |
+| [Linear Inbox](https://linear.app/docs/inbox) supports actions on the selected notification. | [Plan review](ux/productivity/linear.app/UX.md) separates run completion from human review. Can a reviewer resume after filtering? |
+| [Slack threads](https://slack.com/help/articles/115000769927-Use-threads-to-organize-discussions) organize replies around a message. | [Thread draft](ux/productivity/slack/UX.md) isolates sharing intent. Can someone name the audience after switching twice? |
+| [Claude citations](https://platform.claude.com/docs/en/build-with-claude/citations) describe source references in responses. | [Anthropic](ux/ai/anthropic/UX.md) places short evidence under a sentence. Can readers identify the sample limitation? |
+| [Midjourney inspiration images](https://docs.midjourney.com/hc/en-us/articles/32040250122381-Inspiration-Images) can guide a generation. | [Image review](ux/ai/midjourney/UX.md) couples comparable crops. Does an unusual aspect ratio hide a defect? |
+| [ERPNext source](enterprise/erp/WORKFLOW.md) distinguishes order and receipt filters. | [Invoice picker](enterprise/erp/UX.md) separates date inputs. Can a clerk switch twice without mixing date meanings? |
+
+### Coverage for one case
+
+Review twelve areas in the [worksheet](templates/ui.md). Combine related decisions in the narrative. Exclude unsupported operations explicitly when a reader might expect them.
+
+| Scope | Questions |
+| --- | --- |
+| 01–03 · Fit | Where does the task stop? Which visual cues must survive? How are objects grouped? |
+| 04–06 · Placement | What needs to fit together? How do people navigate? Which region owns each control? |
+| 07–09 · State | Which data operations are allowed? What input survives? How is a failure explained and recovered? |
+| 10–12 · Verification | What changes on narrow screens? Where does focus return? Which test or observation would invalidate the choice? |
 
 For example, [Cohere](ux/ai/cohere/UX.md) needs paired scores before showing a difference. [Oura](ux/media/oura/UX.md) needs a visible gap where a reading is missing. Both deal with missing data. A shared zero fallback would invalidate both decisions.
 

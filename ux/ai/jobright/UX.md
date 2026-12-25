@@ -22,6 +22,12 @@ After **Undo dismissal** look for `Accessible forms`.
 
 For admissions screening keep evidence separate from interview decisions. Watch for an unintended permanent rejection.
 
+## Control choice and limits · 控件与适用边界
+
+[Queue decisions · 队列处理](../../../patterns/tables/queue.md)　Keep dismiss beside the match reasons in the mint group. A recruiter rejecting an applicant needs a recorded decision beyond this personal shortlist.
+
+个人列表可原位撤销忽略。正式拒绝候选人需另留记录。
+
 ## Design preservation · 视觉保护
 
 Mint bands create clear groups while condensed display type gives titles prominence over supporting criteria.

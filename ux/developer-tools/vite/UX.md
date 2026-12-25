@@ -22,6 +22,12 @@ After **Inspect transform** look for `420 ms` · After **Use durations** look fo
 
 For a request waterfall normalize only disjoint phases. Ask for both the plugin name and duration to catch percentage confusion.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Tie keyboard selection on the timing grid to one plugin segment. Use separate scales only if each scale is named before comparing traces.
+
+键盘逐段核对插件耗时，异尺度先标出口径。
+
 ## Design preservation · 视觉保护
 
 Violet emphasis and hairline cells divide a dark canvas into measurable sections.

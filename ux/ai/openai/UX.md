@@ -22,6 +22,12 @@ After **Read Water and cities** look for `How small districts` · After **Back t
 
 For a conference archive preserve the session track as well as year. Count repeated filtering on return.
 
+## Control choice and limits · 控件与适用边界
+
+[Return to an item · 原位返回](../../../patterns/navigation/return.md)　Return from the feature image to its archive year and active filters. A permanent citation needs a dated article link independent of that browsing state.
+
+浏览返回原年份与筛选，引用使用文章固定链接。
+
 ## Design preservation · 视觉保护
 
 Large imagery punctuates monochrome editorial pages. Pale utility surfaces keep secondary choices quiet.

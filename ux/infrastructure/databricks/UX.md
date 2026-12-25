@@ -22,6 +22,12 @@ After **Show job path** look for `orders_raw@v2` · After **Back to clean_orders
 
 In report lineage pair each source with a revision. Record whether a user attributes a transformation to the adjacent job.
 
+## Control choice and limits · 控件与适用边界
+
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Make each monospace path segment a return point within the pinned dataset revision. Crossing into a different catalog requires a new permission check.
+
+路径逐层返回固定版本，跨目录重新校验权限。
+
 ## Design preservation · 视觉保护
 
 Warm stone sections alternate with navy teal. Mono labels distinguish technical names.

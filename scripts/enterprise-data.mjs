@@ -20,6 +20,8 @@ for (const entry of readdirSync('enterprise', { withFileTypes: true })) {
   assert(Number.isInteger(item.rule) && item.rule > 0 && item.rule <= 16)
   assert(item.project?.trim())
   const pairs = [
+    item.control.title,
+    item.control.decision,
     item.area,
     item.role,
     item.pattern,

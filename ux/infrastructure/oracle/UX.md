@@ -22,6 +22,12 @@ After **Inspect mismatch** look for `Receipt R-12` · After **Close receipt** lo
 
 For returns compare item units before summing exceptions. Have the clerk cite the receipt and the quantity requiring review.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Align source values by purchase line across the warm panels. One invoice spanning several receipts needs a receipt breakdown before showing a variance.
+
+三单按采购行对齐，多次收货先展开构成再判差异。
+
 ## Design preservation · 视觉保护
 
 A ladder of warm grays separates nested records with minimal chromatic distraction.

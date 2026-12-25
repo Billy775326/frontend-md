@@ -1,4 +1,15 @@
 apps.set('bi', {
+  "control": {
+    "path": "navigation/return",
+    "title": [
+      "Return to an item",
+      "原位返回"
+    ],
+    "decision": [
+      "Keep chart filters above drill-down rows and reset the page when page size changes. Returning to the chart must restore its filter scope.",
+      "下钻沿用图表筛选，改页容量回首页，退出保留图表范围。"
+    ]
+  },
   "category": "BI",
   "project": "Apache Superset",
   "area": [

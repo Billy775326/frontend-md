@@ -22,6 +22,12 @@ After **[1] Daylight** look for `Source 01`.
 
 For a fact check bind each source to the exact clause. Ask the student to identify which source supports yellow pigments.
 
+## Control choice and limits · 控件与适用边界
+
+[Reading in context · 连续阅读](../../../patterns/layout/reading.md)　Keep source numbers beside each assertion across line wraps. If sources disagree, expose both excerpts under the claim before collapsing them.
+
+引文跟随主张换行，来源冲突时并列呈现分歧。
+
 ## Design preservation · 视觉保护
 
 Teal-black text, subtle translucent dividers and a quiet rail keep the answer in the foreground.

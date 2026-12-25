@@ -22,6 +22,12 @@ After **Test threshold** look for `No alert` · After **Above** look for `No ale
 
 For inventory alarms state equality explicitly. Ask whether exactly 100 triggers either rule and watch for direction mistakes.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Put a readable threshold sentence beneath the purple direction selector. Recompute its wording after a unit change before enabling save.
+
+阈值方向写成完整语句，换单位后再核对。
+
 ## Design preservation · 视觉保护
 
 Purple emphasis on white gives the active rule a clear focal point.

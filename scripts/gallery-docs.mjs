@@ -112,6 +112,10 @@ function checkSpec(item) {
     assert(spec.includes(item.path) && spec.includes(item.steps), path + ' outdated task or steps')
     assert.equal(item.exercise, item.trial, path + ' outdated walkthrough')
   }
+  const choice = spec.split('## Control choice and limits · 控件与适用边界\n\n')[1]?.split('\n\n## ')[0]
+  assert(choice?.includes('](../../../patterns/'), path + ' missing control choice')
+  item.control = choice.replace('](../../../patterns/', '](' + repo + '/blob/main/patterns/')
+  item.referenceTest = spec.split('## Reference and proposed test · 参考依据与验证提案\n\n')[1]?.split('\n\n## ')[0]
   item.study = spec.split('## Transfer and evaluation · 迁移与验证\n\n')[1]?.split('\n\n## ')[0].split('\n\n').at(-1)
   assert(item.study && !decisions.has(item.study), path + ' missing or repeated evaluation')
   decisions.add(item.study)
@@ -308,9 +312,11 @@ for (const [group, items] of groups) {
       sample.caption, resultText(sample.uxResult),
       marker('review'),
       '## Review · 设计评审',
+      '**Control choice and limits · 控件与适用边界**　' + sample.control,
       proposal,
       '**Trade-off · 取舍**　' + sample.tradeOff,
       '**Check in your project · 项目验收**　' + sample.acceptance,
+      ...(sample.referenceTest ? ['**Reference and proposed test · 参考依据与验证提案**　' + sample.referenceTest] : []),
       '**Study prompt · 用户验证**　' + sample.study,
       'These are proposed interactions with fictional data. 以上是设计提案，尚未通过真实用户测试验证效果。',
       seeAlso, navigation,

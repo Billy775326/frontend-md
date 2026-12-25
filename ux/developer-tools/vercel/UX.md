@@ -22,6 +22,12 @@ After **Compare environments** look for `Live · a15d`.
 
 For staged content separate a preview link from publication. Record any mistaken report that the live commit changed.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Keep promotion outside the black-and-white preview link. Reconfirm the destination when the selected build changes before launch.
+
+预览独立于上线，切换构建后重新确认目标环境。
+
 ## Design preservation · 视觉保护
 
 A monochrome structure gives strong hierarchy to environment labels with limited gradient emphasis.

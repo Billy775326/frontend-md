@@ -22,6 +22,12 @@ After **Retry hotel** look for `No failures left` · After **Replay upload** loo
 
 In document intake preserve successful files. Ask why the list emptied and whether any receipts were deleted.
 
+## Control choice and limits · 控件与适用边界
+
+[Retry boundary · 重试范围](../../../patterns/feedback/retry.md)　Anchor attachment progress to the expense row. Before retrying a timed-out upload, check whether the receipt already exists for that expense.
+
+费用行内显示进度，超时重传前先查凭据是否已存在。
+
 ## Design preservation · 视觉保护
 
 Neutral stone surfaces and one acid-lime action give a queue a clear next step.

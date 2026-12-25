@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Ancestry and paths · 层级与路径](../../patterns/navigation/breadcrumb.md)　Link the production prompt back to components before continuing without them. A scheduling change alone cannot establish completed output.
+
+无组件提示可返回核对，改排程不代表完工。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Plan · 排程**　Name the missing prerequisite for scheduling. · 排程不可用时提示缺少的前提。

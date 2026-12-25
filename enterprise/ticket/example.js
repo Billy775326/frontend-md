@@ -1,4 +1,15 @@
 apps.set('ticket', {
+  "control": {
+    "path": "forms/review",
+    "title": [
+      "Review before acting",
+      "操作前复核"
+    ],
+    "decision": [
+      "Place recipient scope next to the shared reply and attachment. Any selection change invalidates the audience preview before sending.",
+      "共享回复和附件旁核对接收人，勾选变化后重新预览。"
+    ]
+  },
   "category": "Support",
   "project": "Frappe Helpdesk",
   "area": [

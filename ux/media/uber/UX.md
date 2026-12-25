@@ -22,6 +22,12 @@ After **Preview pickup note** look for `Taxi lane` · After **West entrance** lo
 
 For venue access provide text landmarks even without a map. Ask the rider to state the gate and meeting point.
 
+## Control choice and limits · 控件与适用边界
+
+[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Let the address field select an entrance without dragging the map. If several doors share an address, request a named entrance before confirmation.
+
+地址可替代拖图，同址多门再核对入口。
+
 ## Design preservation · 视觉保护
 
 A black-and-white structure gives location text high priority beside a map.

@@ -22,6 +22,12 @@ After **Assign to operations** look for `Owner · Operations` · After **Return 
 
 For chain-of-custody cases distinguish ownership from resolution. Ask whether the twelve units were recovered.
 
+## Control choice and limits · 控件与适用边界
+
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Link the anomaly heading to a timestamped event. A handoff across access boundaries must preserve the case ID without exposing restricted evidence.
+
+异常定位到事件，跨权限转交保留案件号并隐藏受限证据。
+
 ## Design preservation · 视觉保护
 
 Declarative editorial headings and compact demonstration links make a clear assertion prominent.

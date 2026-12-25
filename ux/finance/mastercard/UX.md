@@ -22,6 +22,12 @@ After **Compare regions** look for `B · Excluded`.
 
 For a museum pass separate venue exclusions from card validity. Ask whether the pass itself has expired.
 
+## Control choice and limits · 控件与适用边界
+
+[Switching views · 同级视图切换](../../../patterns/navigation/tabs.md)　Keep card type and region above the warm benefit bands. If either invalidates the selected offer, show the exclusion beside its date.
+
+地区和卡种共同筛选，失效原因紧邻权益期限。
+
 ## Design preservation · 视觉保护
 
 Warm stone and orange accents give long editorial descriptions clear entry points.

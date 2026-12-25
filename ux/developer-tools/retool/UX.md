@@ -22,6 +22,12 @@ After **Compare city fields** look for `Paris → Lyon`.
 
 For a payroll export preview affected columns before writing. Check whether operators think the source records changed.
 
+## Control choice and limits · 控件与适用边界
+
+[Selection and detail · 选中与详情](../../../patterns/layout/inspector.md)　Keep the mapping selection facing the highlighted preview column. For a bulk rename, show all collisions before applying the first mapping.
+
+映射与目标列同步高亮，批改前先列重名冲突。
+
 ## Design preservation · 视觉保护
 
 Charcoal and bone panels with ruled grids provide strong boundaries between tools and output.

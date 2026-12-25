@@ -22,6 +22,12 @@ After **Reverse sort** look for `Pending · #7` · After **Ascending order** loo
 
 For a price book anchor edits to SKU. Ask which value would be overwritten and count incorrect row predictions.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Keep the green save action inside the keyed row editor. Recheck row version on a concurrent edit before replacing someone else’s value.
+
+绿色保存绑定主键，并发修改时先检查版本。
+
 ## Design preservation · 视觉保护
 
 White and near-black surfaces share a single emerald action color.

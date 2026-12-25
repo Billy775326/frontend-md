@@ -22,6 +22,12 @@ After **field/atlas** look for `b22` · After **studio/atlas** look for `a19`.
 
 Pin a package registry entry to namespace and digest. A correct model name with the wrong owner still fails the handoff.
 
+## Control choice and limits · 控件与适用边界
+
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Put copy beside the monospace owner, repository and revision. When the destination follows a moving branch, label that choice separately from the pinned reference.
+
+复制时带命名空间与修订号，跟随分支另选。
+
 ## Design preservation · 视觉保护
 
 Monospaced repository names, compact gray hierarchy and strong black controls favor precise scanning.

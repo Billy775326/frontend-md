@@ -31,6 +31,12 @@ A compliance manual can keep this reading pattern and substitute effective dates
 
 Give participants the mobile question without naming the link. Record the answer, whether they identify the desktop restriction, and which sentence receives focus after returning. An incorrect confident generalization is a failure even when navigation succeeds.
 
+## Control choice and limits · 控件与适用边界
+
+[Reading in context · 连续阅读](../../../patterns/layout/reading.md)　Open a short source under its numbered sentence in the ivory column. For a methods appendix spanning several pages, offer a separate reading route with a return link to that finding.
+
+短引证随句展开。长附录单独阅读，返回时定位原论点。
+
 ## Design preservation · 视觉保护
 
 On ivory pages, a bold sans lead flows into serif prose. Small oat tabs keep navigation subordinate to reading.
@@ -50,6 +56,12 @@ Reconnect a footnote by finding ID after text reflows. If the appendix is unavai
 ## Access and trust · 可访问性与信任
 
 Ask a screen reader user to identify which sentence owns Appendix C. On return, announce the citation number and restore focus even if the paragraph has wrapped.
+
+## Reference and proposed test · 参考依据与验证提案
+
+[Claude citations](https://platform.claude.com/docs/en/build-with-claude/citations)　Citations provide source references. The reading position is a local decision. Cite one passage twice, open it from the second sentence and verify the return point after increasing the text size.
+
+同段材料引用两次，从第二处进入，放大文字后仍应回到第二处。
 
 ## Acceptance
 

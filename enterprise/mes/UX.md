@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../patterns/forms/draft.md)　Put the reported total beside accepted and rejected units. On an overrun, return to the edited quantity and retain the other count for reconciliation.
+
+良品与不良品旁展示合计，超计划只定位刚改的数量。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Report list · 报工清单**　Place deletion away from routine editing and retain the selected workstation after closing. · 删除与常用修改分开，关闭窗口后保留工作站定位。

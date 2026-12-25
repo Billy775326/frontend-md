@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Live updates · 实时变化](../../patterns/feedback/live.md)　Keep the inventory change at its own point on the purchase timeline. An executed order awaiting receipt still needs a separate stock event.
+
+执行与入库分列时间点，未收货时不能提前计入库存。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Order identity · 订单定位**　Keep reference visible horizontally and add text for urgency. · 横向滚动时固定引用号，紧急度补文字。

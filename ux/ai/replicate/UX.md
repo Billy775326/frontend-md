@@ -22,6 +22,12 @@ After **Diff parameters** look for `+ seed 92` · After **Revert to 41** look fo
 
 Transfer to saved chart queries with an immutable execution ID. Reproducing the draft instead of run 17 counts as failure.
 
+## Control choice and limits · 控件与适用边界
+
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Let the output image own its parameter snapshot. Provide a separate path to copy current edits when a seed diverges from the rendered image.
+
+复现参数归属成图，当前改稿另行复制。
+
 ## Design preservation · 视觉保护
 
 Warm paper, monospaced code wells and square example images make parameters and outputs easy to pair.

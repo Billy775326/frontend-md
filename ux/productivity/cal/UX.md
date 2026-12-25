@@ -22,6 +22,12 @@ After **Check both dates** look for `Next day`.
 
 For remote interviews show local dates in invitations. Ask each attendee for the start day in their own zone.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Keep the zone control beside the white slot grid. Recheck both calendar dates when a zone change moves the chosen instant past midnight.
+
+时区紧邻时段，跨日后复核双方日期。
+
 ## Design preservation · 视觉保护
 
 White space, rounded controls and one black action suit a sequential selection.

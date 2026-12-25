@@ -94,6 +94,9 @@ for (const [id, item] of cases) {
     question,
     context,
   ]
+  const { path, title, decision } = item.control
+  const guidance = (base) =>
+    `[${both(title)}](${base}/patterns/${path}.md)　${decision[0]}\n\n${decision[1]}`
   const exampleTable = previewTable(name(item), screenshots.en)
   const walkthrough = ['## Walkthrough · 操作流程', run, task, recovery]
   const references = ['## Reference project · 参考项目', sources, note]
@@ -118,6 +121,8 @@ for (const [id, item] of cases) {
       step,
       exampleTable,
       ...walkthrough,
+      '## Control choice and limits · 控件与适用边界',
+      guidance('../..'),
       '## Adaptation notes · 接入其他项目时的建议',
       ...item.sections.map((s) => `**${both(s.title)}**　${both(s.proposal)}`),
       ...references,
@@ -174,6 +179,7 @@ for (const [id, item] of cases) {
       recovery,
       '<a name="review"></a>',
       '## Review · 设计评审',
+      '**Control choice and limits · 控件与适用边界**　' + guidance(repo + '/blob/main'),
       ...item.sections.map((section) => `- **${both(section.title)}**　${both(section.proposal)}`),
       seeAlso,
       related,

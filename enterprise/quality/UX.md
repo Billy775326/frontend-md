@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../patterns/forms/draft.md)　Separate corrective and preventive inputs from the linked review status. Saving a preventive plan leaves closure to the review process.
+
+纠正与预防分别录入，保存计划不代替评审关闭。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Context · 目标与程序**　Show the linked procedure beside the goal. · 将关联程序放在目标旁便于核对。

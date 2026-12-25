@@ -22,6 +22,12 @@ After **View Arun** look for `2 saved`.
 
 Transfer to mood boards with persistent selection. Ask which items were saved before visiting the author.
 
+## Control choice and limits · 控件与适用边界
+
+[Return to an item · 原位返回](../../../patterns/navigation/return.md)　Keep save on the white shot tile when opening a creator profile. Switching collections should return to the shot only if it still belongs there.
+
+按作品回到画廊，换收藏夹后先核对归属。
+
 ## Design preservation · 视觉保护
 
 A white gallery keeps art prominent. Pink directs attention to search and dark pills carry actions.

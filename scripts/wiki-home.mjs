@@ -52,8 +52,8 @@ export function home(zh, total, categoryCount) {
     masthead,
     `<p align="center">${nav}</p>`,
     t(
-      `**frontend-md** is a library of frontend design decisions. Its ${total} examples across ${categoryCount} categories compare the same task using a visual specification alone and with interaction guidance.`,
-      `**frontend-md** 是一个前端设计案例库，收录 ${categoryCount} 个分类、${total} 个案例。每组对照都从同一步操作出发，展示在 ` +
+      `**frontend-md** is a frontend design and interaction knowledge base for AI-assisted development. Its ${total} examples across ${categoryCount} categories compare the same task using a visual specification alone and with interaction guidance.`,
+      `**frontend-md** 是面向 AI 辅助开发的前端设计与交互知识库，收录 ${categoryCount} 个分类、${total} 个案例。每组对照都从同一步操作出发，展示在 ` +
         '`DESIGN.md` 的基础上加入 `UX.md` 后，用户能看到什么、如何操作、怎样恢复。'
     ),
     `**[${t(enterprise.en, enterprise.zh)}](${enterprise.url}${t('', '-zh-CN')})**${t(' ', '　')}${t('Browse by role, workflow and design language.', '按岗位、业务流程和设计语言选择方案。')}`,
@@ -85,8 +85,8 @@ export function home(zh, total, categoryCount) {
     ),
     t('## See also', '## 参见'),
     t(
-      `[Table and detail layouts](${wiki}/UI) · [Failed saves and recovery](${wiki}/UX) · [Six design decisions](${repo}/blob/main/FRONTEND.md)`,
-      `[表格与详情布局](${wiki}/UI-zh-CN) · [保存失败与恢复](${wiki}/UX-zh-CN) · [六个设计问题](${repo}/blob/main/docs/FRONTEND.zh-CN.md)`
+      `[Workspace navigation](${wiki}/Workspace-navigation) · [Table and detail layouts](${wiki}/UI) · [Failed saves and recovery](${wiki}/UX) · [Six design decisions](${repo}/blob/main/FRONTEND.md)`,
+      `[工作区导航](${wiki}/Workspace-navigation) · [表格与详情布局](${wiki}/UI-zh-CN) · [保存失败与恢复](${wiki}/UX-zh-CN) · [六个设计问题](${repo}/blob/main/docs/FRONTEND.zh-CN.md)`
     ),
     t('## References', '## 参考资料'),
     t(

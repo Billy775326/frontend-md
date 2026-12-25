@@ -22,6 +22,12 @@ After **Preview customer message** look for `Unsent`.
 
 For internal case notes separate audience and delivery state. Any disclosure of the private summary fails the test.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Keep the handoff recipient beside the warm conversation preview. An external message must start from its own draft after cancelling an internal transfer.
+
+转交预览紧邻接收人，取消后内外草稿仍隔离。
+
 ## Design preservation · 视觉保护
 
 Soft cream, charcoal text and vivid orange give the main decision clear priority.

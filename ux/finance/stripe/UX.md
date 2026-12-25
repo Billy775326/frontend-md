@@ -22,6 +22,12 @@ After **Retry /billing** look for `Billing retry queued`.
 
 For fan-out events distinguish queue acceptance from endpoint acknowledgment. Count duplicate deliveries by event and destination.
 
+## Control choice and limits · 控件与适用边界
+
+[Retry boundary · 重试范围](../../../patterns/feedback/retry.md)　Scope the indigo retry to an endpoint and event ID. Unknown delivery needs reconciliation before a second send, even after bulk filtering.
+
+端点与事件共同限定重试，结果不明先核对投递记录。
+
 ## Design preservation · 视觉保护
 
 Navy text and indigo actions provide technical contrast beneath an expressive gradient header.

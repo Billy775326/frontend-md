@@ -22,6 +22,12 @@ After **Inspect weave** look for `Linen detail` · After **Back to jacket** look
 
 For furniture swatches preserve the selected finish. Ask which configuration the enlarged weave belongs to.
 
+## Control choice and limits · 控件与适用边界
+
+[Temporary dialog · 临时弹窗](../../../patterns/overlays/dialog.md)　Place temporary zoom controls in the image margin. If shoppers compare two fabrics repeatedly, keep both swatches visible outside zoom.
+
+临时放大用留白区，反复比面料时保留两个色样。
+
 ## Design preservation · 视觉保护
 
 Small uppercase labels and square framing leave the photographs almost uninterrupted.

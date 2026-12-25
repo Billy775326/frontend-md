@@ -1,4 +1,15 @@
 apps.set('quality', {
+  "control": {
+    "path": "forms/draft",
+    "title": [
+      "Scoped input",
+      "输入归属"
+    ],
+    "decision": [
+      "Separate corrective and preventive inputs from the linked review status. Saving a preventive plan leaves closure to the review process.",
+      "纠正与预防分别录入，保存计划不代替评审关闭。"
+    ]
+  },
   "category": "QMS",
   "project": "ERPNext",
   "area": [

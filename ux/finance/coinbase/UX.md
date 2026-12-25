@@ -22,6 +22,12 @@ After **Complete transfer** look for `Settled balance · 8` · After **Replay pe
 
 For reward credits reconcile by transaction ID. Ask whether the same three units should be added again.
 
+## Control choice and limits · 控件与适用边界
+
+[Live updates · 实时变化](../../../patterns/feedback/live.md)　Update one pending asset receipt in place. A separate settlement identifier needs a linked history so duplicate-looking amounts stay distinguishable.
+
+同一凭据原位更新，独立结算号需关联历史。
+
 ## Design preservation · 视觉保护
 
 White surfaces and a single blue accent leave room for transaction detail.

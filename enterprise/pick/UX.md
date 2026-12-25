@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../patterns/forms/review.md)　Give reserved and moved units different labels at the transfer decision. Recount availability if another picker consumes stock before confirmation.
+
+调拨区分已预留与已移动，并发占用后先复核可用量。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Transfer · 调拨方向**　Preserve both endpoints while scrolling. · 横向浏览时同时保留调拨起点与终点。

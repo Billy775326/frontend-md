@@ -22,6 +22,12 @@ After **Resolve pin 03** look for `03 ✓`.
 
 In a PDF review use page-relative coordinates. Check whether the resolved pin still points to the heading after scaling.
 
+## Control choice and limits · 控件与适用边界
+
+[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Attach comment pins to element coordinates within the color canvas. If the element is deleted, surface its thread in a detached list with the old name.
+
+批注跟随元素，元素被删后仍能按原名称查看讨论。
+
 ## Design preservation · 视觉保护
 
 Black-and-white framing separates the interface from large irregular pastel regions.

@@ -22,6 +22,12 @@ After **12 months** look for `$48` · After **1 month** look for `$4`.
 
 For utility estimates fix usage and period together. Ask the reader to calculate the annual difference independently.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Place the period control above all mint comparison groups. Split the results when an offer cannot be calculated over that term.
+
+周期统一控制比较组，不支持该期限的方案单列。
+
 ## Design preservation · 视觉保护
 
 A green hierarchy and mint sections support a transition from explanation to comparison.

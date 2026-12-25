@@ -22,6 +22,12 @@
 
 Undo after confirmation to revisit the input. Reset returns this case to its initial state. 确认后可撤销并继续编辑，重置只影响当前示例。
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../patterns/forms/draft.md)　Constrain the phone date picker to the leave interval. If the interval shrinks, flag the old half day and require a valid replacement.
+
+手机端半天日期受请假区间约束，越界时让申请人重选。
+
 ## Adaptation notes · 接入其他项目时的建议
 
 **Date range · 起止日期**　Mark the automatic value and keep an explicit choice on further edits. · 标明自动填入的结束日，修改开始日后保留手选日期并就地指出冲突。

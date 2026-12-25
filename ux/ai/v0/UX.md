@@ -22,6 +22,12 @@ After **Restore v1** look for `v1 restored` · After **Return to v2** look for `
 
 For site revisions distinguish draft recovery from publication. Ask which version a visitor would see and record any assumed deployment.
 
+## Control choice and limits · 控件与适用边界
+
+[Selection and detail · 选中与详情](../../../patterns/layout/inspector.md)　Keep the last working preview beside the prompt. When a draft becomes collaborative, open the revision as a copy before offering a restore.
+
+生成失败仍能查看上版。多人改稿先还原到副本。
+
 ## Design preservation · 视觉保护
 
 A single prompt and fine-edged white panels give the draft and its output separate frames.

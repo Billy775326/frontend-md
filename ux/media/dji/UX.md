@@ -22,6 +22,12 @@ After **Compare shots** look for `Coast · Air 2`.
 
 For stock imagery bind metadata to the actual asset. Ask for the camera and focal length together.
 
+## Control choice and limits · 控件与适用边界
+
+[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Bind capture settings to the selected square sample. A composite assembled from several cameras needs per-shot metadata.
+
+样片与参数成对切换，多机拼接按镜头标注。
+
 ## Design preservation · 视觉保护
 
 Square photographic tiles with clear gutters separate hardware families while rounded actions invite inspection.

@@ -1,4 +1,15 @@
 apps.set('plm', {
+  "control": {
+    "path": "overlays/dialog",
+    "title": [
+      "Temporary dialog",
+      "临时弹窗"
+    ],
+    "decision": [
+      "List affected assemblies inside the check-in prompt. Cancelling preserves checkout ownership, while skipping the note still requires a named check-in action.",
+      "签入弹窗列出级联范围，取消保留签出，跳过说明仍须明确签入。"
+    ]
+  },
   "category": "PLM",
   "project": "DocDokuPLM",
   "area": [

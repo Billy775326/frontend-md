@@ -22,6 +22,12 @@ After **Preview Travel board** look for `Travel · Harbor` · After **Undo save*
 
 For a bookmark manager return to the original item. Ask which collection changed and check for an accidental second save.
 
+## Control choice and limits · 控件与适用边界
+
+[Return to an item · 原位返回](../../../patterns/navigation/return.md)　Anchor return to the focused pin after the masonry columns reflow. If the pin disappears, move to the next saved item in reading order.
+
+瀑布流重排后按图返回，图片消失则聚焦相邻收藏。
+
 ## Design preservation · 视觉保护
 
 A masonry grid lets images vary in height while red marks the save decision.

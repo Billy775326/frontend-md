@@ -1,4 +1,15 @@
 apps.set('admin', {
+  "control": {
+    "path": "forms/review",
+    "title": [
+      "Review before acting",
+      "操作前复核"
+    ],
+    "decision": [
+      "Keep revoke on the direct grant row and show the inherited route beneath it. To remove inherited access, review the parent assignment and affected members separately.",
+      "直接授权可在行内撤回。继承权限须回到来源核对受影响成员。"
+    ]
+  },
   "category": "ADMIN",
   "project": "Keycloak",
   "area": [

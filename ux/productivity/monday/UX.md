@@ -22,6 +22,12 @@ After **Simulate save failure** look for `Save failed` · After **Retry editing*
 
 For production boards confirm each update by row ID. Ask which owner needs to retry and check unrelated rows.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Keep the status picker on the colored cell. A transition that triggers external work needs a consequence preview before saving the row.
+
+状态就地编辑，会触发外部任务时先预览后果。
+
 ## Design preservation · 视觉保护
 
 Multiple status colors coexist with a distinct indigo action accent.

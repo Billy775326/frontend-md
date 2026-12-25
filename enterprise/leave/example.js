@@ -1,4 +1,15 @@
 apps.set('leave', {
+  "control": {
+    "path": "forms/review",
+    "title": [
+      "Review before acting",
+      "操作前复核"
+    ],
+    "decision": [
+      "Keep the current approval stage on the leave card when opening an attachment. Recheck reviewer eligibility if the stage advances while reading.",
+      "展开附件保留审批阶段，期间流程推进须重核资格。"
+    ]
+  },
   "category": "HRM",
   "project": "Odoo",
   "area": [

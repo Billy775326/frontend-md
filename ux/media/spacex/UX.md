@@ -22,6 +22,12 @@ After **Delay 30 min** look for `22:30` · After **View original time** look for
 
 For a broadcast schedule tie reminders to one instant. Ask for the revised local time and verify the player stayed paused.
 
+## Control choice and limits · 控件与适用边界
+
+[Live updates · 实时变化](../../../patterns/feedback/live.md)　Keep mission status and zone in a timeline independent of playback. A replay needs its recorded date alongside any live launch changes.
+
+任务时间线独立于视频，回放时间与实时变更分开。
+
 ## Design preservation · 视觉保护
 
 White uppercase headings and full-bleed imagery stand out against black.

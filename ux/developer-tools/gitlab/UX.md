@@ -22,6 +22,12 @@ After **Preview retry** look for `3 jobs` · After **Cancel retry** look for `Te
 
 For a data pipeline distinguish downstream consumers from reusable inputs. Ask for the exact rerun set before confirmation.
 
+## Control choice and limits · 控件与适用边界
+
+[Retry boundary · 重试范围](../../../patterns/feedback/retry.md)　Place retry on the failed square stage and preview dependent jobs. Require a second decision when downstream jobs would deploy externally.
+
+阶段内重试先列依赖，触发外部部署需另行确认。
+
 ## Design preservation · 视觉保护
 
 Square graphite sections and mono labels give stage names and identifiers distinct weight.

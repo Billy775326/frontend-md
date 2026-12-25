@@ -22,6 +22,12 @@ After **Retry** look for `Queued locally`.
 
 In a support form separate the outbox from delivery. Ask how many messages reached the agent and watch for repeat submissions.
 
+## Control choice and limits · 控件与适用边界
+
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Give the blue composer one send action. Accept a composition candidate with Enter without submitting. A multiline code prompt should expose an explicit run shortcut.
+
+中文选词留在输入框，多行代码另设明确执行方式。
+
 ## Design preservation · 视觉保护
 
 The translucent composer dominates a pale sky. Thin headings leave cobalt to signal submission.

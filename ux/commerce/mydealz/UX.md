@@ -22,6 +22,12 @@ After **Expire offer** look for `Offer ended` · After **View active offer** loo
 
 For event listings keep past ratings separate from ticket availability. Count attempts to redeem an expired code.
 
+## Control choice and limits · 控件与适用边界
+
+[Live updates · 实时变化](../../../patterns/feedback/live.md)　Give expiry a separate line from the heat score. Renewed terms warrant a new offer link so comments on the old price remain intelligible.
+
+热度独立于有效期，新条款另开优惠入口。
+
 ## Design preservation · 视觉保护
 
 A dense white card feed and recurring green cues support scanning many short-lived offers.

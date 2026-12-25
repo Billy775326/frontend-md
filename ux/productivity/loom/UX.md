@@ -22,6 +22,12 @@ After **Seek to 01:10** look for `Pinned · 00:16`.
 
 For recorded demos store the frame at draft creation. Ask where another viewer will land when opening the comment.
 
+## Control choice and limits · 控件与适用边界
+
+[Playback and time · 播放与时间定位](../../../patterns/layout/playhead.md)　Anchor the comment action to the video time at draft creation. Seeking during composition only changes the anchor on explicit request.
+
+评论锚定起草时刻，拖动后需主动重定时间。
+
 ## Design preservation · 视觉保护
 
 Cobalt actions and generous rounded media surfaces make the video the primary object.

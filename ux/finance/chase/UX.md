@@ -22,6 +22,12 @@ After **Everyday Plus** look for `$500` · After **Everyday** look for `No minim
 
 For subscription tiers keep conditions bound to the plan. Ask which selection carries a minimum without suggesting enrollment.
 
+## Control choice and limits · 控件与适用边界
+
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Keep the green application entry with its selected terms. Browsing another offer in the blue navigation must trigger a fresh terms check.
+
+申请紧跟所选条款，换产品后重新核对。
+
 ## Design preservation · 视觉保护
 
 Blue navigation and a distinct green account-opening action give browsing and commitment separate roles.

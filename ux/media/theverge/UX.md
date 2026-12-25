@@ -22,6 +22,12 @@ After **Refresh lead** look for `Saved · 09:18`.
 
 For a daily digest use story IDs independent of rank. Ask whether the saved story became the new headline.
 
+## Control choice and limits · 控件与适用边界
+
+[Return to an item · 原位返回](../../../patterns/navigation/return.md)　Keep the compact feed item as the return anchor when the lead story changes. If it becomes the lead, follow the article ID across both placements.
+
+头条更新后按文章返回，原条目升为头条也能定位。
+
 ## Design preservation · 视觉保护
 
 Heavy display lettering and an almost black canvas make headline scale a strong signal.

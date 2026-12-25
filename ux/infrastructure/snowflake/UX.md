@@ -22,6 +22,12 @@ After **Use UTC+08** look for `07:45` · After **Return to UTC** look for `May 0
 
 For shift logs preserve the underlying instant. Ask which reporting day receives the peak in each zone.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Label the peak interval on the cool usage axis. A range crossing midnight needs both dates and the reporting zone in the detail.
+
+峰值绑定时间区间，跨日同时标明两端日期和时区。
+
 ## Design preservation · 视觉保护
 
 Sky-blue actions on white and cool gray bands keep section boundaries clear.

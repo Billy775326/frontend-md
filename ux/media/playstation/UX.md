@@ -22,6 +22,12 @@ After **Previous console** look for `Expansion unavailable`.
 
 For software bundles check host compatibility before upselling. Ask what remains playable without the expansion.
 
+## Control choice and limits · 控件与适用边界
+
+[Switching views · 同级视图切换](../../../patterns/navigation/tabs.md)　Keep platform choice above the edition contents across light and dark sections. Flag unavailable add-ons before carrying an edition to a new platform.
+
+平台切换后先说明不可用附加项，再沿用版本。
+
 ## Design preservation · 视觉保护
 
 Black, white and saturated blue chapters separate atmosphere from product detail.

@@ -31,6 +31,12 @@ For support triage, replace plan content with the customer thread and bind draft
 
 Ask someone to review support, inspect active work, then correct the prior decision. Record wrong-record actions, unintentional focus transfers and whether they can name the remaining task without reopening the queue.
 
+## Control choice and limits · 控件与适用边界
+
+[Selection and detail · 选中与详情](../../../patterns/layout/inspector.md)　Let the selected dark row own a single reading pane. At phone width open that plan in sequence and return to its row. For comparing totals, switch to a grid.
+
+详情归属选中行，窄屏逐条阅读并原位返回。跨行比总量改用表格。
+
 ## Design preservation · 视觉保护
 
 The [Linear visual reference](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/linear.app/DESIGN.md) describes dark surfaces, thin dividers and restrained lavender emphasis. The reference covers marketing pages. The split view and its keyboard behavior are decisions for this example.
@@ -50,6 +56,12 @@ Arrow navigation should follow visible tasks by ID. If filtering removes the cur
 ## Access and trust · 可访问性与信任
 
 When the queue narrows, announce the replacement task and its review state together. Moving the active plan must never mark it reviewed. Test with two identically named tasks.
+
+## Reference and proposed test · 参考依据与验证提案
+
+[Linear Inbox](https://linear.app/docs/inbox)　Inbox actions can target one selected notification. A monitoring plan adds a different decision. Finish a run in the background while the reviewer reads it. The human review marker must remain unchanged.
+
+后台执行结束时，人工审阅标记仍应保持原状。
 
 ## Acceptance
 

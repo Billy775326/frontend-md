@@ -22,6 +22,12 @@ After **Move idea B** look for `B · 5 votes` · After **Withdraw vote** look fo
 
 For priority boards identify the proposal separately from its rank. Count votes assigned to A by mistake.
 
+## Control choice and limits · 控件与适用边界
+
+[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Keep votes remaining in the yellow session bar as the board pans. Duplicating an object should start a fresh vote count even when labels match.
+
+余票固定在会话栏，复制对象不继承票数。
+
 ## Design preservation · 视觉保护
 
 Canary yellow stands out naturally from the open white workspace.

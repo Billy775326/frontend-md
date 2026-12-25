@@ -22,6 +22,12 @@ After **Returning** look for `96 / 120` · After **New visitors** look for `240 
 
 For enrollment funnels separate visitors and sessions. Ask for the count behind the rate and note any inherited denominator.
 
+## Control choice and limits · 控件与适用边界
+
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Bind cohort and time window to the full funnel. If a step uses a different denominator, annotate that step before comparing conversion.
+
+人群和时间窗控制整条漏斗，异分母在步骤处说明。
+
 ## Design preservation · 视觉保护
 
 Fine pale rules and restrained gray pills support a sequence of analytical decisions.

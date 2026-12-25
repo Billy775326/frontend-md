@@ -22,6 +22,12 @@ After **View exhibit data** look for `48 hybrid teams` · After **Return to char
 
 For survey summaries expose weighted bases separately. Ask how many hybrid teams were actually represented.
 
+## Control choice and limits · 控件与适用边界
+
+[Reading in context · 连续阅读](../../../patterns/layout/reading.md)　Anchor methodology to the numbered exhibit below the headline. After a period switch, keep the old source only if its coverage still matches.
+
+图表编号关联口径，切时期后核对来源范围。
+
 ## Design preservation · 视觉保护
 
 Light oversized headings and expansive photography introduce long editorial arguments.
