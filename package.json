@@ -7,8 +7,9 @@
   },
   "scripts": {
     "check": "node tests/docs.mjs && node tests/profiles.mjs && node scripts/enterprise-docs.mjs && node tests/patterns.mjs",
-    "test": "npm run check && node tests/navigation.mjs && node tests/queue.mjs && node tests/journeys.mjs && node tests/routes.mjs && npm run gallery:check && node tests/enterprise.mjs",
+    "test": "npm run check && node tests/navigation.mjs && node tests/queue.mjs && node tests/journeys.mjs && node tests/routes.mjs && npm run gallery:check && npm run character:check && node tests/enterprise.mjs",
     "check:sources": "node tests/profiles.mjs",
+    "character:check": "node scripts/character-offline.mjs && node tests/character.mjs",
     "gallery:check": "node scripts/gallery-docs.mjs && node tests/gallery.mjs",
     "gallery:refresh": "node tests/gallery.mjs --capture && node scripts/gallery-docs.mjs --write",
     "gallery:offline": "node scripts/gallery-offline.mjs",

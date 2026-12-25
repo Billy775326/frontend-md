@@ -48,7 +48,8 @@ function draw(origin) {
     }
   } else {
     scene.innerHTML = renderWorkspace(current, state)
-    if (state.view === 'main') showCheckpoint(scene.querySelector('.task-surface'), current, state)
+    if (state.view === 'main' && current.id === 'character') bindKyoto(scene, state, draw)
+    else if (state.view === 'main') showCheckpoint(scene.querySelector('.task-surface'), current, state)
     prepareTools(scene, state)
   }
   updateHint()
@@ -188,10 +189,6 @@ scene.onclick = (e) => {
   if (control.hasAttribute('data-alternate')) {
     if (current.id === 'deepseek') state.snapshot = state.alternate ? '' : scene.querySelector('[data-field]').value
     state.alternate = !state.alternate
-    if (current.id === 'character') {
-      if (state.alternate) state.tips.add(state.topic)
-      else state.tips.delete(state.topic)
-    }
     draw()
     scene.querySelector('[data-alternate]').focus()
     return
@@ -199,13 +196,8 @@ scene.onclick = (e) => {
   if (view) {
     state.view = view
   } else if (entry !== undefined) {
-    if (state.view === 'main' && current.id === 'character') {
-      state.topic = Number(entry)
-      state.alternate = state.tips.has(state.topic)
-    } else {
-      state.entry = Number(entry)
-      state.view = 'info'
-    }
+    state.entry = Number(entry)
+    state.view = 'info'
   } else if (expand !== undefined) {
     state.expanded = !state.expanded
     draw()
@@ -218,11 +210,11 @@ scene.onclick = (e) => {
     state.step = Number(to)
   } else return
   draw(control.textContent)
-  if (to !== undefined && state.ux && ['character','perplexity'].includes(current.id))
+  if (to !== undefined && state.ux && current.id === 'perplexity')
     scene.querySelector('.work [data-to]')?.focus()
   if (entry !== undefined) scene.querySelector('[data-entry="'+entry+'"]').focus()
   if (view === 'info') scene.querySelector('.reader button').focus()
-  if (view === 'main') scene.querySelector(journeys.has(current.id) ? '[data-view=info]' : '[data-view=main]').focus()
+  if (view === 'main') scene.querySelector(journeys.has(current.id) || current.id === 'character' ? '[data-view=info]' : '[data-view=main]').focus()
 }
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented || scene.querySelector('dialog[open]')) return

@@ -10,8 +10,8 @@ route('character', {
     ['Morning walks'],
     ['Local flavors', 'Mika suggests'],
   ],
-  after: '.conversation',
-  render: () => hint('Guest session · Closing this prompt keeps the conversation on this page.'),
+  // The save view owns the scoped message count and excerpt.
+  render: () => '',
 })
 
 route('cohere', {

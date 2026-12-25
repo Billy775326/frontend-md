@@ -1,0 +1,100 @@
+/* A single raised conversation over Mika’s landscape. The gallery shell stays outside. */
+#scene .kyoto {
+  --portrait:url("mika.webp");
+  --ky-ink:#202024;
+  --ky-muted:#606069;
+  --ky-border:#dedee3;
+  color:var(--ky-ink);
+  background:#f4f4f5;
+  font:15px/1.45 Arial,Helvetica,sans-serif;
+  width:100%; max-width:none; padding:0 clamp(16px,4.5cqw,78px); margin:0 auto;
+  letter-spacing:0;
+}
+#scene .kyoto * { box-sizing:border-box }
+#scene .kyoto :is(h2,h3,p,form) { margin:0 }
+#scene .kyoto .ky-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#scene .kyoto :is(button,a) { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:0; min-height:40px; max-width:100%; padding:8px 16px; border-radius:99px; background:transparent; border:1px solid transparent; color:inherit; font:400 14px/1.25 Arial,sans-serif; text-decoration:none; text-align:center; cursor:pointer; box-shadow:none; letter-spacing:normal }
+#scene .kyoto :is(button,a):hover:enabled, #scene .kyoto a:hover { background:#e9e9ec; box-shadow:none }
+#scene .kyoto :focus-visible { outline:2px solid #202024; outline-offset:2px }
+#scene .kyoto .ky-nav { display:flex; align-items:center; justify-content:flex-end; padding:20px 0; gap:10px; flex-wrap:wrap; border:0; background:none; position:static; min-height:88px }
+#scene .kyoto .ky-nav::before { display:none }
+#scene .kyoto .ky-nav strong { margin-right:auto;  font:700 30px/1 Arial,sans-serif; letter-spacing:-.065em }
+#scene .kyoto .ky-nav :is([data-view],[data-close]) { border-color:#c9c9ce }
+#scene .kyoto .ky-keep, #scene .kyoto .ky-compose button, #scene .kyoto .ky-download { background:var(--ky-ink); color:#fff }
+#scene .kyoto :is(.ky-keep,.ky-compose button,.ky-download):hover:enabled,#scene .kyoto .ky-download:hover { background:#393941 }
+#scene .kyoto .ky-stage { font:inherit; position:relative; isolation:isolate; display:grid; align-content:center; gap:0; align-items:center; min-height:clamp(620px,78dvh,840px); padding:28px 0 28px 2cqw }
+#scene .kyoto .ky-art { position:absolute; z-index:-1; inset:0 0 0 17%; background:var(--portrait) 64% 38%/cover no-repeat; border-radius:32px }
+#scene .kyoto .ky-card { background:white; width:min(448px,48cqw); padding:24px; border-radius:26px; box-shadow:0 3px 14px #17171c0c,0 12px 44px #17171c12; min-width:0 }
+#scene .kyoto .ky-name { display:flex; align-items:center; gap:11px }
+#scene .kyoto .ky-face { flex:none; width:48px; height:48px; border-radius:50%; background:var(--portrait) 74% 22% / 400% auto }
+#scene .kyoto .ky-name strong { display:block; font-size:17px; line-height:1.24; letter-spacing:-.035em }
+#scene .kyoto .ky-name small { font-size:13px; color:var(--ky-muted) }
+#scene .kyoto .ky-name button { margin-left:auto; padding:6px 10px; color:#404048; background:#f5f5f7; font-size:13px }
+#scene .kyoto h2 { font:700 30px/1.15 Arial,sans-serif; letter-spacing:-.05em; margin:20px 0 16px }
+#scene .kyoto .ky-chat { display:grid; gap:14px; min-width:0; grid-template-columns:minmax(0,1fr) }
+#scene .kyoto .ky-topics,#scene .kyoto .ky-prompts { display:flex; gap:6px; flex-wrap:wrap; align-items:center }
+#scene .kyoto .ky-topics button[data-entry] { border:0; padding:7px 11px; font-size:13px; min-height:36px; background:#f4f4f5; color:#56565e; flex:1 auto; white-space:nowrap; width:auto; position:relative }
+#scene .kyoto .ky-topics button[aria-pressed=true] { color:#17171a; background:#e5e5e9; font-weight:600 }
+#scene .kyoto .ky-topics .ky-draft::after { content:''; width:7px; height:7px; border-radius:100%; background:#292930; position:absolute; right:3px; top:1px; outline:2px solid white }
+#scene .kyoto .ky-history { display:flex; flex-direction:column; overflow:auto; gap:14px; max-height:clamp(178px,29dvh,300px); padding:5px 2px; overscroll-behavior:contain; scrollbar-width:thin; overflow-wrap:anywhere; scroll-padding:6px }
+#scene .kyoto .ky-history.ky-more { mask-image:linear-gradient(transparent,#000 16px) }
+#scene .kyoto .ky-history > * { flex-shrink:0 }
+#scene .kyoto .ky-me { align-self:flex-end; background:#e9e9ee; padding:12px 16px; border-radius:20px 20px 5px 20px; max-width:86% }
+#scene .kyoto .ky-reply { display:flex; align-items:flex-end; gap:6px }
+#scene .kyoto .ky-reply p { background:#f6f6f7; padding:12px 16px; border-radius:20px 20px 20px 5px; max-width:87%; min-width:0 }
+#scene .kyoto .ky-reply strong { display:block; margin-bottom:4px; font-size:13px }
+#scene .kyoto .ky-reply .ky-pin { min-height:36px; width:36px; flex-shrink:0; padding:0; color:#53535a }
+#scene .kyoto .ky-pin[aria-pressed=true] svg { fill:#222226; color:#222226 }
+#scene .kyoto .ky-prompts button { padding:7px 12px; font-size:13px; min-height:36px; border:1px solid var(--ky-border) }
+#scene .kyoto .ky-compose { display:flex; align-items:center; border-radius:28px; border:1px solid var(--ky-border); padding:5px 5px 5px 16px; background:#fafafa; gap:4px }
+#scene .kyoto .ky-compose:focus-within { border-color:#323238; box-shadow:0 0 0 1px #323238 }
+#scene .kyoto .ky-compose input { padding:0; display:block; min-width:0; width:0; flex:1; border:0; font:16px/1.35 Arial,sans-serif; color:inherit; border-radius:0; background:transparent; outline:none; box-shadow:none }
+#scene .kyoto .ky-compose input::placeholder { color:#67676f }
+#scene .kyoto .ky-compose button { width:38px; height:38px; min-height:38px; padding:0 }
+#scene .kyoto .ky-compose button:disabled { background:#dedee3; color:#606067; cursor:default }
+#scene .kyoto .ky-status { margin:14px 0 -3px; font-size:12px; color:var(--ky-muted); text-align:center }
+#scene .kyoto .ky-panel { display:flex; flex-direction:column; gap:14px; border-top:1px solid var(--ky-border); padding-top:20px; overflow-wrap:anywhere }
+#scene .kyoto .ky-panel h3 { font:600 21px/1.15 Arial,sans-serif; letter-spacing:-.035em }
+#scene .kyoto .ky-panel p { font-size:14px; color:var(--ky-muted) }
+#scene .kyoto .ky-panel .decision-note { margin:0; padding:15px; background:#f5f5f6; border:0; border-radius:16px; color:inherit; font-size:15px }
+#scene .kyoto .decision-note p { margin:5px 0 10px }
+#scene .kyoto .ky-panel .ky-back { border:1px solid var(--ky-border) }
+#scene .kyoto .ky-notelist { max-height:30dvh; overflow:auto; padding:3px }
+#scene .kyoto .ky-notelist > div + div { border-top:1px solid var(--ky-border); padding-top:12px }
+#scene .kyoto .ky-notelist button { text-decoration:underline; text-underline-offset:3px; padding:4px 10px }
+#scene .kyoto .ky-footer { display:flex; flex-wrap:wrap; gap:4px 12px; justify-content:space-between; color:var(--ky-muted); font-size:12px; padding:18px 0 24px }
+@container (max-width:1020px) {
+  #scene .kyoto { padding-inline:24px }
+  #scene .kyoto .ky-card { width:min(420px,52cqw); padding:20px }
+  #scene .kyoto .ky-art { background-position:56% 44% }
+  #scene .kyoto .ky-stage { padding-left:0 }
+}
+@container (max-width:800px) {
+  #scene .kyoto { padding-inline:clamp(10px,3cqw,22px) }
+  #scene .kyoto .ky-nav { min-height:64px; padding:12px 3px; gap:6px }
+  #scene .kyoto .ky-nav strong { font-size:clamp(19px,5.5cqw,25px) }
+  #scene .kyoto .ky-nav button { font-size:13px; min-height:40px; padding:6px 10px }
+  #scene .kyoto .ky-stage { display:flex; flex-direction:column; align-items:center; padding:0; min-height:0 }
+  #scene .kyoto .ky-art { position:relative; inset:auto; width:100%; height:clamp(176px,44cqw,282px); background-position:60% 22%; border-radius:22px }
+  #scene .kyoto .ky-card { width:min(520px,97%); padding:clamp(14px,4cqw,22px); margin-top:-32px; border-radius:22px }
+  #scene .kyoto .ky-name { gap:8px }
+  #scene .kyoto .ky-face { width:40px; height:40px }
+  #scene .kyoto h2 { font-size:clamp(23px,6.6cqw,28px); margin:14px 0 12px }
+  #scene .kyoto .ky-chat { gap:10px }
+  #scene .kyoto .ky-topics button[data-entry] { font-size:12px; padding-inline:5px; min-height:40px }
+  #scene .kyoto .ky-topics { gap:4px }
+  #scene .kyoto .ky-history { font-size:14px; max-height:clamp(195px,26dvh,235px); gap:10px }
+  #scene .kyoto .ky-prompts button { font-size:12px; padding-inline:8px; min-height:40px }
+  #scene .kyoto .ky-footer { padding:16px 5px; font-size:11px }
+}
+@container (max-width:400px) {
+  #scene .kyoto .ky-nav [data-view] { padding-inline:4px; border:0 }
+  #scene .kyoto .ky-nav button { font-size:12px }
+  #scene .kyoto .ky-topics button[data-entry] { flex:1 1 0; white-space:normal; padding-inline:3px; line-height:1.2 }
+}
+@container (max-width:345px) {
+  #scene .kyoto .ky-nav { gap:4px }
+  #scene .kyoto .ky-nav strong { font-size:17px }
+  #scene .kyoto .ky-nav button { padding-inline:6px; font-size:11px }
+  #scene .kyoto .ky-prompts button { flex:1; padding-inline:3px }
+}

@@ -7,13 +7,13 @@ adapt(
   'Mika suggests',
   (step, active, control) =>
     travelPage(
-      step,
-      true,
-      state.topic,
-      stack(
-        control,
-        active && quote(label('Mika suggests'), pageSpecs.get('character').entries[state.topic].content),
-      ),
+      {
+        step, ux: true,
+        alternate: active,
+        topic: state.topic,
+        flow: state.flow,
+      },
+      control,
     ),
 )
 

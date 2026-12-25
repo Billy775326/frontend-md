@@ -150,7 +150,7 @@ for (const sample of examples) {
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
     : id === 'character'
-    ? repo + '/blob/main/examples/gallery/workspace.js#L' + (read('examples/gallery/workspace.js').split('\n').findIndex(line => line.startsWith('function travelPage(')) + 1)
+    ? repo + '/blob/main/examples/gallery/character.js#L' + (read('examples/gallery/character.js').split('\n').findIndex(line => line.startsWith('function travelPage(')) + 1)
     : sourceURL('examples/gallery/scenes/' + group + '.js', 'demo', id)
   sample.proposal = firstLine('Proposed interaction')
   sample.evidence = firstLine('Visual evidence')

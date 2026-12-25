@@ -18,6 +18,19 @@ A curious visitor wants a local tea recommendation before deciding whether the c
 
 After **Local flavors** look for `Mika suggests`.
 
+## A tea stop between trains · 换乘间隙找茶馆
+
+A visitor has twenty minutes before a train. They want to keep Mika’s suggestion without sharing an unfinished message. Both versions accept typed questions, keep separate topic histories, and download the current conversation. The guide uses local, fictional replies. There is no account or live travel service.
+
+| Decision | DESIGN.md | DESIGN.md + UX.md |
+| --- | --- | --- |
+| What can I ask? | Pick a topic below the composer and type a question. | Show the current topic above the messages. Offer a topic-specific follow-up without replacing the draft. |
+| What will I keep? | Download the open conversation. | Preview its topic, count and last reply. To take just one suggestion, bookmark the reply and open **Trip notes**. |
+| Where did Mika say that? | Return to the relevant topic and scroll. | **Show in chat** restores the original message, including a hidden tip. Bind bookmarks to the topic and message, regardless of their order on screen. |
+| What if I change my mind? | Dismiss the account prompt. | Restore draft selection and the chat’s scroll position. Allow undo after removing a trip note. |
+
+**浏览器复核**　在 Local flavors 发送 `I have 20 minutes`。Mika 给出外带茶的建议。再询问安静的座位，收藏庭院建议。留下一段未发送的草稿后打开保存预览，下载内容只能包含当前话题中的消息。取消后检查选中文字和滚动位置。切换话题，打开 Trip notes，移除后撤销，再用 Show in chat 回到对应回复。刷新会清空试聊和收藏。
+
 ## Transfer and evaluation · 迁移与验证
 
 In a guest tour keep saved places separate from trial history. Ask which advice survived and whether an account now exists.
@@ -31,6 +44,8 @@ In a guest tour keep saved places separate from trial history. Ask which advice 
 ## Design preservation · 视觉保护
 
 A pale zinc shell recedes behind a white sign-up card and one near-black pill.
+
+On wide screens the white conversation card overlaps the left edge of Mika’s illustration. Keep her face outside the card. At 800 px and below, crop the scene to a shallow banner above the conversation. Give the transcript its own scroll area so the composer stays within reach. Keep the same persona, material and information hierarchy in the save view. This example uses original still artwork in place of the reference’s video.
 
 Give a sample exchange the foreground. Offer a clearly labeled sign-in step when a visitor chooses to keep a conversation.
 

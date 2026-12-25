@@ -36,6 +36,8 @@ The gallery renders authors' static markup and synthetic fixtures locally. It ne
 
 The GitHub Wiki uses Markdown with native `details` and `summary` elements. A pair of unlinked `picture` thumbnails toggles both full-width screenshots. Separate PNG links provide the original files. Category anchors use stable example identifiers so readers can return to the same comparison. The generator checks thumbnail and expanded image pairs, result text and navigation targets.
 
+The [Kyoto guest chat](../examples/gallery/character.js) owns the conversation, saved replies, caret and transcript position for each topic. The gallery owns reset and version changes. The [two-file export](../scripts/character-offline.mjs) embeds the same renderer, styles and portrait as the gallery. The [guest chat tests](../tests/character.mjs) inspect actual downloads and check that switching topics never exports an unsent draft.
+
 ## Documentation and Wiki
 
 The [home page generator](../scripts/wiki-home.mjs) uses the gallery totals for both languages. [Shared Wiki formatting](../scripts/wiki-style.mjs) supplies the comparison markup, section links and bilingual [workflow labels](../enterprise/categories.json). The two repository READMEs and the Wiki list enterprise applications once. [Catalog checks](../tests/profiles.mjs) compare the README totals with the registered workflows and the pinned profiles. Repository comparisons link to full-size images. Localized monitoring and enterprise guides keep the original Chinese files. The overview and each example identify the business area. The Wiki repository owns the hand-edited sidebar, footer and tutorials. See the [Wiki editing guide](wiki/README.md). A single path cannot demonstrate all the acceptance cases in the catalog.

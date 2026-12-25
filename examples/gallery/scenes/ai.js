@@ -1,4 +1,4 @@
-demo('character', 'A walk through Kyoto', 'Keep conversation', 'Sign in to keep this chat', travelPage)
+demo('character', 'A walk through Kyoto', 'Keep conversation', 'Sign in to keep this chat', () => travelPage(state))
 
 demo('cohere', 'Retrieval benchmarks', 'Support tickets', 'Run B unavailable', (s) =>
   stack(

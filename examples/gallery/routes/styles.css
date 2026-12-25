@@ -73,7 +73,6 @@
   #scene[data-format=desk] .intro p { max-width:42%; font-size:16px }
 }
 
-#scene[data-profile="character"] .conversation { background:#fff;border-radius:28px;padding:4% }
 
 #scene[data-profile="cohere"] .brandbar { background:#164638;color:white }
 #scene[data-profile="cohere"] .line { font-variant-numeric:tabular-nums }
