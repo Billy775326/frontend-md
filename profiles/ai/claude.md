@@ -10,7 +10,7 @@
 
 [UX.md · 体验设计与取舍](../../ux/ai/claude/UX.md) · [Wiki walkthrough · 操作演示](https://github.com/Billy775326/frontend-md/wiki/Example-claude) · [Run locally · 离线试用](../../examples/gallery/README.md)
 
-Read the draft, accept the first edit and decline the second. Undo just the second decision, then check the proposed wording in the reading preview.
+Shorten the crossing sentence. Try a new ending for the paragraph, compare it with the current draft, then download only the wording you chose.
 
 **Same action · 同一步操作**　`Accept revision` → `Revision accepted`
 
@@ -18,13 +18,13 @@ Read the draft, accept the first edit and decline the second. Undo just the seco
 | --- | --- |
 | [![Claude · DESIGN.md](../../docs/gallery/claude-design.png)](../../docs/gallery/claude-design.png) | [![Claude · DESIGN.md + UX.md](../../docs/gallery/claude-design-ux.png)](../../docs/gallery/claude-design-ux.png) |
 
-Give the editor a clean reading pass between reviewing the diff and accepting it. Protect both surrounding sentences and keep undo within the passage. 在原段落里切换修订标记和连读预览。通读不等于采纳，采纳后仍可撤回。
+Show how each edit changes the length and the narrator’s “we”. Let the author read their own wording in context before it enters the download. 在原段落中对照字数和人称，试读自己的改写。下载只包含已确认的修改，撤销只影响所选句。
 
 ### Try it · 试一试
 
 **给参与者的任务**　把渡海那句写短一些，但让叙述者始终是“我们”。如果对第二处反悔，第一处会怎样？
 
-**试走路径**　通读预览后返回，确认尚未采纳。接受第一条、保留第二条原文，再撤销第二次决定。整个过程不应改变首尾句。
+**试走路径**　采纳第一处，第二处改写为「We watched the light fade.」。在 Try in paragraph 里对照 Current draft 和 With suggestions。确认改写后再撤销第二处，下载检查第一处是否保留。
 
 **Reset for a separate trial · 重置后另试**
 

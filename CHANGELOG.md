@@ -4,6 +4,8 @@
 
 ### Added
 
+- Edit two sentences in the Claude essay, compare provisional wording with the current draft and download the essay. Undoing a decision preserves the other sentence.
+
 - Try a guest conversation with Mika in the Character.AI example. Keep a single suggestion, return to its message, or download a topic without including unsent drafts.
 
 - Follow the control choice and its limits from each of 163 case specifications and Wiki reviews to a reusable interaction pattern. Try the offline workspace example with a keyboard, narrow menu, short viewport and saved desktop preference.

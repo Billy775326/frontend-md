@@ -42,6 +42,12 @@ Open `index.html#character` and choose **Local flavors**. Send `I have 20 minute
 
 在京都试聊页选择 Local flavors，输入 `I have 20 minutes`。收藏 Mika 的回复，保留未发送的草稿，再试着切换话题、返回原消息。对话和收藏仅在本页保留。两份独立 HTML 内嵌同一张原创角色插画，可离线使用。
 
+## Claude · Letters from the coast
+
+Open `index.html#claude`. Accept the shorter crossing, then rewrite the second sentence in the first person. **Try in paragraph** lets you compare the new line with the version saved by **Download draft**. Apply your wording, undo only the second edit and compare downloads. The essay and two suggestions are fictional. Reloading resets the session.
+
+在海岸随笔中先缩短渡海那句，再改写第二句。用 Try in paragraph 对照试读稿与交稿，应用后单独撤销第二处，核对下载的两个文件。两版均可离线改写，刷新后恢复初稿。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -54,6 +60,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run claude:check` | Export `dist/claude_design.html` and `dist/claude_design_ux.html`. Check preview, rewrite recovery, individual undo and downloaded text. |
 | `npm run character:check` | Export `dist/character_design.html` and `dist/character_design_ux.html`. Check both files and the gallery, including draft recovery and downloaded text. |
 | `npm run gallery:offline` | Bundle CSS, scripts and the project license into `dist/frontend-md.html` for offline use. |
 | `node tests/routes.mjs` | Exercise 129 paths at 1280, 901, 899 and 320 px. Add `--offline` to test the single file. |

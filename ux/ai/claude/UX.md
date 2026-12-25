@@ -10,22 +10,32 @@
 
 A writer is reviewing a short coastal essay on a laptop or phone. The first proposed change shortens a sentence. The second shifts the narrator away from “we”. The author should be able to keep the economy of the first edit and decline the change of voice independently.
 
-**体验目标**　作者掌握最后决定权。能看懂建议为什么出现、哪些文字已生效、哪些还可以单独撤销。
+**体验目标**　作者能发现第二条建议改变了叙述人称，在上下文里试读自己的改写，并在下载前说清楚哪一版会交稿。
 
 ## The draft is the working object
 
-Keep the editorial brief one step away. Read the original passage, inspect a suggestion, listen for the narrator's voice in context and decide one sentence at a time. Leave the opening and closing sentences outside the editable range. The base puts both changes below the draft. UX brings the selected change into the paragraph and offers a clean reading pass.
+In *Letters from the coast*, two siblings carry a letter across the water. Replacing “We saw the last light on the pier” with “The last light faded from the pier” removes the witnesses. Is saving one word worth that change?
 
-| Decision | State transition | What must survive |
+Both versions start with the same nine paragraphs. Only two sentences in paragraph two can change. In DESIGN.md, numbered references connect the passage to the notes below the essay. In DESIGN.md + UX.md, open one note in the paragraph and leave the other sentence readable. Keep the brief and draft download available during review.
+
+| Decision | What changes | What must survive |
 | --- | --- | --- |
-| Read revised paragraph | Preview pending language without committing it | Original wording, prior choices and review count |
 | Accept revision | Apply the shorter crossing sentence | The second change remains pending |
 | Suggestion 2 → Keep second original | Retain “We saw the last light on the pier.” | The accepted crossing sentence |
-| Undo decision 2 | Reopen only that suggestion | Its focus, the first decision and both framing sentences |
+| Undo decision 2 | Reopen that suggestion and return focus | The first decision and all other paragraphs |
+| Rewrite → Try in paragraph | Read the author’s provisional ending in context | The downloaded draft stays unchanged |
+| Original / Current draft / With suggestions | Compare the starting text, export and provisional reading | Confirmed choices override suggestions in both later versions |
+| Back to rewrite | Return focus to the field | The author’s unconfirmed words |
+| Cancel or Escape in the field | Close the editor and allow Resume rewrite | Retain the local text separately from the draft |
+| Apply my wording | Commit one nonblank sentence | The other decision and the surrounding text |
 
-The review count reports decisions, including rejections. Reading mode explicitly says it includes pending edits. On a phone place each decision directly beneath its text. In a live collaborative draft, compare the base revision again before applying. Preserve conflicting work and ask for a fresh review.
+Count explicit choices to keep the original as reviewed. An open rewrite takes precedence over its preset suggestion in the preview. Cancel removes that wording from preview and retains it for **Resume rewrite**. Report blank input beside the field. Reloading clears the local session.
 
-**试走路径**　通读预览后返回，确认尚未采纳。接受第一条、保留第二条原文，再撤销第二次决定。整个过程不应改变首尾句。
+For this English exercise, count whitespace-separated words and check for the standalone word “we” without regard to case. A quotation can contain “we” even when the narrator changes. Leave the decision to the author. In a collaborative product, check the source revision before applying edits and preserve both texts on conflict.
+
+**判断边界**　示例只按空白统计英文单词，检查句中是否有独立的 we。引语中也可能出现 we，作者仍需结合上下文判断。草稿只在本次页面会话中保留。
+
+**试走路径**　采纳第一处，第二处改写为「We watched the light fade.」。在 Try in paragraph 里对照 Current draft 和 With suggestions。确认改写后再撤销第二处，下载检查第一处是否保留。
 
 ## Transfer and evaluation · 迁移与验证
 
@@ -41,19 +51,17 @@ Ask a writer to make the passage shorter while retaining first-person narration.
 
 ## Design preservation · 视觉保护
 
-Cream and serif headings favor reading. Coral stands out against the darker embedded examples.
-
-Keep prose in a single column and reveal a before-and-after view for a selected passage. Reserve coral for accepting the revision.
+Use the same warm paper, serif title, small coastal illustration and column measure across both versions. Keep the comparison inside the reading column on a phone. Reserve solid coral buttons for applying a change.
 
 **Trade-off** — An accept button on every paragraph distracts from the argument.
 
 ## Protect the author's voice
 
-Give the editor a clean reading pass between reviewing the diff and accepting it. Protect both surrounding sentences and keep undo within the passage.
+Show how each edit changes the length and the narrator’s “we”. Let the author read their own wording in context before it enters the download.
 
-Show original and proposed wording in reading order, with explicit deletion and insertion labels for assistive technology. If the passage changed during generation, require a new comparison. On a narrow page keep Accept and Undo adjacent to the affected paragraph.
+Let the author try a sentence next to its neighbor without scrolling back to the title. Use **Back to rewrite** or Escape to return from that preview. Announce the selected reading and whether it contributes to the download.
 
-**交互取舍**　在原段落里切换修订标记和连读预览。通读不等于采纳，采纳后仍可撤回。
+**交互取舍**　在原段落中对照字数和人称，试读自己的改写。下载只包含已确认的修改，撤销只影响所选句。
 
 ## Access and trust · 可访问性与信任
 
@@ -70,6 +78,10 @@ Open the [gallery](../../../examples/gallery/README.md) at `index.html#claude`. 
 1. In either version, choose **Accept revision** and check for **Revision accepted**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Read revised paragraph**. Look for **Reading preview**.
 3. Use **Show revision marks** to reverse the change. Repeat with the keyboard and on a phone.
+4. Select **Suggestion 2** and **Rewrite**. Enter “We watched the light fade.” Choose **Try in paragraph** and compare **Current draft** with **With suggestions**. Download during preview. The file must still contain “We saw the last light on the pier.”
+5. Return to the rewrite, apply it and download again. Only the second sentence should change. Undo that decision and compare the entire file with the first download.
+
+Run `npm run claude:check` to export and exercise both single-file pages and both gallery modes. The [download checks](../../../tests/claude.mjs) compare complete text files. The suggestions are scripted.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-claude) · [Profile](../../../profiles/ai/claude.md) · [All UX specs](../../README.md#ai)
 
