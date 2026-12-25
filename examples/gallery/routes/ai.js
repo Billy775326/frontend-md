@@ -17,14 +17,14 @@ route('character', {
 route('cohere', {
   format: 'desk',
   goal: 'A retrieval lead must decide whether a win on manuals warrants switching the support index.',
-  exercise: '比较手册召回率，切到工单，解释为什么没有赢家，再切回核对分差。',
+  exercise: '对比手册，切到客服工单核对缺测，再返回手册查看总分领先的方案在哪个主题落后。',
   steps: [
     ['Compare recall'],
     ['Support tickets', 'No paired score'],
     ['Product manuals', '3 percentage points'],
+    ['Inspect account access ↓', 'Changing the workspace owner'],
   ],
-  after: '[role=table]',
-  render: () => measure('Paired runs on support tickets', 1, 2, 'Run B has no evaluation'),
+  render: () => '',
 })
 
 route('deepseek', {

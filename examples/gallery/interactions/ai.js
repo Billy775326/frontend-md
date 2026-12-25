@@ -19,23 +19,23 @@ adapt(
 
 adapt(
   'cohere',
-  'Compute a difference only across matched evaluation sets. On a dataset switch, retire the previous delta as soon as one run is missing.',
-  '仅在同一评测集上计算召回率差值。切到工单集时取消差值，缺测不能算零分。',
+  'Check the query set before loading a run. Trace a lead in overall recall to the topic where that run misses more answers.',
+  '载入结果前先核对查询集。总分领先时，指出漏答更多的主题，让评测人员逐条核对示例排名。',
   'Compare recall',
   'Hide difference',
   '3 percentage points',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(
-        control,
-        active
-          ? step
-            ? 'No paired score on tickets'
-            : 'Run A leads by 3 percentage points · 1,200 queries'
-          : label('Recall @ 5 · A minus B'),
-      ),
-    ),
+  (step, active, control) => {
+    // A comparison request can survive a dataset switch. Its numbers cannot.
+    if (step === 1 && !state.flow.loaded) {
+      const label = active ? 'Hide coverage' : 'Check coverage'
+      const coverage =
+        '<button type="button" data-alternate aria-expanded="' +
+        active +
+        '">' + label + '</button>'
+      return retrievalPage(state, coverage)
+    }
+    return retrievalPage(state, control)
+  },
 )
 
 adapt(

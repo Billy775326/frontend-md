@@ -1,17 +1,17 @@
 demo('character', 'A walk through Kyoto', 'Keep conversation', 'Sign in to keep this chat', () => travelPage(state))
 
-demo('cohere', 'Retrieval benchmarks', 'Support tickets', 'Run B unavailable', (s) =>
-  stack(
-    tabs(s, 'Product manuals', 'Support tickets'),
-    grid([
-      ['Experiment', 'Recall @ 5', 'Queries'],
-      ['Run A', s ? '84%' : '91%', s ? '560' : '1200'],
-      ['Run B', s ? '—' : '88%', s ? '—' : '1200'],
-    ]),
-    s
-      ? note('Run B unavailable · No matching evaluation on this dataset.')
-      : label('Same corpus · Same evaluation window'),
-  ),
+demo(
+  'cohere',
+  'Retrieval benchmarks',
+  'Support tickets',
+  'Run B unavailable',
+  () => {
+    // The UX renderer uses the same snapshot with its own comparison controls.
+    // Skip the base markup in that case, including the isometric illustration.
+    if (state.ux) return ''
+
+    return retrievalPage(state)
+  },
 )
 
 demo('deepseek', 'What would you like to explore?', 'Send question', 'Offline', (s) =>

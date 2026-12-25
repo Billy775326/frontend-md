@@ -23,7 +23,7 @@ function contextPanel(page, state) {
     '</section>'
 }
 function renderWorkspace(item, state) {
-  if (item.id === 'character' && state.view === 'main') return taskContent(item.id, state)
+  if (['character', 'cohere'].includes(item.id) && state.view === 'main') return taskContent(item.id, state)
   const sample = demos.get(item.id)
   const page = pageSpecs.get(item.id)
   const { kind, section, brief, reference, entries } = page

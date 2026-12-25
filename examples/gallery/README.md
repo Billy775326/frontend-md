@@ -48,6 +48,12 @@ Open `index.html#claude`. Accept the shorter crossing, then rewrite the second s
 
 在海岸随笔中先缩短渡海那句，再改写第二句。用 Try in paragraph 对照试读稿与交稿，应用后单独撤销第二处，核对下载的两个文件。两版均可离线改写，刷新后恢复初稿。
 
+## Cohere · Retrieval benchmarks
+
+Open `index.html#cohere`. Compare manuals, switch to **Support tickets**, and load **Tickets v2** for Run B. Check **Account access** before deciding which run to use. **Export CSV** contains only the selected collection. Both snapshots and the ranked answers are fictional local fixtures. No model runs or uploads occur.
+
+先看手册分差，再切换到工单，为 B 载入 Tickets v2。核对 Account access 的漏答和正确答案排名。CSV 只导出当前数据集，缺测留空。所有数字和示例都来自本地模拟数据。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -60,6 +66,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run cohere:check` | Export `dist/cohere_design.html` and `dist/cohere_design_ux.html`. Check pairing, query ranks, focus and CSV contents. |
 | `npm run claude:check` | Export `dist/claude_design.html` and `dist/claude_design_ux.html`. Check preview, rewrite recovery, individual undo and downloaded text. |
 | `npm run character:check` | Export `dist/character_design.html` and `dist/character_design_ux.html`. Check both files and the gallery, including draft recovery and downloaded text. |
 | `npm run gallery:offline` | Bundle CSS, scripts and the project license into `dist/frontend-md.html` for offline use. |

@@ -10,10 +10,9 @@ let state = fresh()
 function updateHint() {
   const page = pageSpecs.get(current.id)
   const sample = demos.get(current.id)
-  const interaction = interactions.get(current.id)
   const suggested = state.ux && scene.querySelector('[data-alternate]')
   const primary = scene.querySelector('.work [data-to]')
-  const action = suggested ? (state.alternate ? interaction.undo : interaction.action)
+  const action = suggested ? suggested.textContent
     : primary && state.step ? primary.textContent : sample.action
   find('#why').textContent = (state.ux ? 'DESIGN.md + UX.md' : 'DESIGN.md') +
     '　/　' + (state.view === 'info' ? page.reference : 'Try · 试一试　' + action)
@@ -49,6 +48,7 @@ function draw(origin) {
   } else {
     scene.innerHTML = renderWorkspace(current, state)
     if (state.view === 'main' && current.id === 'character') bindKyoto(scene, state, draw)
+    else if (state.view === 'main' && current.id === 'cohere') bindRetrieval(scene, state, draw)
     else if (state.view === 'main') showCheckpoint(scene.querySelector('.task-surface'), current, state)
     prepareTools(scene, state)
   }
@@ -214,7 +214,7 @@ scene.onclick = (e) => {
     scene.querySelector('.work [data-to]')?.focus()
   if (entry !== undefined) scene.querySelector('[data-entry="'+entry+'"]').focus()
   if (view === 'info') scene.querySelector('.reader button').focus()
-  if (view === 'main') scene.querySelector(journeys.has(current.id) || current.id === 'character' ? '[data-view=info]' : '[data-view=main]').focus()
+  if (view === 'main') scene.querySelector(journeys.has(current.id) || ['character', 'cohere'].includes(current.id) ? '[data-view=info]' : '[data-view=main]').focus()
 }
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented || scene.querySelector('dialog[open]')) return

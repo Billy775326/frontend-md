@@ -18,15 +18,15 @@ A retrieval lead must decide whether a win on manuals warrants switching the sup
 | --- | --- |
 | [![Cohere · DESIGN.md](../../docs/gallery/cohere-design.png)](../../docs/gallery/cohere-design.png) | [![Cohere · DESIGN.md + UX.md](../../docs/gallery/cohere-design-ux.png)](../../docs/gallery/cohere-design-ux.png) |
 
-Compute a difference only across matched evaluation sets. On a dataset switch, retire the previous delta as soon as one run is missing. 仅在同一评测集上计算召回率差值。切到工单集时取消差值，缺测不能算零分。
+Check the query set before loading a run. Trace a lead in overall recall to the topic where that run misses more answers. 载入结果前先核对查询集。总分领先时，指出漏答更多的主题，让评测人员逐条核对示例排名。
 
 ### Try it · 试一试
 
 **给参与者的任务**　团队想用手册检索的获胜方案处理客服工单。根据现有实验，你会怎么建议？
 
-**试走路径**　比较手册召回率，切到工单，解释为什么没有赢家，再切回核对分差。
+**试走路径**　对比手册，切到客服工单核对缺测，再返回手册查看总分领先的方案在哪个主题落后。
 
-`Compare recall` → `Support tickets` → `Product manuals`
+`Compare recall` → `Support tickets` → `Product manuals` → `Inspect account access ↓`
 
 **Reset for a separate trial · 重置后另试**
 
@@ -39,7 +39,7 @@ Both views use the same fictional data. 两版使用相同的模拟数据。
 
 [UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
 
-[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L37) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L3) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L20) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L17)
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L37) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/cohere.js#L135) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L20) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L17)
 
 </details>
 
@@ -53,7 +53,7 @@ Mineral cards and deep green bands divide the white editorial field. A research 
 
 ## Proposed interaction
 
-Use one band to identify the dataset, then align model scores underneath. Select two runs to inspect mismatched results.
+Keep the dataset switch in the green band. Compare two runs on a shared scale and open a topic to see where the expected answer ranked.
 
 ## Trade-off
 
@@ -61,4 +61,4 @@ Cards with independent scales can make small improvements look large.
 
 ## Acceptance case
 
-Change the dataset while comparing two runs. Incompatible scores disappear and the new dataset is named.
+Switch to tickets, reject a mismatched result and load Tickets v2. Verify that Run B leads overall but finds fewer account access answers. Unload it and check that its score disappears from both the page and CSV.

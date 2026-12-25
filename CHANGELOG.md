@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare Cohere retrieval runs by topic, load matching support results, inspect a missed answer and export the current dataset as CSV.
+
 - Edit two sentences in the Claude essay, compare provisional wording with the current draft and download the essay. Undoing a decision preserves the other sentence.
 
 - Try a guest conversation with Mika in the Character.AI example. Keep a single suggestion, return to its message, or download a topic without including unsent drafts.

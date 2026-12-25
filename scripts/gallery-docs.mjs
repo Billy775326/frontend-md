@@ -149,6 +149,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'cohere'
+    ? repo + '/blob/main/examples/gallery/cohere.js#L' + (read('examples/gallery/cohere.js').split('\n').findIndex(line => line.startsWith('function retrievalPage(')) + 1)
     : id === 'character'
     ? repo + '/blob/main/examples/gallery/character.js#L' + (read('examples/gallery/character.js').split('\n').findIndex(line => line.startsWith('function travelPage(')) + 1)
     : sourceURL('examples/gallery/scenes/' + group + '.js', 'demo', id)
