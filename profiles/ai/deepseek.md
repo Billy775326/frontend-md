@@ -18,15 +18,15 @@ A commuter on intermittent Wi-Fi needs to revise a question after losing the con
 | --- | --- |
 | [![DeepSeek · DESIGN.md](../../docs/gallery/deepseek-design.png)](../../docs/gallery/deepseek-design.png) | [![DeepSeek · DESIGN.md + UX.md](../../docs/gallery/deepseek-design-ux.png)](../../docs/gallery/deepseek-design-ux.png) |
 
-Offer a locally saved draft before sending. Keep the cobalt action for submitting and leave the editable question in place during an offline retry. 在输入框里先保存草稿，断网后可继续修改和重试。中文输入法选词时不能误发。
+Keep the failed question editable. Separate a saved version from the one queued for delivery and let the writer change or cancel it before reconnecting. 断网后在原输入框改写。草稿可以还原，待发问题只有一份，重连前可以修改或取消。
 
 ### Try it · 试一试
 
 **给参与者的任务**　通勤时网络中断了。把问题换个说法再试一次，说明现在有几份问题、分别在哪里。
 
-**试走路径**　保存初稿，尝试发送，离线时改写再重试，分清本地排队和已收到回答。
+**试走路径**　保存初稿，断网后改写并重试。检查待发内容，重连后只收一份回答。
 
-`Save a draft here` → `Send question` → `Retry`
+`Save a draft here` → `Send question` → `Retry` → `Reconnect & send`
 
 **Reset for a separate trial · 重置后另试**
 
@@ -39,7 +39,7 @@ Both views use the same fictional data. 两版使用相同的模拟数据。
 
 [UX.md · 05. Forms and drafts](../../UX.md#05-forms-and-drafts)
 
-[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L45) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L17) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L41) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L30)
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L45) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/deepseek.js#L80) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L41) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L30)
 
 </details>
 
@@ -53,7 +53,7 @@ The translucent composer dominates a pale sky. Thin headings leave cobalt to sig
 
 ## Proposed interaction
 
-Expose one editable prompt and a visible Send action. Keep a failed question in place with a retry explanation.
+Keep the question and its two answer options in one composer. On failure, let the writer revise in place and confirm which version is waiting to go out.
 
 ## Trade-off
 
@@ -61,4 +61,4 @@ A launcher full of templates would displace the first input on a phone.
 
 ## Acceptance case
 
-With a Chinese input method, confirm a candidate without submitting. Then send once and simulate a failure.
+Confirm an input candidate without sending. Go offline, change the question, queue it and edit it again. After reconnection, the download contains only the last wording and one reply.

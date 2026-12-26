@@ -34,6 +34,8 @@ try {
       for (const tools of work.querySelectorAll('.workspace-tools, .person, [aria-hidden=true]')) tools.remove()
       for (const input of work.querySelectorAll('input[data-field]'))
         input.closest('label').textContent = input.dataset.field + ' · ' + input.value
+      for (const question of work.querySelectorAll('textarea[data-ocean-field]'))
+        question.replaceWith('Question · ' + question.value)
       for (const input of work.querySelectorAll('input[type=number]')) input.replaceWith(input.value)
       for (const row of work.querySelectorAll('[role=row]'))
         row.textContent = Array.from(row.children, cell => cell.textContent).join(' | ')
@@ -149,6 +151,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'deepseek'
+    ? repo + '/blob/main/examples/gallery/deepseek.js#L' + (read('examples/gallery/deepseek.js').split('\n').findIndex(line => line.startsWith('function oceanPage(')) + 1)
     : id === 'cohere'
     ? repo + '/blob/main/examples/gallery/cohere.js#L' + (read('examples/gallery/cohere.js').split('\n').findIndex(line => line.startsWith('function retrievalPage(')) + 1)
     : id === 'character'

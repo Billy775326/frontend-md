@@ -4,6 +4,8 @@
 
 ### Added
 
+- Try sending a DeepSeek classroom question during a simulated outage. Restore a draft, correct or cancel a queued question and download the delivered exchange.
+
 - Compare Cohere retrieval runs by topic, load matching support results, inspect a missed answer and export the current dataset as CSV.
 
 - Edit two sentences in the Claude essay, compare provisional wording with the current draft and download the essay. Undoing a decision preserves the other sentence.

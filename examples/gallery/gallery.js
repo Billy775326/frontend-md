@@ -12,7 +12,8 @@ function updateHint() {
   const sample = demos.get(current.id)
   const suggested = state.ux && scene.querySelector('[data-alternate]')
   const primary = scene.querySelector('.work [data-to]')
-  const action = suggested ? suggested.textContent
+  const next = scene.querySelector('[data-ocean="retry"], [data-ocean="connect"], [data-ocean="new"]')
+  const action = next ? next.textContent : suggested ? suggested.textContent
     : primary && state.step ? primary.textContent : sample.action
   find('#why').textContent = (state.ux ? 'DESIGN.md + UX.md' : 'DESIGN.md') +
     '　/　' + (state.view === 'info' ? page.reference : 'Try · 试一试　' + action)
@@ -47,8 +48,8 @@ function draw(origin) {
     }
   } else {
     scene.innerHTML = renderWorkspace(current, state)
-    if (state.view === 'main' && current.id === 'character') bindKyoto(scene, state, draw)
-    else if (state.view === 'main' && current.id === 'cohere') bindRetrieval(scene, state, draw)
+    const bind = workspaceBinding(current.id)
+    if (state.view === 'main' && bind) bind(scene, state, draw)
     else if (state.view === 'main') showCheckpoint(scene.querySelector('.task-surface'), current, state)
     prepareTools(scene, state)
   }
@@ -169,12 +170,7 @@ scene.oninput = (e) => {
   }
 }
 scene.onkeydown = event => {
-  if (event.isComposing || event.keyCode === 229 || runJourneyEvent('key', event)) return
-  if (current.id !== 'deepseek' || !state.ux || !event.target.matches('[data-field]')) return
-  if (event.key === 'Enter' && state.step === 0) {
-    event.preventDefault()
-    scene.querySelector('.work [data-to]').click()
-  }
+  if (!event.isComposing && event.keyCode !== 229) runJourneyEvent('key', event)
 }
 scene.onclick = (e) => {
   const control = e.target.closest('button')
@@ -187,7 +183,6 @@ scene.onclick = (e) => {
     return
   }
   if (control.hasAttribute('data-alternate')) {
-    if (current.id === 'deepseek') state.snapshot = state.alternate ? '' : scene.querySelector('[data-field]').value
     state.alternate = !state.alternate
     draw()
     scene.querySelector('[data-alternate]').focus()
@@ -214,7 +209,7 @@ scene.onclick = (e) => {
     scene.querySelector('.work [data-to]')?.focus()
   if (entry !== undefined) scene.querySelector('[data-entry="'+entry+'"]').focus()
   if (view === 'info') scene.querySelector('.reader button').focus()
-  if (view === 'main') scene.querySelector(journeys.has(current.id) || ['character', 'cohere'].includes(current.id) ? '[data-view=info]' : '[data-view=main]').focus()
+  if (view === 'main') scene.querySelector(journeys.has(current.id) || workspaceBinding(current.id) ? '[data-view=info]' : '[data-view=main]').focus()
 }
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented || scene.querySelector('dialog[open]')) return

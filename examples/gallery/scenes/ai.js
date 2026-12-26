@@ -14,17 +14,17 @@ demo(
   },
 )
 
-demo('deepseek', 'What would you like to explore?', 'Send question', 'Offline', (s) =>
-  inset(
-    box(
-      field('Question', 'Why do tides change twice a day?'),
-      s === 0
-        ? button('Send question')
-        : s === 1
-          ? stack('Offline · The question is still here.', button('Retry', 2))
-          : stack('Queued locally · 1 question', back('Start over')),
-    ),
-  ),
+demo(
+  'deepseek',
+  'Into the Unknown',
+  'Send question',
+  'Offline',
+  () => {
+    // The mode-specific renderer owns the controls around the same question.
+    if (state.ux) return ''
+
+    return oceanPage(state)
+  },
 )
 
 demo('elevenlabs', 'One script, two voices', 'June', 'June · 00:08', (s) =>

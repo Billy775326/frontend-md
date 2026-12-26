@@ -22,8 +22,12 @@ function contextPanel(page, state) {
     (ux ? '<button class="expand" data-expand aria-expanded="' + more + '">' + (more ? 'Selected only' : 'Show all') + '</button>' : '') +
     '</section>'
 }
+// These tasks supply their own full page while using the shared reference panel.
+function workspaceBinding(id) {
+  return { character: bindKyoto, cohere: bindRetrieval, deepseek: bindOcean }[id]
+}
 function renderWorkspace(item, state) {
-  if (['character', 'cohere'].includes(item.id) && state.view === 'main') return taskContent(item.id, state)
+  if (workspaceBinding(item.id) && state.view === 'main') return taskContent(item.id, state)
   const sample = demos.get(item.id)
   const page = pageSpecs.get(item.id)
   const { kind, section, brief, reference, entries } = page

@@ -54,6 +54,12 @@ Open `index.html#cohere`. Compare manuals, switch to **Support tickets**, and lo
 
 先看手册分差，再切换到工单，为 B 载入 Tickets v2。核对 Account access 的漏答和正确答案排名。CSV 只导出当前数据集，缺测留空。所有数字和示例都来自本地模拟数据。
 
+## DeepSeek · A first question on the train
+
+Open `index.html#deepseek`. Save the tides question and press the arrow. When the connection drops, change the wording, retry and inspect the queued question. Edit it or cancel the send. **Reconnect & send** returns a local sample reply. **Download Q&A** saves the final exchange. The sky is an original generated image shared by both pages.
+
+在火车上准备海洋科学课的提问。先存一份潮汐问题，模拟断网后改写并重试。排队后可以改写或取消发送，确认重连后下载最终问答。连接变化、笔记和回答均为本地模拟，刷新会清空会话。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -66,6 +72,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run deepseek:check` | Export `dist/deepseek_design.html` and `dist/deepseek_design_ux.html`. Check input composition, queued edits, cancellation, one delivery and the downloaded exchange. |
 | `npm run cohere:check` | Export `dist/cohere_design.html` and `dist/cohere_design_ux.html`. Check pairing, query ranks, focus and CSV contents. |
 | `npm run claude:check` | Export `dist/claude_design.html` and `dist/claude_design_ux.html`. Check preview, rewrite recovery, individual undo and downloaded text. |
 | `npm run character:check` | Export `dist/character_design.html` and `dist/character_design_ux.html`. Check both files and the gallery, including draft recovery and downloaded text. |

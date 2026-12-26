@@ -40,16 +40,16 @@ adapt(
 
 adapt(
   'deepseek',
-  'Offer a locally saved draft before sending. Keep the cobalt action for submitting and leave the editable question in place during an offline retry.',
-  '在输入框里先保存草稿，断网后可继续修改和重试。中文输入法选词时不能误发。',
+  'Keep the failed question editable. Separate a saved version from the one queued for delivery and let the writer change or cancel it before reconnecting.',
+  '断网后在原输入框改写。草稿可以还原，待发问题只有一份，重连前可以修改或取消。',
   'Save a draft here',
   'Remove saved copy',
   'Saved in this preview',
-  (step, active, control, base) =>
-    inset(
-      base,
-      row(control, active ? tag('Saved in this preview') : label('Local only · Cleared on reset')),
-      active && quote(plain(state.snapshot)),
+  // Saved copies are isolated from the message waiting for a connection.
+  (step, active, control) =>
+    oceanPage(
+      state,
+      control,
     ),
 )
 

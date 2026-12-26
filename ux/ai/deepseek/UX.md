@@ -8,45 +8,61 @@
 
 A commuter on intermittent Wi-Fi needs to revise a question after losing the connection without sending it twice.
 
-**体验目标**　浅蓝背景突出单一输入框，中文选词不触发发送，失败保留问题。
+**体验目标**　通勤途中修改课堂提问，确认选词不会发出问题，知道哪一版仍在本地，能够在恢复连接前纠正或撤回。
 
 ## Journey · 操作路径
 
-**试走路径**　保存初稿，尝试发送，离线时改写再重试，分清本地排队和已收到回答。
+**试走路径**　保存初稿，断网后改写并重试。检查待发内容，重连后只收一份回答。
 
-`Save a draft here` → `Send question` → `Retry`
+`Save a draft here` → `Send question` → `Retry` → `Reconnect & send`
 
-After **Retry** look for `Queued locally`.
+A teacher is preparing a science lesson on a train. The first question asks why many coasts have two high tides each day. During a connection loss the teacher changes it to a question about breaking waves. Which wording and which answer options will be used?
+
+| Moment | What the teacher can do | What leaves the draft |
+| --- | --- | --- |
+| Writing | Confirm a Chinese candidate, enter a newline with Shift+Enter, choose DeepThink or Search notes | Nothing. A blank question cannot be sent |
+| Save a draft here | Keep the wording and both choices together. Restore them or undo the restore | One local copy, outside the queue |
+| Offline | Keep typing at the same position. Review the previous wording while editing | No delivery. The simulated failure occurs before transmission |
+| Retry | Inspect the exact question waiting for reconnection | **Queued locally** means one frozen copy, with no reply yet |
+| Edit queued question | Remove it from the queue and reopen the editor. Retry after revising | The new copy replaces the previous one |
+| Cancel send | Keep the text in the composer | No queued copy remains |
+| Reconnect & send | Read one simulated reply and download the Q&A | Only the queued version and its reply appear in the text file |
+
+Both versions use a local classroom exercise. The first send fails, Retry queues one question, and explicit reconnection delivers it. New questions in the connected session go straight to the sample reply. The UX version also separates a restorable copy from the pending message and offers editing and cancellation before delivery.
+
+**验证方法**　把潮汐问题改成海浪问题，切换两个回答选项，恢复初稿后再撤销恢复。重试后先修改或取消，再重新排队。下载的文本应只有最后一版和对应回答。刷新清空本次会话。
 
 ## Transfer and evaluation · 迁移与验证
 
-In a support form separate the outbox from delivery. Ask how many messages reached the agent and watch for repeat submissions.
+Ask the teacher to point to the exact text due to be sent before reconnecting. Record any mistaken belief that the saved draft was also queued. Repeat with a software keyboard and a long question. If the status disappears behind the keyboard, keep the editable line and the current action together before adding any further controls.
+
+For a live chat, distinguish a known failure before transmission from an unknown acknowledgment. Reconcile the original message ID before retrying an uncertain delivery. A server and a durable outbox would need their own duplicate prevention and recovery tests.
 
 ## Control choice and limits · 控件与适用边界
 
-[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Give the blue composer one send action. Accept a composition candidate with Enter without submitting. A multiline code prompt should expose an explicit run shortcut.
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Keep the failure beside the editable question. Freeze the pending copy until the teacher chooses to edit it. A shared or multi-message outbox needs a stable identity and separate controls per message.
 
-中文选词留在输入框，多行代码另设明确执行方式。
+单条问题在原处处理，入队后明确切回编辑才能修改。多条消息同时等待时，分别标明发送状态和操作对象。
 
 ## Design preservation · 视觉保护
 
 The translucent composer dominates a pale sky. Thin headings leave cobalt to signal submission.
 
-Expose one editable prompt and a visible Send action. Keep a failed question in place with a retry explanation.
+Keep the question and its two answer options in one composer. On failure, let the writer revise in place and confirm which version is waiting to go out.
 
 **Trade-off** — A launcher full of templates would displace the first input on a phone.
 
 ## Keep control of sending
 
-Offer a locally saved draft before sending. Keep the cobalt action for submitting and leave the editable question in place during an offline retry.
+Keep the failed question editable. Separate a saved version from the one queued for delivery and let the writer change or cancel it before reconnecting.
 
-Handle composition before Enter and reserve Shift+Enter for a newline in multiline editors. Guard against a second request while sending. If delivery is uncertain, check the request before retrying. Keep the composer above the software keyboard and announce offline or queued separately from sent.
+Keep the top edge of the composer stable as feedback appears below it. Respect composition events and key code 229. Ignore a held Enter key and the second click of a double-click during a state change. Announce offline, waiting and received separately. Use a read-only question for the queue so a late edit cannot diverge from the pending copy.
 
-**交互取舍**　在输入框里先保存草稿，断网后可继续修改和重试。中文输入法选词时不能误发。
+**交互取舍**　断网后在原输入框改写。草稿可以还原，待发问题只有一份，重连前可以修改或取消。
 
 ## Acceptance
 
-With a Chinese input method, confirm a candidate without submitting. Then send once and simulate a failure.
+Confirm an input candidate without sending. Go offline, change the question, queue it and edit it again. After reconnection, the download contains only the last wording and one reply.
 
 ### Try the prototype · 本地验证
 
@@ -55,6 +71,10 @@ Open the [gallery](../../../examples/gallery/README.md) at `index.html#deepseek`
 1. In either version, choose **Send question** and check for **Offline**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Save a draft here**. Look for **Saved in this preview**.
 3. Use **Remove saved copy** to reverse the change. Repeat with the keyboard and on a phone.
+4. After a failed send, change the text and press **Retry** twice quickly. The question should remain queued. Choose **Edit queued question** or **Cancel send** before trying again.
+5. Choose **Reconnect & send** and **Download Q&A**. Compare the file with the final text. Try a new question without reloading the page.
+
+Run `npm run deepseek:check` for the [offline and gallery checks](../../../tests/deepseek.mjs). Composition events are simulated. Verify a real device keyboard separately. The [local lesson](../../../examples/gallery/deepseek.js) uses scripted replies for tides, waves and Moon phases. It makes no external requests.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-deepseek) · [Profile](../../../profiles/ai/deepseek.md) · [All UX specs](../../README.md#ai)
 

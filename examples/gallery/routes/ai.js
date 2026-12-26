@@ -30,10 +30,10 @@ route('cohere', {
 route('deepseek', {
   format: 'focus',
   goal: 'A commuter on intermittent Wi-Fi needs to revise a question after losing the connection without sending it twice.',
-  exercise: '保存初稿，尝试发送，离线时改写再重试，分清本地排队和已收到回答。',
-  steps: [['Save a draft here'], ['Send question'], ['Retry', 'Queued locally']],
-  after: '.box',
-  render: () => trail('Composed', 'Offline', 'Delivery pending', 1),
+  exercise: '保存初稿，断网后改写并重试。检查待发内容，重连后只收一份回答。',
+  steps: [['Save a draft here'], ['Send question'], ['Retry', 'Queued locally'], ['Reconnect & send', 'Sent once']],
+  // The composer owns the local queue and receipt.
+  render: () => '',
 })
 
 route('elevenlabs', {
