@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare Vercel preview navigation with the visitor site and require a new review before saving a local plan after production changes.
+
 - Measure the Tailwind CSS usage grid around its 768 px breakpoint and inspect a utility while the active declaration changes.
 
 - Try the two Svelte lesson starters independently, restore a running counter and recover the last valid input after an editing error.

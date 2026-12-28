@@ -249,12 +249,12 @@ adapt(
   'Compare environments',
   'Close environment diff',
   'Live · a15d',
-  (step, active, control, base) =>
-    stack(
-      row(control, active && tag('Live · a15d')),
-      active && code('main / a15d ← fix/nav / 71cb\nReview only'),
-      base,
-    ),
+  () => {
+    const labels = interactions.get('vercel')
+    return deploymentReview(
+      state, labels,
+    )
+  },
 )
 
 adapt(

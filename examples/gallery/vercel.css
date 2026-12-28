@@ -1,0 +1,82 @@
+#scene[data-mode][data-kind] .work.vc-project,#scene .work.vc-project {
+  --vc-face:Geist,Arial,sans-serif;--vc-mono:"Geist Mono",monospace;
+  width:100%;max-width:none;margin:0;padding:0;display:block;background:#fafafa;color:#171717;
+  font:400 16px/1.45 var(--vc-face);text-align:left;letter-spacing:0;overflow-wrap:anywhere
+}
+#scene .vc-project * {box-sizing:border-box;min-width:0}
+#scene .vc-project :is(.brandbar,.vc-row,.vc-live,.vc-build) {display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#scene .vc-project .brandbar {background:white;color:#171717;margin:0;padding:14px max(4%,(100% - 1080px)/2);border:0;border-bottom:1px solid #ebebeb;letter-spacing:0}
+#scene .vc-project .brandbar:before {display:none}
+#scene .vc-project .brandbar strong {display:flex;align-items:center;gap:5px;font:600 25px/1 var(--vc-face);letter-spacing:-1.4px}
+#scene .vc-project .brandbar strong span {width:23px;height:20px;background:#171717;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#scene .vc-project code {display:block;color:#4d4d4d;font:400 14px/1.55 var(--vc-mono);background:none;border:0;padding:0;white-space:normal}
+#scene .vc-project .brandbar code {margin-right:auto}
+#scene .vc-project :is(button,a) {
+  display:inline-flex;align-items:center;justify-content:center;font:500 14px/1.35 var(--vc-face);letter-spacing:0;
+  min-height:44px;cursor:pointer;border-radius:100px;border:1px solid #c6c6c6;box-shadow:none;background:#fff;
+  color:#171717;text-decoration:none;padding:10px 18px;margin:0;scroll-margin-block:100px
+}
+#scene .vc-project :is(button,a):hover {background:#f5f5f5;border-color:#888}
+#scene .vc-project :is(button,a):active {background:#ebebeb}
+#scene .vc-project :is(button,a):focus-visible {outline:3px solid #0070f3;outline-offset:3px}
+#scene .vc-project :is(.vc-primary,button[aria-expanded=true],button[aria-pressed=true]) {background:#171717;color:white;border-color:#171717}
+#scene .vc-project :is(.vc-primary,button[aria-expanded=true],button[aria-pressed=true]):hover {background:#383838}
+#scene .vc-project :is(.vc-primary,button[aria-expanded=true],button[aria-pressed=true]):active {background:black}
+#scene .vc-content {padding:32px max(4%,(100% - 1000px)/2)}
+#scene .vc-project small {display:block;font:400 14px/1.4 var(--vc-face);color:#626262}
+#scene .vc-project .vc-heading small {font:400 12px/1.5 var(--vc-mono);letter-spacing:1px}
+#scene .vc-project h2 {font:600 clamp(32px,5cqw,56px)/1.05 var(--vc-face);letter-spacing:-.055em;margin:8px 0 24px;color:#171717}
+#scene .vc-project :is(.vc-live,.vc-builds,.vc-check,.vc-preview) {background:white;border:1px solid #e2e2e2;border-radius:12px;margin:16px 0}
+#scene .vc-project .vc-live {background:#171717;color:white;border:0;padding:20px 24px}
+#scene .vc-live :is(span,small,code) {color:white}
+#scene .vc-project .vc-live :is(small,code) {color:#e5e5e5}
+#scene .vc-live span {display:flex;align-items:center;gap:8px;font-size:14px}
+#scene .vc-live span:before {content:"";width:9px;height:9px;background:#50e3c2;border-radius:50%}
+#scene .vc-live strong {display:block;font-size:20px;letter-spacing:-.5px;margin-top:4px}
+#scene .vc-build {padding:18px 24px;border-left:3px solid transparent}
+#scene .vc-build+.vc-build {border-top:1px solid #ebebeb}
+#scene .vc-build strong {display:block;margin:3px 0}
+#scene .vc-builds {overflow:hidden}
+#scene .vc-selected {border-left-color:#171717;background:#fafafa}
+#scene .vc-project :is(.vc-check,.vc-preview) {padding:20px 24px}
+#scene .vc-project .vc-site {margin-top:16px;border:1px solid #ebebeb;border-radius:8px;overflow:hidden}
+#scene .vc-site .vc-row {padding:12px 16px;gap:6px}
+#scene .vc-site b {font:600 22px/1 var(--vc-face);margin-right:auto;letter-spacing:-1px}
+#scene .vc-site button {padding:8px 12px;border-color:transparent}
+#scene .vc-mesh {
+  padding:52px 24px;text-align:center;
+  background:radial-gradient(ellipse 65% 130% at 55% 0%,#fff 25%,transparent 96%),
+    radial-gradient(ellipse 60% 130% at 0% 96%,#69dce2,#7ba8fe 48%,transparent 96%),
+    radial-gradient(ellipse 75% 140% at 100% 110%,#ffbd6b,#ff91c8 54%,transparent 98%),#c3a2ff
+}
+#scene .vc-mesh strong {display:block;color:#111;font:600 clamp(30px,5cqw,48px)/1.05 var(--vc-face);letter-spacing:-.05em;margin-bottom:12px}
+#scene .vc-project .vc-check .decision-note {background:none;border:0;color:#171717;font:500 15px/1.55 var(--vc-mono);margin:0;padding:0}
+#scene .vc-columns {margin:16px 0;border-block:1px solid #ebebeb}
+#scene .vc-columns>div {display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:8px;padding:12px 0;font-size:15px}
+#scene .vc-columns>div+div {border-top:1px solid #ebebeb}
+#scene .vc-columns>div:first-child {font-family:var(--vc-mono);font-size:14px}
+#scene .vc-project h3 {font:600 22px/1.25 var(--vc-face);margin:0 0 16px;letter-spacing:-.6px;color:#171717}
+#scene .vc-project p {color:#4d4d4d;font:400 16px/1.5 var(--vc-face);margin:10px 0}
+#scene .vc-project [role=alert] {background:#ffefcf;color:#823e00;padding:12px;border-radius:8px}
+#scene .vc-project .vc-plan .vc-row {margin-top:20px;justify-content:flex-start}
+#scene .vc-footer {margin-top:20px}
+@container(max-width:650px) {
+  #scene .vc-project :is(.vc-check,.vc-preview,.vc-live,.vc-build) {padding:16px}
+  #scene .vc-project .vc-columns>div {font-size:13px;grid-template-columns:.9fr 1.1fr 1.1fr;gap:4px}
+  #scene .vc-project .vc-columns>div:first-child {font-size:12px}
+  #scene .vc-project .vc-content {padding-block:24px}
+  #scene .vc-project :is(button,a) {padding-inline:12px}
+  #scene .vc-project .vc-site .vc-row {padding:8px}
+  #scene .vc-project .vc-site b {width:100%;padding:8px}
+  #scene .vc-project .vc-site button {padding-inline:7px}
+}
+@container(max-width:400px) {
+  #scene .vc-project .brandbar {gap:6px}
+  #scene .vc-project .brandbar strong {font-size:20px}
+  #scene .vc-project .brandbar code {font-size:12px}
+}
+#scene .vc-project .vc-summary {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  margin-top:16px;border-left:3px solid #0070f3;background:#f1f7ff;padding:12px 16px;
+  font:400 14px/1.5 var(--vc-face);color:#164986
+}

@@ -258,6 +258,12 @@ Open `index.html#tailwindcss`. Inspect `grid-cols-1`, expand Measure breakpoint 
 
 打开 `index.html#tailwindcss`，选中 `grid-cols-1` 并展开测量，对比 767、768 与 769 像素。查看的规则保持展开，生效类随宽度切换。手机上可在原尺寸和适应宽度之间切换。
 
+## Vercel · Verify the live target
+
+Open `index.html#vercel`. Inspect the previous preview and choose Saved. Compare environments and review the plan, then simulate a production update. Check the removed link and review the new destination before saving the local JSON.
+
+打开 `index.html#vercel`，查看上一条预览并选择 Saved。对比环境、复核计划，再模拟生产更新。核对将被移除的入口，重新复核目标后保存本地 JSON。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -270,6 +276,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run vercel:check` | Export `dist/vercel_design.html` and `dist/vercel_design_ux.html`. Check preview navigation, stale review handling and local plan contents. |
 | `npm run tailwindcss:check` | Export `dist/tailwindcss_design.html` and `dist/tailwindcss_design_ux.html`. Verify computed grid tracks, ruler stops, local scrolling and invalid width recovery. |
 | `npm run svelte:check` | Export `dist/svelte_design.html` and `dist/svelte_design_ux.html`. Exercise independent drafts, starter previews, invalid input and recovery. |
 | `npm run superhuman:check` | Export `dist/superhuman_design.html` and `dist/superhuman_design_ux.html`. Check last-message focus, per-invoice undo, filter restoration and failed sync. |

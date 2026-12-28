@@ -167,7 +167,7 @@ route('vercel', {
     ['Close preview'],
   ],
   first: true,
-  render: () => facts('Production', 'a15d', 'Reviewing', '71cb', 'Promotion', 'None'),
+  render: () => '',
 })
 
 route('vite', {

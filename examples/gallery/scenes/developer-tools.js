@@ -189,21 +189,21 @@ demo(
     ux ? '' : gridLab(state, null),
 )
 
-demo('vercel', 'Preview deployments', 'Inspect previous', 'Commit 71cb', (s) =>
-  stack(
-    grid(
-      [
-        ['Source', 'Build', 'Environment'],
-        ['main', 'a15d', 'Production'],
-        ['fix/nav', '71cb', 'Preview'],
-      ],
-      s ? 2 : 1,
-    ),
-    flip(s, 'Inspect previous', 'Close preview'),
-    s
-      ? note(heading('Commit 71cb'), 'Preview → Production · Review required before promotion')
-      : label('Production is unchanged'),
-  ),
+demo(
+  'vercel',
+  'Preview deployments',
+  'Inspect previous',
+  'Commit 71cb',
+  (step, ux) => {
+    if (ux) return ''
+
+    // Reading the preview changes the selected build only.
+    // The live destination belongs to the project.
+    return deploymentReview(
+      state,
+      null,
+    )
+  },
 )
 
 demo('vite', 'Build breakdown', 'Inspect transform', 'plugin: styles', (s) =>
