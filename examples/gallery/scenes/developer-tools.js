@@ -180,13 +180,13 @@ demo(
   },
 )
 
-demo('tailwindcss', 'Responsive grid', 'Wide · 840 px', 'Three columns', (s) =>
-  stack(
-    tabs(s, 'Small · 360 px', 'Wide · 840 px'),
-    code(s ? 'md:grid-cols-3   /* active */' : 'grid-cols-1   /* active */'),
-    s ? cols(note('01'), note('02'), note('03')) : inset(note('01'), note('02'), note('03')),
-    label(s ? 'Three columns · md' : 'One column · base'),
-  ),
+demo(
+  'tailwindcss',
+  'Responsive grid',
+  'Wide · 840 px',
+  'Three columns',
+  (step, ux) =>
+    ux ? '' : gridLab(state, null),
 )
 
 demo('vercel', 'Preview deployments', 'Inspect previous', 'Commit 71cb', (s) =>

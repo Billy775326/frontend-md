@@ -252,6 +252,12 @@ Open `index.html#svelte`. Set the counter to 42, add one and write a new quoted 
 
 打开 `index.html#svelte`，把初值设为 42、递增一次并改写问候语。重置并运行起始计数器，预览默认问候语。恢复两题，代码应为 42，结果为 43，问候语原样保留。删除末尾引号后再试计数器。
 
+## Tailwind CSS · Inspect a grid at the breakpoint
+
+Open `index.html#tailwindcss`. Inspect `grid-cols-1`, expand Measure breakpoint and compare 767, 768 and 769 px. The inspected rule stays open while the active class changes. On a phone, switch to Actual size and back to Fit preview.
+
+打开 `index.html#tailwindcss`，选中 `grid-cols-1` 并展开测量，对比 767、768 与 769 像素。查看的规则保持展开，生效类随宽度切换。手机上可在原尺寸和适应宽度之间切换。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -264,6 +270,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run tailwindcss:check` | Export `dist/tailwindcss_design.html` and `dist/tailwindcss_design_ux.html`. Verify computed grid tracks, ruler stops, local scrolling and invalid width recovery. |
 | `npm run svelte:check` | Export `dist/svelte_design.html` and `dist/svelte_design_ux.html`. Exercise independent drafts, starter previews, invalid input and recovery. |
 | `npm run superhuman:check` | Export `dist/superhuman_design.html` and `dist/superhuman_design_ux.html`. Check last-message focus, per-invoice undo, filter restoration and failed sync. |
 | `npm run storybook:check` | Export `dist/storybook_design.html` and `dist/storybook_design_ux.html`. Check canvas sizing, story navigation, copied links, portable files and upload recovery. |

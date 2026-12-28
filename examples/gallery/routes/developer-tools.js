@@ -153,7 +153,7 @@ route('tailwindcss', {
   exercise: '查看小屏离断点还有多远，转到宽屏，核对类名和断点差再缩回。',
   steps: [['Measure breakpoint'], ['Wide · 840 px', '72 px above'], ['Small · 360 px', '408 px below']],
   first: true,
-  render: () => measure('Preview width', 840, 1024, 'px · md starts at 768'),
+  render: () => '',
 })
 
 route('vercel', {

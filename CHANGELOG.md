@@ -4,6 +4,8 @@
 
 ### Added
 
+- Measure the Tailwind CSS usage grid around its 768 px breakpoint and inspect a utility while the active declaration changes.
+
 - Try the two Svelte lesson starters independently, restore a running counter and recover the last valid input after an editing error.
 
 - Trace a Superhuman invoice after archiving, undo from All mail and retry a failed sync with the original filter and selection.

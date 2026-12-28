@@ -234,12 +234,12 @@ adapt(
   'Measure breakpoint',
   'Hide measurements',
   '408 px below md',
-  (step, active, control, base) =>
-    stack(
-      row(control, label('md · 768 px')),
-      active && stat('Preview width', step ? '72 px above md' : '408 px below md', step ? 100 : 43),
-      base,
-    ),
+  () => {
+    const labels = interactions.get('tailwindcss')
+    return gridLab(
+      state, labels,
+    )
+  },
 )
 
 adapt(
