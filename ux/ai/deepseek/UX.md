@@ -40,9 +40,9 @@ For a live chat, distinguish a known failure before transmission from an unknown
 
 ## Control choice and limits · 控件与适用边界
 
-[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Keep the failure beside the editable question. Freeze the pending copy until the teacher chooses to edit it. A shared or multi-message outbox needs a stable identity and separate controls per message.
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　After trying a sample, **Undo sample** brings back the last unsaved question and its options. **Restore draft** retrieves the separate saved copy. Keep errors beside the question and lock the queued copy until editing resumes. A shared or multi-message outbox needs a stable identity and separate controls per message.
 
-单条问题在原处处理，入队后明确切回编辑才能修改。多条消息同时等待时，分别标明发送状态和操作对象。
+选择示例后，用 **Undo sample** 找回被替换的改写和回答选项，用 **Restore draft** 取回手动保存的初稿。入队后切回编辑才能修改。多条消息同时等待时，分别标明发送状态和操作对象。
 
 ## Design preservation · 视觉保护
 
