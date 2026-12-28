@@ -21,12 +21,12 @@ adapt(
   'Pin first log',
   'Unpin log',
   '20dc · Attempt 1',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active && code('20dc · Attempt 1\ncheckout.spec · Timeout waiting for order summary'),
-    ),
+  () => {
+    const labels = interactions.get('circleci')
+    return retryHistory(
+      state, labels,
+    )
+  },
 )
 
 adapt(

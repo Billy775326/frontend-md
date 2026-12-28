@@ -14,14 +14,14 @@ demo(
   },
 )
 
-demo('circleci', 'Test history', 'Run again', 'Attempt 2 passed', (s) =>
-  stack(
-    row(tag('Commit 20dc'), label('checkout.spec')),
-    box(heading('Attempt 1 failed'), code('Timeout · waiting for order summary')),
-    s
-      ? note(heading('Attempt 2 passed'), 'Same commit · History retained', back('View first attempt'))
-      : button('Run again'),
-  ),
+demo(
+  'circleci',
+  'Test history',
+  'Run again',
+  'Attempt 2 passed',
+  (step, ux) =>
+    ux ? '' : retryHistory(
+      state, null),
 )
 
 demo('clickhouse', 'Query activity', 'Sort by rows', 'Largest scan first', (s) =>

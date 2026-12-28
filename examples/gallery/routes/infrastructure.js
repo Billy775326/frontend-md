@@ -13,7 +13,7 @@ route('circleci', {
   exercise: '固定首轮日志，重跑同一提交，确认两次结果共存，回到第一次。',
   steps: [['Pin first log'], ['Run again', 'Attempt 2 passed'], ['View first attempt', 'Attempt 1']],
   first: true,
-  render: () => trail('20dc', 'Timeout', 'Retry passed', 2),
+  render: () => '',
 })
 
 route('clickhouse', {

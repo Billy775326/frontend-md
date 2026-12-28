@@ -282,6 +282,12 @@ Open `index.html#algolia`. Show movement and compare a 10-point title bonus with
 
 打开 `index.html#algolia`，显示位次变化，对比标题加 10 分和加 20 分的结果。展开 Trail bag 的得分，核对其他商品的位次损失。提交 soft case 建立新基准。
 
+## CircleCI · Keep a failure through a passing retry
+
+Open `index.html#circleci`. Pin the timeout, hold the next retry and start it. Inspect the original log, switch commits and return. Finish the pending run and verify that both logs still identify the same commit.
+
+打开 `index.html#circleci`，固定超时日志并挂起下一次重跑。检查原始日志，切换提交后返回。完成挂起的尝试，核对两份日志仍属于同一提交。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -294,6 +300,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run circleci:check` | Export `dist/circleci_design.html` and `dist/circleci_design_ux.html`. Verify pinned failures, pending retries, cancellations and independent commit histories. |
 | `npm run algolia:check` | Export `dist/algolia_design.html` and `dist/algolia_design_ux.html`. Check rank movement, query changes, score details and empty results. |
 | `npm run warp:check` | Export `dist/warp_design.html` and `dist/warp_design_ux.html`. Check recall, directory selection, review invalidation and local simulation counts. |
 | `npm run vite:check` | Export `dist/vite_design.html` and `dist/vite_design_ux.html`. Verify bar lengths, timing denominators, keyboard inspection and incomplete traces. |

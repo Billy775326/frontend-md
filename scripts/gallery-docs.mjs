@@ -64,6 +64,7 @@ const renderers = new Map([
   ['vite', 'buildReport'],
   ['warp', 'commandHistory'],
   ['algolia', 'rankingLab'],
+  ['circleci', 'retryHistory'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'
