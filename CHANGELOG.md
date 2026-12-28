@@ -4,6 +4,8 @@
 
 ### Added
 
+- Inspect Vite build phases by keyboard, compare absolute time with share across two traces and recover missing timing data.
+
 - Compare Vercel preview navigation with the visitor site and require a new review before saving a local plan after production changes.
 
 - Measure the Tailwind CSS usage grid around its 768 px breakpoint and inspect a utility while the active declaration changes.

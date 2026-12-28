@@ -264,6 +264,12 @@ Open `index.html#vercel`. Inspect the previous preview and choose Saved. Compare
 
 打开 `index.html#vercel`，查看上一条预览并选择 Saved。对比环境、复核计划，再模拟生产更新。核对将被移除的入口，重新复核目标后保存本地 JSON。
 
+## Vite · Compare duration and share
+
+Open `index.html#vite`. Select Transform, compare the previous build and show time shares. Find the plugin whose duration fell by 20 ms while its share rose. Remove the transform timing and restore it without losing the selected phase.
+
+打开 `index.html#vite`，选择转换阶段、对比上次构建并展示占比。找出耗时减少 20 毫秒而占比上升的插件。模拟计时缺失，再恢复并核对选中阶段。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -276,6 +282,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run vite:check` | Export `dist/vite_design.html` and `dist/vite_design_ux.html`. Verify bar lengths, timing denominators, keyboard inspection and incomplete traces. |
 | `npm run vercel:check` | Export `dist/vercel_design.html` and `dist/vercel_design_ux.html`. Check preview navigation, stale review handling and local plan contents. |
 | `npm run tailwindcss:check` | Export `dist/tailwindcss_design.html` and `dist/tailwindcss_design_ux.html`. Verify computed grid tracks, ruler stops, local scrolling and invalid width recovery. |
 | `npm run svelte:check` | Export `dist/svelte_design.html` and `dist/svelte_design_ux.html`. Exercise independent drafts, starter previews, invalid input and recovery. |

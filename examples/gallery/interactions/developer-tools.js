@@ -264,21 +264,21 @@ adapt(
   'Show time shares',
   'Use durations',
   '76.4%',
-  (step, active, control, base) =>
-    stack(
-      control,
-      active
-        ? stack(
-            cols(
-              ...[82, 420, 48].map((ms, i) =>
-                stat(['Resolve', 'Transform', 'Emit'][i], (ms / 5.5).toFixed(1) + '%', ms / 5.5),
-              ),
-            ),
-            step ? code('plugin: styles · 420 ms') : button('Inspect transform'),
-          )
-        : base,
-    ),
+  () => buildReport(state, viteControls()),
 )
+
+function viteControls() {
+  const { action, undo } = interactions.get('vite')
+
+  return {
+    action,
+    undo,
+    compare: 'Compare previous build',
+    close: 'Hide previous build',
+    durations: 'Duration in milliseconds',
+    shares: 'Share of each complete build',
+  }
+}
 
 adapt(
   'warp',

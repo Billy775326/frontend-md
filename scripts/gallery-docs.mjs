@@ -153,6 +153,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'vite'
+    ? repo + '/blob/main/examples/gallery/vite.js#L' + (read('examples/gallery/vite.js').split('\n').findIndex(line => line.startsWith('function buildReport(')) + 1)
     : id === 'vercel'
     ? repo + '/blob/main/examples/gallery/vercel.js#L' + (read('examples/gallery/vercel.js').split('\n').findIndex(line => line.startsWith('function deploymentReview(')) + 1)
     : id === 'tailwindcss'

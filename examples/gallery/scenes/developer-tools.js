@@ -206,12 +206,12 @@ demo(
   },
 )
 
-demo('vite', 'Build breakdown', 'Inspect transform', 'plugin: styles', (s) =>
-  stack(
-    cols(stat('Resolve', '82 ms', 15), stat('Transform', '420 ms', 76), stat('Emit', '48 ms', 9)),
-    flip(s, 'Inspect transform', 'Hide plugin'),
-    s ? code('plugin: styles\nstage: transform\nelapsed: 420 ms') : label('Total · 550 ms'),
-  ),
+demo(
+  'vite',
+  'Build breakdown',
+  'Inspect transform',
+  'plugin: styles',
+  (step, ux) => ux ? '' : buildReport(state, null),
 )
 
 demo('warp', 'Command history', 'Recall command', 'Awaiting review', (s) =>

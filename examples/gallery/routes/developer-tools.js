@@ -175,7 +175,7 @@ route('vite', {
   goal: 'A performance engineer must identify the dominant plugin by share and verify its absolute cost.',
   exercise: '切换耗时占比，查看转换插件，再换回毫秒核对真实耗时。',
   steps: [['Show time shares'], ['Inspect transform', '420 ms'], ['Use durations', '420 ms']],
-  render: () => bars('ms', ['Resolve', 82], ['Transform', 420], ['Emit', 48]),
+  render: () => '',
 })
 
 route('warp', {
