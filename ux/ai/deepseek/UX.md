@@ -52,15 +52,27 @@ Keep the question and its two answer options in one composer. On failure, let th
 
 **Trade-off** — A launcher full of templates would displace the first input on a phone.
 
+See the [local DESIGN.md](DESIGN.md) for the visual states of the composer, recovery actions and queue.
+
+## Try a sample without losing the question · 试用示例并找回改写
+
+In both versions, choosing a sample fills the composer without sending. Keep one temporary copy of the latest unsaved question, its answer options and text selection. Browsing unedited samples keeps that same copy. **Undo sample** returns focus to the question and restores the selection. If the sample was edited, **Swap back** retrieves that edit. A new sample chosen over another edit replaces the temporary copy with the latest edit.
+
+In the UX version, **Restore draft** retrieves the manually saved copy. **Undo restore** reverses that action even on an immediate second tap. Removing the saved copy leaves the temporary edit available. Queueing hides recovery actions until editing resumes or the send is cancelled. Starting a new question or reloading ends this history.
+
+两版都只保留最近一次被示例替换的改写，连续浏览未改动的示例不会覆盖它。撤销时恢复文字、回答选项、焦点和选区。若修改了示例，返回后仍能切回刚写的内容。增强版的手动保存副本独立保留，快速连续操作恢复与撤销也应生效。排队时暂停改写，取消或重新编辑后可继续找回。新建问题或刷新会清除历史。
+
 ## Keep control of sending
 
 Keep the failed question editable. Separate a saved version from the one queued for delivery and let the writer change or cancel it before reconnecting.
 
-Keep the top edge of the composer stable as feedback appears below it. Respect composition events and key code 229. Ignore a held Enter key and the second click of a double-click during a state change. Announce offline, waiting and received separately. Use a read-only question for the queue so a late edit cannot diverge from the pending copy.
+Keep the top edge of the composer stable as feedback appears below it. Respect composition events and key code 229. Ignore a held Enter key and prevent a double-click on Retry from activating a newly exposed queue action. Announce offline, waiting and received separately. Use a read-only question for the queue so a late edit cannot diverge from the pending copy.
 
 **交互取舍**　断网后在原输入框改写。草稿可以还原，待发问题只有一份，重连前可以修改或取消。
 
 ## Acceptance
+
+Save question A, type B, change both options and select part of B. Try Moon phases and Waves. Restore A and immediately undo the restore. Expect Waves, then use **Undo sample** to recover B, both options and the original selection. Repeat by touch and keyboard. No step should enqueue a question.
 
 Confirm an input candidate without sending. Go offline, change the question, queue it and edit it again. After reconnection, the download contains only the last wording and one reply.
 

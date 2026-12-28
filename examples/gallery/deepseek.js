@@ -74,7 +74,7 @@ function oceanAnswer(sent) {
 }
 
 function oceanDraft(flow) {
-  return (flow.draft ??= { text: oceanNotes[0].question, think: false, search: true })
+  return (flow.draft ??= { text: oceanNotes[0].question, think: false, search: true, sample: true })
 }
 
 function oceanPage(state, control = '') {
@@ -93,11 +93,18 @@ function oceanPage(state, control = '') {
       button(key, label, key, `aria-pressed="${current[key]}" ${locked ? 'disabled' : ''}`),
     )
     .join('')
-  const previous = flow.saved ?? flow.attempt ?? flow.replaced
+  const previous = flow.saved ?? flow.attempt
+  const replacement = flow.replaced && !locked
+    ? `<div class="ds-previous">
+      <div id="ds-previous"><strong>${flow.replaced.swap ? 'Previous edit' : 'Before sample'}</strong>
+      <span dir="auto">${plain(flow.replaced.draft.text)}</span></div>
+      ${button('back', flow.replaced.swap ? 'Swap back' : 'Undo sample', 'retry', 'aria-describedby="ds-previous"')}
+    </div>`
+    : ''
   const saved =
     ux && previous && !locked
       ? `<div class="ds-copy" data-history>
-    <div>${oceanIcon('saved')}<strong>${flow.saved ? 'Saved in this preview' : flow.attempt ? 'Last attempt' : 'Previous question'}</strong>
+    <div>${oceanIcon('saved')}<strong>${flow.saved ? 'Saved in this preview' : 'Last attempt'}</strong>
     ${button('restore', 'Restore draft')}${flow.undo ? button('undo', 'Undo restore') : ''}</div>
     <p dir="auto">${plain(previous.text)}</p>
     <small>${previous.think ? 'DeepThink' : 'Short answer'} · ${previous.search ? 'Search notes on' : 'Search notes off'}</small></div>`
@@ -115,13 +122,14 @@ function oceanPage(state, control = '') {
         : ''
   const starter = `<div class="ds-topics" role="group" aria-label="Sample questions">${oceanNotes.map(({ topic, icon }, i) => button('topic-' + i, topic, icon)).join('')}</div>`
   const composer = `<div class="ds-glass">
-      <textarea rows="3" maxlength="1600" aria-label="Question" data-ocean-field dir="auto" placeholder="Ask anything, explore together" ${locked ? 'readonly' : ''}>${plain(current.text)}</textarea>
+      <textarea rows="3" maxlength="1600" aria-label="Question" data-ocean-field dir="auto" placeholder="Ask anything, explore together" ${locked ? 'readonly' : ''} ${replacement ? 'aria-describedby="ds-previous"' : ''}>${plain(current.text)}</textarea>
       <div class="ds-tools">${toggles}
       ${!step ? button('send', '', 'send', 'aria-label="Send question" title="Send question"') : ''}
       ${step === 1 && ux ? '<span class="ds-unsent">Unsent</span>' : ''}
       ${locked && ux ? button('edit', 'Edit queued question') : ''}
       </div>
       <span class="ds-limit" role="status" hidden></span>
+      ${replacement}
       ${notice}
     </div>
     ${
@@ -167,12 +175,21 @@ function bindOcean(scene, state, draw) {
     const el = scene.querySelector(selector)
     el.focus({ preventScroll: true })
     if (el.matches('textarea')) {
-      const [start, end] = flow.selection ?? [draft.text.length, draft.text.length]
+      const [start, end] = flow.selection ?? [el.value.length, el.value.length]
       el.setSelectionRange(start, end)
     }
     el.scrollIntoView({ block: 'nearest' })
   }
   const focusInput = () => refresh('[data-ocean-field]')
+  const snapshot = () => ({ draft: { ...draft }, selection: flow.selection })
+  const resume = (copy) => {
+    flow.draft = { ...copy.draft }
+    flow.selection = copy.selection
+    focusInput()
+  }
+  const matches = (copy) =>
+    copy?.text === draft.text && copy.think === draft.think && copy.search === draft.search
+  const hasEdit = () => draft.text.trim() && !draft.sample && !matches(flow.saved)
   const repaint = () => {
     const empty = !draft.text.trim()
     const limit = root.querySelector('.ds-limit')
@@ -183,9 +200,7 @@ function bindOcean(scene, state, draw) {
     if (save) save.disabled = empty && !state.alternate
     const history = root.querySelector('[data-history]')
     if (history) {
-      const original = flow.saved ?? flow.attempt ?? flow.replaced
-      const same =
-        original.text === draft.text && original.think === draft.think && original.search === draft.search
+      const same = matches(flow.saved ?? flow.attempt)
       history.hidden = same && !flow.saved && !flow.undo
       history.querySelector('[data-ocean="restore"]').hidden = same
     }
@@ -197,7 +212,6 @@ function bindOcean(scene, state, draw) {
       state.step = 3
       refresh('.ds-receipt')
     } else if (state.step === 0) {
-      delete flow.replaced
       if (!flow.saved) delete flow.undo
       flow.disconnected = true
       flow.attempt = { ...draft }
@@ -217,6 +231,7 @@ function bindOcean(scene, state, draw) {
     }
     field.onselect = field.onblur = remember
     field.oninput = () => {
+      if (draft.text !== field.value) draft.sample = false
       draft.text = field.value
       remember()
       repaint()
@@ -244,8 +259,10 @@ function bindOcean(scene, state, draw) {
     const button = event.target.closest('button')
     if (!button || button.dataset.view || button.disabled || !root.isConnected) return
     event.stopPropagation()
-    // A second click can land on a different action after the composer changes height.
-    if (event.detail > 1) return
+    const key = button.dataset.ocean
+    // A rapid Restore → Undo is intentional. Protect delivery transitions from
+    // a second tap landing on a different button as the composer changes height.
+    if (event.detail > 1 && (!key || ['send', 'retry', 'edit', 'cancel', 'connect', 'new'].includes(key))) return
     if (button.hasAttribute('data-alternate')) {
       if (state.alternate) delete flow.saved
       else flow.saved = { ...draft }
@@ -254,7 +271,6 @@ function bindOcean(scene, state, draw) {
       refresh('[data-alternate]')
       return
     }
-    const key = button.dataset.ocean
     if (key === 'send' || key === 'retry') return submit()
     if (key === 'think' || key === 'search') {
       draft[key] = !draft[key]
@@ -262,23 +278,27 @@ function bindOcean(scene, state, draw) {
       repaint()
     } else if (key.startsWith('topic-')) {
       const question = oceanNotes[Number(key.split('-')[1])].question
-      if (state.ux && draft.text.trim() && draft.text !== question && !flow.saved) {
-        flow.replaced = { ...draft }
-        delete flow.undo
-      }
-      draft.text = question
-      delete flow.selection
-      focusInput()
+      if (draft.text === question) return field.focus()
+      // Browsing more samples must not overwrite the last authored question.
+      if (hasEdit()) flow.replaced = snapshot()
+      else if (flow.undo && !flow.undo.draft.sample && matches(flow.saved)) flow.replaced = flow.undo
+      delete flow.undo
+      resume({ draft: { ...draft, text: question, sample: true } })
+    } else if (key === 'back') {
+      const previous = flow.replaced
+      // If the sample was edited, keep that work recoverable too.
+      flow.replaced = hasEdit() ? { ...snapshot(), swap: true } : undefined
+      delete flow.undo
+      resume(previous)
     } else if (key === 'restore' || key === 'undo') {
       if (key === 'restore') {
-        flow.undo = { ...draft }
-        flow.draft = { ...(flow.saved ?? flow.attempt ?? flow.replaced) }
+        flow.undo = snapshot()
+        resume({ draft: flow.saved ?? flow.attempt })
       } else {
-        flow.draft = flow.undo
+        const previous = flow.undo
         delete flow.undo
+        resume(previous)
       }
-      delete flow.selection
-      focusInput()
     } else if (key === 'cancel' || key === 'edit') {
       flow.draft = flow.queued
       delete flow.queued

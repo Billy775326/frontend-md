@@ -57,6 +57,13 @@
 #scene .ds-deliver [data-ocean=connect] { margin-left:auto; background:var(--ds-blue); color:white; min-height:44px }
 #scene .ds-deliver [data-ocean=connect]:hover { background:#2856b7 }
 #scene .ds-limit { display:block; font-size:14px; color:var(--ds-muted); padding:7px 7px 0 }
+#scene .ds-previous { display:flex; align-items:center; gap:12px; border-top:1px solid var(--ds-edge); margin-top:12px; padding:9px 0 0 8px; font-size:14px }
+#scene .ds-previous>div { min-width:0; flex:1 }
+#scene .ds-previous strong { display:block; font-weight:500 }
+#scene .ds-previous span { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ds-muted) }
+#scene .ds-previous button { flex:none; min-height:44px; padding:8px 12px; border-color:#b4c2d8; color:#224fae; background:#ffffff70 }
+#scene .ds-previous button:hover { background:white }
+#scene .ds-previous button:active { background:#d3e3fe }
 #scene .ds-copy small { display:block; color:var(--ds-muted); margin-top:6px; font-size:13px }
 #scene .ds-cloud button:disabled { cursor:default; background:#d1dae7; border-color:transparent; color:#52647f }
 #scene .ds-options button:disabled { background:none; opacity:.75 }
@@ -96,6 +103,8 @@
   #scene .ds-tools button { min-height:42px; padding:7px 10px; font-size:13px; gap:4px }
   #scene .ds-options { margin-inline:0; gap:2px 8px }
   #scene .ds-options span { display:none }
+  #scene .ds-previous { gap:6px; padding-left:3px; font-size:13px }
+  #scene .ds-previous button { padding:7px 9px; gap:4px; font-size:13px }
   #scene .ds-unsent { display:none }
   #scene .ds-topics { gap:8px; margin-top:16px }
   #scene .ds-topics button { font-size:13px; padding:8px 12px; gap:6px }

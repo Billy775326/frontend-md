@@ -54,4 +54,6 @@
 
 ### Fixed
 
+- DeepSeek keeps the last unsaved question when browsing samples. Undo restores its wording, options and text selection independently of a saved draft. A fast tap on Undo restore now works immediately after Restore draft.
+
 - Each Wiki example now shows the action under the matching version, a text result that works without images and a separate link to the screenshot file.
