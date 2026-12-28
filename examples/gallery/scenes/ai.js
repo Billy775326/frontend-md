@@ -168,17 +168,17 @@ demo(
   },
 )
 
-demo('perplexity', 'Why do leaves change color?', '[2] Leaf pigments', 'Source 02', (s) =>
-  stack(
-    lead('As daylight shortens, chlorophyll breaks down and yellow pigments become easier to see.'),
-    row(tag('Botany'), flip(s, '[2] Leaf pigments', 'Return to citation')),
-    s
-      ? note(
-          heading('Source 02 · Leaf pigments'),
-          'Field handbook, p. 18 · Carotenoids remain visible as the green fades.',
-        )
-      : label('Two references · Sample answer'),
-  ),
+demo(
+  'perplexity',
+  'Why do leaves change color?',
+  '[2] Leaf pigments',
+  'Source 02',
+  (step, ux) => {
+    if (ux) return ''
+    // The base page groups the same excerpts under Sources.
+    const labels = null
+    return leafPage(state, labels)
+  },
 )
 
 demo('replicate', 'Reproduce a run', 'Change seed to 92', 'Unsaved seed 92', (s) =>

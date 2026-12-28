@@ -126,6 +126,12 @@ Open `index.html#opencode.ai`. Choose **Multiline** and copy the command. In the
 
 选择多行并复制命令。在体验版展开格式参数说明，粘贴命令并核对。加入提示符或在末尾附加输出后再次核对。示例使用虚构命令，全程不执行。
 
+## Perplexity · Check answer citations
+
+Open `index.html#perplexity`. Compare the daylight and pigment passages. Close the most recent one with Escape. Open **Field notes**, read the saved copy and add it to the notebook. Download the text and check the reference next to each claim. The three sources are fictional.
+
+对照日照和色素两条材料，按 Esc 收起最近打开的一条。读取田野记录副本并保存到笔记，下载后核对各条主张与资料出处。三条资料均为虚构示例。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -138,6 +144,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run perplexity:check` | Export `dist/perplexity_design.html` and `dist/perplexity_design_ux.html`. Check citation focus, rail resizing, unavailable evidence and notebook downloads. |
 | `npm run opencode:check` | Export `dist/opencode.ai_design.html` and `dist/opencode.ai_design_ux.html`. Check real browser paste, manual selection, format help, whitespace and delayed clipboard responses. |
 | `npm run openai:check` | Export `dist/openai_design.html` and `dist/openai_design_ux.html`. Exercise every publication, browser history, focus after reflow, empty results and reading list removal. |
 | `npm run ollama:check` | Export `dist/ollama_design.html` and `dist/ollama_design_ux.html`. Check platform drafts, command copying, guide downloads, the open picker and version recovery. |

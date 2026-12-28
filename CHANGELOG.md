@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare sources beside individual claims in the Perplexity example. Recover an unavailable note from a saved copy and download selected passages with their references.
+
 - Copy a single or multiline command from the OpenCode AI manual. Check pasted text for prompts, output and whitespace without running it.
 
 - Browse two years of fictional research in the OpenAI example. Return to a filtered article after resizing, recover from empty results and keep a reading list during the visit.

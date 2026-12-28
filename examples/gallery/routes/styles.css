@@ -108,7 +108,6 @@
 #scene[data-profile="opencode.ai"] .intro h2 { letter-spacing:-.04em }
 
 #scene[data-profile="perplexity"] .intro h2 { font-family:Georgia,serif;font-weight:400 }
-#scene[data-profile="perplexity"] .work { border-left:2px solid var(--line);padding-left:3% }
 
 #scene[data-profile="replicate"] .art { border-radius:0 }
 #scene[data-profile="replicate"] .work pre { border-left:4px solid var(--accent) }

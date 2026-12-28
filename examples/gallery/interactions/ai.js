@@ -263,24 +263,24 @@ adapt(
   '[1] Daylight',
   'Return to daylight',
   'Source 01',
-  (step, active, control) =>
-    inset(
-      lead(
-        (active ? '<mark>As daylight shortens</mark>' : 'As daylight shortens') +
-          ', chlorophyll breaks down and ' +
-          (step
-            ? '<mark>yellow pigments become easier to see.</mark>'
-            : 'yellow pigments become easier to see.'),
-      ),
-      row(control, flip(step, '[2] Leaf pigments', 'Return to citation')),
-      active && quote(heading('Source 01 · Seasons'), 'The length of daylight changes as winter approaches.'),
-      step &&
-        quote(
-          heading('Source 02 · Leaf pigments'),
-          'Field handbook, p. 18 · Carotenoids remain visible as the green fades.',
-        ),
-    ),
+  () => {
+    const labels = citationActions()
+    return leafPage(state, labels)
+  },
 )
+
+// The gallery walkthrough uses the first citation as its reversible action.
+// The notebook and the other sources can remain open independently.
+function citationActions() {
+  const {
+    action,
+    undo,
+  } = interactions.get('perplexity')
+  return {
+    action,
+    undo,
+  }
+}
 
 adapt(
   'replicate',

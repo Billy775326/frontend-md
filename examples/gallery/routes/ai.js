@@ -157,8 +157,8 @@ route('perplexity', {
   goal: 'A student writing about leaf color needs to distinguish the claim about light from the claim about pigments.',
   exercise: '打开第二条证据，再核对第一条，收起后回到色素引用。',
   steps: [['[2] Leaf pigments'], ['[1] Daylight', 'Source 01'], ['Return to daylight'], ['Return to citation']],
-  first: true,
-  render: (state) => (state.alternate ? '' : hint('Reading claim 2 of 2 · Pigments in the leaf')),
+  // Excerpts can stay open together for comparison.
+  render: () => '',
 })
 
 route('replicate', {

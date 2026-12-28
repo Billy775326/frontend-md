@@ -207,8 +207,6 @@ scene.onclick = (e) => {
     state.step = Number(to)
   } else return
   draw(control.textContent)
-  if (to !== undefined && state.ux && current.id === 'perplexity')
-    scene.querySelector('.work [data-to]')?.focus()
   if (entry !== undefined) scene.querySelector('[data-entry="'+entry+'"]').focus()
   if (view === 'info') scene.querySelector('.reader button').focus()
   if (view === 'main') scene.querySelector(journeys.has(current.id) || workspaceBinding(current.id) ? '[data-view=info]' : '[data-view=main]').focus()
