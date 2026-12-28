@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare Retool city bindings by account, handle empty and missing fields separately and download the mapping without customer records.
+
 - Retry the Replit notebook service without creating another workspace and compare the current draft with the running response.
 
 - Try the Raycast command palette, preview arithmetic without an extra launch and undo personal shortcut removal.

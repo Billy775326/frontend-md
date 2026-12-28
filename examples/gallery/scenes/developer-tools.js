@@ -120,21 +120,21 @@ demo(
   },
 )
 
-demo('retool', 'Bind customer fields', 'Billing city', 'Lyon', (s) =>
-  cols(
-    box(heading('City column'), tabs(s, 'Home city', 'Billing city'), label('Sample source · accounts')),
-    stack(
-      heading('Live preview'),
-      grid(
-        [
-          ['Name', 'City'],
-          ['Lina', s ? 'Lyon' : 'Paris'],
-          ['Arun', s ? 'Rome' : 'Milan'],
-        ],
-        1,
-      ),
-    ),
-  ),
+demo(
+  'retool',
+  'Bind customer fields',
+  'Billing city',
+  'Lyon',
+  (step, ux) => {
+    if (ux) return ''
+
+    // The baseline and comparison read the same immutable accounts.
+    // Exporting a binding only describes the City column.
+    return mappingStudio(
+      state,
+      null,
+    )
+  },
 )
 
 demo('storybook', 'Button stories', 'Error variant', 'Retry upload', (s) =>

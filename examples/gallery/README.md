@@ -228,6 +228,12 @@ Open `index.html#replit`. Show launch history, simulate a lost retry response an
 
 打开 `index.html#replit`。展开启动历史，模拟重试回执丢失并修改草稿。创建 Field notes，切回 Notebook API，检查进程、打开预览并运行最新草稿。核对两次响应和工作区编号。演练不会启动本地服务器。
 
+## Retool · Compare address fields
+
+Open `index.html#retool`. Choose Billing city, compare the two fields and add the same-city and blank samples. Reverse the row order, enable the home fallback and inspect the downloaded binding. Simulate a missing billing field. Confirm export pauses until a valid source is selected or restored.
+
+打开 `index.html#retool`。选择开票城市，比较地址并加入同城和空值样本。倒序排列，启用居住城市回退并核对下载的映射。模拟开票字段缺失，确认暂停导出，直至恢复字段或选择其他有效来源。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -240,6 +246,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run retool:check` | Export `dist/retool_design.html` and `dist/retool_design_ux.html`. Check row identity, blank policies, missing fields and the downloaded mapping. |
 | `npm run replit:check` | Export `dist/replit_design.html` and `dist/replit_design_ux.html`. Check setup, lost responses, workspace isolation and the running JSON snapshot. |
 | `npm run raycast:check` | Export `dist/raycast_design.html` and `dist/raycast_design_ux.html`. Check command focus, filtering, arithmetic previews, launch counts and shortcut recovery. |
 | `npm run nuxt:check` | Export `dist/nuxt_design.html` and `dist/nuxt_design_ux.html`. Check version and rendering changes, held choices, clipboard contents and manual copy recovery. |

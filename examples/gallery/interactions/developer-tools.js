@@ -167,20 +167,20 @@ adapt(
   'Compare city fields',
   'Show mapped table',
   'Paris → Lyon',
-  (step, active, control, base) =>
-    stack(
-      row(control, tag(step ? 'Billing city' : 'Home city')),
-      active
-        ? stack(
-            tabs(step, 'Home city', 'Billing city'),
-            grid([
-              ['Name', 'Home → Billing', 'Mapped'],
-              ['Lina', 'Paris → Lyon', step ? 'Lyon' : 'Paris'],
-              ['Arun', 'Milan → Rome', step ? 'Rome' : 'Milan'],
-            ]),
-          )
-        : base,
-    ),
+  () => {
+    // Keep the alternate action available for either address source.
+    const { action, undo } = interactions.get('retool')
+
+    // Compare by account key. Rendering never writes to an account.
+    // The blank-value policy belongs to the binding, not the sample.
+    return mappingStudio(
+      state,
+      {
+        action,
+        undo,
+      },
+    )
+  },
 )
 
 adapt(

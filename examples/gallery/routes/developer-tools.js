@@ -112,7 +112,7 @@ route('retool', {
   exercise: '切到开票城市，比较两行映射，再切回家庭城市核对原值。',
   steps: [['Billing city'], ['Compare city fields', 'Paris → Lyon'], ['Home city']],
   after: '[role=table]',
-  render: () => facts('Source', 'Billing city', 'Rows affected', '2', 'Writes', '0'),
+  render: () => '',
 })
 
 route('storybook', {
