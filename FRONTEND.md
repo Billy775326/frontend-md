@@ -15,6 +15,18 @@ Use these six decisions when building or reviewing a front end. Record the ones 
 5. **Pick controls by intent.** State the object, scope, frequency and consequence. A [status update](profiles/productivity/monday.md) may belong in a cell. A [purchase approval](profiles/productivity/sap.md) needs context. Check supported CRUD operations only after placing actions.
 6. **Prove the outcome.** Test the main path and an interruption with representative data. Check focus, narrow layouts and recovery. Assert what must be absent as well as what must work. Identify server guarantees that need integration tests and ease-of-use claims that need user observation.
 
+## Review every control
+
+Inventory the controls in both versions, including actions revealed by another control. Keep the upstream reference intact. Record any missing visual states as project decisions in the adopting project's DESIGN.md.
+
+| Owner | What to specify | Example from the [Gemini briefing](ux/ai/gemini/UX.md) |
+| --- | --- | --- |
+| DESIGN.md | Visual language and every applicable state. Include default, hover, focus, pressed, selected, disabled, expanded, loading, empty, error and success. Cover the open surface, its contents and narrow layouts. | Show the menu surface, its edge spacing and the selected checkmark. A focused option must remain distinct from the saved choice. |
+| UX.md | Trigger, state change, feedback, cancellation, error recovery, focus and retained data. | Moving through options keeps the saved format. Choosing one updates the trigger. Escape preserves the format and the question. |
+| Acceptance | Operate each control on desktop and mobile. Open, use, dismiss and reopen each expandable surface. Exercise keyboard and touch, then record the observed result for each version. | Select Bullets, reopen and move to Brief. Cancel and check the selection, focus and draft. Confirm that the downloaded answer uses bullets. |
+
+Check what the browser actually displays, including native popups. When a platform surface cannot be inspected in automation, record the missing manual check. A closed trigger alone cannot establish that its menu fits.
+
 ## Review a template
 
 Use the six decisions above throughout these ten steps. Start with a blank task description before looking at a neighboring case.

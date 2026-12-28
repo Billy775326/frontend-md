@@ -11,6 +11,8 @@ Read README.md, UX.md and the affected profile. For the demo, read DESIGN.md and
 
 For each case choose a [pattern](patterns/README.md), name its scope and describe a condition that changes the choice. Keep the bilingual control section in the authored UX.md or the enterprise example.js control field. Run `npm run check` and review neighboring cases for copied assumptions. The [navigation example](patterns/navigation/sidebar.md) has an independent browser check.
 
+Follow the [control review](FRONTEND.md#review-every-control) for both versions. Keep visual states separate from interaction rules. Exercise each control on desktop and mobile, including the contents of open surfaces, and record any untested states.
+
 ## Catalog changes
 
 Read [FRONTEND.md](FRONTEND.md) before editing a workflow. Keep the upstream folder name as the filename under the appropriate category in profiles. Link the matching version of DESIGN.md and the exact layout and component sections. Update both catalogs and README counts. Preserve older public links on moves. Run the [source comparison](README.md#verification) when changing the reference set.

@@ -81,6 +81,8 @@
 2. **选择合适的交互。** 从[通用规范](UX.zh-CN.md)和一份[任务 UX.md](../ux/README.md)开始。频繁[更新状态](../ux/productivity/monday/UX.md)可以直接在单元格里操作，[采购审批](../ux/productivity/sap/UX.md)则需要先核对金额和例外。
 3. **写出验收条件。** 参考[已填写的示例](ui.md)，完成[流程工作表](../templates/ui.md)，按需合并[编程助手协作规则](../templates/AGENTS.md)。确定操作位置后，用[增删查改附录](UX.zh-CN.md#crud)检查遗漏。
 
+两版都要[逐个检查控件](FRONTEND.zh-CN.md#逐个检查控件)。DESIGN.md 写明所有适用状态的视觉表现，UX.md 写明行为和状态转换。桌面端和移动端都要实际操作，覆盖展开、关闭和异常恢复。
+
 ### 把设计选择写成验收用例
 
 可以把下面的任务交给编程助手。

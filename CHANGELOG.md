@@ -35,6 +35,8 @@
 
 ### Changed
 
+- The workflow worksheet now separates visual states from interaction rules and records desktop and mobile observations for each control, including expanded menus.
+
 - Browse both collections from the English and Chinese READMEs, jump to a category or UX rule, and follow each comparison from its starting action to recovery and implementation.
 
 - Enterprise examples open in English. The original examples now show English screenshot pairs. The Chinese guide keeps the existing Chinese screenshots.

@@ -81,6 +81,8 @@ A [comparison table](profiles/media/ibm.md) keeps counts aligned. A [persistent 
 2. **Choose a task.** Start with the [shared rules](UX.md) and one [task-specific UX.md](ux/README.md). A frequent [status change](ux/productivity/monday/UX.md) can stay in its cell. A [purchase approval](ux/productivity/sap/UX.md) needs the amount and exceptions in view.
 3. **Write the acceptance case.** Complete the [worksheet](templates/ui.md) using the [worked example](docs/ui.md). Merge relevant [agent instructions](templates/AGENTS.md) into your project. Check the [CRUD appendix](UX.md#crud) for missing operations after deciding where each action belongs.
 
+[Review every control](FRONTEND.md#review-every-control) in both versions. Specify the appearance of each applicable state in DESIGN.md and its behavior in UX.md. Exercise the controls on desktop and mobile, including open menus and recovery.
+
 ### Turn a design choice into a test
 
 Give your coding agent a task with an observable outcome.

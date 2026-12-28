@@ -20,6 +20,14 @@ Trace arrival, orientation, decision, interruption and return. Name the importan
 - What is missing from the visual reference? Label proposed behavior and explain why it fits the available space and task.
 - Which alternative did you reject? What evidence would reverse the decision?
 
+## Control states
+
+Inventory every control, including those revealed by another action. Link each state to the adopting project's DESIGN.md and UX.md. Mark visual additions to the reference as local decisions. Replace the sample row with the actual task.
+
+| Control | DESIGN.md · visual states | UX.md · transitions and feedback | Recovery |
+| --- | --- | --- | --- |
+| Answer format | Closed label, open menu, hover, focus ring, selected checkmark, narrow placement | Opening focuses the saved option. Moving focus leaves the checkmark in place. Confirming updates the label. | Escape closes the menu, preserves the question and returns focus to the trigger. |
+
 ## Control decision record
 
 Use one row per disputed control. Record demonstrated failures separately from risks. For an example see [workspace navigation](https://github.com/Billy775326/frontend-md/blob/main/patterns/navigation/sidebar.md).
@@ -49,6 +57,12 @@ Choose one interruption that could change the outcome. Replace this example with
 If a write might already have succeeded, specify how the application checks its outcome before offering a retry.
 
 ## Acceptance
+
+For each version and control, test desktop pointer and keyboard use and mobile touch. Expand, operate, close and reopen where applicable. Check both confirmation and cancellation. Record the browser, viewport and evidence for each outcome. Identify emulation and any untested native surfaces.
+
+| Version and control | Action and expected result | Desktop observation | Mobile observation | Evidence or gap |
+| --- | --- | --- | --- | --- |
+| Answer format | Move focus, cancel, reopen. The original choice remains checked. | Untested | Untested | Capture the open menu and verify focus after closing. |
 
 - What must remain on screen? Which redundant controls must be absent?
 - Which selection, draft, filter, focus and scroll position survive each transition?

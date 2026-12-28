@@ -138,6 +138,8 @@ Show enough context to make the next decision. Move infrequent options behind a 
 
 Test a representative task in a rendered browser with synthetic data. Include a recovery path, keyboard use and a constrained layout. Add a regression test for a repeatable defect. Assert observable results, effects on data, focus and retained input. Document untested cases, environment and remaining risks. Use user observation to validate usability claims.
 
+For every control, specify what activates it, what changes, how the user knows, and how to cancel or recover. Exercise it on desktop and mobile. Open each menu, picker, dialog and disclosure, use its contents, dismiss it and reopen it. Check selection, focus and retained input after both confirmation and cancellation. Compare the rendered states with the project's visual specification. Mark any unobserved platform UI as untested.
+
 **Check** — Report the starting state, action, expected and observed result. Keep automated checks, manual inspection and user feedback distinct.
 
 <a id="crud"></a>

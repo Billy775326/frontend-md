@@ -30,7 +30,7 @@ Ask researchers to predict which question can be answered before each send. Comp
 
 ## Design preservation · 视觉保护
 
-A white rail and floating prompt pill sit against a warm ground with a soft blue glow.
+See the [local DESIGN.md](DESIGN.md) for the rail, composer, attachments and open menu states.
 
 Keep the question and its files together. Let the researcher inspect coverage, recover one file and check the sources behind the answer.
 
@@ -46,13 +46,15 @@ A failed transfer is different from an intentional omission. Keep Send unavailab
 - **Recover one file.** Retry beside the failed chip. Show progress on that file and keep the question editable. Removing a pending chart invalidates its completion. Switching chats keeps each transfer with its owner. For a real service, reconcile a lost receipt before retrying by upload ID.
 - **Send what is available.** Name the files that contributed to the answer. A report-only result names the missing measurement. **Add chart & revise** brings the original question back and attaches the chart. Require an explicit second send before using the new figures.
 - **Keep navigation predictable.** Anchor the desktop rail toggle at the same point when the rail collapses. On a phone use a modal menu, return focus on Escape and keep file recovery in the composer. Never start another upload on a resize.
-- **Choose the answer format.** Open the format pill beside Send. Show a paragraph or list icon, a short description and a checkmark on the applied option. Keep the menu inside the viewport and open it above the pill on short screens. Arrow keys move focus without committing. Enter or Space applies the choice. Escape cancels and restores focus. Keep the choice with this draft through retries and use it for both the answer and its text export.
+- **Choose the answer format.** Open the format pill beside Send. Focus the applied option on opening. Arrow keys move focus without committing. Enter or Space applies the choice. Escape cancels and restores focus. Keep the choice with this draft through retries and use it for both the answer and its text export.
 
-**格式选择**　展开菜单后，用图标和说明区分简短段落与要点列表，勾号只标记已确认的格式。方向键浏览，回车或空格确认，Esc 取消。切换会话时分别保留选择，下载结果沿用当前回答的格式。
+**格式选择**　展开时聚焦当前格式。方向键浏览，回车或空格确认，Esc 取消。切换会话时分别保留选择，下载结果沿用当前回答的格式。
 
 **交互取舍**　先看附件能回答什么。可单独补传图表，也可先用报告生成摘要，再带着原问题补齐数据。
 
 ## Acceptance
+
+On desktop and mobile, select Bullets, reopen the menu, move focus to Brief and cancel. Check focus return, the unchanged question and the saved Bullets choice. Reopen and confirm Brief.
 
 Send only the report and verify that the answer contains no ride figures. Add the chart to the same question and check the 50% increase against the two cited sources.
 
