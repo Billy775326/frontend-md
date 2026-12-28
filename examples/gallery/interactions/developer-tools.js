@@ -5,12 +5,12 @@ adapt(
   'Compare approved value',
   'Close comparison',
   'Approved baseline · 45',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, active && tag('Approved baseline · 45')),
-      active && code(step ? '45 → 90   +45 · Review pending' : '45 → 45   No change'),
-    ),
+  () => {
+    const labels = interactions.get('bitbucket')
+    // Both editions read the same head and approval record.
+    // Only the enhanced view changes the comparison base.
+    return atlasReview(state, labels)
+  },
 )
 
 adapt(

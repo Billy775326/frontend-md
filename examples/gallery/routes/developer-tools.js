@@ -4,7 +4,7 @@ route('bitbucket', {
   exercise: '载入新修订，对照已批的 45，再回到修订七确认批准边界。',
   steps: [['Load new revision'], ['Compare approved value', 'Approved baseline'], ['Compare revision 7']],
   first: true,
-  render: () => compareValues('Timeout since approval', 45, 90),
+  render: () => '',
 })
 
 route('cursor', {

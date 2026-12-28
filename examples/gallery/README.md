@@ -168,6 +168,12 @@ Open `index.html#x.ai`. Test the string client on v2.0 and switch to v2.1. Enabl
 
 打开 `index.html#x.ai`，在 v2.0 测试字符串客户端，再切到 v2.1。勾选兼容读取，把嵌套字符串改成数字，切换版本后返回，恢复样本并检查原始响应下载。两个版本均为虚构示例。
 
+## Bitbucket · Review a changed timeout
+
+Open `index.html#bitbucket`. Load revision 8 and compare the approved timeout with the new one. Request a shorter timeout and load revision 9. In the approval dialog choose **Simulate a new push**. Check the new commit and the gateway margin before approving revision 10. The review is local.
+
+打开 `index.html#bitbucket`，载入修订 8 并核对已批超时值。请求缩短超时后载入修订 9，在批准弹窗中模拟新推送。核对新提交和网关余量，再批准修订 10。操作只在本地生效。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -180,6 +186,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run bitbucket:check` | Export `dist/bitbucket_design.html` and `dist/bitbucket_design_ux.html`. Check historical diffs, superseded approvals, withdrawal and focus. |
 | `npm run xai:check` | Export `dist/x.ai_design.html` and `dist/x.ai_design_ux.html`. Verify both response shapes, invalid drafts, keyboard switching and original downloads. |
 | `npm run voltagent:check` | Export `dist/voltagent_design.html` and `dist/voltagent_design_ux.html`. Check pause, filter, reconnect, missing events and frozen downloads. |
 | `npm run v0:check` | Export `dist/v0_design.html` and `dist/v0_design_ux.html`. Verify revision copies, interactive comparisons, draft retention and failed builds. |

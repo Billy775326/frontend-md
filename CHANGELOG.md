@@ -4,6 +4,8 @@
 
 ### Added
 
+- Review a fictional Bitbucket pull request against an earlier approval. Request a shorter timeout and recover when a push replaces the commit during confirmation.
+
 - Check the Cohere result picker, missing scores and expanded query evidence against the retrieval example.
 
 - Inspect how Character.AI distinguishes an unsent draft, a bookmarked reply and a conversation download.

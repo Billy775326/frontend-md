@@ -1,0 +1,84 @@
+#scene[data-mode][data-kind] .work.bb-review,#scene .work.bb-review {
+  --bb-blue:#1868db;--bb-ink:#101214;--bb-muted:#505258;--bb-line:#d8dce2;
+  --bb-type:"Charlie Text",Inter,system-ui,sans-serif;
+  width:100%;max-width:none;min-height:100svh;display:block;margin:0;padding:0 0 36px;
+  color:var(--bb-ink);background:white;font:400 16px/1.5 var(--bb-type);letter-spacing:0;text-align:left
+}
+#scene .bb-review * {box-sizing:border-box;min-width:0}
+#scene .bb-wrap,#scene .bb-review .brandbar {width:min(89%,1110px);margin:auto}
+#scene .bb-row,#scene .bb-review .brandbar,#scene .bb-path,#scene .bb-by,#scene .bb-kicker,#scene .bb-banner .bb-wrap {
+  display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between
+}
+#scene .bb-review .brandbar {border:0;border-radius:0;padding:17px 0;color:var(--bb-muted);font:500 14px var(--bb-type);background:white;letter-spacing:0}
+#scene .bb-review .brandbar:before {display:none}
+#scene .bb-review .brandbar strong {display:flex;align-items:center;gap:7px;color:#091e42;font:700 25px/1 var(--bb-type);letter-spacing:-1.1px}
+#scene .bb-review .brandbar span {margin-right:auto;border-left:1px solid var(--bb-line);padding-left:16px}
+#scene .bb-review button {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;margin:0;
+  border-radius:40px;background:transparent;color:#1558bc;border:1px solid transparent;
+  box-shadow:none;font:600 14px/1.35 var(--bb-type);letter-spacing:0;cursor:pointer;text-align:center
+}
+#scene .bb-review button:hover {background:#e9f2fe}
+#scene .bb-review button:active,#scene .bb-review button:is([aria-pressed=true],[aria-expanded=true]) {color:#091e42;background:#d9e9ff}
+#scene .bb-review :is([data-view],[data-history],[data-withdraw],[data-cancel]) {border:2px solid #101214;color:#101214}
+#scene .bb-review button.bb-primary {background:var(--bb-blue);color:white;padding-inline:22px}
+#scene .bb-review button.bb-primary:hover {background:#0052cc}
+#scene .bb-review button.bb-primary:active {background:#09326c}
+#scene .bb-review :focus-visible,#scene .bb-review :is(.bb-code,.bb-result):focus {outline:3px solid #1868db;outline-offset:3px;scroll-margin:100px}
+#scene .bb-banner {position:relative;isolation:isolate;padding:40px 0 56px}
+#scene .bb-banner:before {content:"";position:absolute;inset:0;z-index:-1;background:#e9f2fe;clip-path:polygon(0 0,100% 0,100% 85%,0 100%)}
+#scene .bb-banner .bb-wrap {flex-wrap:nowrap}
+#scene .bb-graph {width:26%;flex:none}
+#scene .bb-by,#scene .bb-kicker,#scene .bb-path {justify-content:start;gap:10px;font:500 14px/1.4 var(--bb-type);color:#1c2b42}
+#scene .bb-kicker span {padding:4px 10px;font-size:12px;font-weight:700;background:#d3f1a7;border-radius:6px}
+#scene .bb-review h2 {margin:14px 0 22px;background:none;font:680 clamp(32px,4.2cqw,58px)/1.07 "Charlie Display",var(--bb-type);color:#101214;letter-spacing:-.047em;text-wrap:balance}
+#scene .bb-by b {background:#091e42;color:white;padding:7px;border-radius:50%;font:600 12px/16px var(--bb-type);text-align:center;width:30px}
+#scene .bb-top {margin:18px 0}
+#scene .bb-review code,#scene .bb-line {font:500 15px/1.65 ui-monospace,Consolas,monospace;color:#1c2b42;background:none;border:0;padding:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#scene .bb-path code {color:#1558bc;background:#e9f2fe;padding:3px 9px;border-radius:5px;font-size:14px}
+#scene .bb-sheet {background:white;display:block;border:1px solid var(--bb-line);border-radius:20px;overflow:hidden;padding:0;margin:0}
+#scene .bb-file {padding:16px 24px;border-bottom:1px solid var(--bb-line)}
+#scene .bb-file span,#scene .bb-result span,#scene .bb-budget span {display:block;font:400 14px/1.5 var(--bb-type);color:var(--bb-muted);margin-top:3px}
+#scene .bb-code {padding:10px 0}
+#scene .bb-review .bb-code:focus {outline-offset:-3px}
+#scene .bb-line {display:grid;grid-template-columns:50px 24px 1fr;padding:3px 12px}
+#scene .bb-line span {color:#505258;text-align:right;padding-right:16px;user-select:none}
+#scene .bb-cut {background:#ffebe6}
+#scene .bb-add {background:#dcfff1}
+#scene .bb-base,#scene .bb-alert {background:#e9f2fe;color:#09326c;font-weight:600;padding:12px 24px}
+#scene .bb-base span {display:inline-block;font-size:14px;margin-left:10px}
+#scene .bb-review .bb-budget {background:#e9f2fe;border:0;border-radius:0;color:#091e42;padding:16px 24px;margin:0;font:400 16px/1.45 var(--bb-type)}
+#scene .bb-review .bb-budget[data-blocked=true],#scene .bb-alert {background:#fff4d6;color:#553604}
+#scene .bb-alert {margin-bottom:12px;border-radius:10px}
+#scene .bb-review p {margin:7px 0 0;color:inherit;font:400 15px/1.5 var(--bb-type)}
+#scene .bb-thread {padding:6px;border-top:1px solid var(--bb-line)}
+#scene .bb-comments {padding:4px 18px 14px}
+#scene .bb-comments strong {display:block;font-size:14px}
+#scene .bb-footer {margin-top:22px}
+#scene .bb-fine {padding:28px 0 0;font-size:13px;color:var(--bb-muted)}
+#scene .bb-dialog {width:min(440px,92%);max-height:90dvh;padding:26px;margin:auto;border:1px solid var(--bb-line);border-radius:20px;color:#101214;background:white}
+#scene .bb-dialog::backdrop {background:#091e426b}
+#scene .bb-dialog h3 {margin:0;color:inherit;font:650 24px/1.2 var(--bb-type);letter-spacing:-.03em}
+#scene .bb-dialog .bb-row {margin-top:24px;justify-content:end}
+#scene .bb-dialog [data-push] {margin:12px auto 0;display:flex}
+@container(max-width:740px) {
+  #scene .bb-review .brandbar span,#scene .bb-graph {display:none}
+  #scene .bb-wrap,#scene .bb-review .brandbar {width:92%}
+  #scene .bb-review .brandbar {gap:6px;padding-block:12px}
+  #scene .bb-review .brandbar strong {font-size:21px}
+  #scene .bb-review .brandbar button {padding-inline:12px;font-size:13px}
+  #scene .bb-banner {padding:28px 0 38px}
+  #scene .bb-file,#scene .bb-review .bb-budget,#scene .bb-base,#scene .bb-alert {padding:14px}
+  #scene .bb-file {gap:8px}
+  #scene .bb-line {grid-template-columns:26px 14px 1fr;padding:5px 7px}
+  #scene .bb-line,#scene .bb-line code,#scene .bb-path code {font-size:13px}
+  #scene .bb-line span {padding-right:8px}
+  #scene .bb-path {gap:5px}
+  #scene .bb-top {margin:12px 0}
+  #scene .bb-review .bb-base span {display:block;margin:2px 0 0}
+}
+@container(max-width:490px) {
+  #scene .bb-top>.bb-row,#scene .bb-top button,#scene .bb-footer button,#scene .bb-file button,#scene .bb-dialog button {width:100%}
+  #scene .bb-review .bb-file button {border-color:#1868db}
+  #scene .bb-dialog {padding:20px}
+}

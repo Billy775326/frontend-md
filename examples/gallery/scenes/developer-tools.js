@@ -1,11 +1,11 @@
-demo('bitbucket', 'Review change #48', 'Load new revision', 'Approval required', (s) =>
-  stack(
-    row(tag('Target · main'), tag(s ? 'Revision 8' : 'Revision 7')),
-    code('@@ settings.ts\n- const timeout = 30\n+ const timeout = ' + (s ? 90 : 45)),
-    s
-      ? note('Approval required · Review the new timeout.', back('Compare revision 7'))
-      : row(tag('Approved · Revision 7'), button('Load new revision')),
-  ),
+demo(
+  'bitbucket',
+  'Review change #48',
+  'Load new revision',
+  'Approval required',
+  (step, ux) => {
+    return ux ? '' : atlasReview(state, null)
+  },
 )
 
 demo('cursor', 'Review suggested edits', 'Accept first change', '1 remaining', (s) =>
