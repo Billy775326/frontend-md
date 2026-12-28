@@ -61,7 +61,7 @@ route('hashicorp', {
   exercise: '只看删除项，确认资源所属环境，再回到完整计划清点三类变更。',
   steps: [['Removals only'], ['Review removal', 'cache.legacy'], ['All changes', '1 add']],
   first: true,
-  render: () => measure('Destructive changes', 1, 3, 'staging plan'),
+  render: () => '',
 })
 
 route('mixpanel', {

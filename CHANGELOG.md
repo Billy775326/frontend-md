@@ -4,6 +4,8 @@
 
 ### Added
 
+- Inspect proposed removals in HashiCorp plans and discard review marks when a workspace or plan changes.
+
 - Check a Docker pull command against the selected platform and tag. Disable copying incomplete sample references.
 
 - Trace versioned Databricks jobs across two report snapshots and preserve the authorized path when a source is restricted.

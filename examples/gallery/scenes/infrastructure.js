@@ -84,12 +84,12 @@ demo(
   },
 )
 
-demo('hashicorp', 'Infrastructure plan', 'Removals only', '1 of 3 changes', (s) =>
-  stack(
-    row(tag('Staging · 3 changes'), flip(s, 'Removals only', 'All changes')),
-    code((s ? '' : '+  subnet.preview\n~  route.private\n') + '−  cache.legacy'),
-    label(s ? '1 of 3 changes · Removal' : 'Review before applying'),
-  ),
+demo(
+  'hashicorp',
+  'Infrastructure plan',
+  'Removals only', '1 of 3 changes',
+  (step, ux) =>
+    ux ? '' : infrastructurePlan(state, null),
 )
 
 demo('mixpanel', 'Conversion funnel', 'Returning', '96 / 120', (s) =>

@@ -69,6 +69,7 @@ const renderers = new Map([
   ['composio', 'calendarConsent'],
   ['databricks', 'datasetLineage'],
   ['docker', 'pullTarget'],
+  ['hashicorp', 'infrastructurePlan'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

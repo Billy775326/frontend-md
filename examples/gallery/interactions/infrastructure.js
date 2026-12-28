@@ -104,12 +104,12 @@ adapt(
   'Review removal',
   'Close removal review',
   '1 add · 1 edit · 1 delete',
-  (step, active, control, base) =>
-    stack(
-      row(control, active && tag('1 add · 1 edit · 1 delete')),
-      active && quote(heading('Delete · cache.legacy'), 'Staging only · Plan unchanged'),
-      base,
-    ),
+  () => {
+    const labels = interactions.get('hashicorp')
+    return infrastructurePlan(
+      state, labels,
+    )
+  },
 )
 
 adapt(

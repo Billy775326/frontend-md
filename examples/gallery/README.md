@@ -312,6 +312,12 @@ Open `index.html#docker`. Compare both v4 architectures, inspect the full digest
 
 打开 `index.html#docker`，比较 v4 的两种架构，查看完整摘要并复制示例命令。在 ARM64 下试用 v3 与 edge 预览，再保留架构恢复。
 
+## HashiCorp · Review one removal in context
+
+Open `index.html#hashicorp`. Filter to removals and mark the staging cache reviewed. Compare the same resource in Sandbox. Return to Staging and expire the plan before regenerating.
+
+打开 `index.html#hashicorp`，只看删除项，标记预发布缓存已审核。在沙箱核对同名资源。回到预发布环境，模拟计划过期并重新生成。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -324,6 +330,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run hashicorp:check` | Export `dist/hashicorp_design.html` and `dist/hashicorp_design_ux.html`. Check resource comparisons, empty filters, review marks and plan invalidation. |
 | `npm run docker:check` | Export `dist/docker_design.html` and `dist/docker_design_ux.html`. Read back copied commands and test unsupported tags, pending copies and manual fallback. |
 | `npm run databricks:check` | Export `dist/databricks_design.html` and `dist/databricks_design_ux.html`. Verify versioned return paths, restricted inputs and report switching. |
 | `npm run composio:check` | Export `dist/composio_design.html` and `dist/composio_design_ux.html`. Verify account changes, consent dialogs, uncertain callbacks and revocation. |
