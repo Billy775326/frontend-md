@@ -244,16 +244,6 @@ demo(
   },
 )
 
-demo('x.ai', 'Model releases', 'v2.1', 'March 18', (s) =>
-  stack(
-    tabs(s, 'v2.0', 'v2.1'),
-    box(
-      label(s ? 'March 18 · Stable' : 'January 12 · Stable'),
-      heading(s ? 'Structured replies' : 'Text replies'),
-      s
-        ? 'The response now includes a typed result. Check clients that expect plain text.'
-        : 'Response format · string',
-      code(s ? '{"result":{"text":"hello"}}' : 'hello'),
-    ),
-  ),
+demo('x.ai', 'Model releases', 'v2.1', 'March 18', (step, ux) =>
+  ux ? '' : releasePage(state, null),
 )

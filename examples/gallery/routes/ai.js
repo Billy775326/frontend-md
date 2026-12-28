@@ -214,7 +214,5 @@ route('x.ai', {
   goal: 'A client maintainer needs to know whether a string parser can survive an API upgrade.',
   exercise: '在旧版试跑字符串客户端，切换新版核对结构化返回，再切回旧版。',
   steps: [['Test string client'], ['v2.1', 'Structured replies'], ['v2.0', 'String accepted']],
-  after: 'pre',
-  render: () =>
-    choice('Read response as', 'Plain string', 'Type mismatch · object returned', 'result.text', 'hello'),
+  render: () => '',
 })

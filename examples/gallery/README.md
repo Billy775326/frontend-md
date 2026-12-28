@@ -162,6 +162,12 @@ Open `index.html#voltagent`. Pause the local replay and filter to failures. Capt
 
 打开 `index.html#voltagent`，暂停回放并筛选失败项。截取超时记录，模拟断线再重连。补回第 7 条，恢复跟随后下载快照。当前列表应有 8 条，文件中仍只有 1 条。
 
+## xAI · Check a response migration
+
+Open `index.html#x.ai`. Test the string client on v2.0 and switch to v2.1. Enable **Also accept result.text**. Try a number in place of the nested string, switch versions and come back. Restore the sample and verify that **Save original** downloads the unedited response. Both releases are fictional.
+
+打开 `index.html#x.ai`，在 v2.0 测试字符串客户端，再切到 v2.1。勾选兼容读取，把嵌套字符串改成数字，切换版本后返回，恢复样本并检查原始响应下载。两个版本均为虚构示例。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -174,6 +180,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run xai:check` | Export `dist/x.ai_design.html` and `dist/x.ai_design_ux.html`. Verify both response shapes, invalid drafts, keyboard switching and original downloads. |
 | `npm run voltagent:check` | Export `dist/voltagent_design.html` and `dist/voltagent_design_ux.html`. Check pause, filter, reconnect, missing events and frozen downloads. |
 | `npm run v0:check` | Export `dist/v0_design.html` and `dist/v0_design_ux.html`. Verify revision copies, interactive comparisons, draft retention and failed builds. |
 | `npm run together:check` | Export `dist/together.ai_design.html` and `dist/together.ai_design_ux.html`. Check demand matching, unit conversion, malformed rates and recovery. |

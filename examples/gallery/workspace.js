@@ -24,7 +24,7 @@ function contextPanel(page, state) {
 }
 // These tasks supply their own full page while using the shared reference panel.
 function workspaceBinding(id) {
-  return { character: bindKyoto, cohere: bindRetrieval, deepseek: bindOcean, elevenlabs: bindAudition, gemini: bindPilot, huggingface: bindHub, jobright: bindPortland, langchain: bindRail, midjourney: bindLake, minimax: bindStudio, 'mistral.ai': bindPilotSetup, ollama: bindLlama, openai: bindArchive, 'opencode.ai': bindManual, perplexity: bindLeaves, replicate: bindRidge, runwayml: bindShot, 'together.ai': bindCapacity, v0: bindRevisions, voltagent: bindTrace }[id]
+  return { character: bindKyoto, cohere: bindRetrieval, deepseek: bindOcean, elevenlabs: bindAudition, gemini: bindPilot, huggingface: bindHub, jobright: bindPortland, langchain: bindRail, midjourney: bindLake, minimax: bindStudio, 'mistral.ai': bindPilotSetup, ollama: bindLlama, openai: bindArchive, 'opencode.ai': bindManual, perplexity: bindLeaves, replicate: bindRidge, runwayml: bindShot, 'together.ai': bindCapacity, v0: bindRevisions, voltagent: bindTrace, 'x.ai': bindRelease }[id]
 }
 function renderWorkspace(item, state) {
   if (workspaceBinding(item.id) && state.view === 'main') return taskContent(item.id, state)

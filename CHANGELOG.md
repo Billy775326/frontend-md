@@ -4,6 +4,8 @@
 
 ### Added
 
+- Test a shared string reader against two fictional xAI release samples. Edit JSON, try an adapter and switch versions without losing either draft.
+
 - Inspect a timeout in the VoltAgent replay. Keep the selected event through a disconnect, recover a gap and export a filtered snapshot after resuming.
 
 - Compare a landing page with an earlier cover in the v0 example. Restore a copy, revisit later versions and recover a failed route import while keeping the current draft.

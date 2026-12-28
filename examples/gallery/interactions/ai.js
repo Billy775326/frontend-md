@@ -376,14 +376,5 @@ adapt(
   'Test string client',
   'Close client check',
   'String accepted',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(
-        control,
-        active
-          ? tag(step ? 'Object received · Read result.text' : 'String accepted')
-          : label('Web + desktop · Shared parser'),
-      ),
-    ),
+  () => releasePage(state, interactions.get('x.ai')),
 )
