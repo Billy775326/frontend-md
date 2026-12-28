@@ -108,6 +108,12 @@ Open `index.html#mistral.ai`. Select **Self-managed** and inspect Lab 01. On the
 
 切换到自建主机，核对内存缺口并尝试替换和撤销。保持清单展开，切回托管后核对区域、访问确认和硬件责任。计划下载仅包含当前路径的数据。
 
+## Ollama · Verify a local installation
+
+Open `index.html#ollama` and choose **Linux**. Copy the install and version commands separately or save the practice guide. On the UX page, choose **Sample 1.1.0** and check the output. Correct it, switch to Windows and return. The Linux draft remains and needs another check. The sample packages are fictional. The page cannot run commands or inspect your device.
+
+在 Linux 下分别复制安装与版本命令。在体验版核对旧版本样例，修正后切换到 Windows 再返回。Linux 草稿保留，核对结果已清除。页面仅比较示例或粘贴的文本，不执行命令或读取设备状态。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -120,6 +126,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run ollama:check` | Export `dist/ollama_design.html` and `dist/ollama_design_ux.html`. Check platform drafts, command copying, guide downloads, the open picker and version recovery. |
 | `npm run mistral:check` | Export `dist/mistral.ai_design.html` and `dist/mistral.ai_design_ux.html`. Check picker states, capacity failures, path isolation, recovery and plan downloads. |
 | `npm run minimax:check` | Export `dist/minimax_design.html` and `dist/minimax_design_ux.html`. Check timing, format eligibility, revision, cancellation and plan downloads. |
 | `npm run midjourney:check` | Export `dist/midjourney_design.html` and `dist/midjourney_design_ux.html`. Check framing, linked pan, overlay, retry, picks and downloads. |

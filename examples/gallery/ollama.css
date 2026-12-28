@@ -1,0 +1,109 @@
+#scene[data-mode][data-kind] .work.ol-install,#scene .work.ol-install {
+  --sans:ui-sans-serif,system-ui,-apple-system,sans-serif;--rounded:"SF Pro Rounded",ui-rounded,system-ui,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--line:#dedede;--soft:#f4f4f4;--muted:#595959;
+  padding:0;margin:0;background:white;color:#111;font:400 16px/1.5 var(--sans);letter-spacing:normal;
+  width:100%;max-width:none;min-height:100svh;display:block
+}
+#scene .ol-install * {box-sizing:border-box;min-width:0}
+#scene .ol-install [hidden] {display:none!important}
+#scene .ol-install :is(button,a) {
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:black;
+  text-decoration:none;text-align:center;background:white;border:1px solid var(--line);border-radius:9999px;
+  padding:10px 18px;min-height:44px;font:500 14px/1.25 var(--sans);letter-spacing:normal;box-shadow:none;margin:0
+}
+#scene .ol-install :is(button,a):hover {background:#ededed;border-color:#999;box-shadow:none}
+#scene .ol-install :is(button,a):active {background:#ddd}
+#scene .ol-install :focus-visible {outline:2px solid #151515;outline-offset:3px}
+#scene .ol-install .brandbar {
+  display:flex;align-items:center;gap:15px;max-width:1200px;min-height:68px;margin:auto;padding:10px 4cqw;
+  border:0;border-radius:0;color:#111;background:white;letter-spacing:normal
+}
+#scene .ol-install .brandbar:before {display:none}
+#scene .ol-install .brandbar strong {font:600 23px/1.2 var(--rounded);letter-spacing:-.9px;margin-right:auto}
+#scene .ol-install [data-view],#scene .ol-bar button {border-color:transparent;padding-inline:12px;gap:5px}
+#scene .ol-inner {width:min(720px,100%);margin:auto;padding:18px 24px 56px}
+#scene .ol-hero {text-align:center}
+#scene .ol-llama {display:block;margin:auto;width:94px;height:96px;color:#111}
+#scene .ol-install h2 {margin:14px 0 22px;text-align:center;font:550 36px/1.11 var(--rounded);letter-spacing:-1.25px;color:black}
+#scene .ol-os {display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--soft)}
+#scene .ol-os button {background:none;border:none;padding-inline:22px}
+#scene .ol-install :is(.ol-os button[aria-pressed=true],.ol-pill button,[data-alternate]) {background:black;border-color:black;color:white}
+#scene .ol-install :is(.ol-os button[aria-pressed=true],.ol-pill button,[data-alternate]):hover {background:#303030}
+#scene .ol-install :is(.ol-os button[aria-pressed=true],.ol-pill button,[data-alternate]):active {background:#484848}
+#scene .ol-install p,#scene .ol-install .ol-sub {padding:0;background:none;border:none;margin:0;font:400 15px/1.5 var(--sans);color:var(--muted)}
+#scene .ol-install .ol-package {margin:25px 0 10px;color:#222;font-weight:500}
+#scene .ol-pill {display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:999px;padding:7px 7px 7px 22px;text-align:left}
+#scene .ol-install code {font:400 16px/1.55 var(--mono);color:#141414;background:none;padding:0;white-space:pre;overflow:auto;user-select:all}
+#scene .ol-pill code {flex:1}
+#scene .ol-pill button {flex:none}
+#scene .ol-install [data-receipt] {margin:9px 0 0;font-size:14px}
+#scene .ol-install [data-receipt]:empty {display:none}
+#scene .ol-check {margin-top:48px}
+#scene .ol-install h3 {margin:0 0 5px;color:black;font:600 24px/1.33 var(--rounded);letter-spacing:-.6px}
+#scene .ol-terminal,#scene .ol-result {border-radius:12px;border:1px solid var(--line);background:white}
+#scene .ol-terminal {padding:10px 19px 18px;margin-top:15px}
+#scene .ol-bar {display:flex;align-items:center;gap:6px;margin-bottom:5px}
+#scene .ol-bar i {width:12px;height:12px;border-radius:50%;background:#ff6059}
+#scene .ol-bar i:nth-child(2) {background:#ffbc2e}
+#scene .ol-bar i:nth-child(3) {background:#28c840}
+#scene .ol-bar>span {margin-left:7px;color:var(--muted);font-size:13px}
+#scene .ol-bar button {margin-left:auto}
+#scene .ol-line {display:flex;gap:10px;font:400 16px/1.55 var(--mono)}
+#scene .ol-line span,#scene .ol-expected {color:var(--muted)}
+#scene .ol-expected {margin-top:6px;font:400 14px/1.55 var(--mono)}
+#scene .ol-compare {margin-top:18px}
+#scene .ol-label,#scene .ol-actions {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#scene .ol-label label {font-weight:550}
+#scene .ol-picker {position:relative}
+#scene .ol-picker [data-sample]:after {content:"";width:7px;height:7px;border-bottom:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);margin:-4px 1px 0 4px}
+#scene .ol-picker [aria-expanded=true] {border-color:black;background:var(--soft)}
+#scene .ol-picker [aria-expanded=true]:after {transform:rotate(225deg);margin-top:4px}
+#scene #ol-list {position:absolute;top:calc(100% + 5px);right:0;z-index:3;width:212px;border:1px solid #aaa;border-radius:12px;background:white;padding:5px;overflow:auto}
+#scene #ol-list.ol-above {top:auto;bottom:calc(100% + 5px)}
+#scene #ol-list button {width:100%;justify-content:space-between;text-align:left;border:none;padding:10px 13px}
+#scene #ol-list button:focus-visible {outline-offset:-2px}
+#scene #ol-list [aria-pressed=true] {background:#eee}
+#scene #ol-list [aria-pressed=true]:after {content:"✓"}
+#scene .ol-install textarea {
+  display:block;margin:9px 0 12px;width:100%;min-height:76px;resize:vertical;
+  font:400 15px/1.5 var(--mono);color:#111;background:white;border-radius:12px;border:1px solid #bbb;padding:13px 16px
+}
+#scene .ol-actions span {font-size:14px;color:var(--muted)}
+#scene .ol-result {margin-top:14px;padding:14px 18px}
+#scene .ol-result strong {font-size:16px}
+#scene .ol-install details {margin-top:30px;font:400 15px/1.5 var(--sans)}
+#scene .ol-install summary {cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}
+#scene .ol-install summary:hover {text-decoration:underline}
+@container (width <= 590px) {
+  #scene .ol-install .brandbar {gap:4px;min-height:58px;padding-inline:14px}
+  #scene .ol-install .brandbar strong {font-size:19px}
+  #scene .ol-install .brandbar :is(button,a) {font-size:13px;padding:8px 10px}
+  #scene .ol-inner {padding:14px 16px 36px}
+  #scene .ol-llama {width:76px;height:78px}
+  #scene .ol-install h2 {font-size:28px;margin:10px 0 16px}
+  #scene .ol-os button {padding-inline:15px}
+  #scene .ol-pill {padding-left:18px;border-radius:30px;gap:8px}
+  #scene .ol-install code {font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+  #scene .ol-pill button {padding:10px 14px}
+  #scene .ol-install .ol-package {margin:18px 0 8px}
+  #scene .ol-check {margin-top:34px}
+  #scene .ol-terminal {padding:6px 14px 14px}
+  #scene .ol-expected {font-size:13px}
+  #scene .ol-label label {font-size:14px}
+  #scene .ol-picker button {font-size:13px;padding:9px 13px}
+  #scene .ol-actions button {width:100%}
+  #scene .ol-install textarea {font-size:16px}
+}
+@container (width < 390px) {
+  #scene .ol-install .brandbar strong,#scene .ol-install .brandbar a {white-space:nowrap}
+  #scene .ol-install .brandbar .ol-wide {display:none}
+  #scene .ol-install .brandbar [data-view] {text-transform:capitalize}
+  #scene .ol-pill button {width:44px;padding:0}
+  #scene .ol-pill button span {display:none}
+  #scene .ol-install h2 {font-size:26px}
+}
+@container (width < 355px) {
+  #scene .ol-install .brandbar :is(button,a) {font-size:12px;padding-inline:7px}
+  #scene .ol-picker,#scene .ol-picker [data-sample] {width:100%}
+  #scene .ol-os button {padding-inline:12px}
+}

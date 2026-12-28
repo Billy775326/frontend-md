@@ -125,8 +125,8 @@ route('ollama', {
     ['Clear check'],
     ['macOS'],
   ],
-  first: true,
-  render: () => trail('Linux package', 'Install locally', 'Verify separately', 0),
+  // Each operating system has its own command and output draft.
+  render: () => '',
 })
 
 route('openai', {

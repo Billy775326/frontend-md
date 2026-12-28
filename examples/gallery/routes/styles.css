@@ -100,7 +100,6 @@
 
 #scene[data-profile="ollama"] .intro { text-align:center }
 #scene[data-profile="ollama"] .intro h2,.intro p { margin-inline:auto }
-#scene[data-profile="ollama"] .task-surface { max-width:660px;margin:auto;width:100% }
 
 #scene[data-profile="openai"] .intro h2 { font-size:clamp(38px,6cqw,74px);font-weight:500 }
 #scene[data-profile="openai"] .art { border-radius:0 }

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Practice Ollama setup on macOS, Linux or Windows. Save a guide, copy commands separately and compare terminal output with the expected version. Each platform keeps its own draft.
+
 - Compare hosted access with a self-managed Mistral AI pilot. Inspect memory and disk shortfalls, undo a suggested switch and download a plan for the chosen path.
 
 - Choose a MiniMax sample model for a continuous shot. Compare timing, revise the duration, undo a change and download a local trial plan.

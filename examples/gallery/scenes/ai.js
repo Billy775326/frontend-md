@@ -132,15 +132,15 @@ demo(
   },
 )
 
-demo('ollama', 'Install locally', 'Linux', 'Linux package', (s) =>
-  inset(
-    tabs(s, 'macOS', 'Linux'),
-    heading(s ? 'Linux package' : 'macOS package'),
-    code(s ? 'sudo apt install ./sample-linux.deb' : 'open sample-mac.pkg'),
-    label('Step 2 · Verify separately'),
-    code('sample --version\nExpected: 1.2.0'),
-    label('Illustrative package names only'),
-  ),
+demo(
+  'ollama',
+  'Install locally',
+  'Linux',
+  'Linux package',
+  () => {
+    if (state.ux) return ''
+    return llamaPage(state, null)
+  },
 )
 
 demo('openai', 'Research archive', 'Reports only', '1 report', (s) =>

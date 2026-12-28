@@ -203,7 +203,6 @@ scene.onclick = (e) => {
     return
   } else if (to !== undefined) {
     if (current.id === 'framer' && Number(to) === 0) delete state.flow.width
-    if (current.id === 'ollama' && state.step !== Number(to)) state.alternate = false
     if (current.id === 'slack') state.alternate = false
     state.step = Number(to)
   } else return

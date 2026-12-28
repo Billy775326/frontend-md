@@ -220,9 +220,9 @@ adapt(
   'Check sample output',
   'Clear check',
   'Version matches',
-  (step, active, control, base) =>
-    inset(base, row(control, active ? tag('Version matches · 1.2.0') : label('Unchecked · Simulation only'))),
+  () => llamaPage(state, interactions.get('ollama')),
 )
+
 
 adapt(
   'openai',
