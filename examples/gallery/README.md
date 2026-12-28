@@ -60,11 +60,17 @@ Open `index.html#deepseek`. Save the tides question and press the arrow. When th
 
 在火车上准备海洋科学课的提问。先存一份潮汐问题，模拟断网后改写并重试。排队后可以改写或取消发送，确认重连后下载最终问答。连接变化、笔记和回答均为本地模拟，刷新会清空会话。
 
+## ElevenLabs · Cast the opening scene
+
+Open `index.html#elevenlabs`. Both versions start paused at the third line. Play or scrub the same two 20-second readings. In the UX version, choose a line and compare it in both voices. Pick one narrator, preview the other and download the chosen full take. The fictional drama uses two original English readings generated with Sound and matched to −22 LUFS. The recordings are local MP3s. There is no voice service connection.
+
+为广播剧片头选旁白。两版都能拖动波形、切换声音和下载完整录音。体验版可点选台词，按顺序对听同一句。选定后再试听其他人，下载对象仍为已选旁白。刷新会清空选择。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
 
-上游 DESIGN.md 提供视觉参考，页面结构、交互方案和数据由本项目编写。两版都是单页演示，控件用英文，导览提供中英文。京都对话、金额、账号和统计值为虚构示例，未采集真实对话或用户行为。媒体播放、交易和服务返回均在本地模拟。可用性结论需要用户验证。完整编辑、重试和回收站恢复见[监测示例](../queue/index.html)。
+上游 DESIGN.md 提供视觉参考，页面结构、交互方案和数据由本项目编写。两版都是单页演示，控件用英文，导览提供中英文。京都对话、金额、账号和统计值为虚构示例，未采集真实对话或用户行为。ElevenLabs 播放内置录音，交易和服务返回均在本地模拟。可用性结论需要用户验证。完整编辑、重试和回收站恢复见[监测示例](../queue/index.html)。
 
 ## Maintain the gallery
 
@@ -72,6 +78,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run elevenlabs:check` | Export `dist/elevenlabs_design.html` and `dist/elevenlabs_design_ux.html`. Check cue playback, voice switching, recovery and downloaded audio. |
 | `npm run deepseek:check` | Export `dist/deepseek_design.html` and `dist/deepseek_design_ux.html`. Check input composition, queued edits, cancellation, one delivery and the downloaded exchange. |
 | `npm run cohere:check` | Export `dist/cohere_design.html` and `dist/cohere_design_ux.html`. Check pairing, query ranks, focus and CSV contents. |
 | `npm run claude:check` | Export `dist/claude_design.html` and `dist/claude_design_ux.html`. Check preview, rewrite recovery, individual undo and downloaded text. |

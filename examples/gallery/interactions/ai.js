@@ -55,29 +55,29 @@ adapt(
 
 adapt(
   'elevenlabs',
-  'Use the waveform as the playback ruler. A phrase jump should move one playhead and keep that time across auditions.',
-  '波形和时间码共用一个播放位置，切到另一种声音时从同一句开始。',
+  'Play the selected line twice, once per narrator. Keep the download tied to the producer’s pick while they audition the other voice.',
+  '点选台词即可依次对听两位旁白。切换试听时，下载目标始终跟随已选定的声音。',
   'Jump to final phrase',
   'Return to 00:08',
   '00:16',
-  (step, active, control) =>
-    stack(
-      tabs(step, 'Rowan', 'June'),
-      box(
-        lead(
-          '“The afternoon light falls across ' +
-            (active ? '<mark>the empty station.</mark>' : 'the empty station.') +
-            '”',
-        ),
-        wave(step + 1, active ? 49 : 25),
-        row(
-          heading((step ? 'June' : 'Rowan') + (active ? ' · 00:16' : ' · 00:08')),
-          label('/ 00:20 · Simulated'),
-          control,
-        ),
-      ),
-    ),
+  (step, active, control) => {
+    // The player restores the exact cue after returning from Voice direction.
+    const studio = auditionPage(state, control)
+    return studio
+  },
 )
+
+// Keep the script in the same order as the recorded four-second cues.
+// The offline exporter uses the same copy as the gallery.
+function stationLines() {
+  return [
+    'The afternoon light falls across the empty station.',
+    'A paper ticket turns over in the wind.',
+    'On the bench, a red suitcase waits.',
+    'Then the loudspeaker crackles back to life.',
+    'And someone calls my name.',
+  ]
+}
 
 adapt(
   'gemini',

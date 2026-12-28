@@ -2,7 +2,7 @@
 
 [DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/elevenlabs/DESIGN.md) · [Layout](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/elevenlabs/DESIGN.md?plain=1#L347) · [Components](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/elevenlabs/DESIGN.md?plain=1#L394)
 
-**给参与者的任务**　导演只想比较两位旁白对尾句停顿的处理。怎样确保听到的是同一句？
+**给参与者的任务**　导演要比较两位旁白在最后一个词前的停顿。选好后再听听另一位，把最终选定的完整录音交给剪辑师。
 
 ## 声音试听选型 · User decision
 
@@ -20,33 +20,38 @@ After **Rowan** look for `Rowan · 00:16` · After **Return to 00:08** look for 
 
 ## Transfer and evaluation · 迁移与验证
 
-For language lessons synchronize translations by phrase if durations differ. Measure unnecessary seeks after switching speaker.
+Give the producer the same script and two takes in either order. Count manual seeks, lines heard only in part and wrong-file downloads. Check whether the producer can name the chosen voice before downloading. If the highlight leads them to expect a four-second export, label the download as a full take and test again.
 
 ## Control choice and limits · 控件与适用边界
 
 [Playback and time · 播放与时间定位](../../../patterns/layout/playhead.md)　Place voice choice beside the waveform so one sentence survives a voice change. Comparing timings across different scripts requires independent playheads.
 
-同句换音色沿用试读文本，不同台词分开定位。
+两条录音逐句对齐时可共用游标。自然语速的录音要分别标注句子边界，跨音色切换按句子和句内进度定位。没有可靠锚点时保留独立播放位置，停用自动对听。
 
 ## Design preservation · 视觉保护
 
 Soft photographic gradients distinguish voices on an off-white canvas. The waveform card provides a natural playback target.
 
-Keep the same sample sentence and timestamp when switching voices. Put play, pause and duration next to the waveform.
+Follow the script on the waveform. Play a line in both voices, then pick a full take independently of the current preview.
 
-**Trade-off** — Simultaneous hover playback makes comparison unintelligible and excludes touch.
+**Trade-off** — Separate players let two readings overlap. A shared ruler works here because both recordings use the same sentence boundaries.
 
 ## One audible voice
 
-Use the waveform as the playback ruler. A phrase jump should move one playhead and keep that time across auditions.
+Play the selected line twice, once per narrator. Keep the download tied to the producer’s pick while they audition the other voice.
 
-Stop the old player before starting a new voice. Preserve the phrase offset, clamp to the new duration and say when clamping occurred. Expose elapsed time and seek controls without drag. If loading fails let the listener resume the previous voice.
+The producer has stopped at 00:08, the third line. In both versions Play continues the scene, Back to start restores the opening and the waveform accepts arrow keys. A voice change preserves the current time. Leave playback paused until requested. Show retry instructions on playback failure and keep the saved choice.
 
-**交互取舍**　波形和时间码共用一个播放位置，切到另一种声音时从同一句开始。
+**交互取舍**　点选台词即可依次对听两位旁白。切换试听时，下载目标始终跟随已选定的声音。
+
+- **Listen** — Both takes share the original five-line script. Each four-second cue begins in a gap between sentences. The waveform uses measured peaks. Neither hovering nor moving keyboard focus starts playback.
+- **Compare** — Select a line to move the playhead. Highlight its interval and name the playback order beside **Compare line**. Play one full cue, switch once, then pause at the original cue. Pause retains the pass. Stop returns to the cue. A manual seek or narrator change cancels the sequence.
+- **Return** — **Jump to final phrase** keeps the prior position. Restore that point in the current voice, even after a comparison. Opening direction notes pauses playback.
+- **Choose** — In DESIGN.md the download follows the preview. In DESIGN.md + UX.md, reveal the download after a deliberate pick. Keep both candidates available, name the selected narrator on the download and allow deselection. The file is always the entire 20-second MP3. Reloading clears the choice.
 
 ## Acceptance
 
-Switch voices midway. Only one sample plays and its place in the sentence is recoverable.
+Pick June, compare the last line starting with Rowan, then download. Both voices should play in sequence and the file should contain June’s entire take.
 
 ### Try the prototype · 本地验证
 
@@ -54,7 +59,8 @@ Open the [gallery](../../../examples/gallery/README.md) at `index.html#elevenlab
 
 1. In either version, choose **June** and check for **June · 00:08**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Jump to final phrase**. Look for **00:16**.
-3. Use **Return to 00:08** to reverse the change. Repeat with the keyboard and on a phone.
+3. Use **Compare line 5** and listen through both readings. Use **Return to 00:08** and verify that the third line is highlighted again.
+4. Choose **Pick June**, switch the player to Rowan and download June. Check the full file against the [embedded MP3](../../../examples/gallery/elevenlabs-audio.js). Repeat with a keyboard and a phone. The [browser checks](../../../tests/elevenlabs.mjs) cover playback and file selection. Judge phrasing by ear.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-elevenlabs) · [Profile](../../../profiles/ai/elevenlabs.md) · [All UX specs](../../README.md#ai)
 

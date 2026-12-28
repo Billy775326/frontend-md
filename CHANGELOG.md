@@ -4,6 +4,8 @@
 
 ### Added
 
+- Audition two English narrators in the ElevenLabs studio. Compare a line in both voices and download a chosen full take offline.
+
 - Try sending a DeepSeek classroom question during a simulated outage. Restore a draft, correct or cancel a queued question and download the delivered exchange.
 
 - Compare Cohere retrieval runs by topic, load matching support results, inspect a missed answer and export the current dataset as CSV.

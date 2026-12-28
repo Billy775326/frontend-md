@@ -151,6 +151,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'elevenlabs'
+    ? repo + '/blob/main/examples/gallery/elevenlabs.js#L' + (read('examples/gallery/elevenlabs.js').split('\n').findIndex(line => line.startsWith('function auditionPage(')) + 1)
     : id === 'deepseek'
     ? repo + '/blob/main/examples/gallery/deepseek.js#L' + (read('examples/gallery/deepseek.js').split('\n').findIndex(line => line.startsWith('function oceanPage(')) + 1)
     : id === 'cohere'

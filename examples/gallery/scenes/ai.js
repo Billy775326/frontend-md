@@ -27,15 +27,15 @@ demo(
   },
 )
 
-demo('elevenlabs', 'One script, two voices', 'June', 'June · 00:08', (s) =>
-  stack(
-    lead('“The afternoon light falls across the empty station.”'),
-    tabs(s, 'Rowan', 'June'),
-    box(
-      wave(s + 1, 40),
-      row(heading((s ? 'June' : 'Rowan') + ' · 00:08'), label('of 00:20 · Simulated playback')),
-    ),
-  ),
+demo(
+  'elevenlabs',
+  'One script, two voices',
+  'June',
+  'June · 00:08',
+  () => {
+    if (state.ux) return ''
+    return auditionPage(state)
+  },
 )
 
 demo('gemini', 'Ask about your files', 'Remove chart.png', 'Ready to send', (s) =>

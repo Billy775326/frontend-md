@@ -42,6 +42,8 @@ The [Claude manuscript](../examples/gallery/journeys/claude.js) stores decisions
 
 The [Cohere evaluation](../examples/gallery/cohere.js) derives scores, topic differences and CSV rows from the same paired sample counts. The gallery owns the active collection. The example keeps an expanded topic per collection and the loaded snapshot ID in local memory. The [HTML export](../scripts/cohere-offline.mjs) uses the gallery renderer and controller. [Browser checks](../tests/cohere.mjs) exercise missing results and a mismatched snapshot.
 
+The [ElevenLabs studio](../examples/gallery/elevenlabs.js) uses one media element for two time-aligned takes. The current preview, saved pick and return point live in the session. The player owns the temporary comparison and releases playback when the gallery changes views. The gallery and [standalone pages](../scripts/elevenlabs-offline.mjs) use the same [embedded MP3s](../examples/gallery/elevenlabs-audio.js) so local downloads keep the playhead intact. The [browser checks](../tests/elevenlabs.mjs) compare downloaded bytes with the selected source.
+
 The [DeepSeek composer](../examples/gallery/deepseek.js) keeps editable text, answer options, a saved draft and a pending question in separate in-memory records. Reconnection consumes one queued copy. Only the delivered question drives the answer and download. The [two standalone pages](../scripts/deepseek-offline.mjs) embed the same cloud image, controls and local replies as the gallery. The [browser checks](../tests/deepseek.mjs) exercise composition events and rapid repeated actions.
 
 ## Documentation and Wiki

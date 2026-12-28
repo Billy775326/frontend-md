@@ -18,7 +18,10 @@ function updateHint() {
   find('#why').textContent = (state.ux ? 'DESIGN.md + UX.md' : 'DESIGN.md') +
     '　/　' + (state.view === 'info' ? page.reference : 'Try · 试一试　' + action)
 }
+let disposeWorkspace
 function draw(origin) {
+  disposeWorkspace?.()
+  disposeWorkspace = undefined
   const page = pageSpecs.get(current.id)
   find('#before').setAttribute('aria-pressed', String(!state.ux))
   find('#after').setAttribute('aria-pressed', String(state.ux))
@@ -49,7 +52,7 @@ function draw(origin) {
   } else {
     scene.innerHTML = renderWorkspace(current, state)
     const bind = workspaceBinding(current.id)
-    if (state.view === 'main' && bind) bind(scene, state, draw)
+    if (state.view === 'main' && bind) disposeWorkspace = bind(scene, state, draw, updateHint)
     else if (state.view === 'main') showCheckpoint(scene.querySelector('.task-surface'), current, state)
     prepareTools(scene, state)
   }

@@ -41,8 +41,8 @@ route('elevenlabs', {
   goal: 'A producer is casting two narrators against the same final phrase and needs the voices aligned in time.',
   exercise: '跳到尾句，交替试听 June 与 Rowan，核对切换前后时间，再回到第八秒。',
   steps: [['Jump to final phrase'], ['June'], ['Rowan', 'Rowan · 00:16'], ['Return to 00:08', '00:08']],
-  after: '.wave',
-  render: (state) => measure('June · playhead', state.alternate ? 16 : 8, 20, 'seconds'),
+  // The live player owns the clock and comparison status.
+  render: () => '',
 })
 
 route('gemini', {
