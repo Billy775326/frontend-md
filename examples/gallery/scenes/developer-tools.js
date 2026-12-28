@@ -73,17 +73,17 @@ demo(
   },
 )
 
-demo('lovable', 'What shall we build?', 'Try a sample', 'Sample outline', (s) =>
-  inset(
-    field('Your brief', 'A reading journal for my book club'),
-    s
-      ? note(
-          heading('Sample outline'),
-          'Garden planner · Beds, planting dates and reminders',
-          back('Back to my brief'),
-        )
-      : box(heading('Your outline'), 'Reading list · Notes · Next meeting', button('Try a sample')),
-  ),
+demo(
+  'lovable',
+  'What shall we build?',
+  'Try a sample',
+  'Sample outline',
+  (step, ux) => {
+    if (ux) return ''
+    // Both editions start with the same editable reading brief.
+    const labels = null
+    return briefStudio(state, labels)
+  },
 )
 
 demo('nuxt', 'Module library', 'Nuxt 4', 'Needs version 3', (s) =>

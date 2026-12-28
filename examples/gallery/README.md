@@ -204,6 +204,12 @@ Open `index.html#jenkins`. Jump to the error, pin it and append three lines twic
 
 打开 `index.html#jenkins`。跳到错误行并固定，连续两次追加三行。检查 082 行位置。读完最新日志，返回错误行并轮换。对比保存的 080–084 和当前下载的 092–099。重新演练，试一次未固定就轮换。
 
+## Lovable · Keep a brief while trying a sample
+
+Open `index.html#lovable`. Edit the book club brief. Try the garden sample, inspect Timing and check its outline. Go back to your brief and exclude Next meeting in your own outline. Simulate a build failure, retry and edit a note in the two-page local prototype.
+
+打开 `index.html#lovable`。修改读书会需求，试用园艺示例，查看时间条件和示例提纲。回到自己的需求，在个人提纲中取消下次会议。模拟一次生成失败，重试后在两页本地原型中编辑笔记。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -216,6 +222,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run lovable:check` | Export `dist/lovable_design.html` and `dist/lovable_design_ux.html`. Check sample isolation, selection, outline changes, failure recovery and editable previews. |
 | `npm run jenkins:check` | Export `dist/jenkins_design.html` and `dist/jenkins_design_ux.html`. Check reading position, follow mode, rotation and the contents of both downloads. |
 | `npm run gitlab:check` | Export `dist/gitlab_design.html` and `dist/gitlab_design_ux.html`. Check prerequisite navigation, stale previews, job order and reused results. |
 | `npm run github:check` | Export `dist/github_design.html` and `dist/github_design_ux.html`. Check linked comments, browser history, independent discussions and record-based focus. |

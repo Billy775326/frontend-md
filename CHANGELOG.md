@@ -4,6 +4,8 @@
 
 ### Added
 
+- Explore a Lovable sample without replacing your brief, choose book club pages and recover an interrupted local preview.
+
 - Diagnose a Jenkins build with growing output, bookmark a five-line excerpt and compare it with the current log after rotation.
 
 - Trace two blocked GitLab jobs, preview their retry order and shrink the plan when another runner finishes the failed test.

@@ -72,7 +72,7 @@ route('lovable', {
     ['Review outline', 'Reading list'],
   ],
   first: true,
-  render: () => hint('Sample project · Your original brief is on hold'),
+  render: () => '',
 })
 
 route('nuxt', {

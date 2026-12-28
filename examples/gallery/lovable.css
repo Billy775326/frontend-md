@@ -1,0 +1,82 @@
+#scene[data-mode][data-kind] .work.lv-studio,#scene .work.lv-studio {
+  --lv-paper:#f7f4ed;--lv-ink:#1c1c1c;--lv-face:"Camera Plain Variable",ui-sans-serif,system-ui,sans-serif;
+  margin:0;padding:0;display:block;max-width:none;width:100%;text-align:left;overflow-wrap:anywhere;
+  background:var(--lv-paper);color:var(--lv-ink);font:400 16px/1.5 var(--lv-face);letter-spacing:0
+}
+#scene .lv-studio * {box-sizing:border-box;min-width:0}
+#scene .lv-studio .brandbar,#scene .lv-row,#scene .lv-pages>div,#scene .lv-sim,#scene .lv-hints {
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between
+}
+#scene .lv-studio .brandbar {
+  width:min(92%,1200px);margin:auto;background:transparent;color:var(--lv-ink);font:400 14px/1.5 var(--lv-face);
+  border:0;border-radius:0;padding:18px 0;letter-spacing:0
+}
+#scene .lv-studio .brandbar:before {display:none}
+#scene .lv-studio strong,#scene .lv-studio label {font:600 16px/1.5 var(--lv-face);color:var(--lv-ink);letter-spacing:0}
+#scene .lv-studio .brandbar strong {display:flex;align-items:center;gap:6px;font-size:25px;letter-spacing:-1.2px}
+#scene .lv-studio .brandbar span {margin-right:auto;padding-left:16px;color:#5f5f5d}
+#scene .lv-studio button {
+  font:400 15px/1.4 var(--lv-face);letter-spacing:0;padding:9px 16px;min-height:44px;margin:0;background:transparent;
+  color:var(--lv-ink);border:1px solid #1c1c1c66;box-shadow:none;border-radius:6px;cursor:pointer
+}
+#scene .lv-studio button:hover {background:#1c1c1c0a}
+#scene .lv-studio button.lv-primary {
+  background:#1c1c1c;color:#fcfbf8;box-shadow:inset 0 .5px #fff3,inset 0 0 0 .5px #0003,0 1px 2px #0001
+}
+#scene .lv-studio button.lv-primary:hover {background:#363532}
+#scene .lv-studio button:active {opacity:.8}
+#scene .lv-studio :focus-visible,#scene .lv-studio textarea:focus {
+  outline:3px solid #3b82f680;outline-offset:3px;box-shadow:0 4px 12px #0000001a
+}
+#scene .lv-studio :is(button,textarea,h2) {scroll-margin-block:100px}
+#scene .lv-center {width:min(90%,690px);padding:52px 0 108px;margin:auto}
+#scene .lv-center>svg {display:block;margin:0 auto 22px}
+#scene .lv-studio h2 {
+  color:var(--lv-ink);font:600 clamp(32px,5.4cqw,60px)/1.08 var(--lv-face);
+  letter-spacing:-.025em;margin:0 0 42px;text-align:center;text-wrap:balance;background:none
+}
+#scene .lv-paper {border:1px solid #d9d6cd;border-radius:16px;padding:28px;background:#fcfbf8}
+#scene .lv-studio p {max-width:none;font:400 16px/1.5 var(--lv-face);color:#1c1c1cd1;margin:0;letter-spacing:0;white-space:pre-wrap}
+#scene .lv-studio .lv-copy {font-size:21px;line-height:1.45;letter-spacing:-.3px;margin:10px 0 24px}
+#scene .lv-studio .lv-copy:first-child {margin-top:0}
+#scene .lv-copy mark {background:#f8e3ac;color:inherit;text-decoration:underline;text-underline-offset:2px;box-decoration-break:clone}
+#scene .lv-studio .lv-caption,#scene .lv-studio .lv-hold p {font-size:15px;color:#5f5f5d}
+#scene .lv-studio .lv-hold {border:0;border-radius:0;padding:0 28px;margin:28px 0 0;background:none;text-align:left;box-shadow:none}
+#scene .lv-hold p {margin-top:6px;max-height:6em;overflow:auto}
+#scene .lv-studio .lv-hold strong {font-size:14px}
+#scene .lv-studio textarea {
+  display:block;resize:vertical;width:100%;max-width:100%;min-height:80px;max-height:45vh;
+  padding:12px 14px;font:400 18px/1.5 var(--lv-face);color:var(--lv-ink);background:#f7f4ed;
+  border:1px solid #e0dcd3;border-radius:6px;margin:12px 0;letter-spacing:0
+}
+#scene .lv-studio textarea[aria-invalid] {border-color:#9c3727}
+#scene .lv-studio [role=alert] {color:#9c3727}
+#scene .lv-row {margin-top:24px;padding-top:20px;border-top:1px solid #eceae4}
+#scene .lv-hints {justify-content:start;gap:8px;margin-bottom:15px}
+#scene .lv-studio .lv-hints button,#scene .lv-studio [data-include] {border-radius:9999px;font-size:14px;padding:8px 15px}
+#scene .lv-studio button[aria-pressed=true] {background:#e8e4d9;border-color:#76736b;font-weight:600}
+#scene .lv-studio .lv-sim {font-size:14px;color:#5f5f5d;margin-top:16px}
+#scene .lv-studio .lv-sim button {font-size:14px;color:#5f5f5d;border:0;padding:7px;text-decoration:underline;text-underline-offset:3px}
+#scene .lv-pages {margin:0 0 12px}
+#scene .lv-pages>div {padding:10px 0;min-height:64px;border-top:1px solid #eceae4}
+#scene .lv-pages span {font-size:14px;color:#5f5f5d}
+@container(max-width:640px){
+  #scene .lv-studio .brandbar span {display:none}
+  #scene .lv-center {padding:28px 0 60px;width:92%}
+  #scene .lv-center>svg {height:79px;width:135px;margin-bottom:16px}
+  #scene .lv-studio h2 {margin-bottom:28px}
+  #scene .lv-studio .lv-copy {font-size:18px}
+  #scene .lv-paper {padding:18px}
+  #scene .lv-studio .lv-hold {padding:0 12px}
+  #scene .lv-row>* {flex:1 1 auto}
+  #scene .lv-studio .lv-sim {justify-content:center;gap:4px}
+}
+@container(max-width:420px){
+  #scene .lv-studio .brandbar {gap:4px}
+  #scene .lv-studio .brandbar strong {font-size:21px}
+  #scene .lv-studio .brandbar button {font-size:14px;padding-inline:10px}
+  #scene .lv-studio .lv-hints button {flex:auto;padding:6px 9px}
+  #scene .lv-row>* {flex-basis:100%}
+  #scene .lv-pages>div {gap:6px}
+  #scene .lv-pages span {width:100%}
+}

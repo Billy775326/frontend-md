@@ -153,6 +153,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'lovable'
+    ? repo + '/blob/main/examples/gallery/lovable.js#L' + (read('examples/gallery/lovable.js').split('\n').findIndex(line => line.startsWith('function briefStudio(')) + 1)
     : id === 'jenkins'
     ? repo + '/blob/main/examples/gallery/jenkins.js#L' + (read('examples/gallery/jenkins.js').split('\n').findIndex(line => line.startsWith('function consoleReview(')) + 1)
     : id === 'gitlab'

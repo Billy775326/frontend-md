@@ -100,17 +100,17 @@ adapt(
   'Review outline',
   'Return to editing',
   '1 · Reading list',
-  (step, active, control, base) =>
-    active
-      ? inset(
-          control,
-          heading(step ? 'Sample outline' : 'Your outline'),
-          ...(step
-            ? ['1 · Beds', '2 · Planting dates', '3 · Reminders']
-            : ['1 · Reading list', '2 · Notes', '3 · Next meeting']
-          ).map(heading),
-        )
-      : inset(base, control),
+  () => {
+    // The sample stays read-only while the personal outline can change.
+    // Both views share the same brief and local preview.
+    const { action, undo } = interactions.get('lovable')
+    return briefStudio(
+      state,
+      {
+        action, undo,
+      },
+    )
+  },
 )
 
 adapt(
