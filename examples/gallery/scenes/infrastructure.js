@@ -46,17 +46,17 @@ demo(
   },
 )
 
-demo('composio', 'Connect a calendar', 'Cancel authorization', 'Disconnected', (s) =>
-  cols(
-    box(heading('Calendar'), label('Account · demo@example.org'), tag('Workspace · Studio')),
-    s
-      ? note(heading('Disconnected'), 'No access granted.', back('Review access'))
-      : box(
-          heading('Requested access'),
-          'Read calendar events and availability.',
-          button('Cancel authorization'),
-        ),
-  ),
+demo(
+  'composio',
+  'Connect a calendar',
+  'Cancel authorization',
+  'Disconnected',
+  // The initial view shows the request before a provider decision.
+  (step, ux) =>
+    ux ? '' : calendarConsent(
+      state,
+      null,
+    ),
 )
 
 demo('databricks', 'Dataset lineage', 'Trace upstream', 'orders_raw', (s) =>

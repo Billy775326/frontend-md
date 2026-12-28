@@ -30,7 +30,7 @@ route('composio', {
   goal: 'A workspace owner wants to back out of a calendar authorization without granting even partial access.',
   exercise: '检查读取范围，取消授权，重新查看账号，核对实际授权状态。',
   steps: [['Review permission scope'], ['Cancel authorization', 'Disconnected'], ['Review access']],
-  render: () => facts('Requested', 'Calendar read', 'Granted', 'None'),
+  render: () => '',
 })
 
 route('databricks', {

@@ -51,17 +51,17 @@ adapt(
   'Review permission scope',
   'Hide scope',
   'Read requested',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        grid([
-          ['Calendar', 'Access'],
-          ['Read', step ? 'None' : 'Read requested'],
-          ['Write', 'None'],
-        ]),
-    ),
+  () => {
+    // Disclosure never changes the provider result.
+    const { action, undo } = interactions.get('composio')
+    return calendarConsent(
+      state,
+      {
+        action,
+        undo,
+      },
+    )
+  },
 )
 
 adapt(

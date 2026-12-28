@@ -1,0 +1,68 @@
+#scene[data-mode][data-kind] .work.cp-consent,#scene .work.cp-consent {
+  --face:"abcDiatype",ui-sans-serif,system-ui,sans-serif;--blue:#0007cd;
+  background:#0f0f0f;color:white;color-scheme:dark;margin:0;padding:0;width:100%;max-width:none;
+  font:400 16px/1.5 var(--face);text-align:left;letter-spacing:0;display:block;overflow-wrap:anywhere
+}
+#scene .cp-consent * {min-width:0;box-sizing:border-box}
+#scene .cp-consent :is(.brandbar,.brandbar strong,.cp-footer,.cp-access div,.cp-pane h3) {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#scene .cp-consent .brandbar {padding:10px max(4%,(100% - 1160px)/2);background:#0f0f0f;color:white;border:0;justify-content:space-between;border-bottom:1px solid #333;margin:0}
+#scene .cp-consent .brandbar:before {display:none}
+#scene .cp-consent .brandbar strong {font:600 25px/1 var(--face);letter-spacing:-1px;gap:6px}
+#scene .cp-consent button,#brief.composio-notes button {
+  border:1px solid #484848;background:#222;border-radius:8px;min-height:44px;cursor:pointer;box-shadow:none;
+  padding:10px 16px;font:500 14px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:0;color:white;
+  margin:0;scroll-margin-block:80px
+}
+#scene .cp-consent button:hover,#brief.composio-notes button:hover {background:#333;border-color:#888}
+#scene .cp-consent button:active,#brief.composio-notes button:active {background:#414141}
+#scene .cp-consent button.cp-blue {background:var(--blue);border-color:#454aff}
+#scene .cp-consent button.cp-blue:hover {background:#1a26ff}
+#scene .cp-consent button.cp-blue:active {background:#0005a3}
+#scene .cp-consent button:focus-visible,#brief.composio-notes button:focus-visible {outline:2px solid #00d4ff;outline-offset:3px}
+#scene .cp-consent button[aria-expanded=true] {background:#1b2147;border-color:#7383ff}
+#scene .cp-body {margin:auto;width:min(92%,960px);padding:40px 0 64px}
+#scene .cp-consent small {display:block;text-align:center;font:400 15px/1.5 var(--face);color:#bcbcbc}
+#scene .cp-consent h2 {text-align:center;margin:8px 0 36px;font:500 clamp(34px,5.5cqw,68px)/1.08 var(--face);letter-spacing:-.055em;color:white}
+#scene .cp-grid {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:28px;
+  border:1px solid #282834;border-radius:16px;background:radial-gradient(ellipse at center,#1a26ff 0%,#000796 16%,#000 65%);
+  box-shadow:0 0 48px #0007cd38
+}
+#scene .cp-consent .cp-pane {padding:20px;display:flex;flex-direction:column;align-items:start;gap:10px;background:#181818;color:#bcbcbc;border:1px solid #333;border-radius:12px;font:400 15px/1.5 var(--face)}
+#scene .cp-consent .cp-pane h3 {margin:0 0 4px;font:500 14px/1.4 var(--face);letter-spacing:0;color:#bbb}
+#scene .cp-pane h3 span {font:400 13px monospace;color:#999}
+#scene .cp-pane strong {font:500 21px/1.3 var(--face);letter-spacing:-.03em;color:#fff}
+#scene .cp-consent .cp-pane code,#scene .cp-consent .cp-pane pre {background:none;border:0;margin:0;padding:0;color:#b0b8ff;font:400 14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#scene .cp-pane button {margin-top:auto}
+#scene .cp-breakdown,#scene .cp-result {display:grid;gap:8px;width:100%}
+#scene .cp-breakdown {display:block}
+#scene .cp-breakdown span {display:block}
+#scene .cp-access {padding-top:8px;border-top:1px solid #404040;margin-top:4px}
+#scene .cp-consent .cp-access div {justify-content:space-between}
+#scene .cp-pane b {font-weight:500;color:white}
+#scene .cp-result[data-phase=linked] strong {color:#33d17a}
+#scene .cp-result[data-phase=unknown] strong {color:#ffca82}
+#scene .cp-consent .cp-footer {margin-top:24px}
+#scene .cp-footer span {color:#aaa;font-size:14px;margin-right:auto}
+#scene .cp-consent dialog,#brief.composio-notes {margin:auto;border:1px solid #444;border-radius:16px;background:#181818;color:white;font:400 16px/1.5 system-ui,sans-serif;padding:24px;width:min(92%,456px);max-height:90dvh;overflow:auto}
+#scene .cp-consent dialog::backdrop,#brief.composio-notes::backdrop {background:#000b}
+#scene .cp-consent dialog h3 {margin:0 0 12px;color:white;font:500 25px/1.2 var(--face);letter-spacing:-.035em}
+#scene .cp-consent dialog p {color:#ccc;margin:16px 0;font:400 16px/1.5 var(--face)}
+#scene .cp-consent dialog button {margin:4px 8px 4px 0}
+#scene .cp-sim {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid #444;margin-top:16px;padding-top:12px;font-size:14px;color:#bbb}
+#scene .cp-consent [data-confirm-revoke] {border-color:#ff7777;color:#ffb2b2}
+@container (max-width:740px) {
+  #scene .cp-grid {grid-template-columns:1fr;gap:12px;padding:12px}
+  #scene .cp-body {padding:24px 0 36px}
+  #scene .cp-consent h2 {margin-bottom:24px}
+  #scene .cp-consent .cp-pane {padding:16px;gap:8px}
+  #scene .cp-consent .brandbar strong {font-size:19px}
+  #scene .cp-consent .brandbar button {padding-inline:8px}
+}
+@container (max-width:540px) {
+  #scene .cp-consent .cp-body .cp-footer {display:grid;text-align:center}
+  #scene .cp-consent .cp-footer span {margin:0}
+  #scene .cp-consent dialog button {width:100%;margin-inline:0}
+  #scene .cp-consent dialog .cp-sim {display:grid}
+}
+#scene .cp-preview {display:grid;gap:4px;padding:12px;margin-block:12px;background:#101010;color:#ccc;border-radius:8px;font-size:14px}

@@ -294,6 +294,12 @@ Open `index.html#clickhouse`. Sort by rows and compare q93 with q71. Sort by tim
 
 打开 `index.html#clickhouse`，按扫描量排序，对比 q93 和 q71。按耗时排序后核对 SQL。切换到最近 15 分钟，恢复一小时范围后重新选中 q71。
 
+## Composio · Inspect a calendar grant
+
+Open `index.html#composio`. Preview the busy intervals, cancel and check both permissions. Review access, switch accounts and interrupt the callback. Check provider status before reconnecting, testing and revoking.
+
+打开 `index.html#composio`，预览忙闲时段，取消后核对读写权限。重新查看并切换账号，模拟回调中断，先核实服务商状态，再连接、测试和撤销。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -306,6 +312,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run composio:check` | Export `dist/composio_design.html` and `dist/composio_design_ux.html`. Verify account changes, consent dialogs, uncertain callbacks and revocation. |
 | `npm run clickhouse:check` | Export `dist/clickhouse_design.html` and `dist/clickhouse_design_ux.html`. Check query identity, independent scales, filtering and historical details. |
 | `npm run circleci:check` | Export `dist/circleci_design.html` and `dist/circleci_design_ux.html`. Verify pinned failures, pending retries, cancellations and independent commit histories. |
 | `npm run algolia:check` | Export `dist/algolia_design.html` and `dist/algolia_design_ux.html`. Check rank movement, query changes, score details and empty results. |
