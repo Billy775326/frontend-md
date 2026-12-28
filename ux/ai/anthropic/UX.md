@@ -47,7 +47,7 @@ Give participants the mobile question without naming the link. Record the answer
 
 ## Control choice and limits · 控件与适用边界
 
-[Reading in context · 连续阅读](../../../patterns/layout/reading.md)　Open a short source under its numbered sentence in the ivory column. For a methods appendix spanning several pages, offer a separate reading route with a return link to that finding.
+[Reading in context · 连续阅读](../../../patterns/layout/reading.md)　Open a short source under its numbered sentence in the ivory column. For a methods appendix spanning several pages, offer a separate reading route with a return link to that finding. See [research brief states](https://github.com/Billy775326/frontend-md/blob/main/ux/ai/anthropic/DESIGN.md).
 
 短引证随句展开。长附录单独阅读，返回时定位原论点。
 

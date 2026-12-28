@@ -4,6 +4,8 @@
 
 ### Added
 
+- Review the visual states of Anthropic citations, missing evidence and saved notes alongside the reading workflow.
+
 - Test a shared string reader against two fictional xAI release samples. Edit JSON, try an adapter and switch versions without losing either draft.
 
 - Inspect a timeout in the VoltAgent replay. Keep the selected event through a disconnect, recover a gap and export a filtered snapshot after resuming.
