@@ -166,18 +166,18 @@ demo(
   },
 )
 
-demo('svelte', 'A lesson in state', 'Reset counter', 'Count · 0', (s) =>
-  stack(
-    lead('Each example has its own starting point.'),
-    cols(
-      box(
-        heading(s ? 'Count · 0' : 'Count · 7'),
-        code(s ? 'let count = 0' : 'let count = 7'),
-        flip(s, 'Reset counter', 'Restore local edits'),
-      ),
-      box(heading('Greeting'), field('Your second exercise', 'Good morning'), label('Independent draft')),
-    ),
-  ),
+demo(
+  'svelte',
+  'A lesson in state',
+  'Reset counter',
+  'Count · 0',
+  (step, ux) => {
+    if (ux) return ''
+    return liveLesson(
+      state,
+      null,
+    )
+  },
 )
 
 demo('tailwindcss', 'Responsive grid', 'Wide · 840 px', 'Three columns', (s) =>

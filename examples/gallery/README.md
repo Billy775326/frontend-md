@@ -246,6 +246,12 @@ Open `index.html#superhuman`. View the March invoice and archive it. Check All m
 
 打开 `index.html#superhuman`，查看三月发票并归档，在全部邮件找到 NS-031 并撤销。再从全部发票归档 Paper Club，从未读视图归档 North Studio，回到全部邮件先恢复 Paper Club。可在撤销前模拟同步失败并重试。
 
+## Svelte · Keep two experiments independent
+
+Open `index.html#svelte`. Set the counter to 42, add one and write a new quoted greeting. Reset the counter, run the starter and preview the original greeting. Restore both exercises. Look for 42 in the editor, 43 in the result and your exact greeting. Remove a closing quote and try the counter again.
+
+打开 `index.html#svelte`，把初值设为 42、递增一次并改写问候语。重置并运行起始计数器，预览默认问候语。恢复两题，代码应为 42，结果为 43，问候语原样保留。删除末尾引号后再试计数器。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -258,6 +264,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run svelte:check` | Export `dist/svelte_design.html` and `dist/svelte_design_ux.html`. Exercise independent drafts, starter previews, invalid input and recovery. |
 | `npm run superhuman:check` | Export `dist/superhuman_design.html` and `dist/superhuman_design_ux.html`. Check last-message focus, per-invoice undo, filter restoration and failed sync. |
 | `npm run storybook:check` | Export `dist/storybook_design.html` and `dist/storybook_design_ux.html`. Check canvas sizing, story navigation, copied links, portable files and upload recovery. |
 | `npm run retool:check` | Export `dist/retool_design.html` and `dist/retool_design_ux.html`. Check row identity, blank policies, missing fields and the downloaded mapping. |

@@ -223,8 +223,8 @@ adapt(
   'Preview default greeting',
   'Recover my greeting',
   'Starter · Good morning',
-  (step, active, control, base) =>
-    stack(active ? base.replace(/<label>.*?<\/label>/, 'Starter · Good morning') : base, control),
+  () =>
+    liveLesson(state, interactions.get('svelte')),
 )
 
 adapt(

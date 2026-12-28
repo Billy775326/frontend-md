@@ -144,7 +144,7 @@ route('svelte', {
     ['Restore local edits'],
   ],
   first: true,
-  render: () => facts('Reset scope', 'Counter', 'Greeting', 'Independent draft'),
+  render: () => '',
 })
 
 route('tailwindcss', {
