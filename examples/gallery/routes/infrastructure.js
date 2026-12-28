@@ -43,7 +43,7 @@ route('databricks', {
     ['Back to clean_orders · v4', 'clean_orders'],
   ],
   first: true,
-  render: () => trail('orders_raw · v2', 'Job 12', 'clean_orders · v4', 0),
+  render: () => '',
 })
 
 route('docker', {

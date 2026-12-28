@@ -71,15 +71,15 @@ adapt(
   'Show job path',
   'Hide job path',
   '28 → sales_daily',
-  (step, active, control, base) =>
-    stack(
-      control,
-      active &&
-        code(
-          (step ? 'orders_raw@v2 → 12 → clean_orders@v4\n' : '') + 'clean_orders@v4 → 28 → sales_daily@v8',
-        ),
-      base,
-    ),
+  () => {
+    const labels = interactions.get('databricks')
+
+    // Changing the disclosure must keep the same report revision.
+    return datasetLineage(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

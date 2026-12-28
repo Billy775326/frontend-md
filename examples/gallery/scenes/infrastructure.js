@@ -59,15 +59,15 @@ demo(
     ),
 )
 
-demo('databricks', 'Dataset lineage', 'Trace upstream', 'orders_raw', (s) =>
-  stack(
-    row(tag('sales_daily · v8'), '←', tag('clean_orders · v4'), s ? '← orders_raw' : ''),
-    note(
-      heading(s ? 'orders_raw · v2' : 'clean_orders · v4'),
-      label(s ? 'Ingest job 12' : 'Transform job 28'),
-      flip(s, 'Trace upstream', 'Back to clean_orders · v4'),
-    ),
-  ),
+demo(
+  'databricks',
+  'Dataset lineage',
+  'Trace upstream',
+  'orders_raw',
+  (step, ux) =>
+    ux ? '' : datasetLineage(
+      state,
+      null),
 )
 
 demo('docker', 'Choose an image', 'ARM64', 'sha256:1f9d', (s) =>

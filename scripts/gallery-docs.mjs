@@ -67,6 +67,7 @@ const renderers = new Map([
   ['circleci', 'retryHistory'],
   ['clickhouse', 'queryActivity'],
   ['composio', 'calendarConsent'],
+  ['databricks', 'datasetLineage'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

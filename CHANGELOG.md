@@ -4,6 +4,8 @@
 
 ### Added
 
+- Trace versioned Databricks jobs across two report snapshots and preserve the authorized path when a source is restricted.
+
 - Preview calendar access in Composio, verify an interrupted connection and clear sample results when revoking access.
 
 - Compare elapsed time and scan volume in the ClickHouse query log. Keep the inspected SQL identifiable across sorting and filtering.
