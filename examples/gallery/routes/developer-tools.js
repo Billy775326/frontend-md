@@ -121,8 +121,8 @@ route('storybook', {
   exercise: '扩大画布，选错误变体，缩回窄屏，核对链接中仍然是错误状态。',
   steps: [['Use 640 px canvas'], ['Error variant', 'state=error&w=640'], ['Use 360 px canvas', 'w=360']],
   first: true,
-  render: (state) =>
-    facts('Story', 'Upload', 'Variant', 'Error', 'Canvas', state.alternate ? '640 px' : '360 px'),
+  render: () =>
+    '',
 })
 
 route('superhuman', {

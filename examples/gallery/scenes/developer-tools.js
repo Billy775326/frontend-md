@@ -137,19 +137,19 @@ demo(
   },
 )
 
-demo('storybook', 'Button stories', 'Error variant', 'Retry upload', (s) =>
-  cols(
-    box(
-      label('Components / Upload'),
-      tabs(s, 'Default', 'Error variant'),
-      code(s ? '?state=error&w=360' : '?state=idle&w=360'),
-    ),
-    note(
-      label('Canvas · 360 px'),
-      heading(s ? 'Retry upload' : 'Choose file'),
-      s ? 'Upload interrupted. Your file is retained.' : 'Ready for a PDF.',
-    ),
-  ),
+demo(
+  'storybook',
+  'Upload stories',
+  'Error variant',
+  'Retry upload',
+  (step, ux) => {
+    if (ux) return ''
+    // Both editions expose the same interactive upload states.
+    return storyCanvas(
+      state,
+      null,
+    )
+  },
 )
 
 demo('superhuman', 'Inbox · Invoices', 'Archive', 'No invoices left', (s) =>

@@ -234,6 +234,12 @@ Open `index.html#retool`. Choose Billing city, compare the two fields and add th
 
 打开 `index.html#retool`。选择开票城市，比较地址并加入同城和空值样本。倒序排列，启用居住城市回退并核对下载的映射。模拟开票字段缺失，确认暂停导出，直至恢复字段或选择其他有效来源。
 
+## Storybook · Hand off a reproducible component state
+
+Open `index.html#storybook`. Set the canvas to 640 px and choose Error variant. Hide the stories, copy the link and open it in another tab. Check the width and retry the upload. For a different file path, use **Save example** in `storybook_design_ux.html` and hand off the downloaded HTML.
+
+打开 `index.html#storybook`，把画布设为 640 像素后选择错误变体。收起目录，复制链接到新标签页，核对宽度并重试。文件路径不同时，在 `storybook_design_ux.html` 中用 **Save example** 保存 HTML 交接。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -246,6 +252,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run storybook:check` | Export `dist/storybook_design.html` and `dist/storybook_design_ux.html`. Check canvas sizing, story navigation, copied links, portable files and upload recovery. |
 | `npm run retool:check` | Export `dist/retool_design.html` and `dist/retool_design_ux.html`. Check row identity, blank policies, missing fields and the downloaded mapping. |
 | `npm run replit:check` | Export `dist/replit_design.html` and `dist/replit_design_ux.html`. Check setup, lost responses, workspace isolation and the running JSON snapshot. |
 | `npm run raycast:check` | Export `dist/raycast_design.html` and `dist/raycast_design_ux.html`. Check command focus, filtering, arithmetic previews, launch counts and shortcut recovery. |

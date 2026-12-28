@@ -190,15 +190,15 @@ adapt(
   'Use 640 px canvas',
   'Use 360 px canvas',
   'w=640',
-  (step, active, control, base) =>
-    stack(
-      control,
-      '<div style="max-width:' +
-        (active ? 640 : 360) +
-        'px">' +
-        (active ? base.replaceAll('360', '640') : base) +
-        '</div>',
-    ),
+  () => {
+    const { action, undo } = interactions.get('storybook')
+
+    // A width change keeps the active upload variant.
+    return storyCanvas(
+      state,
+      { action, undo },
+    )
+  },
 )
 
 adapt(

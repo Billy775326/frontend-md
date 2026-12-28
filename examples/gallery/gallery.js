@@ -120,6 +120,7 @@ function openExample() {
   find('#decision').textContent = current.summary
   drafts.clear()
   state = { ...fresh(), ux: state.ux }
+  if (current.id === 'storybook') restoreStory(state, true)
   draw()
   filter()
   const link = list.querySelector('[aria-current]')

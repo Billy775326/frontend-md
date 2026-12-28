@@ -4,6 +4,8 @@
 
 ### Added
 
+- Reopen a Storybook upload state at the same canvas width from a link or a portable offline example.
+
 - Compare Retool city bindings by account, handle empty and missing fields separately and download the mapping without customer records.
 
 - Retry the Replit notebook service without creating another workspace and compare the current draft with the running response.
