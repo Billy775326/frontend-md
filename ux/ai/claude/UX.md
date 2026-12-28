@@ -45,9 +45,9 @@ Ask a writer to make the passage shorter while retaining first-person narration.
 
 ## Control choice and limits · 控件与适用边界
 
-[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Let a writer audition one change against the surrounding serif paragraph. Move to a revision history when overlapping edits make an individual undo ambiguous.
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Let a writer audition one change against the surrounding serif paragraph. Clear the rewrite to check the [disabled controls](https://github.com/Billy775326/frontend-md/blob/main/ux/ai/claude/DESIGN.md). Apply and preview stay inactive until the writer enters text. Cancel remains available. Move to a revision history when overlapping edits make an individual undo ambiguous.
 
-段内试读、逐条撤销。多处修改重叠时改用版本对照。
+段内试读、逐条撤销。清空改写后，应用和试读变为暖灰色并禁用，取消仍可使用。输入有效文字后再试读。多处修改重叠时改用版本对照。
 
 ## Design preservation · 视觉保护
 
