@@ -4,7 +4,7 @@ route('algolia', {
   exercise: '显示位次变化，调高标题权重，找出上升两位的结果，再恢复原排序。',
   steps: [['Show movement'], ['Boost title', 'Moved up 2'], ['Use baseline', 'No rank changes']],
   first: true,
-  render: () => compareValues('Trail bag · position', '03', '01'),
+  render: () => '',
 })
 
 route('circleci', {

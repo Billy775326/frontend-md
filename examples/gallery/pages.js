@@ -342,7 +342,7 @@ page('algolia', 'desk', 6,
   "Studio / Product index",
   "Test a ranking change against the current results.",
   "Query settings",
-  "Search term · Trail bag.",
+  "Search term · Start with trail bag or try soft case.",
   "Ranking · Compare title matches with the default order.",
   "Records · Three products in the preview index.",
 )

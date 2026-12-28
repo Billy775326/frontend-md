@@ -1,17 +1,17 @@
-demo('algolia', 'Search ranking lab', 'Boost title', 'Moved up 2', (s) =>
-  stack(
-    note(heading('Query · “trail bag”')),
-    flip(s, 'Boost title', 'Use baseline'),
-    grid(
-      [
-        ['Product', 'Baseline', 'Preview'],
-        ['Day pack', '01', s ? '02' : '01'],
-        ['Soft case', '02', s ? '03' : '02'],
-        ['Trail bag', '03', s ? '01 · Moved up 2' : '03'],
-      ],
-      s ? 3 : -1,
-    ),
-  ),
+demo(
+  'algolia',
+  'Search ranking lab',
+  'Boost title',
+  'Moved up 2',
+  (step, ux) => {
+    if (ux) return ''
+
+    // Both editions rank the same inventory for the committed query.
+    return rankingLab(
+      state,
+      null,
+    )
+  },
 )
 
 demo('circleci', 'Test history', 'Run again', 'Attempt 2 passed', (s) =>

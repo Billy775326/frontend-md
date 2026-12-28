@@ -5,13 +5,13 @@ adapt(
   'Show movement',
   'Hide movement',
   'No rank changes',
-  (step, active, control, base) =>
-    stack(
-      row(control, label('Preview versus baseline')),
-      base,
-      active &&
-        (step ? row(tag('Day pack ↓1'), tag('Soft case ↓1'), tag('Trail bag ↑2')) : 'No rank changes'),
-    ),
+  () => {
+    const labels = interactions.get('algolia')
+    return rankingLab(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

@@ -22,6 +22,56 @@ function sourceURL(file, call, id) {
   assert(line >= 0, 'Missing ' + id + ' in ' + file)
   return repo + '/blob/main/' + file + '#L' + (line + 1)
 }
+// Resolve links to the actual renderer so Wiki examples can point to the relevant code.
+const renderers = new Map([
+  ['character', 'travelPage'],
+  ['cohere', 'retrievalPage'],
+  ['deepseek', 'oceanPage'],
+  ['elevenlabs', 'auditionPage'],
+  ['gemini', 'pilotPage'],
+  ['huggingface', 'atlasPage'],
+  ['jobright', 'portlandPage'],
+  ['langchain', 'railPage'],
+  ['midjourney', 'lakeBoard'],
+  ['minimax', 'studioPage'],
+  ['mistral.ai', 'alpinePage'],
+  ['ollama', 'llamaPage'],
+  ['openai', 'archivePage'],
+  ['opencode.ai', 'manualPage'],
+  ['perplexity', 'leafPage'],
+  ['replicate', 'ridgePage'],
+  ['runwayml', 'shotPage'],
+  ['together.ai', 'capacityPage'],
+  ['v0', 'revisionPage'],
+  ['voltagent', 'tracePage'],
+  ['x.ai', 'releasePage'],
+  ['bitbucket', 'atlasReview'],
+  ['cursor', 'patchReview'],
+  ['expo', 'deviceHandoff'],
+  ['github', 'issueThread'],
+  ['gitlab', 'pipelineReview'],
+  ['jenkins', 'consoleReview'],
+  ['lovable', 'briefStudio'],
+  ['nuxt', 'moduleLibrary'],
+  ['raycast', 'launcher'],
+  ['replit', 'notebookStudio'],
+  ['retool', 'mappingStudio'],
+  ['storybook', 'storyCanvas'],
+  ['superhuman', 'invoiceDesk'],
+  ['svelte', 'liveLesson'],
+  ['tailwindcss', 'gridLab'],
+  ['vercel', 'deploymentReview'],
+  ['vite', 'buildReport'],
+  ['warp', 'commandHistory'],
+  ['algolia', 'rankingLab'],
+])
+function workspaceSource(id) {
+  const file = 'examples/gallery/' + id + '.js'
+  const start = 'function ' + renderers.get(id) + '('
+  const line = read(file).split('\n').findIndex(text=>text.startsWith(start))
+  assert(line >= 0, 'Missing renderer for ' + id)
+  return repo + '/blob/main/' + file + '#L' + (line + 1)
+}
 const browser = await chromium.launch()
 let examples
 try {
@@ -153,84 +203,7 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
-    : id === 'warp'
-    ? repo + '/blob/main/examples/gallery/warp.js#L' + (read('examples/gallery/warp.js').split('\n').findIndex(line => line.startsWith('function commandHistory(')) + 1)
-    : id === 'vite'
-    ? repo + '/blob/main/examples/gallery/vite.js#L' + (read('examples/gallery/vite.js').split('\n').findIndex(line => line.startsWith('function buildReport(')) + 1)
-    : id === 'vercel'
-    ? repo + '/blob/main/examples/gallery/vercel.js#L' + (read('examples/gallery/vercel.js').split('\n').findIndex(line => line.startsWith('function deploymentReview(')) + 1)
-    : id === 'tailwindcss'
-    ? repo + '/blob/main/examples/gallery/tailwindcss.js#L' + (read('examples/gallery/tailwindcss.js').split('\n').findIndex(line => line.startsWith('function gridLab(')) + 1)
-    : id === 'svelte'
-    ? repo + '/blob/main/examples/gallery/svelte.js#L' + (read('examples/gallery/svelte.js').split('\n').findIndex(line => line.startsWith('function liveLesson(')) + 1)
-    : id === 'superhuman'
-    ? repo + '/blob/main/examples/gallery/superhuman.js#L' + (read('examples/gallery/superhuman.js').split('\n').findIndex(line => line.startsWith('function invoiceDesk(')) + 1)
-    : id === 'storybook'
-    ? repo + '/blob/main/examples/gallery/storybook.js#L' + (read('examples/gallery/storybook.js').split('\n').findIndex(line => line.startsWith('function storyCanvas(')) + 1)
-    : id === 'retool'
-    ? repo + '/blob/main/examples/gallery/retool.js#L' + (read('examples/gallery/retool.js').split('\n').findIndex(line => line.startsWith('function mappingStudio(')) + 1)
-    : id === 'replit'
-    ? repo + '/blob/main/examples/gallery/replit.js#L' + (read('examples/gallery/replit.js').split('\n').findIndex(line => line.startsWith('function notebookStudio(')) + 1)
-    : id === 'raycast'
-    ? repo + '/blob/main/examples/gallery/raycast.js#L' + (read('examples/gallery/raycast.js').split('\n').findIndex(line => line.startsWith('function launcher(')) + 1)
-    : id === 'nuxt'
-    ? repo + '/blob/main/examples/gallery/nuxt.js#L' + (read('examples/gallery/nuxt.js').split('\n').findIndex(line => line.startsWith('function moduleLibrary(')) + 1)
-    : id === 'lovable'
-    ? repo + '/blob/main/examples/gallery/lovable.js#L' + (read('examples/gallery/lovable.js').split('\n').findIndex(line => line.startsWith('function briefStudio(')) + 1)
-    : id === 'jenkins'
-    ? repo + '/blob/main/examples/gallery/jenkins.js#L' + (read('examples/gallery/jenkins.js').split('\n').findIndex(line => line.startsWith('function consoleReview(')) + 1)
-    : id === 'gitlab'
-    ? repo + '/blob/main/examples/gallery/gitlab.js#L' + (read('examples/gallery/gitlab.js').split('\n').findIndex(line => line.startsWith('function pipelineReview(')) + 1)
-    : id === 'github'
-    ? repo + '/blob/main/examples/gallery/github.js#L' + (read('examples/gallery/github.js').split('\n').findIndex(line => line.startsWith('function issueThread(')) + 1)
-    : id === 'expo'
-    ? repo + '/blob/main/examples/gallery/expo.js#L' + (read('examples/gallery/expo.js').split('\n').findIndex(line => line.startsWith('function deviceHandoff(')) + 1)
-    : id === 'cursor'
-    ? repo + '/blob/main/examples/gallery/cursor.js#L' + (read('examples/gallery/cursor.js').split('\n').findIndex(line => line.startsWith('function patchReview(')) + 1)
-    : id === 'bitbucket'
-    ? repo + '/blob/main/examples/gallery/bitbucket.js#L' + (read('examples/gallery/bitbucket.js').split('\n').findIndex(line => line.startsWith('function atlasReview(')) + 1)
-    : id === 'x.ai'
-    ? repo + '/blob/main/examples/gallery/x.ai.js#L' + (read('examples/gallery/x.ai.js').split('\n').findIndex(line => line.startsWith('function releasePage(')) + 1)
-    : id === 'voltagent'
-    ? repo + '/blob/main/examples/gallery/voltagent.js#L' + (read('examples/gallery/voltagent.js').split('\n').findIndex(line => line.startsWith('function tracePage(')) + 1)
-    : id === 'v0'
-    ? repo + '/blob/main/examples/gallery/v0.js#L' + (read('examples/gallery/v0.js').split('\n').findIndex(line => line.startsWith('function revisionPage(')) + 1)
-    : id === 'together.ai'
-    ? repo + '/blob/main/examples/gallery/together.ai.js#L' + (read('examples/gallery/together.ai.js').split('\n').findIndex(line => line.startsWith('function capacityPage(')) + 1)
-    : id === 'runwayml'
-    ? repo + '/blob/main/examples/gallery/runwayml.js#L' + (read('examples/gallery/runwayml.js').split('\n').findIndex(line => line.startsWith('function shotPage(')) + 1)
-    : id === 'replicate'
-    ? repo + '/blob/main/examples/gallery/replicate.js#L' + (read('examples/gallery/replicate.js').split('\n').findIndex(line => line.startsWith('function ridgePage(')) + 1)
-    : id === 'perplexity'
-    ? repo + '/blob/main/examples/gallery/perplexity.js#L' + (read('examples/gallery/perplexity.js').split('\n').findIndex(line => line.startsWith('function leafPage(')) + 1)
-    : id === 'opencode.ai'
-    ? repo + '/blob/main/examples/gallery/opencode.ai.js#L' + (read('examples/gallery/opencode.ai.js').split('\n').findIndex(line => line.startsWith('function manualPage(')) + 1)
-    : id === 'openai'
-    ? repo + '/blob/main/examples/gallery/openai.js#L' + (read('examples/gallery/openai.js').split('\n').findIndex(line => line.startsWith('function archivePage(')) + 1)
-    : id === 'ollama'
-    ? repo + '/blob/main/examples/gallery/ollama.js#L' + (read('examples/gallery/ollama.js').split('\n').findIndex(line => line.startsWith('function llamaPage(')) + 1)
-    : id === 'mistral.ai'
-    ? repo + '/blob/main/examples/gallery/mistral.ai.js#L' + (read('examples/gallery/mistral.ai.js').split('\n').findIndex(line => line.startsWith('function alpinePage(')) + 1)
-    : id === 'minimax'
-    ? repo + '/blob/main/examples/gallery/minimax.js#L' + (read('examples/gallery/minimax.js').split('\n').findIndex(line => line.startsWith('function studioPage(')) + 1)
-    : id === 'midjourney'
-    ? repo + '/blob/main/examples/gallery/midjourney.js#L' + (read('examples/gallery/midjourney.js').split('\n').findIndex(line => line.startsWith('function lakeBoard(')) + 1)
-    : id === 'langchain'
-    ? repo + '/blob/main/examples/gallery/langchain.js#L' + (read('examples/gallery/langchain.js').split('\n').findIndex(line => line.startsWith('function railPage(')) + 1)
-    : id === 'jobright'
-    ? repo + '/blob/main/examples/gallery/jobright.js#L' + (read('examples/gallery/jobright.js').split('\n').findIndex(line => line.startsWith('function portlandPage(')) + 1)
-    : id === 'huggingface'
-    ? repo + '/blob/main/examples/gallery/huggingface.js#L' + (read('examples/gallery/huggingface.js').split('\n').findIndex(line => line.startsWith('function atlasPage(')) + 1)
-    : id === 'gemini'
-    ? repo + '/blob/main/examples/gallery/gemini.js#L' + (read('examples/gallery/gemini.js').split('\n').findIndex(line => line.startsWith('function pilotPage(')) + 1)
-    : id === 'elevenlabs'
-    ? repo + '/blob/main/examples/gallery/elevenlabs.js#L' + (read('examples/gallery/elevenlabs.js').split('\n').findIndex(line => line.startsWith('function auditionPage(')) + 1)
-    : id === 'deepseek'
-    ? repo + '/blob/main/examples/gallery/deepseek.js#L' + (read('examples/gallery/deepseek.js').split('\n').findIndex(line => line.startsWith('function oceanPage(')) + 1)
-    : id === 'cohere'
-    ? repo + '/blob/main/examples/gallery/cohere.js#L' + (read('examples/gallery/cohere.js').split('\n').findIndex(line => line.startsWith('function retrievalPage(')) + 1)
-    : id === 'character'
-    ? repo + '/blob/main/examples/gallery/character.js#L' + (read('examples/gallery/character.js').split('\n').findIndex(line => line.startsWith('function travelPage(')) + 1)
+    : renderers.has(id) ? workspaceSource(id)
     : sourceURL('examples/gallery/scenes/' + group + '.js', 'demo', id)
   sample.proposal = firstLine('Proposed interaction')
   sample.evidence = firstLine('Visual evidence')

@@ -1,0 +1,66 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { chromium } from 'playwright'
+
+// Only local workspaces with a self-contained renderer and binding use this shell.
+const pages = new Map([
+  ['algolia', {render:'rankingLab', bind:'bindRankingLab', title:'Search ranking lab · Algolia', back:'Back to rankings'}],
+])
+const id = process.argv[2]
+if (!pages.has(id)) throw new Error('Unknown offline workspace')
+const config = pages.get(id)
+const dir = new URL('../examples/gallery/', import.meta.url)
+const read = file=>readFileSync(new URL(file, dir),'utf8')
+const browser = await chromium.launch()
+try {
+  const page = await browser.newPage({offline:true})
+  await page.goto(new URL('index.html#'+id,dir).href)
+  const {reference,notes,labels} = await page.evaluate(id=>{
+    const {reference,entries} = pageSpecs.get(id)
+    const {action,undo} = interactions.get(id)
+    const notes = entries.map(({title,content})=>
+      `<p><strong>${plain(title)}</strong> · ${plain(content)}</p>`).join('')
+    return {reference:plain(reference),notes,labels:{action,undo}}
+  },id)
+  mkdirSync('dist',{recursive:true})
+  for (const ux of [false,true]) {
+    const html = `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>${config.title}</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0}
+#scene {container-type:inline-size;overflow-wrap:anywhere}
+#brief {width:min(92%,460px);padding:24px}
+#brief::backdrop {background:#13142555}
+#brief h2 {margin:0}
+#brief button {padding:12px 18px;cursor:pointer;min-height:44px}
+${read(id+'.css')}
+</style>
+<main id="scene"></main>
+<dialog id="brief" class="${id}-notes" aria-labelledby="brief-title">
+  <h2 id="brief-title">${reference}</h2>
+  ${notes}
+  <form method="dialog"><button autofocus>${config.back}</button></form>
+</dialog>
+<script>
+'use strict'
+${read(id+'.js')}
+const state = { step:0, ux:${ux}, flow:{}, alternate:false }
+const scene = document.querySelector('#scene')
+let dispose
+function draw() {
+  dispose?.()
+  scene.innerHTML = ${config.render}(state,${JSON.stringify(labels)})
+  dispose = ${config.bind}(scene,state,draw)
+  scene.querySelector('[data-view]').onclick = ()=>document.querySelector('#brief').showModal()
+}
+draw()
+</script>
+</html>`
+    writeFileSync('dist/'+id+'_design'+(ux?'_ux':'')+'.html',html)
+  }
+} finally {
+  await browser.close()
+}

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare Algolia title bonuses against a fixed baseline, inspect displaced products and start fresh on a new query.
+
 - Recall a Warp command into an editable prompt, check its working directory and review a local simulation without executing a shell command.
 
 - Inspect Vite build phases by keyboard, compare absolute time with share across two traces and recover missing timing data.
