@@ -14,7 +14,7 @@
   background:transparent; color:inherit; cursor:pointer; scroll-margin-block:84px
 }
 #scene .gm-lab button:hover { background:#e9e9ea; box-shadow:none; transform:none }
-#scene .gm-lab :is(button,select,textarea,[tabindex]):focus-visible { outline:3px solid var(--gm-blue); outline-offset:2px }
+#scene .gm-lab :is(button,textarea,[tabindex]):focus-visible { outline:3px solid var(--gm-blue); outline-offset:2px }
 #scene .gm-lab .gm-rail,#scene .gm-lab .gm-drawer { display:flex; flex-direction:column; padding:12px 14px 20px; background:white; color:var(--gm-ink); gap:4px }
 #scene .gm-lab .gm-rail { position:sticky; top:0; height:100svh; align-self:start; overflow:auto }
 #scene .gm-lab .gm-navhead,#scene .gm-mobile { display:flex; align-items:center; gap:10px }
@@ -54,10 +54,28 @@
 #scene .gm-lab textarea:focus-visible { outline:0 }
 #scene .gm-form:has(textarea:focus-visible) { outline:2px solid #5283c9; outline-offset:3px }
 #scene .gm-tools { display:flex; align-items:center; gap:6px }
-#scene .gm-format { display:flex; align-items:center; margin-left:auto; position:relative; width:auto; padding:0; color:#444746 }
-#scene .gm-format select { appearance:none; border-radius:30px; border:0; padding:0 24px 0 10px; margin:0; background:none; width:auto; min-height:44px; cursor:pointer; color:inherit; font:500 14px Arial,sans-serif }
-#scene .gm-format select:hover { background:var(--gm-grey) }
-#scene .gm-format svg { width:16px; height:16px; position:absolute; right:6px; pointer-events:none }
+#scene .gm-format { margin-left:auto; color:#444746; -webkit-tap-highlight-color:transparent }
+#scene .gm-format .gm-format-trigger { gap:6px; padding:0 12px; min-width:88px }
+#scene .gm-format-trigger svg { width:16px; height:16px }
+#scene .gm-format .gm-format-trigger[aria-expanded=true] { background:#edf3fc; color:#174472 }
+#scene .gm-format-trigger[aria-expanded=true] svg { transform:rotate(180deg) }
+#scene #gm-formats {
+  position:fixed; inset:auto; margin:0; padding:8px; width:252px; overflow:auto;
+  border:none; border-radius:24px; background:white; color:var(--gm-ink);
+  box-shadow:0 5px 22px #24374e25,0 1px 4px #24374e14
+}
+#scene .gm-format-title { padding:6px 12px 8px; font:500 13px/1.4 Arial,sans-serif; color:#555b64 }
+#scene #gm-formats button {
+  width:100%; min-height:60px; justify-content:flex-start; gap:12px; padding:10px 12px;
+  text-align:left; border-radius:18px; font-size:15px
+}
+#scene #gm-formats small { display:block; margin-top:2px; color:#535a62; font:400 13px/1.35 Arial,sans-serif }
+#scene #gm-formats button[aria-checked=true] { color:#164880; background:#e6f1ff }
+#scene #gm-formats button:hover { background:#f2f4f7 }
+#scene #gm-formats button[aria-checked=true]:hover { background:#dcecff }
+#scene #gm-formats button:focus-visible { outline:2px solid var(--gm-blue); outline-offset:-2px }
+#scene #gm-formats svg:last-child { width:18px; margin-left:auto; color:var(--gm-blue); stroke-width:2.4 }
+#scene #gm-formats [aria-checked=false] svg:last-child { visibility:hidden }
 #scene .gm-lab .gm-send { width:44px; height:44px; flex:none; background:#9dd2ff; color:black; padding:0 }
 #scene .gm-lab .gm-send:hover { background:#8ec8fb }
 #scene .gm-lab .gm-send:disabled { background:var(--gm-grey); color:#747777; cursor:default; opacity:1 }
@@ -106,7 +124,7 @@
   #scene .gm-file [data-gm="retry"] { min-width:52px; font-size:14px; flex:none; white-space:nowrap }
   #scene .gm-tools { gap:0; flex-wrap:wrap }
   #scene .gm-lab .gm-tools [data-alternate] { padding-inline:8px; font-size:13px }
-  #scene .gm-format select { font-size:13px; padding-left:5px; padding-right:20px }
+  #scene .gm-format .gm-format-trigger { min-width:76px; padding:0 6px; font-size:13px }
   #scene .gm-notice { margin-top:12px; font-size:13px }
   #scene .gm-chart { padding:12px }
   #scene .gm-library button { padding:8px }

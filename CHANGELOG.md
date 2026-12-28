@@ -4,7 +4,7 @@
 
 ### Added
 
-- Try the Gemini bike-share briefing. Check which files support the answer, retry an interrupted chart transfer or send a report-only update and revise it later.
+- Try the Gemini bike-share briefing. Check sources, retry a chart transfer or revise a report-only update. Choose a short paragraph or a bulleted list for the answer and its download.
 
 - Audition two English narrators in the ElevenLabs studio. Compare a line in both voices and download a chosen full take offline.
 

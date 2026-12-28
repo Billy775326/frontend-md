@@ -68,9 +68,9 @@ Open `index.html#elevenlabs`. Both versions start paused at the third line. Play
 
 ## Gemini · Prepare a bike-share update
 
-Open `index.html#gemini`. Preview the local report and chart. The chart starts with a simulated upload failure. In either version, remove it and send the report. In the UX version, use **Add chart & revise** to keep the question, then send again and compare the downloaded answers. The plus button attaches samples from **Project files**. Answers use a template based on the supplied files. No external service is called.
+Open `index.html#gemini`. Preview the local report and chart. The chart starts with a simulated upload failure. In either version, remove it and send the report. Use **Brief** or **Bullets** beside Send to format both the answer and its download. In the UX version, use **Add chart & revise** to keep the question, then send again and compare the downloaded answers. The plus button attaches samples from **Project files**. Answers use a template based on the supplied files. No external service is called.
 
-为团队准备共享单车试点简报。先移除图表，核对报告能支持哪些结论。体验版可单独重试图表，或先发送报告再补齐图表。新建会话后可从侧栏返回草稿。附件为本地示例，上传进度和回答均为模拟，刷新会清空会话。
+为团队准备共享单车试点简报。先移除图表，核对报告能支持哪些结论。在发送按钮旁选择简短段落或要点列表，下载文件沿用该格式。体验版可单独重试图表，或先发送报告再补齐图表。新建会话后可从侧栏返回草稿。附件为本地示例，上传进度和回答均为模拟，刷新会清空会话。
 
 ## Where the examples come from · 示例来源
 

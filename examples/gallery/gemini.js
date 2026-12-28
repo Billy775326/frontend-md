@@ -23,6 +23,8 @@ function pilotIcon(key) {
     pdf: 'M6 2h8l5 5v15H6zM14 2v6h5M9 12h7M9 16h5',
     chart: 'M4 4v16h17M8 15l4-5 3 2 5-7',
     check: 'M4 12l5 5L20 6', retry: 'M4 5v6h6M4 11a8 8 0 1 1 2 7',
+    paragraph: 'M4 6h16M4 12h16M4 18h10',
+    list: 'M4 6h.5M4 12h.5M4 18h.5M9 6h11M9 12h11M9 18h11',
     download: 'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4',
   }
   return `<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${lines[key]}"/></svg>`
@@ -80,7 +82,20 @@ function pilotPage(state, control = '') {
             <div class="gm-tools">
               ${pilotButton('files','Attach project file','plus',true)}
               ${ux ? control : ''}
-              <label class="gm-format"><select aria-label="Answer format">${['Brief','Bullets'].map(f => `<option ${f===c.format?'selected':''}>${f}</option>`).join('')}</select>${pilotIcon('down')}</label>
+              <div class="gm-format">
+                <button type="button" class="gm-format-trigger" aria-haspopup="menu" aria-expanded="false"
+                  aria-label="Answer format, ${c.format}" aria-controls="gm-formats" popovertarget="gm-formats">
+                  <span>${c.format}</span>${pilotIcon('down')}
+                </button>
+                <div id="gm-formats" role="menu" aria-label="Answer format" popover>
+                  <div class="gm-format-title">Answer format</div>
+                  ${[['Brief','paragraph','One short paragraph'],['Bullets','list','Key points in a list']].map(([name,icon,description]) =>
+                    `<button type="button" role="menuitemradio" tabindex="-1" data-format="${name}" aria-checked="${name === c.format}"
+                      aria-label="${name}" aria-describedby="gm-${name}">
+                      ${pilotIcon(icon)}<span>${name}<small id="gm-${name}">${description}</small></span>${pilotIcon('check')}
+                    </button>`).join('')}
+                </div>
+              </div>
               <button class="gm-send" type="submit" aria-label="Send question">${pilotIcon('send')}</button>
             </div>
           </form>
@@ -92,6 +107,83 @@ function pilotPage(state, control = '') {
     </div>
     <dialog aria-label="Project files"></dialog>
   </div>`
+}
+
+function bindPilotFormat(picker, draft) {
+  const trigger = picker.querySelector('.gm-format-trigger')
+  const menu = picker.querySelector('[role=menu]')
+  const items = [...menu.querySelectorAll('[role=menuitemradio]')]
+  const viewport = window.visualViewport
+  const isOpen = () => menu.matches(':popover-open')
+  function place() {
+    if (!isOpen()) return
+    const rect = trigger.getBoundingClientRect()
+    const edge = 8
+    const top = (viewport?.offsetTop ?? 0) + edge
+    const left = (viewport?.offsetLeft ?? 0) + edge
+    const bottom = top + (viewport?.height ?? innerHeight) - 2 * edge
+    const right = left + (viewport?.width ?? innerWidth) - 2 * edge
+    const above = rect.top - edge - top
+    const below = bottom - rect.bottom - edge
+    if (rect.bottom < top || rect.top > bottom) return menu.hidePopover()
+    menu.style.maxHeight = Math.max(above, below) + 'px'
+    menu.style.maxWidth = (right - left) + 'px'
+    const up = below < menu.scrollHeight && above > below
+    menu.style.top = (up ? rect.top - edge - menu.offsetHeight : rect.bottom + edge) + 'px'
+    menu.style.left = Math.max(left, Math.min(rect.right, right) - menu.offsetWidth) + 'px'
+  }
+  function open() {
+    menu.showPopover()
+    place()
+    items.find(item => item.dataset.format === draft.format).focus({preventScroll:true})
+  }
+  function close() {
+    menu.hidePopover()
+    trigger.focus({preventScroll:true})
+  }
+  menu.onbeforetoggle = e => trigger.setAttribute('aria-expanded', e.newState === 'open')
+  picker.onclick = e => {
+    e.stopPropagation()
+    e.preventDefault()
+    if (trigger.contains(e.target)) return isOpen() ? close() : open()
+    const option = e.target.closest('[role=menuitemradio]')
+    if (!option) return
+    draft.format = option.dataset.format
+    trigger.querySelector('span').textContent = draft.format
+    trigger.setAttribute('aria-label', 'Answer format, ' + draft.format)
+    for (const item of items) item.setAttribute('aria-checked', item === option)
+    close()
+  }
+  picker.onkeydown = e => {
+    if (!isOpen()) {
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault()
+        open()
+      }
+      return
+    }
+    if (e.key === 'Tab') return close()
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      e.stopPropagation()
+      return close()
+    }
+    const index = items.indexOf(document.activeElement)
+    const next = {ArrowDown:index+1, ArrowUp:index-1, Home:0, End:items.length-1}[e.key]
+    if (next !== undefined) {
+      e.preventDefault()
+      items[(next + items.length) % items.length].focus()
+    }
+  }
+  // The browser handles outside clicks. Keep the top-layer menu anchored
+  // when scrolling the gallery or resizing the mobile visual viewport.
+  const events = new AbortController()
+  const options = { capture:true, signal:events.signal }
+  window.addEventListener('scroll',place,options)
+  window.addEventListener('resize',place,options)
+  viewport?.addEventListener('resize',place,options)
+  viewport?.addEventListener('scroll',place,options)
+  return () => events.abort()
 }
 
 function bindPilot(scene, state, draw, refreshHint) {
@@ -251,7 +343,7 @@ function bindPilot(scene, state, draw, refreshHint) {
       if (!e.repeat) form.requestSubmit()
     }
   }
-  get('select').onchange = e => { c.format = e.target.value }
+  const disposeFormat = bindPilotFormat(get('.gm-format'), c)
   root.onclick = e => {
     const b = e.target.closest('button')
     if (!b || b.dataset.view || b.type === 'submit') return
@@ -307,11 +399,16 @@ function bindPilot(scene, state, draw, refreshHint) {
       const a = document.createElement('a')
       a.download = 'bike-share-update.txt'
       const names = sourceNames()
-      a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent([c.sent.question,...pilotSummary(c.sent),'Sources · '+names.join(', ')].join('\n\n'))
+      const lines = pilotSummary(c.sent)
+      const summary = c.sent.format === 'Bullets' ? lines.map(s => '• ' + s).join('\n') : lines.join(' ')
+      a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent([c.sent.question,summary,'Sources · '+names.join(', ')].join('\n\n'))
       a.click()
     } else modal(key)
   }
   sync()
   showAnswer()
-  return () => clearInterval(timer)
+  return () => {
+    clearInterval(timer)
+    disposeFormat()
+  }
 }

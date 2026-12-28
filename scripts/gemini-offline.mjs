@@ -13,7 +13,7 @@ try {
     await page.click(ux ? '#after' : '#before')
     const initial = await page.evaluate(() => {
       const snapshot = scene.querySelector('.gm-lab').cloneNode(true)
-      for (const el of snapshot.querySelectorAll('button,textarea,select')) el.disabled = true
+      for (const el of snapshot.querySelectorAll('button,textarea')) el.disabled = true
       const { reference, entries } = pageSpecs.get('gemini')
       const notes = entries.map(({ title, content }) =>
         `<p><strong>${plain(title)}</strong> · ${plain(content)}</p>`).join('')
