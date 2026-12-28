@@ -1,0 +1,118 @@
+#scene[data-mode][data-kind] .work.oa-paper,#scene .work.oa-paper {
+  display:block;box-sizing:border-box;margin:0 auto;padding:0 clamp(16px,5cqw,80px) 88px;max-width:1440px;
+  color:#000;background:white;min-height:100svh;width:100%;text-align:left;
+  font:400 16px/1.5 "OpenAI Sans",Arial,sans-serif;letter-spacing:normal
+}
+#scene .oa-paper * {box-sizing:border-box;min-width:0}
+#scene .oa-paper .brandbar {
+  display:flex;justify-content:start;align-items:center;gap:30px;min-height:68px;margin:0;padding:0;
+  background:white;border:0;border-radius:0;color:black;letter-spacing:normal;font-weight:500
+}
+#scene .oa-paper .brandbar:before {display:none}
+#scene .oa-paper .brandbar strong {font:600 24px/1 Arial,sans-serif;letter-spacing:-1.1px}
+#scene .oa-paper .brandbar span {font-size:15px}
+#scene .oa-paper button,#scene .oa-paper summary {
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:#f1f1f1;
+  font:500 15px/1.25 "OpenAI Sans",Arial,sans-serif;letter-spacing:normal;min-height:44px;
+  padding:10px 19px;color:black;text-align:center;margin:0;border:0;border-radius:999px;box-shadow:none
+}
+#scene .oa-paper button:hover {background:#e5e5e5}
+#scene .oa-paper button:active {background:#ccc}
+#scene .oa-paper :focus-visible {outline:2px solid #2563eb;outline-offset:3px}
+#scene .oa-paper .brandbar button {margin-left:auto}
+#scene .oa-paper .oa-group {display:flex;gap:3px;flex-wrap:wrap}
+#scene .oa-paper .oa-group button {background:white;padding-inline:16px}
+#scene .oa-paper .oa-group button:hover {background:#f1f1f1}
+#scene .oa-paper .oa-group button[aria-pressed=true],#scene .oa-paper [data-save][aria-pressed=true] {background:black;color:white}
+#scene .oa-title,#scene .oa-controls {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#scene .oa-title {margin:60px 0 36px}
+#scene .oa-paper h2,#scene .oa-paper h3 {
+  font:500 clamp(44px,5.4cqw,76px)/1.05 "OpenAI Sans",Arial,sans-serif;letter-spacing:-.053em;
+  margin:0;padding:0;color:#000;max-width:none;text-align:left
+}
+#scene .oa-paper h3 {font-size:clamp(24px,2.6cqw,36px);letter-spacing:-.038em;line-height:1.12}
+#scene .oa-paper p,#scene .oa-paper .oa-count {
+  border:none;background:none;padding:0;margin:10px 0 0;max-width:none;
+  font:400 17px/1.5 "OpenAI Sans",Arial,sans-serif;color:#333
+}
+#scene .oa-paper .oa-count,#scene .oa-paper .oa-origin {font-size:15px;color:#47484f;margin:20px 0}
+#scene .oa-paper .oa-count {padding-top:18px;border-top:1px solid #e5e7eb}
+#scene .oa-grid {display:grid;grid-template-columns:2fr 1fr;column-gap:24px;row-gap:32px}
+#scene .oa-card {position:relative;padding:0;margin:0;background:white;text-align:left}
+#scene .oa-art {display:block;width:100%;height:auto;aspect-ratio:1.8;object-fit:cover;border-radius:6px}
+#scene .oa-card:first-child {grid-row:span 2}
+#scene .oa-card:not(:first-child) .oa-art {aspect-ratio:2.7}
+#scene .oa-card:not(:first-child) h3 {font-size:25px}
+#scene .oa-card:not(:first-child) p {display:none}
+#scene .oa-card:only-child {grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:32px}
+#scene .oa-card:only-child .oa-art {grid-row:1/5}
+#scene .oa-card:only-child .oa-by {align-self:end}
+#scene .oa-card:only-child button {align-self:start;justify-self:start;margin-top:18px}
+#scene .oa-paper .oa-by {display:flex;gap:12px;align-items:center;margin:18px 0 9px;color:#47484f;font-size:14px}
+#scene .oa-by b {font-weight:600;color:black}
+#scene .oa-card button,#scene .oa-paper summary {padding:0;background:white;justify-content:start;text-align:left}
+#scene .oa-card button:after {content:'↗';margin-left:8px;font-size:18px}
+#scene .oa-card button:before {content:'';position:absolute;inset:0;border-radius:6px}
+#scene .oa-card button:hover,#scene .oa-paper summary:hover {text-decoration:underline;background:white}
+#scene .oa-card button:focus-visible {border-radius:2px}
+#scene .oa-card:hover .oa-art {filter:brightness(.96)}
+#scene .oa-empty {padding:64px 16px;text-align:center;background:#f1f1f1;border-radius:6px}
+#scene .oa-empty h3 {text-align:center}
+#scene .oa-empty button {margin-top:20px;background:black;color:white}
+#scene .oa-empty button:hover {background:#333}
+#scene .oa-story {max-width:940px;margin:36px auto 0}
+#scene .oa-story .oa-controls {margin-bottom:36px}
+#scene .oa-story [data-return]:before {content:'←';margin-right:9px}
+#scene .oa-story .oa-art {margin:32px 0 48px;aspect-ratio:2.5}
+#scene .oa-story .oa-copy {max-width:660px;margin:auto}
+#scene .oa-story .oa-copy p {font-size:19px;line-height:1.6;margin:20px 0}
+#scene .oa-story details {border-block:1px solid #e5e7eb;padding:8px 0;margin-top:36px}
+#scene .oa-story summary {width:100%;border-radius:0;font-size:17px;justify-content:space-between}
+#scene .oa-story summary:after {content:'+';font-size:24px}
+#scene .oa-story details[open] summary:after {content:'−'}
+#scene .oa-story .oa-copy .oa-origin {font-size:14px}
+@container (width <= 800px) {
+  #scene .oa-grid {grid-template-columns:1fr 1fr}
+  #scene .oa-card:first-child {grid-column:1/-1;grid-row:auto}
+  #scene .oa-card:only-child {display:block}
+  #scene .oa-card:only-child button {margin-top:4px}
+  #scene .oa-title {margin:32px 0 24px}
+  #scene .oa-controls {gap:8px}
+  #scene .oa-paper .oa-group button {padding-inline:12px}
+  #scene .oa-paper .oa-group[aria-label=subject] {order:3;flex-basis:100%}
+  #scene .oa-paper .oa-art {aspect-ratio:1.65}
+}
+@container (width <= 540px) {
+  #scene .oa-paper .brandbar span {display:none}
+  #scene .oa-paper .brandbar {gap:8px}
+  #scene .oa-paper h2 {font-size:clamp(34px,9.6cqw,48px)}
+  #scene .oa-title {align-items:start;flex-direction:column;gap:18px;margin:26px 0 20px}
+  #scene .oa-title button {padding-inline:0;background:white;text-decoration:underline;text-underline-offset:4px}
+  #scene .oa-paper button {font-size:14px;padding-inline:13px}
+  #scene .oa-paper .oa-card button {padding:0}
+  #scene .oa-paper .oa-group button {padding-inline:11px}
+  #scene .oa-grid {display:block}
+  #scene .oa-card {margin-bottom:32px}
+  #scene .oa-card:not(:first-child) .oa-art {aspect-ratio:1.8}
+  #scene .oa-card:not(:first-child) p {display:block}
+  #scene .oa-story {margin-top:16px}
+  #scene .oa-story .oa-controls {margin-bottom:20px}
+  #scene .oa-story .oa-art {margin:20px 0 26px}
+  #scene .oa-story .oa-copy p {font-size:17px}
+}
+
+#scene .oa-paper .oa-tools {position:sticky;top:0;z-index:2;background:white;padding-block:8px;border-bottom:1px solid #e5e7eb}
+#scene .oa-paper .oa-group[aria-label=format] {margin-left:auto}
+#scene .oa-archive .oa-controls {justify-content:flex-start}
+#scene .oa-grid:not(.oa-featured) {grid-template-columns:1fr 1fr}
+#scene .oa-grid:not(.oa-featured) .oa-card:not(:only-child) {grid-row:auto;grid-column:auto}
+#scene .oa-grid:not(.oa-featured) .oa-card:not(:only-child) .oa-art {aspect-ratio:1.8}
+#scene .oa-grid:not(.oa-featured) .oa-card:not(:only-child) h3 {font-size:25px}
+#scene .oa-grid:not(.oa-featured) .oa-card:not(:only-child) p {display:block}
+@container (width <= 540px) {
+  #scene .oa-paper .oa-group[aria-label=format] {margin-left:0}
+  #scene .oa-title [data-shelf] {padding-inline:0}
+  #scene .oa-archive .oa-controls {row-gap:4px}
+  #scene .oa-paper .oa-tools button {font-size:13px;padding-inline:10px}
+  #scene .oa-tools [data-return]:before {display:none}
+}

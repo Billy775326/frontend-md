@@ -114,6 +114,12 @@ Open `index.html#ollama` and choose **Linux**. Copy the install and version comm
 
 在 Linux 下分别复制安装与版本命令。在体验版核对旧版本样例，修正后切换到 Windows 再返回。Linux 草稿保留，核对结果已清除。页面仅比较示例或粘贴的文本，不执行命令或读取设备状态。
 
+## OpenAI · Browse a publication archive
+
+Open `index.html#openai`. Choose **2024** and **Reports only**. In the enhanced edition select **Water**, open **A place for rain** and save it. Read the appendix, return and check which headline has focus. Open the reading list, remove the report and return to the same filters. The six publications are fictional.
+
+选择 2024 年和仅报告。在体验版筛选水资源，打开并收藏《A place for rain》。展开附录后返回，核对文章焦点。进入清单移除收藏，回到原先的筛选。六篇出版物均为虚构示例。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -126,6 +132,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run openai:check` | Export `dist/openai_design.html` and `dist/openai_design_ux.html`. Exercise every publication, browser history, focus after reflow, empty results and reading list removal. |
 | `npm run ollama:check` | Export `dist/ollama_design.html` and `dist/ollama_design_ux.html`. Check platform drafts, command copying, guide downloads, the open picker and version recovery. |
 | `npm run mistral:check` | Export `dist/mistral.ai_design.html` and `dist/mistral.ai_design_ux.html`. Check picker states, capacity failures, path isolation, recovery and plan downloads. |
 | `npm run minimax:check` | Export `dist/minimax_design.html` and `dist/minimax_design_ux.html`. Check timing, format eligibility, revision, cancellation and plan downloads. |

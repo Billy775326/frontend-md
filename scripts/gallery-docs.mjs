@@ -152,6 +152,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'openai'
+    ? repo + '/blob/main/examples/gallery/openai.js#L' + (read('examples/gallery/openai.js').split('\n').findIndex(line => line.startsWith('function archivePage(')) + 1)
     : id === 'ollama'
     ? repo + '/blob/main/examples/gallery/ollama.js#L' + (read('examples/gallery/ollama.js').split('\n').findIndex(line => line.startsWith('function llamaPage(')) + 1)
     : id === 'mistral.ai'

@@ -143,18 +143,18 @@ demo(
   },
 )
 
-demo('openai', 'Research archive', 'Reports only', '1 report', (s) =>
-  stack(
-    row(tag('2025'), flip(s, 'Reports only', 'All formats')),
-    cols(
-      art('Research', 4, 'river'),
-      stack(
-        heading('Water and cities'),
-        label('Report · April 2025'),
-        s ? note('1 report · 2025') : stack(heading('Seasonal signals'), label('Essay · February 2025')),
-      ),
-    ),
-  ),
+demo(
+  'openai',
+  'Research archive',
+  'Reports only',
+  '1 report',
+  (step, ux) => {
+    if (ux) return ''
+    return archivePage(
+      state,
+      null,
+    )
+  },
 )
 
 demo('opencode.ai', 'Command reference', 'Show command only', 'Ready to copy', (s) =>

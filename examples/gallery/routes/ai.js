@@ -139,8 +139,8 @@ route('openai', {
     ['Back to archive', '1 report'],
     ['All formats'],
   ],
-  first: true,
-  render: (state) => (state.alternate ? '' : hint('Archive selection · Research / Reports / 2025')),
+  // The reader returns to its originating result by story ID.
+  render: () => '',
 })
 
 route('opencode.ai', {

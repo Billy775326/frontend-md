@@ -231,16 +231,16 @@ adapt(
   'Read Water and cities',
   'Back to archive',
   'How small districts share a river',
-  (step, active, control, base) =>
-    active
-      ? inset(
-          row(control, tag(step ? '1 report · 2025' : '2025 · All formats')),
-          lead('Water and cities'),
-          heading('How small districts share a river'),
-          label('Report · Methods and data appendix'),
-        )
-      : stack(base, control),
+  () => archivePage(state, archiveActions()),
 )
+
+function archiveActions() {
+  const { action, undo } = interactions.get('openai')
+  return {
+    action,
+    undo,
+  }
+}
 
 adapt(
   'opencode.ai',
