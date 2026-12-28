@@ -154,22 +154,22 @@ route('snowflake', {
   format: 'desk',
   goal: 'A warehouse analyst reconciling overnight usage needs to place a spike on the right local day.',
   exercise: '展开跨日峰值，切到东八区再切回，核对时间变动和用量不变。',
-  steps: [['Inspect spike'], ['Use UTC+08', '07:45'], ['Return to UTC', 'May 03']],
-  render: (state) =>
-    bars(
-      'units',
-      ...(state.alternate
-        ? [
-            ['06:00', 2],
-            ['07:00', 9],
-            ['08:00', 7],
-          ]
-        : [
-            ['22:00', 2],
-            ['23:00', 9],
-            ['00:00', 7],
-          ]),
-    ),
+  // The same import spans two UTC calendar dates.
+  // Its local view must preserve the job through a round trip.
+  steps: [
+    [
+      'Inspect spike',
+    ],
+    [
+      'Use UTC+08',
+      '07:45',
+    ],
+    [
+      'Return to UTC',
+      'May 03',
+    ],
+  ],
+  render: () => '',
 })
 
 route('supabase', {

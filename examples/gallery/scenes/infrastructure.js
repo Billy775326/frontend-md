@@ -205,12 +205,12 @@ demo(
   },
 )
 
-demo('snowflake', 'Warehouse usage', 'Inspect spike', 'May 03', (s) =>
-  stack(
-    cols(stat('22:00', '2 units', 20), stat('23:00', '9 units', 90), stat('00:00', '7 units', 70)),
-    row(tag('Warehouse 08 · UTC'), flip(s, 'Inspect spike', 'Overview')),
-    s ? note('May 02 23:45 — May 03 00:15 UTC', heading('Import job 918 · 6 units')) : label('Hourly usage'),
-  ),
+demo(
+  'snowflake',
+  'Warehouse usage',
+  'Inspect spike', 'May 03',
+  (step, ux) =>
+    ux ? '' : warehouseUsage(state, null),
 )
 
 demo('supabase', 'Row editor', 'Reverse sort', 'Descending', (s) =>

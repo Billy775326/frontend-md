@@ -4,6 +4,8 @@
 
 ### Added
 
+- Snowflake now reconciles four sample jobs across midnight. Its UX example recalculates daily totals in UTC and UTC+08 while retaining the selected job.
+
 - Sentry now separates event frequency from affected users, keeps the selected stack during sorting and offers event selection when an issue splits.
 
 - Sanity now previews editable article snapshots and lets editors simulate delayed or failed responses. The UX example restricts review to the current successful revision.

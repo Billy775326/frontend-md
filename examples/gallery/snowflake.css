@@ -1,0 +1,54 @@
+#scene .work.sf-usage,#scene[data-mode][data-kind] .work.sf-usage {
+  --sans:Texta,Arial,sans-serif;--space:max(6.5%,(100% - 1080px)/2);
+  background:white;font:400 16px/1.45 var(--sans);color:#535862;text-align:left;
+  width:100%;max-width:none;display:block;padding:0;margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums
+}
+#scene .sf-usage * {box-sizing:border-box;min-width:0}
+#scene .sf-usage :is(.brandbar,.brandbar strong,.sf-heading,.sf-row,.sf-days,.sf-list) {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+#scene .sf-usage .brandbar {margin:0;background:white;border:0;border-bottom:1px solid #c4e8f8;padding:12px var(--space)}
+#scene .sf-usage .brandbar:before {display:none}
+#scene .sf-usage .brandbar strong {gap:5px;color:#11567f;letter-spacing:-.04em;font:600 24px/1 var(--sans)}
+#scene .sf-usage .sf-heading {padding:32px var(--space)}
+#scene .sf-heading span {color:#11567f;font-size:13px;font-weight:700;letter-spacing:.08em}
+#scene .sf-usage h2 {font:900 clamp(36px,5.2cqi,60px)/1.05 var(--sans);letter-spacing:-.035em;color:#101314;margin:8px 0 0}
+#scene .sf-usage h2 em {color:#249edc;font-style:normal}
+#scene .sf-usage button,#brief.snowflake-notes button {
+  font:700 15px/1.4 Texta,Arial,sans-serif;border-radius:99px;min-height:48px;box-shadow:none;
+  border:1px solid #249edc;color:#11567f;background:white;letter-spacing:.015em;
+  margin:0;padding:12px 20px;text-align:center;cursor:pointer;scroll-margin-block:96px 24px
+}
+#scene .sf-usage button[aria-pressed=true] {color:white;background:#11567f;border-color:#11567f}
+#scene .sf-usage [data-inspect] {background:#249edc;color:#031a26;min-height:54px;padding:12px 28px}
+#scene .sf-usage button:hover,#brief.snowflake-notes button:hover {background:#c4e8f8;color:#042130}
+#scene .sf-usage button:active,#brief.snowflake-notes button:active {background:#042130;color:white}
+#scene .sf-usage button:focus-visible,#brief.snowflake-notes button:focus-visible {outline:3px solid #11567f;outline-offset:3px}
+#scene .sf-band {background:#f6f9fa;padding:32px var(--space)}
+#scene .sf-panel,#scene .sf-jobs {background:white;padding:24px 32px;border-radius:16px;box-shadow:0 5px 20px #11567f14}
+#scene .sf-usage h3 {color:#101314;margin:0;font:800 24px/1.2 var(--sans);letter-spacing:-.02em}
+#scene .sf-chart {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0;
+  background:repeating-linear-gradient(to bottom,transparent 0 39px,#ecf1f5 39px 40px)}
+#scene .sf-bucket {display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;color:#042130;gap:4px}
+#scene .sf-bar {width:min(70%,148px);background:#249edc;border-radius:6px 6px 0 0;display:flex;align-items:flex-end;overflow:hidden}
+#scene .sf-bar i {background:#042130;width:100%}
+#scene .sf-bucket span {display:block;width:100%;padding:8px 0 0;border-top:1px solid #a0bbcc;background:white;font-weight:600}
+#scene .sf-usage .sf-bucket small {color:#11567f;font-size:14px;background:white}
+#scene .sf-jobs {margin-top:16px}
+#scene .sf-usage .sf-jobs .sf-list,#scene .sf-usage .sf-jobs .sf-days {justify-content:flex-start;gap:8px}
+#scene .sf-usage .sf-detail {display:block;margin:20px 0 0;padding:0;border:0;border-radius:0;background:white;color:#101314}
+#scene .sf-detail p {color:#11567f;font:500 18px/1.5 var(--sans);margin:8px 0 0}
+#scene .sf-usage .sf-days {margin-top:16px}
+#scene .sf-days b {color:#11567f;background:#ecf1f5;padding:8px 12px;border-radius:6px}
+#scene .sf-usage .sf-test {margin-top:24px}
+#scene .sf-base {color:white;padding:20px var(--space);background:#042130;font-size:15px}
+#brief.snowflake-notes {color:#101314;background:white;border:1px solid #c4e8f8;border-radius:16px;font:400 16px/1.45 Arial,sans-serif}
+@container (max-width:720px) {
+  #scene .work.sf-usage {--space:4%}
+  #scene .sf-usage .sf-heading,#scene .sf-band {padding-block:24px}
+  #scene .sf-panel,#scene .sf-jobs {padding:16px}
+  #scene .sf-usage .brandbar {gap:8px}
+  #scene .sf-usage .brandbar strong {font-size:20px}
+  #scene .sf-usage button {padding-inline:14px}
+  #scene .sf-usage .sf-chart {gap:6px;font-size:14px}
+  #scene .sf-usage .sf-bucket span {max-width:72px}
+  #scene .sf-usage .sf-list button {flex:1 1 44%;font-size:14px;padding-inline:6px}
+}

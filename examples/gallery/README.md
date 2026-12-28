@@ -372,6 +372,12 @@ Open `index.html#sentry`. Compare impact, sort by users and verify Login still o
 
 打开 `index.html#sentry`。展开影响比较，按用户数排序并确认堆栈仍属 Login。刷新移除 Login，选择 Upload，拆组并打开 E28 后再合并。
 
+## Snowflake · Reconcile a midnight import
+
+Open `index.html#snowflake`. Inspect job 918. Compare its daily totals in UTC and UTC+08, simulate a failed offset and retry. Select Index 919 and confirm it accounts for four of the last seven units.
+
+打开 `index.html#snowflake`。检查任务 918，在 UTC 与东八区比较每日小计，模拟偏移失败后重试。选择索引任务 919，核对最后一个小时的 7 单位中有 4 单位来自它。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -384,6 +390,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run snowflake:check` | Export `dist/snowflake_design.html` and `dist/snowflake_design_ux.html`. Verify all job shares, daily totals, offset recovery and keyboard navigation. |
 | `npm run sentry:check` | Export `dist/sentry_design.html` and `dist/sentry_design_ux.html`. Check independent scales, sorting, historical stacks and event ownership after a split. |
 | `npm run sanity:check` | Export `dist/sanity_design.html` and `dist/sanity_design_ux.html`. Check revision matching, delayed results, retry, local review and trace focus. |
 | `npm run prisma:check` | Export `dist/prisma_design.html` and `dist/prisma_design_ux.html`. Verify repeated names, ancestor jumps, missing records, inverse reports and cycle recovery. |

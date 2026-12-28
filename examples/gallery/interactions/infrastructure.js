@@ -266,18 +266,18 @@ adapt(
   'Use UTC+08',
   'Return to UTC',
   '06:00',
-  (step, active, control, base) =>
-    stack(
-      control,
-      active
-        ? base
-            .replace('22:00', '06:00')
-            .replace('23:00', '07:00')
-            .replace('00:00', '08:00')
-            .replace('May 02 23:45 — May 03 00:15', 'May 03 07:45 — May 03 08:15')
-            .replaceAll('UTC', 'UTC+08')
-        : base,
-    ),
+  () => {
+    const labels = interactions.get('snowflake')
+
+    // Derive every timestamp from the original UTC interval.
+    // The reporting offset affects grouping by day while the
+    // elapsed time and measured units stay fixed.
+
+    return warehouseUsage(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

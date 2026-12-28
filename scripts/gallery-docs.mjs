@@ -79,6 +79,7 @@ const renderers = new Map([
   ['prisma', 'relationExplorer'],
   ['sanity', 'editorialPreview'],
   ['sentry', 'incidentQueue'],
+  ['snowflake', 'warehouseUsage'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'
