@@ -360,6 +360,12 @@ Open `index.html#prisma`. Trace the IDs, follow Morgan and simulate a missing re
 
 打开 `index.html#prisma`。展开编号路径，进入 Morgan 后模拟记录缺失。恢复后继续到 Kai #541，核对指向 Kai #117 的循环。比较返回上一层和直接返回第一层。
 
+## Sanity · Review out-of-order previews
+
+Open `index.html#sanity`. Edit and request twice. Fail the newest request and receive both late previews. Verify v18 remains visible while v20 needs retry. Retry, receive the newest result and review v20.
+
+打开 `index.html#sanity`。连续两次修改并请求预览，让最新请求失败，再接收两个旧响应。确认预览仍为 v18，v20 需要重试。重试并接收最新结果后再审阅 v20。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -372,6 +378,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run sanity:check` | Export `dist/sanity_design.html` and `dist/sanity_design_ux.html`. Check revision matching, delayed results, retry, local review and trace focus. |
 | `npm run prisma:check` | Export `dist/prisma_design.html` and `dist/prisma_design_ux.html`. Verify repeated names, ancestor jumps, missing records, inverse reports and cycle recovery. |
 | `npm run posthog:check` | Export `dist/posthog_design.html` and `dist/posthog_design_ux.html`. Verify the playback clock, masked interval, independent bookmark, event return and keyboard seeking. |
 | `npm run planetscale:check` | Export `dist/planetscale_design.html` and `dist/planetscale_design_ux.html`. Check branch reversal, affected values, failure recovery, focus and local review invalidation. |

@@ -138,7 +138,7 @@ route('sanity', {
   exercise: '模拟旧预览迟到，查看请求记录，重放并确认新版标题不回退。',
   steps: [['Receive late preview'], ['Trace requests', 'v18 → displayed'], ['Replay']],
   first: true,
-  render: () => facts('Visible', 'v18', 'Discarded', 'v17', 'Reason', 'Older revision'),
+  render: () => '',
 })
 
 route('sentry', {

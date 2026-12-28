@@ -4,6 +4,8 @@
 
 ### Added
 
+- Sanity now previews editable article snapshots and lets editors simulate delayed or failed responses. The UX example restricts review to the current successful revision.
+
 - Prisma now follows a self-referencing manager field through two users named Kai. The UX example identifies each step by depth and ID and links a cycle back to the first visit.
 
 - PostHog now replays a simulated checkout with a masked interval. The UX version keeps a saved bookmark separate from the position where error inspection started.

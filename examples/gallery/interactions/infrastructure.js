@@ -236,8 +236,8 @@ adapt(
   'Trace requests',
   'Close trace',
   'v18 → displayed',
-  (step, active, control, base) =>
-    stack(base, control, active && code('v18 → displayed\nv17 → ' + (step ? 'discarded' : 'pending'))),
+  () =>
+    editorialPreview(state, interactions.get('sanity')),
 )
 
 adapt(

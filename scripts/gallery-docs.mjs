@@ -77,6 +77,7 @@ const renderers = new Map([
   ['planetscale', 'schemaComparison'],
   ['posthog', 'checkoutReplay'],
   ['prisma', 'relationExplorer'],
+  ['sanity', 'editorialPreview'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

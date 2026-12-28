@@ -172,15 +172,15 @@ demo(
     : relationExplorer(state, null),
 )
 
-demo('sanity', 'Editorial preview', 'Receive late preview', 'Older response ignored', (s) =>
-  cols(
-    box(heading('Draft 18'), lead('A guide to Seoul'), flip(s, 'Receive late preview', 'Replay')),
-    stack(
-      art('Seoul', 3, 'skyline'),
-      tag('Preview 18'),
-      label(s ? 'Older response ignored · v17' : 'Waiting for earlier request'),
+demo(
+  'sanity',
+  'Editorial preview',
+  'Receive late preview',
+  'Older response ignored',
+  (step, ux) =>
+    ux ? '' : editorialPreview(
+      state, null,
     ),
-  ),
 )
 
 demo('sentry', 'Error triage', 'Sort by users', 'Most users first', (s) =>
