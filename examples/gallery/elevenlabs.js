@@ -7,7 +7,7 @@ const stationTakes = [
 const stationScript = stationLines()
 const cueSeconds = 4
 const sceneSeconds = stationScript.length * cueSeconds
-const stationClock = t => '00:' + String(Math.floor(t)).padStart(2, '0')
+const stationTenth = t => Math.floor(t * 10) / 10
 const stationLine = t => Math.min(stationScript.length - 1, Math.floor(t / cueSeconds))
 function studioIcon(key) {
   const shapes = {
@@ -50,11 +50,12 @@ function auditionPage(state, control = '') {
           <div class="el-track ${ux ? 'el-follow' : ''}">
             ${stationTakes.map((v,i) => `<div class="el-bars" aria-hidden="true" ${step===i?'':'hidden'}>
               ${v.peaks.map(h => `<i style="height:${h}%"></i>`).join('')}</div>`).join('')}
-            <input type="range" min="0" max="${sceneSeconds}" step="0.1" value="${pos}" aria-label="Playback position">
+            <input type="range" min="0" max="${sceneSeconds}" step="0.1" value="${pos}"
+              aria-label="Playback position" aria-description="${sceneSeconds} seconds total, in 0.1-second steps.">
           </div>
           <button class="el-start" aria-label="Back to start">${studioIcon('start')}</button>
         </div>
-        <div class="el-times"><span>${take.name} · ${stationClock(pos)}</span><span>00:20</span></div>
+        <div class="el-times"><span>${take.name} · ${stationClock(pos)}</span><span>${stationClock(sceneSeconds)}</span></div>
         <div class="el-error" role="alert" hidden></div>
         ${ux ? `<div class="el-ab">
           <button class="el-compare">${studioIcon('compare')}<span>Compare line ${line+1}</span></button>
@@ -76,6 +77,11 @@ function auditionPage(state, control = '') {
       </div>
     </div>
   </div>`
+}
+
+function stationClock(t) {
+  // Show the last completed tenth so a pause never rounds into the next cue.
+  return (t < 10 ? '00:0' : '00:') + stationTenth(t)
 }
 
 function bindAudition(scene, state, draw, refreshHint) {
@@ -100,10 +106,13 @@ function bindAudition(scene, state, draw, refreshHint) {
     const line = stationLine(flow.position)
     const track = get('.el-track')
     track.style.setProperty('--pos', flow.position / sceneSeconds * 100 + '%')
-    range.value = flow.position
-    if (seconds !== lastSecond) {
-      get('.el-times span').textContent = stationTakes[state.step].name + ' · ' + stationClock(seconds)
-      range.setAttribute('aria-valuetext', seconds + ' of 20 seconds')
+    // Animate the waveform continuously. Publish the clock and accessible
+    // range together once per second during playback and on every user seek.
+    if (player.paused || seconds !== lastSecond) {
+      const value = player.paused ? stationTenth(flow.position) : seconds
+      range.value = value
+      get('.el-times span').textContent = stationTakes[state.step].name + ' · ' + stationClock(value)
+      range.setAttribute('aria-valuetext', value + ' of ' + sceneSeconds + ' seconds')
       lastSecond = seconds
     }
     if (!ux || lastLine === line) return
@@ -138,6 +147,11 @@ function bindAudition(scene, state, draw, refreshHint) {
     player.pause()
     play.innerHTML = studioIcon('play')
     play.setAttribute('aria-label','Play')
+  }
+  function pauseHere() {
+    pause()
+    flow.position = Math.min(sceneSeconds, player.currentTime)
+    showPosition()
   }
   function fail() {
     pause()
@@ -178,7 +192,7 @@ function bindAudition(scene, state, draw, refreshHint) {
     player.currentTime = time
     lastSecond = lastLine = null
     showPosition()
-    if (resume) run()
+    if (resume && time < sceneSeconds) run()
   }
   function tick() {
     if (pair && (player.ended || player.currentTime >= pair.start + cueSeconds)) {
@@ -199,6 +213,12 @@ function bindAudition(scene, state, draw, refreshHint) {
     else if (!player.paused) frame = requestAnimationFrame(tick)
   }
 
+  range.onkeydown = e => {
+    // Let the native slider step from the audio position, even between clock updates.
+    if (!player.paused && /^(Arrow(Left|Right|Up|Down)|Page(Up|Down)|Home|End)$/.test(e.key)) {
+      range.value = stationTenth(player.currentTime)
+    }
+  }
   range.oninput = () => {
     pair = null
     move(range.valueAsNumber, state.step, !player.paused)
@@ -210,7 +230,7 @@ function bindAudition(scene, state, draw, refreshHint) {
     const { voice, cue } = b.dataset
     if (b === play) {
       if (player.paused) run()
-      else pause()
+      else pauseHere()
     } else if (b.matches('.el-pick')) {
       const index = Number(b.dataset.pick)
       flow.pick = flow.pick === index ? undefined : index
@@ -245,7 +265,7 @@ function bindAudition(scene, state, draw, refreshHint) {
   player.onerror = fail
   // Hidden tabs throttle animation frames. Pause before a comparison can
   // drift into the following line while the producer is away.
-  const suspend = () => { if (document.hidden) pause() }
+  const suspend = () => { if (document.hidden && !player.paused) pauseHere() }
   document.addEventListener('visibilitychange', suspend)
   return () => {
     pause()

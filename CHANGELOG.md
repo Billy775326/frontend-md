@@ -54,6 +54,8 @@
 
 ### Fixed
 
+- ElevenLabs now shows tenths of a second after seeking or pausing. The slider's accessible value and the return label match the clock. Seeking to the end stops playback until Play is pressed.
+
 - Claude now shows unavailable rewrite actions in warm gray when the field is blank. The Apply button no longer responds visually to hover, and the phone layout drops the underline on disabled previews.
 
 - DeepSeek keeps the last unsaved question when browsing samples. Undo restores its wording, options and text selection independently of a saved draft. A fast tap on Undo restore now works immediately after Restore draft.
