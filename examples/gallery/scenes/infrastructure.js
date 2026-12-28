@@ -104,17 +104,17 @@ demo(
   },
 )
 
-demo('mongodb', 'Document explorer', 'Expand item 1', 'items[1].city', (s) =>
-  cols(
-    box(
-      heading('order_190'),
-      code('items  Array[2]\n  [0]  Object\n  [1]  Object'),
-      flip(s, 'Expand item 1', 'Collapse'),
-    ),
-    s
-      ? note(label('Selected path'), code('items[1].city'), heading('“Oslo”'), tag('String'))
-      : box('Select a nested field to inspect its type.'),
-  ),
+demo(
+  'mongodb',
+  'Document explorer',
+  'Expand item 1',
+  'items[1].city',
+  (step, ux) => {
+    if (ux) return ''
+    return documentExplorer(
+      state, null,
+    )
+  },
 )
 
 demo('netlify', 'Site previews', 'Finish newer build', 'Build 42 ready', (s) =>

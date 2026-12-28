@@ -138,11 +138,11 @@ adapt(
   'Use JSON Pointer',
   'Use dot path',
   '/items/1',
-  (step, active, control, base) =>
-    stack(
-      row(control, tag(active ? '/items/1' + (step ? '/city' : '') : 'items[1]' + (step ? '.city' : ''))),
-      base,
-    ),
+  () => {
+    // The format changes without moving to a different node.
+    const labels = interactions.get('mongodb')
+    return documentExplorer(state, labels)
+  },
 )
 
 adapt(

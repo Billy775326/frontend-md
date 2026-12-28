@@ -1,0 +1,67 @@
+#scene[data-mode][data-kind] .work.mg-explorer,#scene .work.mg-explorer {
+  --font:"Euclid Circular A",Arial,sans-serif;--mono:"Source Code Pro",monospace;--ink:#001e2b;
+  background:white;color:var(--ink);margin:0;padding:0;display:block;max-width:none;width:100%;
+  font:400 16px/1.5 var(--font);text-align:left;letter-spacing:0;overflow-wrap:anywhere
+}
+#scene .mg-explorer * {box-sizing:border-box;min-width:0}
+#scene .mg-explorer :is(.brandbar,.brandbar strong,.mg-heading,.mg-value,.mg-version,[role=group]) {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#scene .mg-explorer :is(.brandbar,.mg-top,.mg-body,.mg-version) {padding:40px max(5%,(100% - 1100px)/2);margin:0}
+#scene .mg-explorer .brandbar {justify-content:space-between;padding-block:14px;border:0;border-bottom:1px solid #24404d;color:white;background:var(--ink)}
+#scene .mg-explorer .brandbar:before {display:none}
+#scene .mg-explorer .brandbar strong {font:500 28px/1.2 Georgia,serif;letter-spacing:-1px;gap:4px}
+#scene .mg-explorer button,#brief.mongodb-notes button {
+  font:500 15px/1.4 "Euclid Circular A",Arial,sans-serif;border-radius:60px;padding:10px 20px;min-height:44px;
+  background:white;color:#001e2b;border:1px solid #96abb6;box-shadow:none;letter-spacing:0;margin:0;
+  cursor:pointer;scroll-margin-block:92px
+}
+#scene .mg-explorer button:hover,#brief.mongodb-notes button:hover {border-color:#00684a;background:#f4f7f6}
+#scene .mg-explorer button:active,#brief.mongodb-notes button:active {background:#c3f0d2}
+#scene .mg-explorer :is(button,pre):focus-visible,#brief.mongodb-notes button:focus-visible {outline:3px solid #00684a;outline-offset:3px}
+#scene .mg-explorer .mg-top {background:var(--ink);color:white}
+#scene .mg-explorer :is(.mg-top,.brandbar) button {background:transparent;color:white;border-color:#7b979f}
+#scene .mg-explorer :is(.mg-top,.brandbar) button:hover {background:#003d4f}
+#scene .mg-explorer :is(.mg-top,.brandbar) button:active {background:#00684a}
+#scene .mg-explorer :is(.mg-top,.brandbar) button:focus-visible {outline-color:#00ed64}
+#scene .mg-explorer .mg-top button[aria-pressed=true] {background:#e3fcef;color:var(--ink);border-color:#00ed64}
+#scene .mg-explorer small {font:400 14px/1.5 var(--font);color:#3d4f5b}
+#scene .mg-top small {color:#c3f0d2}
+#scene .mg-top h2 {font:500 clamp(36px,5.8cqw,70px)/1.1 var(--font);letter-spacing:-.045em;color:white;margin:12px 0 28px}
+#scene .mg-explorer .mg-body {display:grid;grid-template-columns:1fr 1fr;gap:44px}
+#scene .mg-explorer .mg-heading {min-height:44px;justify-content:space-between;gap:8px;margin-bottom:16px}
+#scene .mg-explorer h3 {font:500 24px/1.3 var(--font);letter-spacing:-.03em;margin:0;color:var(--ink)}
+#scene .mg-explorer code {font:400 15px/1.5 var(--mono);color:#00684a;padding:0;background:none}
+#scene .mg-explorer p {font:400 15px/1.5 var(--font);color:#3d4f5b;margin:8px 0 16px}
+#scene .mg-branch {padding-left:12px;border-left:1px solid #c1ccd6}
+#scene .mg-explorer .mg-branch button {border-radius:6px;display:flex;width:100%;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 14px;text-align:left;border:1px solid transparent;justify-content:space-between}
+#scene .mg-branch button[data-index] {font:500 16px/1.5 var(--mono);background:#f4f7f6;margin-block:6px}
+#scene .mg-branch button[data-index][aria-expanded=true] {background:#e3fcef}
+#scene .mg-branch button[data-key] {margin-block:4px}
+#scene .mg-branch button[data-key][aria-pressed=true] {background:#e3fcef;border-color:#00684a;color:var(--ink)}
+#scene .mg-branch b {font:500 15px/1.5 var(--mono)}
+#scene .mg-fields {margin-left:20px;border-left:1px solid #c1ccd6;padding-left:12px}
+#scene .mg-location {border:1px solid #d7e0e5;border-radius:12px;padding:20px;background:#f9fbfa}
+#scene .mg-explorer .mg-selection .mg-location pre {white-space:pre-wrap;overflow-wrap:anywhere;font:500 18px/1.6 var(--mono);margin:12px 0;color:var(--ink);background:none;border:0;padding:0}
+#scene .mg-value {border-top:1px solid #c1ccd6;padding-top:16px;justify-content:space-between}
+#scene .mg-value strong {font:500 21px/1.5 var(--mono);color:#00684a}
+#scene .mg-context {margin-top:12px;color:#3d4f5b}
+#scene .mg-explorer [data-copy] {background:#00ed64;color:var(--ink);border-color:#00b545;font-weight:600;margin:20px 12px 8px 0}
+#scene .mg-explorer [data-copy]:enabled:hover {background:#00d85a}
+#scene .mg-explorer [data-copy]:enabled:active {background:#008c34;color:white}
+#scene .mg-explorer .mg-selection [data-copy]:is(:disabled,[aria-disabled=true]) {background:#e1e5e8;border-color:#e1e5e8;color:#3d4f5b;cursor:default}
+#scene .mg-selection [data-feedback] {font-size:14px}
+#scene .mg-explorer .mg-version {padding-block:24px;justify-content:space-between;background:#f4f7f6;border-top:1px solid #e1e5e8}
+#brief.mongodb-notes {color:#001e2b;background:white;border:1px solid #c1ccd6;border-radius:14px;font:400 16px/1.5 Arial,sans-serif}
+#brief.mongodb-notes::backdrop {background:#001e2ba8}
+@container (max-width:850px) {
+  #scene .mg-explorer .mg-body {grid-template-columns:1fr;gap:24px;padding-block:24px}
+}
+@container (max-width:520px) {
+  #scene .mg-explorer .brandbar strong {font-size:23px}
+  #scene .mg-explorer button {font-size:14px;padding-inline:14px}
+  #scene .mg-explorer .mg-top {padding-block:24px}
+  #scene .mg-fields {margin-left:8px;padding-left:8px}
+  #scene .mg-explorer .mg-fields button {display:grid;grid-template-columns:1fr auto;gap:4px}
+  #scene .mg-fields b {grid-column:1/-1}
+  #scene .mg-location {padding:16px}
+  #scene .mg-explorer .mg-selection .mg-location pre {font-size:16px}
+}

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Inspect a MongoDB order field in dot and JSON Pointer formats, preserve its index and clear stale copy targets after refresh.
+
 - Compare Mixpanel completion and drop-off rates by cohort, reporting window and step denominator.
 
 - Inspect proposed removals in HashiCorp plans and discard review marks when a workspace or plan changes.

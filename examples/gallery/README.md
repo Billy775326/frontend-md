@@ -324,6 +324,12 @@ Open `index.html#mixpanel`. Inspect both returning visitor losses. Compare Previ
 
 打开 `index.html#mixpanel`，核对回访用户两个阶段的流失人数。比较上一个七天窗口和上线日，再保持时间窗切换人群。
 
+## MongoDB · Preserve a nested field address
+
+Open `index.html#mongodb`. Expand item 1, switch address formats and copy the city path. Inspect the zone key, load the shorter sample and check the fallback to the items array.
+
+打开 `index.html#mongodb`，展开下标 1，切换路径格式并复制城市路径。查看区域字段，加载更短的样本，核对是否回到数组。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -336,6 +342,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run mongodb:check` | Export `dist/mongodb_design.html` and `dist/mongodb_design_ux.html`. Check path escaping, copied indexes, order changes and missing elements. |
 | `npm run mixpanel:check` | Export `dist/mixpanel_design.html` and `dist/mixpanel_design_ux.html`. Exercise the reporting window picker, cohort changes and empty denominators. |
 | `npm run hashicorp:check` | Export `dist/hashicorp_design.html` and `dist/hashicorp_design_ux.html`. Check resource comparisons, empty filters, review marks and plan invalidation. |
 | `npm run docker:check` | Export `dist/docker_design.html` and `dist/docker_design_ux.html`. Read back copied commands and test unsupported tags, pending copies and manual fallback. |

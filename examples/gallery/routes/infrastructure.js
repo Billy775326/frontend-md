@@ -84,7 +84,7 @@ route('mongodb', {
     ['Expand item 1', 'Oslo'],
   ],
   first: true,
-  render: () => trail('order_190', 'items[1]', 'city', 2),
+  render: () => '',
 })
 
 route('netlify', {

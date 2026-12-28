@@ -407,7 +407,7 @@ page('mongodb', 'studio', 6,
   "Inspect the structure of a nested order document.",
   "Collection",
   "Key · A unique order identifier.",
-  "Items · Two objects in an ordered array.",
+  "Items · The original order has two items. The latest sample keeps the first.",
   "Location · A city is stored on each item.",
 )
 page('netlify', 'studio', 11,

@@ -71,6 +71,7 @@ const renderers = new Map([
   ['docker', 'pullTarget'],
   ['hashicorp', 'infrastructurePlan'],
   ['mixpanel', 'onboardingFunnel'],
+  ['mongodb', 'documentExplorer'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'
