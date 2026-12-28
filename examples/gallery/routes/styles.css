@@ -96,8 +96,6 @@
 #scene[data-profile="langchain"] .pill { border:1px solid var(--accent) }
 
 
-#scene[data-profile="minimax"] .intro { background:linear-gradient(115deg,var(--paper),var(--tint));padding-inline:3% }
-#scene[data-profile="minimax"] .art { border-radius:20px }
 
 #scene[data-profile="mistral.ai"] .intro { border-top:10px solid #fa7435;box-shadow:inset 0 5px #ffbf42 }
 #scene[data-profile="mistral.ai"] .work { padding-inline:2% }

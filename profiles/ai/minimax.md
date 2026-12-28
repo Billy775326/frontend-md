@@ -24,13 +24,13 @@ Translate the shot duration into remaining capacity for each model. Expose the e
 
 **给参与者的任务**　需要一段不能剪接的十二秒镜头。哪种模型可以交付，剩下的余量是多少？
 
-**试走路径**　设定十二秒连续镜头，核对两种模型的余量，清除限定后说明谁仍然不够。
+**试走路径**　按十二秒连续镜头选型，试改为八秒并撤销。收起再展开时间轴，核对余量后清除时长限制。
 
-`Require 12 seconds` → `Check 12 s shot` → `Hide shot check` → `Clear duration`
+`Require 12 seconds` → `Use 8 s` → `Undo duration change` → `Hide timeline` → `Show timeline` → `Clear duration`
 
 **Reset for a separate trial · 重置后另试**
 
-**UX.md**　`Check 12 s shot` → `4 s short`　·　Undo / 返回　`Hide shot check`
+**UX.md**　`Show timeline` → `4 s short`　·　Undo / 返回　`Hide timeline`
 
 <details>
 <summary>Implementation and rules · 实现与规范</summary>
@@ -39,7 +39,7 @@ Both views use the same fictional data. 两版使用相同的模拟数据。
 
 [UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
 
-[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L101) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L107) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L178) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L99)
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L101) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/minimax.js#L61) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L178) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L99)
 
 </details>
 

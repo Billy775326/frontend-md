@@ -104,18 +104,18 @@ demo(
     : lakeBoard(state, null, lakeFormats),
 )
 
-demo('minimax', 'Choose a video model', 'Require 12 seconds', 'Limit exceeded', (s) =>
-  stack(
-    row(tag('Video'), flip(s, 'Require 12 seconds', 'Clear duration')),
-    cols(
-      note(art('Motion XL', 3, 'sequence'), '15 s maximum · MP4', tag('Available')),
-      box(
-        art('Motion S', 0, 'rings'),
-        '8 s maximum · MP4',
-        s ? 'Limit exceeded · Needs 12 s' : tag('Available'),
-      ),
-    ),
-  ),
+demo(
+  'minimax',
+  'Choose a video model',
+  'Require 12 seconds',
+  'Limit exceeded',
+  () => {
+    // The comparison and trial use the same capability records.
+    // The UX renderer also adds a timing scale and an explicit revision.
+    if (state.ux) return ''
+
+    return studioPage(state, null)
+  },
 )
 
 demo('mistral.ai', 'Choose your deployment', 'Self-managed', 'Local prerequisites', (s) =>

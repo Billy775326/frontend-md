@@ -96,6 +96,12 @@ Open `index.html#midjourney`. Compare the lake against its reference. Zoom each 
 
 对照山景封面时，先分别放大，再切换体验版联动平移。打开辅助线和叠图，观察暮色版湖岸相对下三分线的位置。选图后查看保存的画幅，下载原图。
 
+## MiniMax · Plan a continuous product shot
+
+Open `index.html#minimax`. Choose **Require 12 seconds** for the Aurora camera launch. Check which video model fits. In the UX version try **Use 8 s**, undo and compare the two bars. Change the format to WebM, then restore MP4. Review a compatible trial and download its JSON plan. The models and capabilities are fictional.
+
+为相机发布片选择能一镜到底的模型。比较十二秒需求与两种上限，尝试缩短后撤销，再验证格式不兼容时的提示。试用仅保存本地计划。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -108,6 +114,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run minimax:check` | Export `dist/minimax_design.html` and `dist/minimax_design_ux.html`. Check timing, format eligibility, revision, cancellation and plan downloads. |
 | `npm run midjourney:check` | Export `dist/midjourney_design.html` and `dist/midjourney_design_ux.html`. Check framing, linked pan, overlay, retry, picks and downloads. |
 | `npm run langchain:check` | Export `dist/langchain_design.html` and `dist/langchain_design_ux.html`. Check graph selection, duration scales, ordering, restricted results, clipboard fallback and JSON downloads. |
 | `npm run jobright:check` | Export `dist/jobright_design.html` and `dist/jobright_design_ux.html`. Verify filters, portfolio criteria, saving, hidden jobs, recovery and keyboard or touch controls. |

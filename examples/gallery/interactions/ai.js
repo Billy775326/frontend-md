@@ -179,21 +179,21 @@ adapt(
   'minimax',
   'Translate the shot duration into remaining capacity for each model. Expose the exact shortfall so a creator can change the model or shorten the take.',
   '把镜头时长换算成可用余量，明确哪一款需要缩短几秒，保留不兼容项供比较。',
-  'Check 12 s shot',
-  'Hide shot check',
+  'Show timeline',
+  'Hide timeline',
   '4 s short',
-  (step, active, control, base) =>
-    stack(
-      row(control, label('Continuous MP4 · One take')),
-      active &&
-        grid([
-          ['Model', 'Margin for this shot'],
-          ['Motion XL', '3 s spare'],
-          ['Motion S', '4 s short'],
-        ]),
-      base,
-    ),
+  () => {
+    return studioPage(state, studioLabels())
+  },
 )
+
+function studioLabels() {
+  const { action, undo } = interactions.get('minimax')
+  return {
+    action,
+    undo,
+  }
+}
 
 adapt(
   'mistral.ai',

@@ -99,10 +99,10 @@ const lakeFormats = [
 route('minimax', {
   format: 'spread',
   goal: 'A producer needs an uninterrupted twelve-second shot and cannot hide a shortfall with a cut.',
-  exercise: '设定十二秒连续镜头，核对两种模型的余量，清除限定后说明谁仍然不够。',
-  steps: [['Require 12 seconds'], ['Check 12 s shot', '3 s spare'], ['Hide shot check'], ['Clear duration']],
-  first: true,
-  render: () => facts('Required', '12 seconds', 'Edit allowance', 'One take only'),
+  exercise: '按十二秒连续镜头选型，试改为八秒并撤销。收起再展开时间轴，核对余量后清除时长限制。',
+  steps: [['Require 12 seconds', '4 s short'], ['Use 8 s', 'Exact fit'], ['Undo duration change', '3 s spare'], ['Hide timeline'], ['Show timeline'], ['Clear duration', 'Any duration']],
+  // The timing scale is drawn inside the active model family.
+  render: () => '',
 })
 
 route('mistral.ai', {
