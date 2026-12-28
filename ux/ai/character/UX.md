@@ -37,7 +37,7 @@ In a guest tour keep saved places separate from trial history. Ask which advice 
 
 ## Control choice and limits · 控件与适用边界
 
-[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Delay account choice until the visitor tries to keep the sample. A private conversation needs an identity check before its first message.
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Delay account choice until the visitor tries to keep the sample. A private conversation needs an identity check before its first message. See [Kyoto conversation states](https://github.com/Billy775326/frontend-md/blob/main/ux/ai/character/DESIGN.md).
 
 公开试聊可延后登录。私人对话先确认身份。
 

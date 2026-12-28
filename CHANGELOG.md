@@ -4,6 +4,8 @@
 
 ### Added
 
+- Inspect how Character.AI distinguishes an unsent draft, a bookmarked reply and a conversation download.
+
 - Review the visual states of Anthropic citations, missing evidence and saved notes alongside the reading workflow.
 
 - Test a shared string reader against two fictional xAI release samples. Edit JSON, try an adapter and switch versions without losing either draft.
