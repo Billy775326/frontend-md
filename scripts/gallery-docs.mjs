@@ -70,6 +70,7 @@ const renderers = new Map([
   ['databricks', 'datasetLineage'],
   ['docker', 'pullTarget'],
   ['hashicorp', 'infrastructurePlan'],
+  ['mixpanel', 'onboardingFunnel'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

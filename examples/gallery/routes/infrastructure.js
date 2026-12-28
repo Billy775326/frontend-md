@@ -69,7 +69,7 @@ route('mixpanel', {
   goal: 'A growth analyst needs to compare abandonment across cohorts of unequal sizes.',
   exercise: '看流失人数，切换到回访用户，核对七天窗口和分母，再切回。',
   steps: [['Show drop-offs'], ['Returning', '96 / 120'], ['New visitors', '240 before start']],
-  render: () => bars('visitors', ['Visited', 120], ['Started', 108], ['Completed', 96]),
+  render: () => '',
 })
 
 route('mongodb', {

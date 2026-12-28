@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['mixpanel', {render:'onboardingFunnel', bind:'bindOnboardingFunnel', title:'Onboarding funnel · Mixpanel', back:'Back to funnel'}],
   ['hashicorp', {render:'infrastructurePlan', bind:'bindInfrastructurePlan', title:'Terraform plan review · HashiCorp', back:'Back to plan'}],
   ['docker', {render:'pullTarget', bind:'bindPullTarget', title:'Sample API image · Docker', back:'Back to image'}],
   ['databricks', {render:'datasetLineage', bind:'bindDatasetLineage', title:'Dataset lineage · Databricks', back:'Back to lineage'}],

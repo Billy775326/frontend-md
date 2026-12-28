@@ -119,16 +119,16 @@ adapt(
   'Show drop-offs',
   'Hide drop-offs',
   '240 before start',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        row(
-          tag(step ? '12 before start' : '240 before start'),
-          tag(step ? '12 before completion' : '180 before completion'),
-        ),
-    ),
+  () => {
+    // Both transition denominators come from the active cohort.
+    // A window change keeps the selected transition under inspection.
+    const labels = interactions.get('mixpanel')
+
+    return onboardingFunnel(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

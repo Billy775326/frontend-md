@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare Mixpanel completion and drop-off rates by cohort, reporting window and step denominator.
+
 - Inspect proposed removals in HashiCorp plans and discard review marks when a workspace or plan changes.
 
 - Check a Docker pull command against the selected platform and tag. Disable copying incomplete sample references.

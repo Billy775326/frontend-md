@@ -92,16 +92,16 @@ demo(
     ux ? '' : infrastructurePlan(state, null),
 )
 
-demo('mixpanel', 'Conversion funnel', 'Returning', '96 / 120', (s) =>
-  stack(
-    row(tabs(s, 'New visitors', 'Returning'), label('Last 7 days')),
-    cols(
-      box(stat('Visited', s ? '120' : '600', 100)),
-      box(stat('Started', s ? '108' : '360', s ? 90 : 60)),
-      note(stat('Completed', s ? '80%' : '30%', s ? 80 : 30)),
-    ),
-    lead(s ? '96 / 120 visitors completed' : '180 / 600 visitors completed'),
-  ),
+demo(
+  'mixpanel',
+  'Conversion funnel',
+  'Returning',
+  '96 / 120',
+  (step, ux) => {
+    if (ux) return ''
+    // The base funnel shows each step as a share of all visitors.
+    return onboardingFunnel(state, null)
+  },
 )
 
 demo('mongodb', 'Document explorer', 'Expand item 1', 'items[1].city', (s) =>
