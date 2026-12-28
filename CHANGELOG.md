@@ -4,6 +4,8 @@
 
 ### Added
 
+- Recall a Warp command into an editable prompt, check its working directory and review a local simulation without executing a shell command.
+
 - Inspect Vite build phases by keyboard, compare absolute time with share across two traces and recover missing timing data.
 
 - Compare Vercel preview navigation with the visitor site and require a new review before saving a local plan after production changes.

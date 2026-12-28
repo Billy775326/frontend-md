@@ -214,12 +214,6 @@ demo(
   (step, ux) => ux ? '' : buildReport(state, null),
 )
 
-demo('warp', 'Command history', 'Recall command', 'Awaiting review', (s) =>
-  stack(
-    code('~/projects/atlas   $ npm test\n24 passed'),
-    row(tag('Current · ~/projects/shore'), flip(s, 'Recall command', 'Clear prompt')),
-    s
-      ? box(field('Editable prompt', 'npm test'), label('Awaiting review · Nothing executed'))
-      : label('Select a past command to edit it here.'),
-  ),
+demo('warp', 'Command history', 'Recall command', 'Awaiting review',
+  (step, ux) => ux ? '' : commandHistory(state, null),
 )

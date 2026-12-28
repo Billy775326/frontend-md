@@ -335,7 +335,7 @@ page('warp', 'studio', 4,
   "Review a command from a previous project before using it here.",
   "Session details",
   "Source · The saved command came from Atlas.",
-  "Target · The current working folder is Shore.",
+  "Target · This session starts in Shore.",
   "Execution · The terminal is a local illustration only.",
 )
 page('algolia', 'desk', 6,

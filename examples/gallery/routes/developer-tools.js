@@ -184,5 +184,5 @@ route('warp', {
   exercise: '找回命令，比对目录，清空提示行，确认没有新执行记录。',
   steps: [['Recall command'], ['Compare folders', 'Directory changed'], ['Hide folder diff'], ['Clear prompt']],
   first: true,
-  render: () => trail('History · atlas', 'Review · shore', 'Not executed', 1),
+  render: () => '',
 })

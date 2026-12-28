@@ -287,10 +287,5 @@ adapt(
   'Compare folders',
   'Hide folder diff',
   'Directory changed',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, active && tag('Directory changed')),
-      active && code('History   ~/projects/atlas\nCurrent   ~/projects/shore'),
-    ),
+  () => commandHistory(state, interactions.get('warp')),
 )

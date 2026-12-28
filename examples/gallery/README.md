@@ -270,6 +270,12 @@ Open `index.html#vite`. Select Transform, compare the previous build and show ti
 
 打开 `index.html#vite`，选择转换阶段、对比上次构建并展示占比。找出耗时减少 20 毫秒而占比上升的插件。模拟计时缺失，再恢复并核对选中阶段。
 
+## Warp · Recall without running
+
+Open `index.html#warp`. Recall the Atlas command into Shore, compare folders and press Enter in the prompt. Confirm that the simulation count stays at zero. Change the folder during review, then try a missing Atlas folder. Only Run simulation adds a result.
+
+打开 `index.html#warp`，将 Atlas 的历史命令调回 Shore，对比目录并在提示行按回车。核对模拟次数仍为零。复核期间切换目录，再模拟 Atlas 失效，只有选择模拟运行后才会增加结果。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -282,6 +288,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run warp:check` | Export `dist/warp_design.html` and `dist/warp_design_ux.html`. Check recall, directory selection, review invalidation and local simulation counts. |
 | `npm run vite:check` | Export `dist/vite_design.html` and `dist/vite_design_ux.html`. Verify bar lengths, timing denominators, keyboard inspection and incomplete traces. |
 | `npm run vercel:check` | Export `dist/vercel_design.html` and `dist/vercel_design_ux.html`. Check preview navigation, stale review handling and local plan contents. |
 | `npm run tailwindcss:check` | Export `dist/tailwindcss_design.html` and `dist/tailwindcss_design_ux.html`. Verify computed grid tracks, ruler stops, local scrolling and invalid width recovery. |
