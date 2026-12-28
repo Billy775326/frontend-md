@@ -201,20 +201,20 @@ demo(
   (step, ux) => ux ? '' : shotPage(state, null),
 )
 
-demo('together.ai', 'Capacity planner', 'Double concurrency', '16 workers', (s) =>
-  stack(
-    cols(
-      box(stat('Baseline · estimate', '8 workers', 40), '80 requests / min'),
-      note(
-        stat('Scenario · estimate', s ? '16 workers' : '8 workers', s ? 80 : 40),
-        s ? '160 requests / min' : '80 requests / min',
-      ),
-    ),
-    row(
-      flip(s, 'Double concurrency', 'Reset scenario'),
-      label('Assumption · 10 requests per worker per minute'),
-    ),
-  ),
+demo(
+  'together.ai',
+  'Capacity planner',
+  'Double concurrency',
+  '16 workers',
+  (step, ux) => {
+    // The planner owns both the source rate and the derived values.
+    // Only the enhanced view supplies a time-unit control.
+    if (ux) return ''
+
+    const labels = null
+
+    return capacityPage(state, labels)
+  },
 )
 
 demo('v0', 'Landing page revisions', 'Restore v1', 'v1 restored', (s) =>

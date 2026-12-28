@@ -144,6 +144,12 @@ Open `index.html#runwayml`. Trim the 16-second original to frames 96–239. In t
 
 裁切 16 秒原片，保留第 96 至 239 帧。在体验版循环预览，确认没有切到湖面。修改标记，对照草稿循环与已应用片长，保存 JSON 剪辑清单。无声动画按每秒 24 帧的时间基准在本地绘制。
 
+## Together AI · Estimate inference capacity
+
+Open `index.html#together.ai`. Double the eight-worker baseline, then use hourly rates. Compare 4,800 additional requests per hour with 1,500 spare. Match demand to see how 14 workers cover the same stream. Clear the per-worker rate and restore it without losing the scenario.
+
+打开 `index.html#together.ai`，把基线翻倍并切到小时口径。区分每小时比原来多处理的 4,800 个请求和满足需求后剩余的 1,500 个请求。按需求匹配到 14 个进程，清空并恢复速率，检查所选方案是否保留。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -156,6 +162,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run together:check` | Export `dist/together.ai_design.html` and `dist/together.ai_design_ux.html`. Check demand matching, unit conversion, malformed rates and recovery. |
 | `npm run runway:check` | Export `dist/runwayml_design.html` and `dist/runwayml_design_ux.html`. Verify loop frames, touch and keyboard marks, invalid ranges, retry and edit lists. |
 | `npm run replicate:check` | Export `dist/replicate_design.html` and `dist/replicate_design_ux.html`. Compare downloaded PNG bytes, frozen inputs and editable drafts. Exercise invalid seeds, failed rendering and retry. |
 | `npm run perplexity:check` | Export `dist/perplexity_design.html` and `dist/perplexity_design_ux.html`. Check citation focus, rail resizing, unavailable evidence and notebook downloads. |

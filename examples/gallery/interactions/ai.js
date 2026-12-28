@@ -320,16 +320,16 @@ adapt(
   'Use hourly rates',
   'Use minute rates',
   '4,800 requests / h',
-  (step, active, control, base) =>
-    stack(
-      row(control, label('Estimates exclude startup and network overhead')),
-      active
-        ? base
-            .replaceAll('80 requests / min', '4,800 requests / h')
-            .replace('160 requests / min', '9,600 requests / h')
-            .replace('10 requests per worker per minute', '600 requests per worker per hour')
-        : base,
-    ),
+  () => {
+    // Preserve the input in minutes when the estimate is read by hour.
+    const labels = interactions.get('together.ai')
+    const { action, undo } = labels
+
+    return capacityPage(state, {
+      action,
+      undo,
+    })
+  },
 )
 
 adapt(

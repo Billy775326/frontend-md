@@ -185,10 +185,10 @@ route('together.ai', {
   exercise: '加倍并发，切为小时吞吐量，再重置场景并观察基线。',
   steps: [['Double concurrency'], ['Use hourly rates', '9,600'], ['Reset scenario', '4,800']],
   first: true,
-  render: (state) =>
-    state.alternate
-      ? bars('per hour', ['Baseline', 4800], ['Scenario', 9600])
-      : bars('per minute', ['Baseline', 80], ['Scenario', 160]),
+
+  // Both bars share a scale determined by the edited workload.
+  // The planner renders the current demand alongside the comparison.
+  render: () => '',
 })
 
 route('v0', {

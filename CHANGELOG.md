@@ -4,6 +4,8 @@
 
 ### Added
 
+- Plan inference capacity in the Together AI example. Compare hourly estimates, distinguish spare capacity from gains over baseline and match a sample queue to a whole number of workers.
+
 - Trim a silent two-shot animation in the Runway example. Preview a frame range, restore the original take and save the applied cut as a JSON edit list.
 
 - Reproduce a local mountain illustration in the Replicate example. Compare draft inputs with Run 17, recover from a failed render and download the selected PNG.

@@ -1,0 +1,65 @@
+#scene[data-mode][data-kind] .work.tg-plan,#scene .work.tg-plan {
+  --tg-font:"The Future",Inter,"Helvetica Neue",Arial,sans-serif;
+  --tg-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  display:block;margin:0;padding:0 0 48px;width:100%;max-width:none;min-height:100svh;
+  background:white;color:black;text-align:left;font:400 16px/1.4 var(--tg-font);letter-spacing:0
+}
+#scene .tg-plan * {box-sizing:border-box;min-width:0}
+#scene .tg-band {background:#010120;color:white}
+#scene .tg-plan .brandbar,#scene .tg-hero,#scene .tg-sheet {max-width:1280px;margin:auto;padding-inline:32px}
+#scene .tg-plan .brandbar,#scene .tg-row,#scene .tg-actions,#scene .tg-field {
+  display:flex;align-items:center;flex-wrap:wrap;gap:12px
+}
+#scene .tg-plan .brandbar {
+  padding-block:16px;justify-content:space-between;background:none;color:white;border:0;
+  border-radius:0;border-bottom:1px solid #313641;letter-spacing:0
+}
+#scene .tg-plan .brandbar:before {display:none}
+#scene .tg-plan .brandbar strong {font:600 24px var(--tg-font);letter-spacing:-1.15px}
+#scene .tg-hero,#scene .tg-assume,#scene .tg-result {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+#scene .tg-hero {align-items:center;padding-block:44px}
+#scene .tg-hero svg {width:100%;display:block}
+#scene .tg-plan h2 {font:500 clamp(40px,5.2cqw,64px)/1.1 var(--tg-font);letter-spacing:-.038em;margin:16px 0;padding:0;color:white;background:none;text-align:left}
+#scene .tg-plan p {margin:20px 0 0;color:#50505d;font:400 15px/1.45 var(--tg-font)}
+#scene .tg-hero p {max-width:36ch;color:#d4d3e5;font-size:18px;margin:0}
+#scene .tg-plan .tg-kicker {font:500 13px/1.45 var(--tg-mono);letter-spacing:.055em}
+#scene .tg-hero .tg-kicker {color:#c8f6f9}
+#scene .tg-plan :is(button,input) {min-height:44px;border-radius:4px;margin:0;padding:10px 18px;background:white;border:1px solid #84848e;box-shadow:none;color:black;font:500 15px/1.3 var(--tg-mono);letter-spacing:0}
+#scene .tg-plan button {cursor:pointer;text-align:center}
+#scene .tg-plan [data-to] {color:white;background:black;border-color:black}
+#scene .tg-plan [data-view] {color:black;background:#c8f6f9;border-color:transparent}
+#scene .tg-plan button:enabled:hover {background:#e3e2ff;color:black;border-color:#686589}
+#scene .tg-plan button:enabled:active {background:#bdbbff;color:black}
+#scene .tg-plan button:disabled {cursor:default;color:#62626c;border-color:#d5d5de;background:#f3f3f7}
+#scene .tg-plan :focus-visible {outline:3px solid #6253c7;outline-offset:3px}
+#scene .tg-plan [data-view]:focus-visible {outline-color:#bdbbff}
+#scene .tg-sheet {padding-top:40px}
+#scene .tg-row {justify-content:space-between;border-bottom:1px solid;padding-bottom:20px}
+#scene .tg-plan h3 {font:500 32px/1.2 var(--tg-font);letter-spacing:-.025em;color:black;margin:0}
+#scene .tg-assume {align-items:center;border-bottom:1px solid #aaa;padding-block:24px}
+#scene .tg-plan label {display:block;font:500 16px var(--tg-font);margin-bottom:10px}
+#scene .tg-plan input {width:104px;font:500 20px/1 var(--tg-font);padding:8px 12px}
+#scene .tg-plan input:hover {border-color:black}
+#scene .tg-plan input[aria-invalid=true] {border-color:#b22013;background:#fff4ef}
+#scene #tg-error {font:15px/1.4 var(--tg-font);color:#a61912;margin-top:8px}
+#scene #tg-error:empty {display:none}
+#scene .tg-plan [data-demand] {display:block;font:500 24px/1.3 var(--tg-font);margin-top:8px}
+#scene .tg-result {padding-block:28px}
+#scene .tg-comparison strong {display:block;font:500 clamp(24px,3.2cqw,40px)/1.15 var(--tg-font);letter-spacing:-.035em;margin:10px 0 16px}
+#scene .tg-track {background:#ececf4;height:10px;position:relative}
+#scene .tg-track div {height:100%;background:#77758a}
+#scene .tg-comparison:nth-child(2) .tg-track div {background:black}
+#scene .tg-track i {position:absolute;top:-5px;width:2px;height:20px;background:#010120;outline:1px solid white;transform:translateX(-1px)}
+#scene .tg-plan .decision-note.tg-delta {grid-column:1/-1;display:flex;gap:8px 24px;align-items:center;flex-wrap:wrap;padding:16px;background:#e2fbfc;border:0;border-radius:4px;margin:0;color:#010120;font:400 16px/1.4 var(--tg-font)}
+#scene .tg-delta strong {font-weight:600}
+#scene .tg-delta span:last-child {font:13px/1.5 var(--tg-mono);margin-left:auto}
+@container (max-width: 740px) {
+  #scene .tg-plan .brandbar,#scene .tg-hero,#scene .tg-sheet {padding-inline:16px}
+  #scene .tg-hero,#scene .tg-assume,#scene .tg-result {grid-template-columns:1fr;gap:24px}
+  #scene .tg-hero {padding-block:16px 32px;gap:12px}
+  #scene .tg-hero svg {grid-row:1;max-width:350px;justify-self:center}
+  #scene .tg-sheet {padding-top:28px}
+  #scene .tg-plan h3 {font-size:27px}
+  #scene .tg-delta span:last-child {margin-left:0}
+  #scene .tg-actions button {width:100%}
+}

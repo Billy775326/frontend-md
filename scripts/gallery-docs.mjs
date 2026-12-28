@@ -36,7 +36,7 @@ try {
         input.closest('label').textContent = input.dataset.field + ' · ' + input.value
       for (const question of work.querySelectorAll('textarea[data-ocean-field], .gm-form textarea'))
         question.replaceWith('Question · ' + question.value)
-      for (const input of work.querySelectorAll('input[type=number], #rp-seed')) input.replaceWith(input.value)
+      for (const input of work.querySelectorAll('input[type=number], #rp-seed, #tg-rate')) input.replaceWith(input.value)
       for (const output of work.querySelectorAll('#ol-output')) output.replaceWith(output.value)
       for (const row of work.querySelectorAll('[role=row]'))
         row.textContent = Array.from(row.children, cell => cell.textContent).join(' | ')
@@ -152,6 +152,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'together.ai'
+    ? repo + '/blob/main/examples/gallery/together.ai.js#L' + (read('examples/gallery/together.ai.js').split('\n').findIndex(line => line.startsWith('function capacityPage(')) + 1)
     : id === 'runwayml'
     ? repo + '/blob/main/examples/gallery/runwayml.js#L' + (read('examples/gallery/runwayml.js').split('\n').findIndex(line => line.startsWith('function shotPage(')) + 1)
     : id === 'replicate'
