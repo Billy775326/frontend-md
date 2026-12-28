@@ -66,6 +66,12 @@ Open `index.html#elevenlabs`. Both versions start paused at the third line. Play
 
 为广播剧片头选旁白。两版都能拖动波形、切换声音和下载完整录音。体验版可点选台词，按顺序对听同一句。选定后再试听其他人，下载对象仍为已选旁白。刷新会清空选择。
 
+## Gemini · Prepare a bike-share update
+
+Open `index.html#gemini`. Preview the local report and chart. The chart starts with a simulated upload failure. In either version, remove it and send the report. In the UX version, use **Add chart & revise** to keep the question, then send again and compare the downloaded answers. The plus button attaches samples from **Project files**. Answers use a template based on the supplied files. No external service is called.
+
+为团队准备共享单车试点简报。先移除图表，核对报告能支持哪些结论。体验版可单独重试图表，或先发送报告再补齐图表。新建会话后可从侧栏返回草稿。附件为本地示例，上传进度和回答均为模拟，刷新会清空会话。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -78,6 +84,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run gemini:check` | Export `dist/gemini_design.html` and `dist/gemini_design_ux.html`. Check report-only answers, upload recovery, chat isolation, download contents and menu focus. |
 | `npm run elevenlabs:check` | Export `dist/elevenlabs_design.html` and `dist/elevenlabs_design_ux.html`. Check cue playback, voice switching, recovery and downloaded audio. |
 | `npm run deepseek:check` | Export `dist/deepseek_design.html` and `dist/deepseek_design_ux.html`. Check input composition, queued edits, cancellation, one delivery and the downloaded exchange. |
 | `npm run cohere:check` | Export `dist/cohere_design.html` and `dist/cohere_design_ux.html`. Check pairing, query ranks, focus and CSV contents. |

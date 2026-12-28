@@ -18,19 +18,19 @@ A researcher can proceed with the report alone but needs to distinguish omitting
 | --- | --- |
 | [![Gemini · DESIGN.md](../../docs/gallery/gemini-design.png)](../../docs/gallery/gemini-design.png) | [![Gemini · DESIGN.md + UX.md](../../docs/gallery/gemini-design-ux.png)](../../docs/gallery/gemini-design-ux.png) |
 
-Resolve the failed chip inside the composer. Retry only the chart or remove it while leaving the report and the prompt intact. 在失败的附件上单独重试，也可选择移除。两条路径都保留已上传的报告和问题。
+Show what the attached files can answer. Retry the chart in place or send just the report and add the missing evidence to a revision. 先看附件能回答什么。可单独补传图表，也可先用报告生成摘要，再带着原问题补齐数据。
 
 ### Try it · 试一试
 
-**给参与者的任务**　先弄清没有图表时能提交哪些材料，再设法把图表也带上。报告和问题还需要重填吗？
+**给参与者的任务**　团队马上要开会。先发一版能确认的试点进展，再补上四月至六月的骑行量变化。你能确认每一版用了哪些文件吗？
 
-**试走路径**　移除失败图表，检查报告仍在，再恢复附件并只重试图表。
+**试走路径**　移除失败图表，查看现有材料能回答什么，再恢复图表并只重试这一份。
 
-`Remove chart.png` → `Restore failed attachment` → `Retry chart.png`
+`Remove chart.png` → `Check sources` → `Undo removal` → `Retry chart.png`
 
 **Reset for a separate trial · 重置后另试**
 
-**UX.md**　`Retry chart.png` → `chart.png · Ready`　·　Undo / 返回　`Undo retry`
+**UX.md**　`Check sources` → `What the answer can cover`　·　Undo / 返回　`Hide source check`
 
 <details>
 <summary>Implementation and rules · 实现与规范</summary>
@@ -39,7 +39,7 @@ Both views use the same fictional data. 两版使用相同的模拟数据。
 
 [UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states)
 
-[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L61) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L41) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L82) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L48)
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L61) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/gemini.js#L63) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L82) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L48)
 
 </details>
 
@@ -53,12 +53,12 @@ A white rail and floating prompt pill sit against a warm ground with a soft blue
 
 ## Proposed interaction
 
-Keep file chips and individual upload progress attached to the prompt. Explain which pending file blocks sending.
+Keep the question and its files together. Let the researcher inspect coverage, recover one file and check the sources behind the answer.
 
 ## Trade-off
 
-Hiding uploads in the rail would separate them from the question they qualify.
+A retry for the whole message repeats the report upload. Silently omitting the chart lets a partial answer look complete.
 
 ## Acceptance case
 
-Attach two files, fail one and remove it. The other file and typed question remain ready.
+Send only the report and verify that the answer contains no ride figures. Add the chart to the same question and check the 50% increase against the two cited sources.

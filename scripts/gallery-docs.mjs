@@ -34,7 +34,7 @@ try {
       for (const tools of work.querySelectorAll('.workspace-tools, .person, [aria-hidden=true]')) tools.remove()
       for (const input of work.querySelectorAll('input[data-field]'))
         input.closest('label').textContent = input.dataset.field + ' · ' + input.value
-      for (const question of work.querySelectorAll('textarea[data-ocean-field]'))
+      for (const question of work.querySelectorAll('textarea[data-ocean-field], .gm-form textarea'))
         question.replaceWith('Question · ' + question.value)
       for (const input of work.querySelectorAll('input[type=number]')) input.replaceWith(input.value)
       for (const row of work.querySelectorAll('[role=row]'))
@@ -151,6 +151,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'gemini'
+    ? repo + '/blob/main/examples/gallery/gemini.js#L' + (read('examples/gallery/gemini.js').split('\n').findIndex(line => line.startsWith('function pilotPage(')) + 1)
     : id === 'elevenlabs'
     ? repo + '/blob/main/examples/gallery/elevenlabs.js#L' + (read('examples/gallery/elevenlabs.js').split('\n').findIndex(line => line.startsWith('function auditionPage(')) + 1)
     : id === 'deepseek'

@@ -81,23 +81,23 @@ function stationLines() {
 
 adapt(
   'gemini',
-  'Resolve the failed chip inside the composer. Retry only the chart or remove it while leaving the report and the prompt intact.',
-  '在失败的附件上单独重试，也可选择移除。两条路径都保留已上传的报告和问题。',
-  'Retry chart.png',
-  'Undo retry',
-  'chart.png · Ready',
-  (step, active, control, base) =>
-    step
-      ? base
-      : inset(
-          box(
-            field('Prompt', 'Summarize the attached report.'),
-            row(tag('report.pdf · Ready'), tag(active ? 'chart.png · Ready' : 'chart.png · Failed')),
-            row(control, back('Remove chart.png', 1)),
-            active ? 'Ready to send · 2 attachments' : label('One upload failed · Report retained'),
-          ),
-        ),
+  'Show what the attached files can answer. Retry the chart in place or send just the report and add the missing evidence to a revision.',
+  '先看附件能回答什么。可单独补传图表，也可先用报告生成摘要，再带着原问题补齐数据。',
+  'Check sources',
+  'Hide source check',
+  'What the answer can cover',
+  (step, active, control) => {
+    return pilotPage(state, control)
+  },
 )
+
+// The same input starts both versions of the bike-share exercise.
+function pilotQuestion() {
+  return [
+    'Summarize the bike-share pilot for our team.',
+    'How did weekly rides change from April to June?',
+  ].join(' ')
+}
 
 adapt(
   'huggingface',

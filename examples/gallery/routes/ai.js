@@ -48,10 +48,10 @@ route('elevenlabs', {
 route('gemini', {
   format: 'focus',
   goal: 'A researcher can proceed with the report alone but needs to distinguish omitting a chart from fixing its upload.',
-  exercise: '移除失败图表，检查报告仍在，再恢复附件并只重试图表。',
-  steps: [['Remove chart.png'], ['Restore failed attachment'], ['Retry chart.png', 'chart.png · Ready']],
-  after: '.box',
-  render: () => facts('Included', 'report.pdf', 'Omitted', 'chart.png'),
+  exercise: '移除失败图表，查看现有材料能回答什么，再恢复图表并只重试这一份。',
+  steps: [['Remove chart.png'], ['Check sources', 'No chart'], ['Undo removal'], ['Retry chart.png', 'Uploading']],
+  // A pending retry remains attached to its original draft.
+  render: () => '',
 })
 
 route('huggingface', {

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Try the Gemini bike-share briefing. Check which files support the answer, retry an interrupted chart transfer or send a report-only update and revise it later.
+
 - Audition two English narrators in the ElevenLabs studio. Compare a line in both voices and download a chosen full take offline.
 
 - Try sending a DeepSeek classroom question during a simulated outage. Restore a draft, correct or cancel a queued question and download the delivered exchange.

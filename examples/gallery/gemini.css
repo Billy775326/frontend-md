@@ -1,0 +1,117 @@
+#scene .work.gm-lab {
+  --gm-ink:#1f1f1f; --gm-grey:#f2f0f0; --gm-blue:#0b57d0;
+  width:100%; max-width:none; min-height:100svh; display:grid; grid-template-columns:288px minmax(0,1fr);
+  margin:0; padding:0; background:#faf9f9; color:var(--gm-ink); letter-spacing:normal;
+  font:400 16px/1.5 "Google Sans Flex","Google Sans",Arial,sans-serif
+}
+#scene .gm-lab * { box-sizing:border-box }
+#scene .gm-lab [hidden] { display:none!important }
+#scene .gm-lab svg { width:21px; height:21px; flex:none; display:block }
+#scene .gm-lab button {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px; min-width:0; max-width:100%;
+  min-height:44px; padding:10px 16px; margin:0; border:none; border-radius:99px; box-shadow:none;
+  font:500 14px/1.3 "Google Sans",Arial,sans-serif; text-align:center; letter-spacing:normal;
+  background:transparent; color:inherit; cursor:pointer; scroll-margin-block:84px
+}
+#scene .gm-lab button:hover { background:#e9e9ea; box-shadow:none; transform:none }
+#scene .gm-lab :is(button,select,textarea,[tabindex]):focus-visible { outline:3px solid var(--gm-blue); outline-offset:2px }
+#scene .gm-lab .gm-rail,#scene .gm-lab .gm-drawer { display:flex; flex-direction:column; padding:12px 14px 20px; background:white; color:var(--gm-ink); gap:4px }
+#scene .gm-lab .gm-rail { position:sticky; top:0; height:100svh; align-self:start; overflow:auto }
+#scene .gm-lab .gm-navhead,#scene .gm-mobile { display:flex; align-items:center; gap:10px }
+#scene .gm-navhead { margin-bottom:22px }
+#scene .gm-lab :is(.gm-navhead,.gm-mobile) strong { display:flex; align-items:center; gap:8px; font-size:22px; font-weight:500; letter-spacing:-.7px }
+#scene .gm-lab .gm-star { display:inline-block; width:25px; height:25px; flex:none; background:conic-gradient(from 215deg,#3982fc,#40bd94,#f6ba32,#eb5851,#5176fa,#3982fc); clip-path:path("M12.5 0 Q13.5 11.5 25 12.5 Q13.5 13.5 12.5 25 Q11.5 13.5 0 12.5 Q11.5 11.5 12.5 0") }
+#scene .gm-lab :is(.gm-rail,.gm-drawer) button { width:100%; justify-content:flex-start; gap:15px; padding:10px 13px; text-align:left; font-size:15px }
+#scene .gm-lab :is(.gm-navhead,.gm-mobile,.gm-dialoghead) button,#scene .gm-lab .gm-tools button[data-gm="files"] { width:44px; height:44px; padding:0; justify-content:center; flex:none }
+#scene .gm-recent { margin:26px 0 }
+#scene .gm-recent > div { padding:8px 13px; font-size:13px; color:#585b60 }
+#scene .gm-lab .gm-recent button[aria-current=true] { background:var(--gm-grey); font-weight:500 }
+#scene .gm-recent button span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#scene .gm-bottom { margin-top:auto }
+#scene .gm-lab.gm-compact { grid-template-columns:72px minmax(0,1fr) }
+#scene .gm-compact .gm-rail > :not(.gm-navhead),#scene .gm-compact .gm-rail strong { display:none }
+#scene .gm-main { min-width:0; display:flex; flex-direction:column; position:relative; isolation:isolate }
+#scene .gm-lab .gm-top { min-height:72px; margin:0; border:0; display:flex; align-items:center; justify-content:flex-end; padding:10px 24px; background:transparent; gap:12px }
+#scene .gm-lab .gm-top [data-view] { color:var(--gm-blue); font-weight:500 }
+#scene .gm-lab .gm-mobile { display:none }
+#scene .gm-person { width:36px; height:36px; display:grid; place-items:center; background:#d7eaff; border-radius:50%; color:#174472; font-size:17px }
+#scene .gm-stage { display:flex; align-items:center; justify-content:center; flex:1; padding:40px 28px 80px; background:radial-gradient(ellipse 64% 48% at 50% 61%,#c2e2fd 0%,#deeffd 38%,#eef6fc 60%,transparent 92%) }
+#scene .gm-column { width:min(100%,660px); min-width:0 }
+#scene .gm-column h2 { color:var(--gm-ink); font:320 36px/1.24 "Google Sans Flex","Google Sans",Arial,sans-serif; letter-spacing:-1.25px; margin:0 0 38px; text-align:center; text-wrap:balance }
+#scene .gm-form { display:block; background:white; border:0; padding:18px 18px 12px; border-radius:34px; box-shadow:0 4px 24px #26496c14,0 1px 4px #1b354619; margin:0 }
+#scene .gm-form:focus-within { box-shadow:0 5px 28px #26496c20,0 1px 4px #1b35461b }
+#scene .gm-attachments { display:flex; gap:10px; flex-wrap:wrap; align-items:center }
+#scene .gm-file { display:flex; align-items:center; min-width:0; max-width:100%; background:#f4f5f7; padding:3px; border-radius:22px }
+#scene .gm-file.gm-failed { background:#fff2ef; color:#8e3027 }
+#scene .gm-file button { min-height:44px; padding:4px 6px; gap:7px; font-size:13px }
+#scene .gm-file button[data-gm^="remove"] { padding:0; width:44px; flex:none }
+#scene .gm-file [data-gm^="remove"] svg { width:17px; height:17px }
+#scene .gm-file [data-gm="retry"] { font-size:13px; color:var(--gm-blue); font-weight:500 }
+#scene .gm-symbol { width:32px; height:32px; display:grid; place-items:center; border-radius:50%; background:white; color:#42659a; flex:none }
+#scene .gm-symbol svg { width:19px; height:19px }
+#scene .gm-file progress { display:block; width:100%; height:6px; accent-color:var(--gm-blue); margin:3px 0 0 }
+#scene .gm-lab textarea { display:block; width:100%; min-height:72px; max-height:200px; field-sizing:content; resize:none; background:none; border:none; margin:12px 0 6px; padding:7px 8px; font:400 18px/1.5 "Google Sans",Arial,sans-serif; color:inherit; border-radius:12px; box-shadow:none }
+#scene .gm-lab textarea:focus-visible { outline:0 }
+#scene .gm-form:has(textarea:focus-visible) { outline:2px solid #5283c9; outline-offset:3px }
+#scene .gm-tools { display:flex; align-items:center; gap:6px }
+#scene .gm-format { display:flex; align-items:center; margin-left:auto; position:relative; width:auto; padding:0; color:#444746 }
+#scene .gm-format select { appearance:none; border-radius:30px; border:0; padding:0 24px 0 10px; margin:0; background:none; width:auto; min-height:44px; cursor:pointer; color:inherit; font:500 14px Arial,sans-serif }
+#scene .gm-format select:hover { background:var(--gm-grey) }
+#scene .gm-format svg { width:16px; height:16px; position:absolute; right:6px; pointer-events:none }
+#scene .gm-lab .gm-send { width:44px; height:44px; flex:none; background:#9dd2ff; color:black; padding:0 }
+#scene .gm-lab .gm-send:hover { background:#8ec8fb }
+#scene .gm-lab .gm-send:disabled { background:var(--gm-grey); color:#747777; cursor:default; opacity:1 }
+#scene .gm-lab .gm-tools [data-alternate] { font-size:14px; background:#edf3fc; color:#254c7a; padding:8px 14px }
+#scene .gm-lab .gm-tools [data-alternate]:hover { background:#e1edfc }
+#scene .gm-lab .gm-notice { display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:0 6px; color:#394b5b; font:400 14px/1.45 Arial,sans-serif; text-align:center; min-height:48px; margin:6px 0 0; padding:0 5px; background:none; border:0 }
+#scene .gm-lab .gm-notice button { padding:6px; color:var(--gm-blue); font-size:14px }
+#scene .gm-scope { background:#ffffffd9; border-radius:22px; margin:6px auto 0; padding:18px 22px; font-size:15px }
+#scene .gm-lab .gm-scope p { font-size:14px; margin:6px 0 0; color:#444746 }
+#scene .gm-foot { color:#565a59; font-size:13px; text-align:center; padding:16px 20px 24px }
+#scene .gm-lab dialog { margin:auto; background:white; color:var(--gm-ink); width:min(460px,94%); max-height:90dvh; padding:22px; border:0; border-radius:28px; box-shadow:0 10px 40px #19345b20; font:400 16px/1.5 Arial,sans-serif }
+#scene .gm-lab dialog:not([open]) { display:none }
+#scene .gm-lab dialog::backdrop { background:#20212442 }
+#scene .gm-lab dialog.gm-drawer { margin:0; width:min(288px,90vw); min-height:100dvh; max-height:100dvh; border-radius:0 26px 26px 0; overflow:auto }
+#scene .gm-dialoghead,#scene .gm-library { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px }
+#scene .gm-dialoghead strong { font-size:20px; font-weight:500 }
+#scene .gm-library { margin:8px 0; font-size:14px; color:#444746; background:#f5f6f8; border-radius:23px; padding-right:10px }
+#scene .gm-library button[data-gm^="add"] { color:var(--gm-blue) }
+#scene .gm-lab .gm-answer { padding:0; outline:none; overflow-wrap:anywhere }
+#scene .gm-query { width:fit-content; max-width:90%; padding:14px 20px; margin-left:auto; border-radius:24px 24px 6px 24px; background:#e8edf5; white-space:pre-wrap }
+#scene .gm-answer h3 { display:flex; align-items:center; gap:10px; font:500 25px/1.35 Arial,sans-serif; margin:28px 0 14px; color:inherit }
+#scene .gm-answer :is(p,li) { font:400 17px/1.6 Arial,sans-serif; color:inherit }
+#scene .gm-chart { margin:20px 0; padding:18px; border-radius:20px; background:#fff }
+#scene .gm-chart > div { display:grid; grid-template-columns:50px 1fr 48px; align-items:center; gap:6px; font-size:14px; padding:5px 0 }
+#scene .gm-chart i { height:13px; border-radius:10px; background:#9dd2ff }
+#scene .gm-chart b { text-align:right }
+#scene .gm-sources,#scene .gm-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:14px; color:#444746; margin:12px 0 }
+#scene .gm-sources button { font-size:14px; color:var(--gm-blue); padding:8px 10px }
+#scene .gm-actions button { background:#fff }
+#scene .gm-actions [data-gm="revise"] { background:#9dd2ff; color:black }
+@container (max-width:1000px) {
+  #scene .gm-lab .gm-rail { display:none }
+  #scene .work.gm-lab,#scene .work.gm-lab.gm-compact { grid-template-columns:minmax(0,1fr) }
+  #scene .gm-lab .gm-mobile { display:flex; margin-right:auto; gap:4px }
+  #scene .gm-lab .gm-top { padding:8px 14px; gap:6px }
+}
+@container (max-width:600px) {
+  #scene .gm-stage { padding:22px 12px 40px; background-size:140% 100%; background-position:center }
+  #scene .gm-form { padding:12px 12px 10px; border-radius:28px }
+  #scene .gm-column h2 { font-size:30px; margin-bottom:24px; letter-spacing:-1px }
+  #scene .gm-lab textarea { font-size:16px; min-height:88px; margin-top:8px }
+  #scene .gm-lab .gm-top { padding:8px; gap:4px }
+  #scene .gm-lab .gm-top [data-view] { padding-inline:8px; font-size:13px }
+  #scene .gm-file { width:100%; justify-content:space-between }
+  #scene .gm-file button:first-child { margin-right:auto; text-align:left }
+  #scene .gm-file [data-gm="retry"] { min-width:52px; font-size:14px; flex:none; white-space:nowrap }
+  #scene .gm-tools { gap:0; flex-wrap:wrap }
+  #scene .gm-lab .gm-tools [data-alternate] { padding-inline:8px; font-size:13px }
+  #scene .gm-format select { font-size:13px; padding-left:5px; padding-right:20px }
+  #scene .gm-notice { margin-top:12px; font-size:13px }
+  #scene .gm-chart { padding:12px }
+  #scene .gm-library button { padding:8px }
+}
+@container (max-width:380px) {
+  #scene .gm-lab .gm-person { display:none }
+  #scene .gm-lab .gm-tools [data-alternate] { order:4; width:100%; margin-top:8px }
+}

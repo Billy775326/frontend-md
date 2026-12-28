@@ -38,16 +38,16 @@ demo(
   },
 )
 
-demo('gemini', 'Ask about your files', 'Remove chart.png', 'Ready to send', (s) =>
-  inset(
-    box(
-      field('Prompt', 'Summarize the attached report.'),
-      row(tag('report.pdf · Ready'), s ? tag('1 attachment') : tag('chart.png · Failed')),
-      s
-        ? note('Ready to send · Report retained', back('Restore failed attachment'))
-        : row(button('Remove chart.png'), label('Resolve the failed upload first.')),
-    ),
-  ),
+demo(
+  'gemini',
+  'Ask about your files',
+  'Remove chart.png',
+  'Ready to send',
+  () => {
+    // Both modes use the same draft and source records.
+    if (state.ux) return ''
+    return pilotPage(state)
+  },
 )
 
 demo('huggingface', 'Model explorer', 'field/atlas', 'field/atlas@b22', (s) =>
