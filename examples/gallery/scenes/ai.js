@@ -118,18 +118,18 @@ demo(
   },
 )
 
-demo('mistral.ai', 'Choose your deployment', 'Self-managed', 'Local prerequisites', (s) =>
-  stack(
-    '<div class="stripe"></div>',
-    tabs(s, 'Hosted', 'Self-managed'),
-    box(
-      heading(s ? 'Local prerequisites' : 'Hosted access'),
-      s
-        ? 'Check memory, disk space and supported hardware.'
-        : 'Choose a workspace and prepare an API credential.',
-      label(s ? 'Example model · 16 GB RAM · 8 GB free' : 'Managed endpoint · Region selected at setup'),
-    ),
-  ),
+demo(
+  'mistral.ai',
+  'Choose your deployment',
+  'Self-managed',
+  'Local prerequisites',
+  () => {
+    // Each path owns its selection and confirmations.
+    // Both versions use the same inventory and export rules.
+    if (state.ux) return ''
+
+    return alpinePage(state, null)
+  },
 )
 
 demo('ollama', 'Install locally', 'Linux', 'Linux package', (s) =>

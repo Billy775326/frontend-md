@@ -202,16 +202,16 @@ adapt(
   'Review requirements',
   'Close checklist',
   'Select region',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        (step
-          ? row(tag('1 · 16 GB RAM'), tag('2 · 8 GB free'), tag('3 · Supported device'))
-          : row(tag('1 · Select region'), tag('2 · Workspace'), tag('3 · API credential'))),
-    ),
+  () => {
+    const controls = alpineLabels()
+    return alpinePage(state, controls)
+  },
 )
+
+function alpineLabels() {
+  const { action, undo } = interactions.get('mistral.ai')
+  return { action, undo }
+}
 
 adapt(
   'ollama',

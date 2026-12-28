@@ -151,6 +151,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'mistral.ai'
+    ? repo + '/blob/main/examples/gallery/mistral.ai.js#L' + (read('examples/gallery/mistral.ai.js').split('\n').findIndex(line => line.startsWith('function alpinePage(')) + 1)
     : id === 'minimax'
     ? repo + '/blob/main/examples/gallery/minimax.js#L' + (read('examples/gallery/minimax.js').split('\n').findIndex(line => line.startsWith('function studioPage(')) + 1)
     : id === 'midjourney'

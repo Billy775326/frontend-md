@@ -102,6 +102,12 @@ Open `index.html#minimax`. Choose **Require 12 seconds** for the Aurora camera l
 
 为相机发布片选择能一镜到底的模型。比较十二秒需求与两种上限，尝试缩短后撤销，再验证格式不兼容时的提示。试用仅保存本地计划。
 
+## Mistral AI · Choose a deployment path
+
+Open `index.html#mistral.ai`. Select **Self-managed** and inspect Lab 01. On the UX page compare the required memory with the available amount, use Lab 02 and undo. Open **Review requirements**, switch to **Hosted** and check who manages the hardware. Confirm an eligible selection and download the plan. All inventory and region rules are fictional.
+
+切换到自建主机，核对内存缺口并尝试替换和撤销。保持清单展开，切回托管后核对区域、访问确认和硬件责任。计划下载仅包含当前路径的数据。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -114,6 +120,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run mistral:check` | Export `dist/mistral.ai_design.html` and `dist/mistral.ai_design_ux.html`. Check picker states, capacity failures, path isolation, recovery and plan downloads. |
 | `npm run minimax:check` | Export `dist/minimax_design.html` and `dist/minimax_design_ux.html`. Check timing, format eligibility, revision, cancellation and plan downloads. |
 | `npm run midjourney:check` | Export `dist/midjourney_design.html` and `dist/midjourney_design_ux.html`. Check framing, linked pan, overlay, retry, picks and downloads. |
 | `npm run langchain:check` | Export `dist/langchain_design.html` and `dist/langchain_design_ux.html`. Check graph selection, duration scales, ordering, restricted results, clipboard fallback and JSON downloads. |

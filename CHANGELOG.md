@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare hosted access with a self-managed Mistral AI pilot. Inspect memory and disk shortfalls, undo a suggested switch and download a plan for the chosen path.
+
 - Choose a MiniMax sample model for a continuous shot. Compare timing, revise the duration, undo a change and download a local trial plan.
 
 - Compare Midjourney print variations with synchronized zoom, a horizon guide and a draggable overlay. Save a cover choice for this session and download its original image.

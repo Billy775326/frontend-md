@@ -110,8 +110,8 @@ route('mistral.ai', {
   goal: 'An infrastructure buyer needs to identify who provisions hardware before choosing a hosting path.',
   exercise: '切换自托管，核对内存和磁盘，再选托管，确认清单改为区域要求。',
   steps: [['Self-managed'], ['Review requirements', '16 GB'], ['Hosted', 'Select region']],
-  render: () =>
-    checklist('Local readiness', '16 GB RAM available', '8 GB disk available', 'Hardware supported'),
+  // Render the checks beside the selected infrastructure.
+  render: () => '',
 })
 
 route('ollama', {

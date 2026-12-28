@@ -410,10 +410,6 @@ small {
   text-decoration: line-through;
   color: var(--muted);
 }
-#scene .stripe {
-  height: 8px;
-  background: linear-gradient(90deg, #ffcb67, #ff581b, #d62441);
-}
 #scene .retro {
   border: 4px outset #d3daef;
   padding: 14px;

@@ -1,0 +1,131 @@
+#scene[data-kind=flow] .work.ms-pilot,
+#scene .work.ms-pilot {
+  --ink:#1f1f1f;--cream:#fff8e0;--line:#e6d5a8;--orange:#fa520f;--deep:#a43207;
+  --photo:url("mistral-sunset.webp");--ui:Inter,Arial,sans-serif;--display:"PP Editorial Old","Times New Roman",Georgia,serif;
+  display:block;width:100%;max-width:none;margin:0;padding:0;min-height:100svh;border:none;border-radius:0;
+  color:var(--ink);background:white;font:400 16px/1.5 var(--ui);letter-spacing:normal
+}
+#scene .ms-pilot * {box-sizing:border-box;min-width:0}
+#scene .ms-pilot [hidden] {display:none!important}
+#scene .ms-pilot .ms-inner {width:min(100%,1344px);margin:auto;padding-inline:clamp(24px,6cqw,96px)}
+#scene .ms-pilot :is(button,a) {
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;
+  color:var(--ink);background:white;border:1px solid #cebf95;box-shadow:none;
+  font:500 15px/1.3 var(--ui);letter-spacing:normal;text-align:center;text-decoration:none;
+  border-radius:8px;min-height:44px;margin:0;padding:10px 18px;scroll-margin-block:72px
+}
+#scene .ms-pilot :is(button,a):hover {background:#fff0c2;border-color:#915424;box-shadow:none}
+#scene .ms-pilot :is(button,a):active {background:#ffdf91}
+#scene .ms-pilot :focus-visible {outline:2px solid #9f3108;outline-offset:3px}
+#scene .ms-pilot .brandbar {display:block;padding:0;margin:0;color:inherit;background:white;border:0;border-radius:0;font:inherit;letter-spacing:normal}
+#scene .ms-pilot .brandbar:before {display:none}
+#scene .ms-nav {display:flex;align-items:center;min-height:68px;gap:22px}
+#scene .ms-nav strong {display:flex;align-items:center;gap:10px;font:800 19px/1 var(--ui);letter-spacing:-.6px}
+#scene .ms-nav svg {width:38px;height:28px}
+#scene .ms-nav>span {border-left:1px solid #d8d8d8;padding-left:22px;color:#58534d;font-size:15px}
+#scene .ms-nav button {margin-left:auto;border-color:#ccc}
+#scene .ms-hero {
+  background:linear-gradient(90deg,#ffdc8ceb,#ffcd6e99 32%,#ffb83e00 62%),
+    var(--photo) 62% 33%/cover no-repeat,#ffb83e;
+  padding:clamp(34px,3.5cqw,55px) 0
+}
+#scene .ms-pilot h2 {font:400 clamp(58px,6.55cqw,84px)/1.05 var(--display);margin:0;letter-spacing:-.032em;color:#1f1f1f}
+#scene .ms-pilot p {font:400 16px/1.5 var(--ui);color:#433a31;margin:0}
+#scene .ms-hero p {font-size:18px;margin:16px 0 0;color:#24180e;max-width:48%}
+#scene .ms-pilot .ms-body {padding-block:20px 36px;background:white}
+#scene .ms-pilot .ms-bottom {background:var(--cream)}
+#scene .ms-controls,#scene .ms-controls>div,#scene .ms-actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#scene .ms-controls {justify-content:space-between;gap:14px;border-bottom:1px solid #dedbd4;margin-bottom:24px}
+#scene .ms-controls>div {gap:32px}
+#scene .ms-controls>div button {padding:17px 0;font-size:19px;font-weight:500;border:0;border-radius:0;border-bottom:3px solid transparent;color:#605d59;background:none}
+#scene .ms-controls>div button:hover {color:var(--deep);border-color:#ffce8b}
+#scene .ms-controls>div button[aria-pressed=true] {color:var(--deep);border-color:var(--orange)}
+#scene .ms-controls [data-alternate] {border:0;font-size:15px}
+#scene .ms-controls [data-alternate]:after {content:"+";font:400 21px/1 var(--ui)}
+#scene .ms-controls [aria-expanded=true]:after {content:"−"}
+#scene #ms-steps {display:grid;grid-template-columns:repeat(3,1fr);list-style:none;padding:0;gap:22px;margin:0 0 24px}
+#scene #ms-steps li {display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:0;font:400 15px/1.45 var(--ui);color:#514a42}
+#scene #ms-steps b {grid-row:span 2;color:var(--deep);font:400 28px/1 var(--display)}
+#scene #ms-steps strong {color:var(--ink)}
+#scene .ms-setup {display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:clamp(22px,2.6cqw,40px);background:var(--cream);border:1px solid var(--line);border-radius:12px}
+#scene .ms-pilot h3 {font:500 30px/1.2 var(--ui);color:var(--ink);margin:0 0 8px;letter-spacing:-.8px}
+#scene .ms-pilot .ms-owner {padding:0;margin:0 0 22px;background:none;border:0;font:400 16px/1.5 var(--ui)}
+#scene .ms-picker {position:relative}
+#scene #ms-label {display:block;margin-bottom:6px;font:600 14px/1.4 var(--ui)}
+#scene .ms-picker button {width:100%;text-align:left;justify-content:space-between;padding:12px 14px;font:400 16px/1.4 var(--ui)}
+#scene .ms-picker svg {width:20px;height:20px}
+#scene .ms-picker [aria-expanded=true] {border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+#scene .ms-picker [aria-expanded=true] svg {transform:rotate(180deg)}
+#scene #ms-options {position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:5;overflow:auto;background:white;border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 6px 18px #633e1217}
+#scene #ms-options.ms-above {bottom:calc(100% + 6px);top:auto}
+#scene #ms-options button {border:0;padding:9px 11px;scroll-margin:0}
+#scene #ms-options button[aria-pressed=true] {background:#fff0c2;color:var(--ink)}
+#scene #ms-options button:hover {background:#fffaeb}
+#scene #ms-options button:focus-visible {outline-offset:-2px}
+#scene #ms-options small {display:block;color:#635849;font:400 13px/1.5 var(--ui)}
+#scene .ms-confirm {display:flex;align-items:center;gap:10px;min-height:44px;font:400 15px/1.4 var(--ui);margin:6px 0 0;cursor:pointer}
+#scene .ms-confirm input {appearance:none;flex:none;margin:0;padding:0;width:20px;height:20px;border-radius:4px;border:1px solid #80735c;background:white;cursor:pointer}
+#scene .ms-confirm input:checked {background:var(--ink);border-color:var(--ink)}
+#scene .ms-confirm input:checked:after {content:"";display:block;width:10px;height:5px;transform:rotate(-45deg);border-left:2px solid white;border-bottom:2px solid white;margin:4px 3px}
+#scene .ms-confirm:has(:disabled) {color:#70685a;cursor:default}
+#scene .ms-confirm input:disabled {background:#efeadc;border-color:#b4aa95;cursor:default}
+#scene .ms-results {display:flex;flex-direction:column;justify-content:space-between}
+#scene .ms-report h4 {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 5px;font:500 20px/1.4 var(--ui);color:var(--ink)}
+#scene .ms-report h4 span {font-size:14px}
+#scene .ms-reading {display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:5px 8px;padding:10px 0;border-top:1px solid var(--line);font:400 14px/1.4 var(--ui)}
+#scene .ms-reading strong {grid-column:-2;font-weight:600;text-align:right}
+#scene .ms-gap strong {color:#9c3206}
+#scene .ms-gauge {grid-column:1/-1;height:3px;background:#e7d7a8}
+#scene .ms-gauge i {display:block;height:100%;background:#574422}
+#scene .ms-gap i {background:var(--orange)}
+#scene .ms-actions {justify-content:end;margin-top:15px}
+#scene .ms-actions .ms-primary {background:var(--orange);color:#190d00;border-color:var(--orange);font-weight:600}
+#scene .ms-actions .ms-primary:hover {background:#ff743b;border-color:#cc3a05}
+#scene .ms-actions .ms-primary:active {background:#bf3604;color:white}
+#scene .ms-primary span {font-size:21px;line-height:1}
+#scene .ms-feedback {color:#912800;margin-top:12px;font-size:15px}
+#scene .ms-stripe {height:36px;background:linear-gradient(90deg,#e6370a,#fa520f 18%,#ffa110 42%,#ffb83e 62%,#ffd900 80%,#fff8e0)}
+#scene .ms-pilot .ms-footer {padding-block:20px;color:#5f5342;background:var(--cream);font-size:14px}
+#scene .ms-pilot dialog {padding:26px;width:min(94vw,470px);max-width:94vw;max-height:90svh;overflow:auto;margin:auto;background:#fffaeb;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+#scene .ms-pilot dialog::backdrop {background:#2e1f104d}
+#scene .ms-pilot dialog dl {margin:18px 0}
+#scene .ms-pilot dialog dl div {display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+#scene .ms-pilot dialog dt {text-transform:capitalize}
+#scene .ms-pilot dialog dd {margin:0;font-weight:600}
+#scene .ms-pilot dialog small {display:block;margin:8px 0 20px}
+@container (width < 1024px) {
+  #scene .ms-pilot .ms-inner {padding-inline:4cqw}
+  #scene .ms-setup {gap:30px}
+  #scene .ms-reading {grid-template-columns:1fr 1fr auto}
+  #scene .ms-hero p {font-size:16px}
+}
+@container (width < 800px) {
+  #scene .ms-setup,#scene #ms-steps {grid-template-columns:1fr;gap:18px}
+  #scene .ms-reading {grid-template-columns:1fr 1fr 1fr}
+  #scene .ms-hero {background-position:center,65% 32%;padding:26px 0}
+  #scene .ms-pilot h2 {font-size:48px}
+  #scene .ms-pilot h3 {font-size:26px}
+  #scene .ms-controls>div {gap:20px}
+  #scene .ms-controls>div button {font-size:17px}
+  #scene .ms-nav>span {display:none}
+}
+@container (width < 560px) {
+  #scene .ms-hero {background:linear-gradient(180deg,#ffda88e6 0%,#ffcf76b8 60%,#ffb83e00 88%),var(--photo) 72% 38%/cover no-repeat,#ffb83e;padding:24px 0 86px}
+  #scene .ms-hero p {margin-top:10px;max-width:245px;font-size:15px}
+  #scene .ms-pilot h2 {font-size:40px}
+  #scene .ms-nav {min-height:60px;gap:6px}
+  #scene .ms-nav strong {font-size:15px;gap:7px}
+  #scene .ms-nav svg {width:30px}
+  #scene .ms-nav button {font-size:14px;padding-inline:10px}
+  #scene .ms-controls {margin-bottom:14px;gap:0}
+  #scene .ms-controls>div {width:100%;gap:0}
+  #scene .ms-controls>div button {flex:1;padding:11px 0}
+  #scene .ms-controls [data-alternate] {justify-content:space-between;width:100%;padding:10px 0}
+  #scene .ms-pilot .ms-body {padding-block:10px 24px}
+  #scene .ms-setup {padding:16px}
+  #scene .ms-pilot .ms-owner {margin-bottom:14px;font-size:15px}
+  #scene .ms-reading {font-size:13px;grid-template-columns:1fr 1fr auto}
+  #scene .ms-actions {gap:7px}
+  #scene .ms-actions :is(button,a) {font-size:14px;padding:10px;flex:auto}
+  #scene .ms-pilot dialog {padding:18px}
+}
