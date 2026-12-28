@@ -93,7 +93,7 @@ route('netlify', {
   exercise: '先在 41 上写批注，再让 42 完成，确认原预览和批注归属后重放。',
   steps: [['Annotate build 41'], ['Finish newer build', 'Review for #41'], ['Replay build']],
   first: true,
-  render: () => facts('Review target', '#41', 'Latest available', '#42'),
+  render: () => '',
 })
 
 route('oracle', {

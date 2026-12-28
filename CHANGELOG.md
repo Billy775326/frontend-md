@@ -4,6 +4,8 @@
 
 ### Added
 
+- Review Netlify journal previews in separate tabs and retain independent session drafts when builds finish or expire.
+
 - Inspect a MongoDB order field in dot and JSON Pointer formats, preserve its index and clear stale copy targets after refresh.
 
 - Compare Mixpanel completion and drop-off rates by cohort, reporting window and step denominator.

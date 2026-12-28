@@ -72,6 +72,7 @@ const renderers = new Map([
   ['hashicorp', 'infrastructurePlan'],
   ['mixpanel', 'onboardingFunnel'],
   ['mongodb', 'documentExplorer'],
+  ['netlify', 'buildPreviews'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

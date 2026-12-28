@@ -117,17 +117,17 @@ demo(
   },
 )
 
-demo('netlify', 'Site previews', 'Finish newer build', 'Build 42 ready', (s) =>
-  cols(
-    art('Edition 41', 2),
-    stack(
-      tag('Pinned · Build 41'),
-      heading('Field notes'),
-      s
-        ? note('Build 42 ready · Your preview stays on 41.', back('Replay build'))
-        : button('Finish newer build'),
-    ),
-  ),
+demo(
+  'netlify',
+  'Site previews',
+  'Finish newer build',
+  'Build 42 ready',
+  (step, ux) => {
+    if (ux) return ''
+    return buildPreviews(
+      state, null,
+    )
+  },
 )
 
 demo('oracle', 'Purchase reconciliation', 'Inspect mismatch', 'Receipt R-12', (s) =>

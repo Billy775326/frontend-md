@@ -330,6 +330,12 @@ Open `index.html#mongodb`. Expand item 1, switch address formats and copy the ci
 
 打开 `index.html#mongodb`，展开下标 1，切换路径格式并复制城市路径。查看区域字段，加载更短的样本，核对是否回到数组。
 
+## Netlify · Keep a draft on its original preview
+
+Open `index.html#netlify`. Write a note for build 41 and finish the newer build. Open the separate previews, visit 42, then come back and expire 41. Restore it and verify the original note.
+
+打开 `index.html#netlify`，为 41 写批注并完成新版构建。分别打开预览，查看 42，再回到 41 模拟过期。恢复后核对原批注。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -342,6 +348,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run netlify:check` | Export `dist/netlify_design.html` and `dist/netlify_design_ux.html`. Open both offline previews and verify draft ownership, reversion and expiration. |
 | `npm run mongodb:check` | Export `dist/mongodb_design.html` and `dist/mongodb_design_ux.html`. Check path escaping, copied indexes, order changes and missing elements. |
 | `npm run mixpanel:check` | Export `dist/mixpanel_design.html` and `dist/mixpanel_design_ux.html`. Exercise the reporting window picker, cohort changes and empty denominators. |
 | `npm run hashicorp:check` | Export `dist/hashicorp_design.html` and `dist/hashicorp_design_ux.html`. Check resource comparisons, empty filters, review marks and plan invalidation. |

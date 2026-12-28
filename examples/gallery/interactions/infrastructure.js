@@ -152,8 +152,8 @@ adapt(
   'Annotate build 41',
   'Hide review note',
   'Review for #41',
-  (step, active, control, base) =>
-    stack(base, control, active && note(field('Review for #41', ''), label('Local draft · Edition 41'))),
+  () =>
+    buildPreviews(state, interactions.get('netlify')),
 )
 
 adapt(
