@@ -52,7 +52,7 @@ route('docker', {
   exercise: '先核对目标架构，切到 ARM64，再回 AMD64，检查摘要和命令始终对应。',
   steps: [['Inspect target'], ['ARM64', '1f9d'], ['AMD64', '7c23']],
   first: true,
-  render: () => facts('Platform', 'linux/arm64', 'Tag', 'v4', 'Digest prefix', '1f9d'),
+  render: () => '',
 })
 
 route('hashicorp', {

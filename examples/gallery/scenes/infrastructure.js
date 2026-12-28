@@ -70,18 +70,18 @@ demo(
       null),
 )
 
-demo('docker', 'Choose an image', 'ARM64', 'sha256:1f9d', (s) =>
-  stack(
-    row(tag('sample-api · v4'), tabs(s, 'AMD64', 'ARM64')),
-    code(
-      'docker pull --platform linux/' +
-        (s ? 'arm64' : 'amd64') +
-        ' \\\n  example/sample-api@sha256:' +
-        (s ? '1f9d' : '7c23') +
-        '…',
-    ),
-    label('Preview only · Digest abbreviated'),
-  ),
+demo(
+  'docker',
+  'Choose an image',
+  'ARM64',
+  'sha256:1f9d',
+  (step, ux) => {
+    if (ux) return ''
+    return pullTarget(
+      state,
+      null,
+    )
+  },
 )
 
 demo('hashicorp', 'Infrastructure plan', 'Removals only', '1 of 3 changes', (s) =>

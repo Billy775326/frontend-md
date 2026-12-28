@@ -4,6 +4,8 @@
 
 ### Added
 
+- Check a Docker pull command against the selected platform and tag. Disable copying incomplete sample references.
+
 - Trace versioned Databricks jobs across two report snapshots and preserve the authorized path when a source is restricted.
 
 - Preview calendar access in Composio, verify an interrupted connection and clear sample results when revoking access.

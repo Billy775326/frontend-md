@@ -306,6 +306,12 @@ Open `index.html#databricks`. Follow the raw orders, expand the job path and ins
 
 打开 `index.html#databricks`，追到原始订单，展开作业路径并检查导入批次。返回清洗表，切换报表后对比去重数量。
 
+## Docker · Verify the clipboard target
+
+Open `index.html#docker`. Compare both v4 architectures, inspect the full digest and copy the sample command. Try v3 on ARM64 and the edge preview, then recover without changing the architecture.
+
+打开 `index.html#docker`，比较 v4 的两种架构，查看完整摘要并复制示例命令。在 ARM64 下试用 v3 与 edge 预览，再保留架构恢复。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -318,6 +324,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run docker:check` | Export `dist/docker_design.html` and `dist/docker_design_ux.html`. Read back copied commands and test unsupported tags, pending copies and manual fallback. |
 | `npm run databricks:check` | Export `dist/databricks_design.html` and `dist/databricks_design_ux.html`. Verify versioned return paths, restricted inputs and report switching. |
 | `npm run composio:check` | Export `dist/composio_design.html` and `dist/composio_design_ux.html`. Verify account changes, consent dialogs, uncertain callbacks and revocation. |
 | `npm run clickhouse:check` | Export `dist/clickhouse_design.html` and `dist/clickhouse_design_ux.html`. Check query identity, independent scales, filtering and historical details. |

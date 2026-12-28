@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['docker', {render:'pullTarget', bind:'bindPullTarget', title:'Sample API image · Docker', back:'Back to image'}],
   ['databricks', {render:'datasetLineage', bind:'bindDatasetLineage', title:'Dataset lineage · Databricks', back:'Back to lineage'}],
   ['composio', {render:'calendarConsent', bind:'bindCalendarConsent', title:'Calendar access · Composio', back:'Back to calendar'}],
   ['clickhouse', {render:'queryActivity', bind:'bindQueryActivity', title:'Query activity · ClickHouse', back:'Back to queries'}],

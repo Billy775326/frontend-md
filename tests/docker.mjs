@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict'
+import { checkWorkspace } from './workspace.mjs'
+
+await checkWorkspace({
+  id:'docker',selector:'.dk-image',controls:'button,.dk-terminal,.dk-warning,.dk-inspect,pre,code',
+  guide:'Image details',back:'Back to image',entries:['Tag','Platform','Digest'],
+},async ({page,get,act,hit,focused,fits,ux,gallery,width})=>{
+  await page.context().grantPermissions(['clipboard-read','clipboard-write'])
+  const copy = get('[data-copy]')
+  const feedback = get('[data-feedback]')
+  const pre = get('pre')
+  async function check(tag,arch,prefix) {
+    const command = await pre.textContent()
+    assert.equal(await get('.dk-identity').innerText(),'sample-api:'+tag+' · linux/'+arch)
+    assert.equal(await get('[data-platform][aria-pressed=true]').getAttribute('data-platform'),arch)
+    assert.equal(await get('[data-tag][aria-pressed=true]').getAttribute('data-tag'),tag)
+    assert(command.startsWith('docker pull --platform linux/'+arch+' registry.example.invalid/studio/sample-api@sha256:'+prefix))
+    assert.match(command,/@sha256:[a-f0-9]{64}$/)
+    assert(!command.includes('\n'))
+    if (ux) assert((await get('.dk-pin').innerText()).includes(prefix))
+    await hit(copy)
+    await page.waitForFunction(()=>document.querySelector('[data-feedback]').textContent.startsWith('Copied'))
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),command)
+    assert((await feedback.textContent()).includes(arch))
+    await fits()
+    return command
+  }
+  const amd = await check('v4','amd64','7c23')
+  if (ux) {
+    await act('Inspect target')
+    assert(await focused('[data-alternate]'))
+    assert(amd.endsWith(await get('.dk-inspect code').innerText()))
+    await act('Close target')
+    await act('Use ARM64')
+    await act('Inspect target')
+  } else await act('ARM64')
+  const arm = await check('v4','arm64','1f9d')
+  assert.notEqual(arm,amd)
+  if (ux) {
+    assert(arm.endsWith(await get('.dk-inspect code').innerText()))
+    if (width===390&&!gallery) for (const w of [761,760,521,520,390]) {
+      await page.setViewportSize({width:w,height:785})
+      await fits()
+    }
+    await page.keyboard.press('Escape')
+    assert(await focused('[data-alternate]'))
+  }
+  await act('v3')
+  assert.equal(await pre.count(),0)
+  assert(await copy.isDisabled())
+  assert.match(await get('[role=alert]').innerText(),/No ARM64 manifest/)
+  await act('Use v4 for ARM64')
+  assert(await focused('[data-tag=v4]'))
+  assert.equal(await pre.textContent(),arm)
+  await act('edge')
+  assert(await copy.isDisabled())
+  assert.equal(await pre.count(),0)
+  assert.match(await get('.dk-missing').innerText(),/8ddc/)
+  await get('[data-platform=arm64]').press('ArrowLeft')
+  assert.match(await get('.dk-missing').innerText(),/71fc/)
+  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),arm)
+  await act('Use v4 for AMD64')
+  await get('[data-tag=v4]').press('ArrowRight')
+  await check('v3','amd64','31e5')
+  await get('[data-tag=v3]').press('End')
+  assert(await copy.isDisabled())
+  await get('[data-tag=edge]').press('Home')
+  assert.equal(await pre.textContent(),amd)
+  await page.evaluate(()=>{
+    navigator.clipboard.writeText = ()=>new Promise(resolve=>window.finishCopy=resolve)
+  })
+  await hit(copy)
+  assert.equal(await copy.getAttribute('aria-disabled'),'true')
+  await act('ARM64')
+  assert(await copy.isDisabled())
+  assert.equal(await pre.textContent(),arm)
+  await page.evaluate(()=>window.finishCopy())
+  assert.match(await feedback.innerText(),/Copied sample-api:v4 · linux\/amd64/)
+  assert(await copy.isEnabled())
+  await page.evaluate(()=>navigator.clipboard.writeText=()=>Promise.reject(new Error('Denied')))
+  await hit(copy)
+  assert.equal(await page.evaluate(()=>getSelection().toString()),arm)
+  assert.match(await feedback.innerText(),/Copy blocked/)
+  await page.evaluate(()=>{delete navigator.clipboard.writeText})
+  await act('AMD64')
+  assert.equal(await feedback.textContent(),'')
+  await check('v4','amd64','7c23')
+})

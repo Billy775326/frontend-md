@@ -89,12 +89,12 @@ adapt(
   'Inspect target',
   'Close target',
   'amd64 · 7c23',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, active && tag(step ? 'arm64 · 1f9d…' : 'amd64 · 7c23…')),
-      active && label('Full digest required before use.'),
-    ),
+  () => {
+    const labels = interactions.get('docker')
+    return pullTarget(
+      state, labels,
+    )
+  },
 )
 
 adapt(

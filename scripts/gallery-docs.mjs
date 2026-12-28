@@ -68,6 +68,7 @@ const renderers = new Map([
   ['clickhouse', 'queryActivity'],
   ['composio', 'calendarConsent'],
   ['databricks', 'datasetLineage'],
+  ['docker', 'pullTarget'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'
