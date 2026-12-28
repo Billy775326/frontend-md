@@ -210,6 +210,12 @@ Open `index.html#lovable`. Edit the book club brief. Try the garden sample, insp
 
 打开 `index.html#lovable`。修改读书会需求，试用园艺示例，查看时间条件和示例提纲。回到自己的需求，在个人提纲中取消下次会议。模拟一次生成失败，重试后在两页本地原型中编辑笔记。
 
+## Nuxt · Check a module list before handoff
+
+Open `index.html#nuxt`. Prepare and copy the Nuxt 3 list. Switch to Nuxt 4, inspect Legacy charts and check the stale copy warning. Select Client, add Pointer trail and switch back to Server. Compare the held items with the new command. These are fictional packages for an offline exercise.
+
+打开 `index.html#nuxt`，整理并复制第三版清单。切到第四版，展开旧图表并核对复制过期提示。切换到客户端渲染，加入 Pointer trail 后恢复服务端渲染。对照暂缓项和新命令。离线演练使用虚构模块。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -222,6 +228,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run nuxt:check` | Export `dist/nuxt_design.html` and `dist/nuxt_design_ux.html`. Check version and rendering changes, held choices, clipboard contents and manual copy recovery. |
 | `npm run lovable:check` | Export `dist/lovable_design.html` and `dist/lovable_design_ux.html`. Check sample isolation, selection, outline changes, failure recovery and editable previews. |
 | `npm run jenkins:check` | Export `dist/jenkins_design.html` and `dist/jenkins_design_ux.html`. Check reading position, follow mode, rotation and the contents of both downloads. |
 | `npm run gitlab:check` | Export `dist/gitlab_design.html` and `dist/gitlab_design_ux.html`. Check prerequisite navigation, stale previews, job order and reused results. |

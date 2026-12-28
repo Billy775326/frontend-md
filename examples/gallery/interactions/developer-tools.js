@@ -120,8 +120,8 @@ adapt(
   'Prepare compatible install',
   'Close install list',
   'image-tools legacy-charts',
-  (step, active, control, base) =>
-    stack(base, control, active && code('module add image-tools' + (step ? '' : ' legacy-charts'))),
+  () =>
+    moduleLibrary(state, interactions.get('nuxt')),
 )
 
 adapt(

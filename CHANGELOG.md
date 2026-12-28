@@ -4,6 +4,8 @@
 
 ### Added
 
+- Filter a Nuxt module command by framework and rendering mode, see held selections and catch outdated copies.
+
 - Explore a Lovable sample without replacing your brief, choose book club pages and recover an interrupted local preview.
 
 - Diagnose a Jenkins build with growing output, bookmark a five-line excerpt and compare it with the current log after rotation.

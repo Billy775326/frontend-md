@@ -153,6 +153,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'nuxt'
+    ? repo + '/blob/main/examples/gallery/nuxt.js#L' + (read('examples/gallery/nuxt.js').split('\n').findIndex(line => line.startsWith('function moduleLibrary(')) + 1)
     : id === 'lovable'
     ? repo + '/blob/main/examples/gallery/lovable.js#L' + (read('examples/gallery/lovable.js').split('\n').findIndex(line => line.startsWith('function briefStudio(')) + 1)
     : id === 'jenkins'

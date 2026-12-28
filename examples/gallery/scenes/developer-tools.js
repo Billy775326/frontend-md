@@ -86,17 +86,17 @@ demo(
   },
 )
 
-demo('nuxt', 'Module library', 'Nuxt 4', 'Needs version 3', (s) =>
-  stack(
-    tabs(s, 'Nuxt 3', 'Nuxt 4'),
-    cols(
-      box(heading('Image tools'), tag('Compatible'), code('module add image-tools')),
-      box(
-        heading('Legacy charts'),
-        s ? note('Needs version 3 · Installation unavailable') : code('module add legacy-charts'),
-      ),
-    ),
-  ),
+demo(
+  'nuxt',
+  'Module library',
+  'Nuxt 4',
+  'Needs version 3',
+  (step, ux) => {
+    if (ux) return ''
+    // Individual commands use the same compatibility rules as the combined list.
+    const labels = null
+    return moduleLibrary(state, labels)
+  },
 )
 
 demo('raycast', 'Quick actions', 'Open calendar', 'Calendar opened', (s) =>

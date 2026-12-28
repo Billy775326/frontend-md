@@ -81,7 +81,7 @@ route('nuxt', {
   exercise: '整理可安装模块，换到第四版，核对旧图表为何缺席，再退回。',
   steps: [['Prepare compatible install'], ['Nuxt 4', 'Needs version 3'], ['Nuxt 3', 'legacy-charts']],
   first: true,
-  render: () => measure('Compatible modules', 1, 2, 'Nuxt 4'),
+  render: () => '',
 })
 
 route('raycast', {
