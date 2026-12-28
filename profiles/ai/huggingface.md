@@ -30,7 +30,7 @@ Disambiguate identical model slugs with a revision-pinned import preview. Refres
 
 **Reset for a separate trial · 重置后另试**
 
-**UX.md**　`Preview pinned import` → `revision="a19"`　·　Undo / 返回　`Close import`
+**UX.md**　`Preview pinned import` → `revision="a19c58be1228f5794d0aba09af0130c39c4cbb2f"`　·　Undo / 返回　`Close import`
 
 <details>
 <summary>Implementation and rules · 实现与规范</summary>
@@ -39,7 +39,7 @@ Both views use the same fictional data. 两版使用相同的模拟数据。
 
 [UX.md · 01. Information architecture](../../UX.md#01-information-architecture)
 
-[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L69) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/ai.js#L53) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L102) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L57)
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L69) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/huggingface.js#L84) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/ai.js#L102) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/ai.js#L57)
 
 </details>
 

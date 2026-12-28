@@ -72,6 +72,12 @@ Open `index.html#gemini`. Preview the local report and chart. The chart starts w
 
 为团队准备共享单车试点简报。先移除图表，核对报告能支持哪些结论。在发送按钮旁选择简短段落或要点列表，下载文件沿用该格式。体验版可单独重试图表，或先发送报告再补齐图表。新建会话后可从侧栏返回草稿。附件为本地示例，上传进度和回答均为模拟，刷新会清空会话。
 
+## Hugging Face · Hand off a model revision
+
+Open `index.html#huggingface`. Find **field/atlas** and compare Shipping scores. In the baseline, open **Use this model** and check **Pin to b22**. In the UX version, open **Preview pinned import** and switch owners while it stays open. Copy the code and compare its commit with **Files and versions**. Select **Previous** to test recovery. The demo uses fictional IDs and never downloads a model.
+
+给同事交接 field 维护的模型。在两版分别复制导入代码，检查仓库名和提交号。展开版本菜单选择历史版本，验证失败后能否重试并恢复预览。所有评测和版本均为本地样例。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -84,6 +90,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run huggingface:check` | Export `dist/huggingface_design.html` and `dist/huggingface_design_ux.html`. Check owner selection, release recovery, clipboard contents and keyboard or touch operation. |
 | `npm run gemini:check` | Export `dist/gemini_design.html` and `dist/gemini_design_ux.html`. Check report-only answers, upload recovery, chat isolation, download contents and menu focus. |
 | `npm run elevenlabs:check` | Export `dist/elevenlabs_design.html` and `dist/elevenlabs_design_ux.html`. Check cue playback, voice switching, recovery and downloaded audio. |
 | `npm run deepseek:check` | Export `dist/deepseek_design.html` and `dist/deepseek_design_ux.html`. Check input composition, queued edits, cancellation, one delivery and the downloaded exchange. |

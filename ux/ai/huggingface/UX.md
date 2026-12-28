@@ -24,9 +24,9 @@ Pin a package registry entry to namespace and digest. A correct model name with 
 
 ## Control choice and limits · 控件与适用边界
 
-[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Put copy beside the monospace owner, repository and revision. When the destination follows a moving branch, label that choice separately from the pinned reference.
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Keep the owner in every search result. Copy the tagged reference beside the name, and copy reproducible code inside the import panel. If the team wants future releases, offer a separate choice to follow main. See the [local control states](https://github.com/Billy775326/frontend-md/blob/main/ux/ai/huggingface/DESIGN.md).
 
-复制时带命名空间与修订号，跟随分支另选。
+在搜索结果中保留所有者。名称旁复制带标签的引用，导入区复制锁定完整提交号的代码。需要自动跟进更新时才单独提供跟随 main 的选择。
 
 ## Design preservation · 视觉保护
 
@@ -44,6 +44,16 @@ Name the owner in the accessible option label. When revision lookup fails, disab
 
 **交互取舍**　导入预览把所有者和版本绑定，切换同名模型时一起更新许可和引用。
 
+## Compare and hand off · 对照与交接
+
+- Search within the two repositories. Arrow keys move the candidate. Enter chooses it. Escape or an outside click dismisses the list without switching. Keep an unmatched query editable.
+- Compare the same support tickets. Keep studio on the left and field on the right, even after switching. For Shipping, the latest samples score 86% and 96% respectively. No overall winner is implied.
+- Changing owner restores that owner’s last chosen release. Update the identity, license, scores, files and open code together. Preserve the active view and remove obsolete copy feedback.
+- In the baseline, **Use this model** follows main until the user checks **Pin to**. In the UX version, **Preview pinned import** always uses a [full commit hash](https://huggingface.co/docs/huggingface_hub/en/guides/download#download-an-entire-repository). The copy icon beside the title yields a readable tag, which can move. Use **Copy code** to reproduce a snapshot.
+- Choosing **Previous** first simulates an unavailable revision for each owner. Hide the stale code and results, block copying and retain the requested identity. **Retry** loads the local record. Choosing the latest release cancels that change. If clipboard access fails, select the exact text for manual copying.
+
+在同一批工单上比较两个仓库，切换后保留各自版本、当前页签和已展开的预览。标题旁复制带标签的短引用，复现实验时用导入区的完整提交号。历史版本首次读取失败时撤下旧代码和分数，允许重试或退回最新版本。剪贴板不可用时选中原文供手动复制。
+
 ## Acceptance
 
 Choose two repositories with the same short name and verify the copied reference includes the correct owner and revision.
@@ -53,9 +63,11 @@ Choose two repositories with the same short name and verify the copied reference
 Open the [gallery](../../../examples/gallery/README.md) at `index.html#huggingface`. The two pages use the same fictional records. Use Reset before each trial. The product requirements above may need additional integration tests.
 
 1. In either version, choose **field/atlas** and check for **field/atlas@b22**.
-2. Reset, select **DESIGN.md + UX.md**, then choose **Preview pinned import**. Look for **revision="a19"**.
+2. Reset, select **DESIGN.md + UX.md**, then choose **Preview pinned import**. Look for **revision="a19c58be1228f5794d0aba09af0130c39c4cbb2f"**.
 3. Use **Close import** to reverse the change. Repeat with the keyboard and on a phone.
+4. With **field/atlas** selected, open **b22** and select **Previous**. Verify the old snippet disappears. Retry and copy the code for **b21**, then switch owners twice and check the same commit returns.
+5. Compare the copied Python text with the commit on **Files and versions**. All repository IDs, commits and metrics are fictional. The example makes no Hub requests.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-huggingface) · [Profile](../../../profiles/ai/huggingface.md) · [All UX specs](../../README.md#ai)
 
-[Interaction path](../../../examples/gallery/routes/ai.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)
+[Visual states](DESIGN.md) · [Offline controls](../../../tests/huggingface.mjs) · [Interaction path](../../../examples/gallery/routes/ai.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

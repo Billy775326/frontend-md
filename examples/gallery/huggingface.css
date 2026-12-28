@@ -1,0 +1,153 @@
+#scene .work.hf-hub {
+  --hair:#e5e7eb; --sub:#4a5565; --blue:#155dfc; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  display:block; width:100%; max-width:none; min-height:100svh; margin:0; padding:0;
+  color:#101828; background:white; font:15px/1.5 Inter,Arial,sans-serif; letter-spacing:normal;
+}
+#scene .hf-hub * {box-sizing:border-box; min-width:0}
+#scene .hf-hub [hidden] {display:none!important}
+#scene .hf-hub svg {width:17px; height:17px; flex:none; display:block}
+#scene .hf-hub button {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; max-width:100%; min-height:34px;
+  padding:5px 10px; font:500 14px/1.35 Arial,sans-serif; color:#364153;
+  border:1px solid #dfe2e7; border-radius:8px; background:linear-gradient(#fff,#f7f8fa);
+  cursor:pointer; box-shadow:0 1px 2px #10182809; scroll-margin-block:72px
+}
+#scene .hf-hub button:hover {background:#f3f4f6; box-shadow:none; border-color:#c6cad1}
+#scene .hf-hub button:active {background:#e5e7eb}
+#scene .hf-hub :is(button,input,textarea):focus-visible {outline:2px solid var(--blue); outline-offset:2px}
+#scene .hf-hub .hf-wrap, #scene .hf-hub .brandbar {max-width:1280px; padding:0 32px; margin:auto}
+#scene .hf-band {border-bottom:1px solid var(--hair)}
+#scene .hf-hub .brandbar {display:flex; gap:18px; align-items:center; min-height:66px; background:white; border:none}
+#scene .hf-hub .brandbar:before {display:none}
+#scene .hf-hub .brandbar strong {display:flex; gap:8px; align-items:center; font:700 19px/1.2 Arial,sans-serif; letter-spacing:-.6px}
+#scene .hf-hub .brandbar strong span {font-size:31px}
+#scene .hf-hub .brandbar button {margin-left:auto; border-color:transparent; background:white; box-shadow:none}
+#scene .hf-hub .brandbar button:hover {background:#f3f4f6}
+#scene .hf-avatar {display:grid; place-items:center; background:#2a3452; color:#ffdd78; border-radius:50%; width:32px; height:32px; font-size:15px}
+#scene .hf-search, #scene .hf-picker {position:relative; z-index:3}
+#scene .hf-search {width:min(33%,370px); z-index:4; letter-spacing:normal}
+#scene .hf-search>svg {position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#687385}
+#scene .hf-hub .hf-search input {width:100%; padding:8px 12px 8px 38px; background:#fff; color:#101828; border:1px solid #dde0e6; border-radius:9px; font:400 14px/1.4 Arial,sans-serif}
+#scene .hf-hub .hf-search input::placeholder {color:#626d80}
+#scene .hf-popup {position:absolute; inset:calc(100% + 6px) 0 auto; padding:5px; border:1px solid #dce0e6; border-radius:11px; background:white; box-shadow:0 6px 18px #1018281a; font:400 14px/1.4 Arial,sans-serif}
+#scene .hf-popup :is([role=option],button) {width:100%; min-height:40px; display:flex; justify-content:flex-start; align-items:center; gap:10px; padding:9px; border:0; background:white; box-shadow:none; cursor:pointer; border-radius:6px}
+#scene .hf-popup :is([role=option]:hover,button:hover) {background:#f3f4f6}
+#scene .hf-popup :is([aria-selected=true],[aria-pressed=true]) {background:#eef4ff; color:#1549a6}
+#scene .hf-popup strong, #scene [data-empty] {display:block; padding:8px; color:var(--sub); font-size:13px}
+#scene .hf-picker .hf-popup {left:auto; width:212px}
+#scene .hf-picker [aria-expanded=true] {background:#f3f4f6; border-color:#a4afc0}
+#scene .hf-picker [aria-expanded=true] svg:last-child {transform:rotate(180deg)}
+#scene .hf-picker button svg:last-child {margin-left:auto}
+#scene .hf-picker button {font:14px var(--mono)}
+#scene .hf-line,#scene .hf-tags,#scene .hf-nav {display:flex; align-items:center; flex-wrap:wrap; gap:8px}
+#scene .hf-top {padding-top:28px; background:linear-gradient(white,#fafbfc)}
+#scene .hf-hub h2 {display:flex; max-width:calc(100% - 156px); gap:10px; align-items:center; margin:0 5px 0 0; font:600 25px/1.3 var(--mono); letter-spacing:-1px; color:#101828}
+#scene .hf-hub :is(.hf-studio,.hf-field) {flex:none; width:20px; height:20px; border-radius:5px; background:linear-gradient(135deg,#658cda 38%,#bfdafd 38% 55%,#293e8e 55%)}
+#scene .hf-hub .hf-field {background:linear-gradient(45deg,#ffbe80 35%,#be425c 35% 60%,#592456 60%)}
+#scene .hf-hub h2 i {width:29px; height:29px; border-radius:7px}
+#scene .hf-hub [data-copy=ref] {width:36px; padding:0; background:transparent; border:0; box-shadow:none; color:var(--sub)}
+#scene .hf-hub [data-copy=ref]:hover {background:var(--hair)}
+#scene .hf-tags {margin:16px 0 20px}
+#scene .hf-tags span {display:inline-flex; align-items:center; gap:6px; font-size:13px; padding:4px 9px; border-radius:7px; background:#f1f3f6; color:#364153}
+#scene .hf-tags span:first-child {background:#fff3d3; color:#7d5010}
+#scene .hf-tags span:nth-child(2) {background:#eeeaff; color:#56418c}
+#scene .hf-tags span:nth-child(3) {background:#e9f4ff; color:#2b548c}
+#scene .hf-nav {gap:16px}
+#scene .hf-nav button[data-tab] {min-height:49px; background:none; border:none; border-bottom:2px solid transparent; border-radius:0; box-shadow:none; padding:6px 3px; color:var(--sub)}
+#scene .hf-nav button[data-tab]:hover {background:#eef0f3}
+#scene .hf-nav button[aria-pressed=true] {color:#101828; border-color:#101828; font-weight:600}
+#scene .hf-hub .hf-cta {margin-left:auto; color:white; border-color:#101828; background:linear-gradient(#364153,#06080c); padding-inline:14px}
+#scene .hf-hub .hf-cta:is(:hover,[aria-expanded=true]) {background:#000}
+#scene .hf-hub button[aria-busy=true] {cursor:progress; color:#4a5565}
+#scene .hf-hub button:disabled {background:#f2f4f7; color:#697386; cursor:default; border-color:#e5e7eb}
+#scene .hf-grid {display:grid; grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr)}
+#scene .hf-content {padding:30px 36px 40px 0}
+#scene .hf-side {padding:30px 0 24px 32px; border-left:1px solid var(--hair)}
+#scene .hf-cover {position:relative; overflow:hidden; display:flex; align-items:center; width:100%; aspect-ratio:4/1; min-height:112px; max-height:205px; border-radius:10px}
+#scene .hf-cover svg {position:absolute; inset:0; width:100%; height:100%}
+#scene .hf-cover div {position:relative; padding-left:6%; color:#1c2940}
+#scene .hf-cover b {display:block; font:700 clamp(38px,5cqw,76px)/1.16 Arial,sans-serif; letter-spacing:-.055em}
+#scene .hf-cover span {font:600 clamp(11px,1cqw,15px)/1.6 var(--mono); letter-spacing:.13em}
+#scene .hf-hub h3 {font:600 26px/1.3 Arial,sans-serif; letter-spacing:-.7px; color:#101828; margin:24px 0 12px}
+#scene .hf-hub h3:first-child {margin-top:0}
+#scene .hf-hub h4 {display:flex; align-items:center; gap:8px; margin:24px 0 10px; font:600 19px/1.4 Arial,sans-serif; letter-spacing:-.3px}
+#scene .hf-hub p {font:400 16px/1.6 Arial,sans-serif; margin:8px 0 16px; color:#364153}
+#scene .hf-hub code {font:500 14px/1.6 var(--mono); overflow-wrap:anywhere}
+#scene .hf-hub table {border-collapse:collapse; width:100%; text-align:left; font-size:14px; color:#364153}
+#scene .hf-hub :is(th,td) {border:1px solid var(--hair); padding:10px 13px; font-weight:400; text-align:left}
+#scene .hf-hub thead th {background:#f9fafb; font-weight:600}
+#scene .hf-hub td span {display:block; background:linear-gradient(90deg,#ffecac var(--score),#f5f6f7 var(--score)); padding:2px 7px; border-radius:4px; font:500 13px/1.45 var(--mono)}
+#scene .hf-hub td:not(.hf-current) span {background:linear-gradient(90deg,#e2e9f5 var(--score),#f5f6f7 var(--score))}
+#scene .hf-stats {display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:14px; color:var(--sub); padding-bottom:20px; border-bottom:1px solid var(--hair)}
+#scene .hf-stats b {display:block; color:#101828; font-size:24px; letter-spacing:-.6px}
+#scene .hf-stats svg {width:42%; height:auto}
+#scene .hf-side h4 {font-size:16px; margin:22px 0 12px}
+#scene .hf-side button[data-repo] {width:100%; display:grid; grid-template-columns:auto 1fr auto; justify-content:start; gap:2px 10px; min-height:51px; text-align:left; margin:6px 0; background:white; font:500 15px/1.5 var(--mono); padding:10px 12px}
+#scene .hf-side [data-repo] small {grid-column:2; color:var(--sub); font:13px/1.5 Arial,sans-serif}
+#scene .hf-side [data-repo] svg {grid-column:3; grid-row:1; color:#007a55}
+#scene .hf-side button[data-repo][aria-pressed=true] {background:#f6f8fa; border-color:#818da1; color:#101828}
+#scene .hf-side button[data-repo]:hover {background:#edf1f6; border-color:#697386}
+#scene .hf-reference {margin-top:16px; font-size:14px; color:var(--sub); padding-bottom:20px; border-bottom:1px solid var(--hair)}
+#scene .hf-reference code {display:block; font-size:15px; color:#101828; margin:2px 0}
+#scene .hf-reference .hf-commit {display:flex; align-items:center; gap:4px; font-size:13px; color:#007a55}
+#scene .hf-side dl {display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0; font-size:14px}
+#scene .hf-side dt {color:var(--sub)}
+#scene .hf-side dd {text-align:right; margin:0}
+#scene .hf-foot {border-top:1px solid var(--hair); padding:18px 0; font-size:13px; color:var(--sub)}
+#scene #hf-code, #scene .hf-alert {margin-top:18px; padding:16px; background:#fafbfc; border:1px solid var(--hair); border-radius:10px}
+#scene #hf-code .hf-line {justify-content:space-between; margin-bottom:6px}
+#scene #hf-code p {font-size:14px; color:#007a55}
+#scene #hf-code label {display:inline-flex; gap:8px; align-items:center; min-height:44px; margin-right:10px}
+#scene #hf-code input {width:18px; height:18px; accent-color:#101828; margin:0}
+#scene #hf-code pre,#scene .hf-hub textarea {margin:8px 0 0; padding:14px; background:#fff; border:1px solid var(--hair); border-radius:8px; font:14px/1.55 var(--mono); color:#183355; white-space:pre-wrap; overflow-wrap:anywhere; width:100%}
+#scene .hf-alert {display:flex; flex-wrap:wrap; gap:10px; align-items:center; background:#fff5ef; border-color:#ffcdad; color:#943911}
+#scene :is(.hf-feedback,.hf-code-status):not(:empty) {margin-top:12px; font-size:14px; color:#364153}
+@container (max-width:950px) {
+  #scene .hf-hub .hf-wrap,#scene .hf-hub .brandbar {padding-inline:18px}
+  #scene .hf-side {padding-left:20px}
+  #scene .hf-content {padding-right:20px}
+}
+@container (max-width:760px) {
+  #scene .hf-grid {display:flex; flex-direction:column}
+  #scene .hf-content {padding:20px 0 28px}
+  #scene .hf-side {display:contents}
+  #scene .hf-side h4:first-of-type {order:-4; margin:16px 0 4px}
+  #scene .hf-side button[data-repo] {order:-3; min-height:44px; margin:4px 0; grid-template-columns:auto 1fr auto auto; gap:6px; padding:9px}
+  #scene .hf-side [data-repo] small {grid-column:3}
+  #scene .hf-side [data-repo] svg {grid-column:4}
+  #scene .hf-reference {order:-2; margin:8px 0 0; padding-bottom:10px}
+  #scene .hf-reference code {display:inline; margin-left:6px}
+  #scene .hf-side dl {margin-bottom:18px}
+  #scene .hf-hub .brandbar {flex-wrap:wrap; gap:6px; padding-block:10px}
+  #scene .hf-search {width:100%; order:2}
+  #scene .hf-hub .hf-search input {min-height:44px; font-size:16px}
+  #scene .hf-avatar {display:none}
+  #scene .hf-hub :is(button,[role=option]) {min-height:44px}
+  #scene .hf-hub h2 {font-size:21px}
+  #scene .hf-top {padding-top:14px}
+  #scene .hf-tags {margin:10px 0; gap:5px}
+  #scene .hf-nav {gap:10px}
+  #scene .hf-hub h3 {font-size:23px}
+  #scene .hf-hub [data-copy=ref] {width:44px}
+}
+@container (max-width:565px) {
+  #scene .hf-hub .hf-cta {width:100%; margin-bottom:12px}
+  #scene .hf-nav {gap:6px 14px}
+  #scene .hf-hub .brandbar strong {font-size:16px; gap:4px}
+  #scene .hf-hub .brandbar strong span {font-size:23px}
+  #scene .hf-hub .brandbar button {padding-inline:3px; font-size:13px}
+  #scene .hf-hub :is(th,td) {padding:8px 6px; font-size:13px}
+  #scene .hf-hub .hf-wrap,#scene .hf-hub .brandbar {padding-inline:14px}
+  #scene .hf-hub .hf-picker .hf-popup {right:0; left:auto}
+  #scene .hf-hub h2 {font-size:19px; gap:6px; margin:0}
+  #scene .hf-line {gap:4px}
+  #scene .hf-hub .hf-picker button {padding-inline:7px; gap:4px}
+}
+@container (max-width:355px) {
+  #scene .hf-hub :is([data-view],button[data-tab]) svg {display:none}
+  #scene .hf-hub h2 {width:100%; max-width:none}
+  #scene .hf-hub .hf-picker .hf-popup {left:0; right:auto}
+  #scene .hf-side button[data-repo] {grid-template-columns:auto 1fr auto}
+  #scene .hf-side [data-repo] small {grid-column:2}
+  #scene .hf-side [data-repo] svg {grid-column:3}
+}

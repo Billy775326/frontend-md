@@ -105,13 +105,13 @@ adapt(
   '导入预览把所有者和版本绑定，切换同名模型时一起更新许可和引用。',
   'Preview pinned import',
   'Close import',
-  'revision="a19"',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, label('Pinned to this revision')),
-      active && code(step ? 'load("field/atlas", revision="b22")' : 'load("studio/atlas", revision="a19")'),
-    ),
+  'revision="a19c58be1228f5794d0aba09af0130c39c4cbb2f"',
+  () => {
+    // The short tag identifies a release. The import pins its full commit.
+    // Read labels here so the gallery and both exports use the same action.
+    const labels = interactions.get('huggingface')
+    return atlasPage(state, labels)
+  },
 )
 
 adapt(

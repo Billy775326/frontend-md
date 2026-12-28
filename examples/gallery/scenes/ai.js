@@ -50,16 +50,16 @@ demo(
   },
 )
 
-demo('huggingface', 'Model explorer', 'field/atlas', 'field/atlas@b22', (s) =>
-  stack(
-    tabs(s, 'studio/atlas', 'field/atlas'),
-    box(
-      row(tag('Text classification'), tag(s ? 'MIT' : 'Apache-2.0')),
-      label('Pinned model reference'),
-      code(s ? 'field/atlas@b22' : 'studio/atlas@a19'),
-      label('Owner / repository @ revision'),
-    ),
-  ),
+demo(
+  'huggingface',
+  'Model explorer',
+  'field/atlas',
+  'field/atlas@b22',
+  () => {
+    // The import preview shares the selected repository and release.
+    if (state.ux) return ''
+    return atlasPage(state)
+  },
 )
 
 demo('jobright', 'Design roles in Portland', 'Dismiss', '1 job hidden', (s) =>

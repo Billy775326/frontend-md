@@ -59,8 +59,8 @@ route('huggingface', {
   goal: 'An ML engineer needs a reproducible import for one of two identically named classification models.',
   exercise: '预览导入，切换到 field 所有者，核对修订，再切回原仓库。',
   steps: [['Preview pinned import'], ['field/atlas', 'b22'], ['studio/atlas', 'a19']],
-  after: 'pre',
-  render: () => facts('Owner', 'field', 'Revision', 'b22', 'License', 'MIT'),
+  // Identity, license and evaluation travel with the selected repository.
+  render: () => '',
 })
 
 route('jobright', {

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare two Hugging Face model repositories, inspect their evaluation scores and copy an import pinned to a specific commit. Try recovering an unavailable revision offline.
+
 - Try the Gemini bike-share briefing. Check sources, retry a chart transfer or revise a report-only update. Choose a short paragraph or a bulleted list for the answer and its download.
 
 - Audition two English narrators in the ElevenLabs studio. Compare a line in both voices and download a chosen full take offline.
