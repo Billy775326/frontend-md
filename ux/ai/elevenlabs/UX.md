@@ -24,9 +24,9 @@ Give the producer the same script and two takes in either order. Count manual se
 
 ## Control choice and limits · 控件与适用边界
 
-[Playback and time · 播放与时间定位](../../../patterns/layout/playhead.md)　Place voice choice beside the waveform so one sentence survives a voice change. Comparing timings across different scripts requires independent playheads.
+[Playback and time · 播放与时间定位](../../../patterns/layout/playhead.md)　With playback paused at 00:08, focus the [waveform](https://github.com/Billy775326/frontend-md/blob/main/ux/ai/elevenlabs/DESIGN.md) and press Right twice. Switch narrators and check that the clock and slider both retain 8.2 seconds. In the UX version, jump to the final phrase and choose **Return to 00:08.2**. Comparing timings across different scripts requires independent playheads.
 
-两条录音逐句对齐时可共用游标。自然语速的录音要分别标注句子边界，跨音色切换按句子和句内进度定位。没有可靠锚点时保留独立播放位置，停用自动对听。
+暂停在第 8 秒，聚焦波形并按两次右方向键。切换旁白后，时间和滑块都应保留在 8.2 秒。增强版跳到尾句后可用 **Return to 00:08.2** 回到原位。自然语速的录音要分别标注句子边界，跨音色切换按句子和句内进度定位。没有可靠锚点时保留独立播放位置，停用自动对听。
 
 ## Design preservation · 视觉保护
 
