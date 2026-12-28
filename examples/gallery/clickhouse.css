@@ -1,0 +1,83 @@
+#scene[data-kind][data-mode] .work.ch-log,#scene .work.ch-log {
+  --yellow:#faff69;--font:Inter,Arial,sans-serif;--mono:"JetBrains Mono",monospace;
+  display:block;max-width:none;width:100%;margin:0;padding:0;background:#0a0a0a;color:white;
+  font:400 16px/1.5 var(--font);letter-spacing:0;text-align:left;color-scheme:dark
+}
+#scene .ch-log * {box-sizing:border-box;min-width:0}
+#scene .ch-log :is(.brandbar,.ch-tools,.ch-tools [role=group],.ch-order,.ch-filter,.ch-hero,.brandbar strong) {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#scene .ch-log .brandbar {justify-content:space-between;background:#0a0a0a;color:white;padding:12px max(4%,(100% - 1140px)/2);border:0;border-bottom:1px solid #2a2a2a;margin:0}
+#scene .ch-log .brandbar:before {display:none}
+#scene .ch-log .brandbar strong {font:700 23px/1 var(--font);letter-spacing:-1px}
+#scene .ch-log :is(button,input),#brief.clickhouse-notes button {
+  color:white;background:#1a1a1a;border:1px solid #414141;border-radius:8px;min-height:44px;
+  padding:10px 14px;margin:0;font:600 14px/1.4 Inter,Arial,sans-serif;letter-spacing:0;
+  cursor:pointer;box-shadow:none;text-transform:none;scroll-margin-block:90px
+}
+#scene .ch-log input {background:#121212;font-size:16px;font-weight:400;cursor:text;width:148px}
+#scene .ch-log input::placeholder {color:#aaa}
+#scene .ch-log button:enabled:hover,#brief.clickhouse-notes button:hover {background:#303030;border-color:#888}
+#scene .ch-log button:enabled:active,#brief.clickhouse-notes button:active {background:#444}
+#scene .ch-log button[aria-pressed=true] {color:white;background:#242424;border-color:var(--yellow)}
+#scene .ch-log :is(button,input):focus-visible,#brief.clickhouse-notes button:focus-visible {outline:2px solid white;outline-offset:3px}
+#scene .ch-log button.ch-sort {color:#0a0a0a;background:var(--yellow);border-color:transparent;padding-inline:20px}
+#scene .ch-log button.ch-sort:hover {background:#fdffa4}
+#scene .ch-log button.ch-sort:active {background:#e6eb52}
+#scene .ch-log button:disabled {cursor:default;background:#141414;color:#aaa;border-color:#343434}
+#scene .ch-body {padding:48px max(4%,(100% - 1080px)/2) 80px}
+#scene .ch-hero {justify-content:space-between;margin-bottom:40px}
+#scene .ch-log small {font:500 15px/1.5 var(--font);color:#ccc}
+#scene .ch-log h2 {font:700 clamp(36px,6cqw,72px)/1.1 var(--font);margin:8px 0 0;color:white;letter-spacing:-.05em}
+#scene .ch-stat b {display:block;font:700 clamp(38px,5cqw,56px)/1.2 var(--font);color:var(--yellow);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#scene .ch-log .ch-tools {gap:16px;border-block:1px solid #2a2a2a;padding:20px 0}
+#scene .ch-log .ch-filter {margin-left:auto}
+#scene .ch-order {justify-content:space-between;margin:24px 0 16px;color:#ccc;font-size:14px}
+#scene .ch-order b {color:white;font-size:18px}
+#scene .ch-grid {display:grid;grid-template-columns:7fr 5fr;align-items:start;gap:24px}
+#scene .ch-list {padding:4px 0;display:grid;gap:6px}
+#scene .ch-list :is(button[data-query],.ch-cols) {display:grid;width:100%;grid-template-columns:1fr .72fr 1fr 1fr;gap:4px;padding:15px 16px;text-align:right;font:400 15px/1.4 var(--mono);color:white}
+#scene .ch-list button[data-query] {background:#121212;border:1px solid #303030}
+#scene .ch-list button[data-query]:hover {background:#242424}
+#scene .ch-list button[data-query]:active {background:#333}
+#scene .ch-list button[data-query][aria-pressed=true] {background:#24241a;border-color:var(--yellow)}
+#scene .ch-list button[aria-pressed=true] b {color:var(--yellow)}
+#scene .ch-list .ch-cols {font:500 14px/1.4 var(--font);color:#ccc;padding-block:8px}
+#scene .ch-list :is(.ch-cols,button) :first-child {text-align:left}
+#scene .ch-sql {background:#1a1a1a;border-radius:12px;padding:24px;color:#ddd;font:400 15px/1.5 var(--font)}
+#scene .ch-sql strong {color:white}
+#scene .ch-sql p {font:400 15px/1.5 var(--font);color:#ffd689;margin:12px 0}
+#scene .ch-sql pre {font:400 15px/1.7 var(--mono);color:white;background:none;border:0;margin:18px 0 0;padding:16px 0 0;border-top:1px solid #404040;white-space:pre-wrap;overflow-wrap:anywhere}
+#scene .ch-sql pre b {color:#99d2ff}
+#scene .ch-action,#scene .ch-empty {display:grid;justify-items:start;margin-top:20px;gap:12px}
+#scene .ch-action button:enabled {border-color:#888;background:#242424}
+#scene .ch-action button:enabled:hover {background:#363636}
+#scene .ch-action button:enabled:active {background:#444}
+#scene #ch-comparison {margin-top:18px;border-top:1px solid #444;padding-top:16px;display:grid;gap:4px}
+#scene .ch-bars {display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:12px;margin-top:12px;font-size:14px}
+#scene .ch-bars i {display:block;height:5px;margin-top:6px;background:var(--yellow)}
+#scene .ch-bars div:last-child i {background:white}
+#brief.clickhouse-notes {border:1px solid #444;background:#1a1a1a;color:#fff;border-radius:12px;font:400 16px/1.5 Inter,Arial,sans-serif}
+#brief.clickhouse-notes::backdrop {background:#000b}
+@container (max-width:875px) {
+  #scene .ch-grid {grid-template-columns:1fr}
+  #scene .ch-log .ch-filter {margin:0}
+  #scene .ch-log .ch-tools [role=group] {width:100%}
+  #scene .ch-log .ch-sort {margin-left:auto}
+}
+@container (max-width:520px) {
+  #scene .ch-body {padding-block:28px 36px}
+  #scene .ch-log .ch-body .ch-hero {margin-bottom:20px;gap:18px;align-items:start;flex-direction:column}
+  #scene .ch-log .brandbar strong {font-size:19px}
+  #scene .ch-log button {padding-inline:9px;font-size:13px}
+  #scene .ch-log .ch-tools {gap:12px}
+  #scene .ch-log .ch-tools [role=group] {display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  #scene .ch-log button[data-window] {padding-inline:3px}
+  #scene .ch-log .ch-filter,#scene .ch-log .ch-sort {width:100%}
+  #scene .ch-log .ch-filter input {flex:1}
+  #scene .ch-list :is(button[data-query],.ch-cols) {font-size:13px;padding-inline:8px}
+  #scene .ch-sql {padding:16px}
+  #scene .ch-sql pre {font-size:14px}
+}
+#scene .ch-log .ch-meter {position:relative;margin-left:12px}
+#scene .ch-meter i {position:absolute;right:0;top:calc(100% + 4px);height:3px;background:#ccc}
+#scene .ch-meter:last-child i {background:var(--yellow)}
+#scene .ch-list button[aria-pressed=true] b:before {content:'› ';font-weight:700}

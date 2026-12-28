@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['clickhouse', {render:'queryActivity', bind:'bindQueryActivity', title:'Query activity · ClickHouse', back:'Back to queries'}],
   ['circleci', {render:'retryHistory', bind:'bindRetryHistory', title:'Checkout test history · CircleCI', back:'Back to history'}],
   ['algolia', {render:'rankingLab', bind:'bindRankingLab', title:'Search ranking lab · Algolia', back:'Back to rankings'}],
 ])

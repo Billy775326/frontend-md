@@ -36,12 +36,12 @@ adapt(
   'Compare with q93',
   'Close query comparison',
   '67 M more rows',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, active && tag('q93 · 67 M more rows')),
-      active && cols(stat('q71 · 2.1 s', '31 M', 31), stat('q93 · 0.4 s', '98 M', 98)),
-    ),
+  () => {
+    const labels = interactions.get('clickhouse')
+    return queryActivity(
+      state, labels,
+    )
+  },
 )
 
 adapt(

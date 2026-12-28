@@ -22,7 +22,7 @@ route('clickhouse', {
   exercise: '按扫描量重排，对比 q93 与 q71，再按耗时还原，核对选中项。',
   steps: [['Sort by rows'], ['Compare with q93', '67 M more'], ['Sort by time', 'Selected q71']],
   first: true,
-  render: () => bars('M rows', ['q71', 31], ['q93', 98]),
+  render: () => '',
 })
 
 route('composio', {

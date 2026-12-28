@@ -1,3 +1,8 @@
+// Infrastructure workspaces share the demo action and outcome with the catalog.
+// A workspace with a dedicated renderer builds the DESIGN version here.
+// Its interaction entry calls the same renderer with comparison labels.
+// Keep the two paths on the same state.flow when switching editions.
+
 demo(
   'algolia',
   'Search ranking lab',
@@ -24,26 +29,21 @@ demo(
       state, null),
 )
 
-demo('clickhouse', 'Query activity', 'Sort by rows', 'Largest scan first', (s) =>
-  stack(
-    row(flip(s, 'Sort by rows', 'Sort by time'), label(s ? 'Largest scan first' : 'Longest first')),
-    grid(
-      [
-        ['Query ID', 'Time', 'Rows'],
-        ...(s
-          ? [
-              ['q93', '0.4 s', '98 M'],
-              ['q71', '2.1 s', '31 M'],
-            ]
-          : [
-              ['q71', '2.1 s', '31 M'],
-              ['q93', '0.4 s', '98 M'],
-            ]),
-      ],
-      s ? 2 : 1,
-    ),
-    note('Selected q71 · 2.1 s · 31 M rows'),
-  ),
+demo(
+  'clickhouse',
+  'Query activity',
+  'Sort by rows',
+  'Largest scan first',
+  (step, ux) => {
+    if (ux) return ''
+
+    // Both editions use the same read log. Reordering a time window
+    // changes rank without changing the inspected execution.
+    return queryActivity(
+      state,
+      null,
+    )
+  },
 )
 
 demo('composio', 'Connect a calendar', 'Cancel authorization', 'Disconnected', (s) =>

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare elapsed time and scan volume in the ClickHouse query log. Keep the inspected SQL identifiable across sorting and filtering.
+
 - Compare a failed CircleCI attempt with its retry and keep logs, selection and pending results separate for each commit.
 
 - Compare Algolia title bonuses against a fixed baseline, inspect displaced products and start fresh on a new query.

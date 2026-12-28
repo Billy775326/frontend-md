@@ -65,6 +65,7 @@ const renderers = new Map([
   ['warp', 'commandHistory'],
   ['algolia', 'rankingLab'],
   ['circleci', 'retryHistory'],
+  ['clickhouse', 'queryActivity'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

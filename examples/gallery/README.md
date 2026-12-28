@@ -288,6 +288,12 @@ Open `index.html#circleci`. Pin the timeout, hold the next retry and start it. I
 
 打开 `index.html#circleci`，固定超时日志并挂起下一次重跑。检查原始日志，切换提交后返回。完成挂起的尝试，核对两份日志仍属于同一提交。
 
+## ClickHouse · Follow a query through a sort
+
+Open `index.html#clickhouse`. Sort by rows and compare q93 with q71. Sort by time and check the SQL. Limit the log to 15 minutes, return to the full hour and reselect q71.
+
+打开 `index.html#clickhouse`，按扫描量排序，对比 q93 和 q71。按耗时排序后核对 SQL。切换到最近 15 分钟，恢复一小时范围后重新选中 q71。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -300,6 +306,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run clickhouse:check` | Export `dist/clickhouse_design.html` and `dist/clickhouse_design_ux.html`. Check query identity, independent scales, filtering and historical details. |
 | `npm run circleci:check` | Export `dist/circleci_design.html` and `dist/circleci_design_ux.html`. Verify pinned failures, pending retries, cancellations and independent commit histories. |
 | `npm run algolia:check` | Export `dist/algolia_design.html` and `dist/algolia_design_ux.html`. Check rank movement, query changes, score details and empty results. |
 | `npm run warp:check` | Export `dist/warp_design.html` and `dist/warp_design_ux.html`. Check recall, directory selection, review invalidation and local simulation counts. |
