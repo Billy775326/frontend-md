@@ -130,19 +130,19 @@ demo(
   },
 )
 
-demo('oracle', 'Purchase reconciliation', 'Inspect mismatch', 'Receipt R-12', (s) =>
-  stack(
-    grid(
-      [
-        ['Item', 'Ordered', 'Received', 'Billed'],
-        ['Cable', '16', '12', '16'],
-        ['Stand', '3', '3', '3'],
-      ],
-      1,
-    ),
-    flip(s, 'Inspect mismatch', 'Close receipt'),
-    s ? note(heading('Receipt R-12'), '12 cables received · 4 outstanding') : label('One quantity mismatch'),
-  ),
+demo(
+  'oracle',
+  'Purchase reconciliation',
+  'Inspect mismatch',
+  'Receipt R-12',
+  (step, ux) => {
+    if (ux) return ''
+
+    return purchaseReview(
+      state,
+      null,
+    )
+  },
 )
 
 demo('planetscale', 'Schema comparison', 'Swap branches', 'DROP COLUMN', (s) =>

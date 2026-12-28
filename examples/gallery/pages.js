@@ -423,7 +423,7 @@ page('oracle', 'desk', 6,
   "Compare the quantities on an order, a delivery and an invoice.",
   "Source documents",
   "Purchase order · Cable and stand request.",
-  "Receiving · One delivery from the local supplier.",
+  "Receiving · A later delivery can complete the first shipment.",
   "Billing · Quantities must match before approval.",
 )
 page('planetscale', 'studio', 4,

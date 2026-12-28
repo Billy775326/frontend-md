@@ -102,7 +102,7 @@ route('oracle', {
   exercise: '只看例外，查看收货凭证，再关闭凭证核对缺口是否仍有四件。',
   steps: [['Only exceptions'], ['Inspect mismatch', 'Receipt R-12'], ['Close receipt', '4 cables']],
   after: '[role=table]',
-  render: () => measure('Cables received', 12, 16, 'ordered and billed'),
+  render: () => '',
 })
 
 route('planetscale', {

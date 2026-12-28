@@ -4,6 +4,8 @@
 
 ### Added
 
+- Reconcile Oracle invoice lines with split receipts and keep posted quantities available when receipt detail fails.
+
 - Review Netlify journal previews in separate tabs and retain independent session drafts when builds finish or expire.
 
 - Inspect a MongoDB order field in dot and JSON Pointer formats, preserve its index and clear stale copy targets after refresh.

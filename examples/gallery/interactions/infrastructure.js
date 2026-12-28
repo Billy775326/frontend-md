@@ -163,11 +163,11 @@ adapt(
   'Only exceptions',
   'All items',
   '4 cables outstanding',
-  (step, active, control, base) =>
-    stack(
-      row(control, active && tag('4 cables outstanding')),
-      active ? base.replace(/<div role="row"[^>]*><span role="cell">Stand.*?<\/div>/, '') : base,
-    ),
+  () => {
+    // Filter purchase records before rendering their receipt evidence.
+    const labels = interactions.get('oracle')
+    return purchaseReview(state, labels)
+  },
 )
 
 adapt(
