@@ -4,6 +4,8 @@
 
 ### Added
 
+- PlanetScale now compares two order schemas offline. The UX example identifies populated values at risk and clears the local review when direction changes or the snapshot becomes unavailable.
+
 - Reconcile Oracle invoice lines with split receipts and keep posted quantities available when receipt detail fails.
 
 - Review Netlify journal previews in separate tabs and retain independent session drafts when builds finish or expire.

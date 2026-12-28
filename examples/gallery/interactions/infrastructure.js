@@ -177,24 +177,24 @@ adapt(
   'Compare schemas',
   'Hide schemas',
   'region absent',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        grid([
-          ['Branch', 'orders'],
-          ...(step
-            ? [
-                ['feature', 'region TEXT'],
-                ['main', 'region absent'],
-              ]
-            : [
-                ['main', 'region absent'],
-                ['feature', 'region TEXT'],
-              ]),
-        ]),
-    ),
+  () => {
+    // The reviewer can inspect both snapshots without changing direction.
+    // The diff and any review mark belong to the ordered pair.
+    // Keep the schema disclosure independent of the affected-row lookup.
+    // Closing a disclosure must not swap the branches.
+    const {
+      action,
+      undo,
+    } = interactions.get('planetscale')
+
+    return schemaComparison(
+      state,
+      {
+        action,
+        undo,
+      },
+    )
+  },
 )
 
 adapt(

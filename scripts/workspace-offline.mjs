@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['planetscale', {render:'schemaComparison', bind:'bindSchemaComparison', title:'Schema comparison · PlanetScale', back:'Back to diff'}],
   ['oracle', {render:'purchaseReview', bind:'bindPurchaseReview', title:'Purchase reconciliation · Oracle', back:'Back to invoice'}],
   ['netlify', {render:'buildPreviews', bind:'bindBuildPreviews', title:'Journal previews · Netlify', back:'Back to previews'}],
   ['mongodb', {render:'documentExplorer', bind:'bindDocumentExplorer', title:'Shipping order explorer · MongoDB', back:'Back to document'}],

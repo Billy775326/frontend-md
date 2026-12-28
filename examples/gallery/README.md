@@ -342,6 +342,12 @@ Open `index.html#oracle`. Isolate exceptions, fail the next lookup, inspect the 
 
 打开 `index.html#oracle`，筛出例外，模拟下次查询失败，检查线缆行并重试。加载后续到货后在同一采购行核对 R-12 和 R-19。
 
+## PlanetScale · Compare two schema snapshots
+
+Open `index.html#planetscale`. Mark the addition reviewed, compare schemas and swap branches. Inspect the three populated regions and one NULL. Mark the removal reviewed, simulate an unavailable snapshot, retry and reset branches. Neither review should carry over.
+
+打开 `index.html#planetscale`。标记已审核新增字段，展开结构并交换方向。查看三个地区值和一个 NULL。标记已审核删除字段，再模拟快照不可用、重试并恢复方向。确认两次审核标记都不会沿用。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -354,6 +360,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run planetscale:check` | Export `dist/planetscale_design.html` and `dist/planetscale_design_ux.html`. Check branch reversal, affected values, failure recovery, focus and local review invalidation. |
 | `npm run oracle:check` | Export `dist/oracle_design.html` and `dist/oracle_design_ux.html`. Verify line quantities, split deliveries, lookup retry and filter recovery. |
 | `npm run netlify:check` | Export `dist/netlify_design.html` and `dist/netlify_design_ux.html`. Open both offline previews and verify draft ownership, reversion and expiration. |
 | `npm run mongodb:check` | Export `dist/mongodb_design.html` and `dist/mongodb_design_ux.html`. Check path escaping, copied indexes, order changes and missing elements. |

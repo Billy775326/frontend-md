@@ -111,7 +111,7 @@ route('planetscale', {
   exercise: '查看两侧字段，交换源与目标，解释删除风险，再恢复方向。',
   steps: [['Compare schemas'], ['Swap branches', 'DROP COLUMN'], ['Reset branches', 'region absent']],
   first: true,
-  render: () => trail('feature', 'Remove region', 'main', 1),
+  render: () => '',
 })
 
 route('posthog', {

@@ -145,12 +145,12 @@ demo(
   },
 )
 
-demo('planetscale', 'Schema comparison', 'Swap branches', 'DROP COLUMN', (s) =>
-  stack(
-    row(tag(s ? 'feature → main' : 'main → feature'), flip(s, 'Swap branches', 'Reset branches')),
-    code('TABLE orders\n' + (s ? '− DROP COLUMN region' : '+ ADD COLUMN region TEXT')),
-    s ? note('Removal · Existing values would be lost.') : label('1 addition'),
-  ),
+demo(
+  'planetscale', 'Schema comparison',
+  'Swap branches', 'DROP COLUMN',
+  (step, ux) =>
+    ux ? '' : schemaComparison(
+      state, null),
 )
 
 demo('posthog', 'Session replay', 'Inspect error', '00:42 paused', (s) =>
