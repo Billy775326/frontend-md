@@ -204,11 +204,11 @@ adapt(
   'Bookmark 00:06',
   'Clear bookmark',
   'Saved · 00:06',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, active && tag('Saved · 00:06'), active && step ? back('Resume at bookmark') : ''),
-    ),
+  () => {
+    const labels = interactions.get('posthog')
+    // The same playback clock drives both editions.
+    return checkoutReplay(state, labels)
+  },
 )
 
 adapt(

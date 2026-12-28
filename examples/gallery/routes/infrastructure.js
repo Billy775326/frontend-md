@@ -120,7 +120,7 @@ route('posthog', {
   exercise: '标记六秒处，定位四十二秒的错误，返回后核对标记仍属原时刻。',
   steps: [['Bookmark 00:06'], ['Inspect error', '00:42 paused'], ['Return to start', 'Saved · 00:06']],
   after: '.art',
-  render: () => facts('Inspection', '00:42', 'Field', 'Postal code', 'Playback', 'Paused'),
+  render: () => '',
 })
 
 route('prisma', {

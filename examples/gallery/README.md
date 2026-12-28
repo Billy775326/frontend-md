@@ -348,6 +348,12 @@ Open `index.html#planetscale`. Mark the addition reviewed, compare schemas and s
 
 打开 `index.html#planetscale`。标记已审核新增字段，展开结构并交换方向。查看三个地区值和一个 NULL。标记已审核删除字段，再模拟快照不可用、重试并恢复方向。确认两次审核标记都不会沿用。
 
+## PostHog · Recover two playback positions
+
+Open `index.html#posthog`. Bookmark 00:06. Choose Address entered and inspect the error. Check the missing postal code at 00:42. Select Payment details and confirm the frame holds. Return to 00:18, then use the saved timestamp to revisit 00:06.
+
+打开 `index.html#posthog`。标记第 6 秒，选择地址事件后查错，核对第 42 秒缺少邮编。选择支付事件，确认画面保持。返回第 18 秒，再通过书签回到第 6 秒。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -360,6 +366,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run posthog:check` | Export `dist/posthog_design.html` and `dist/posthog_design_ux.html`. Verify the playback clock, masked interval, independent bookmark, event return and keyboard seeking. |
 | `npm run planetscale:check` | Export `dist/planetscale_design.html` and `dist/planetscale_design_ux.html`. Check branch reversal, affected values, failure recovery, focus and local review invalidation. |
 | `npm run oracle:check` | Export `dist/oracle_design.html` and `dist/oracle_design_ux.html`. Verify line quantities, split deliveries, lookup retry and filter recovery. |
 | `npm run netlify:check` | Export `dist/netlify_design.html` and `dist/netlify_design_ux.html`. Open both offline previews and verify draft ownership, reversion and expiration. |

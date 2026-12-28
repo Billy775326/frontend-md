@@ -75,6 +75,7 @@ const renderers = new Map([
   ['netlify', 'buildPreviews'],
   ['oracle', 'purchaseReview'],
   ['planetscale', 'schemaComparison'],
+  ['posthog', 'checkoutReplay'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

@@ -153,13 +153,13 @@ demo(
       state, null),
 )
 
-demo('posthog', 'Session replay', 'Inspect error', '00:42 paused', (s) =>
-  stack(
-    art('Checkout', s ? 0 : 2, 'checkout'),
-    meter(s ? 70 : 10),
-    row(flip(s, 'Inspect error', 'Return to start'), tag(s ? '00:42 paused' : '00:06 playing')),
-    s ? note('Validation error · Postal code missing') : label('00:42 · One recorded error'),
-  ),
+demo(
+  'posthog',
+  'Session replay',
+  'Inspect error',
+  '00:42 paused',
+  (step, ux) =>
+    ux ? '' : checkoutReplay(state, null),
 )
 
 demo('prisma', 'Model relations', 'Follow manager', 'manager.manager', (s) =>
