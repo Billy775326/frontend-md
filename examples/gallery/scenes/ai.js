@@ -94,14 +94,14 @@ const railTrace = {
   ],
 }
 
-demo('midjourney', 'Variation study', 'Candidate B', 'Seed 78', (s) =>
-  stack(
-    tabs(s, 'Candidate A', 'Candidate B'),
-    cols(
-      stack(art('Reference', 4), label('Seed 07 · Crop 1:1')),
-      stack(art(s ? 'Dusk' : 'Morning', s ? 3 : 0), label((s ? 'Seed 78' : 'Seed 25') + ' · Crop 1:1')),
-    ),
-  ),
+demo(
+  'midjourney',
+  'Variation study',
+  'Candidate B',
+  'Seed 78',
+  () => state.ux
+    ? ''
+    : lakeBoard(state, null, lakeFormats),
 )
 
 demo('minimax', 'Choose a video model', 'Require 12 seconds', 'Limit exceeded', (s) =>

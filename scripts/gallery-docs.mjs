@@ -151,6 +151,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'midjourney'
+    ? repo + '/blob/main/examples/gallery/midjourney.js#L' + (read('examples/gallery/midjourney.js').split('\n').findIndex(line => line.startsWith('function lakeBoard(')) + 1)
     : id === 'langchain'
     ? repo + '/blob/main/examples/gallery/langchain.js#L' + (read('examples/gallery/langchain.js').split('\n').findIndex(line => line.startsWith('function railPage(')) + 1)
     : id === 'jobright'

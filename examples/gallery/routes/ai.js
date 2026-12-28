@@ -86,15 +86,15 @@ route('midjourney', {
   goal: 'An art director must judge a horizon against the same reference crop while switching between two candidates.',
   exercise: '放大成对画面，换到候选 B，再缩回全图，核对参考图与两侧种子。',
   steps: [['Zoom pair'], ['Candidate B', 'Both crops'], ['Fit pair', 'Seed 78']],
-  render: () =>
-    choice(
-      'Proof framing',
-      'Square',
-      '1:1 · Keep both edges',
-      'Wide delivery',
-      'Check the horizon again after cropping',
-    ),
+  render: () => '',
 })
+
+// Each frame applies to the reference and the selected variant together.
+const lakeFormats = [
+  { name: 'Square 1:1', description: 'Full print cover' },
+
+  { name: 'Wide 16:9', description: 'Center crop for a banner' },
+]
 
 route('minimax', {
   format: 'spread',

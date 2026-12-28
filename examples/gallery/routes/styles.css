@@ -95,8 +95,6 @@
 #scene[data-profile="langchain"] .task-surface { font-family:ui-monospace,monospace }
 #scene[data-profile="langchain"] .pill { border:1px solid var(--accent) }
 
-#scene[data-profile="midjourney"] .intro h2 { font:400 clamp(32px,5cqw,68px) Georgia }
-#scene[data-profile="midjourney"] .paired { gap:6px }
 
 #scene[data-profile="minimax"] .intro { background:linear-gradient(115deg,var(--paper),var(--tint));padding-inline:3% }
 #scene[data-profile="minimax"] .art { border-radius:20px }

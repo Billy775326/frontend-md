@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare Midjourney print variations with synchronized zoom, a horizon guide and a draggable overlay. Save a cover choice for this session and download its original image.
+
 - Trace three LangChain search calls on one scale, keep the selected span when sorting and copy a reference for a teammate. Download the sample without restricted ticket details.
 
 - Review Portland design jobs in Jobright. Check portfolio evidence and on-site days, save a role or restore a dismissed job with its original filters.

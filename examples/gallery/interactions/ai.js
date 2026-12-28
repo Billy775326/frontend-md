@@ -164,16 +164,16 @@ adapt(
   'Zoom pair',
   'Fit pair',
   'Both crops · 170%',
-  (step, active, control, base) =>
-    stack(
-      row(
-        control,
-        tag(active ? 'Both crops · 170%' : 'Both crops · Fit'),
-        label('Linked centers · Horizon study'),
-      ),
-      '<div class="paired' + (active ? ' large' : '') + '">' + base + '</div>',
-    ),
+  () => {
+    const labels = lakeLabels()
+    return lakeBoard(state, labels, lakeFormats)
+  },
 )
+
+function lakeLabels() {
+  const { action, undo } = interactions.get('midjourney')
+  return { action, undo }
+}
 
 adapt(
   'minimax',

@@ -90,6 +90,12 @@ Open `index.html#langchain`. Select each of three search calls and inspect its J
 
 追踪一次旅行规划请求。按耗时排序，核对原调用和父级仍然一致。定位最慢搜索，复制完整引用，再检查导出中是否保留受限调用的耗时并省略正文。
 
+## Midjourney · Choose a print cover
+
+Open `index.html#midjourney`. Compare the lake against its reference. Zoom each frame independently, then try **Zoom pair**, **Guide** and **Overlay** in the UX version. Switch to dusk and slide across the shoreline. Save a proof in **My pick** and check its framing before downloading the original. The three paintings were generated for this offline example. Seed numbers are fictional.
+
+对照山景封面时，先分别放大，再切换体验版联动平移。打开辅助线和叠图，观察暮色版湖岸相对下三分线的位置。选图后查看保存的画幅，下载原图。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -102,6 +108,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run midjourney:check` | Export `dist/midjourney_design.html` and `dist/midjourney_design_ux.html`. Check framing, linked pan, overlay, retry, picks and downloads. |
 | `npm run langchain:check` | Export `dist/langchain_design.html` and `dist/langchain_design_ux.html`. Check graph selection, duration scales, ordering, restricted results, clipboard fallback and JSON downloads. |
 | `npm run jobright:check` | Export `dist/jobright_design.html` and `dist/jobright_design_ux.html`. Verify filters, portfolio criteria, saving, hidden jobs, recovery and keyboard or touch controls. |
 | `npm run huggingface:check` | Export `dist/huggingface_design.html` and `dist/huggingface_design_ux.html`. Check owner selection, release recovery, clipboard contents and keyboard or touch operation. |

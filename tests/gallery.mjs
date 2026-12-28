@@ -29,6 +29,7 @@ async function shoot(id, name) {
   if (capture) {
     const path = fileURLToPath(new URL('docs/gallery/' + id + '-' + name + '.png', root))
     await page.mouse.move(1, 1)
+    if (id === 'midjourney') await scene.locator('.mj-frame img').evaluateAll(images => Promise.all(images.map(img => img.decode())))
     await scene.screenshot({ path })
   }
 }
@@ -131,7 +132,10 @@ try {
   await choose('midjourney')
   await alternate.click()
   await act('Candidate B')
-  assert.equal(await scene.locator('.paired.large .art').count(), 2)
+  assert.deepEqual(await scene.locator('.mj-plane img').evaluateAll(images => Promise.all(images.map(async img => {
+    await img.decode()
+    return new DOMMatrix(getComputedStyle(img.parentElement).transform).a
+  }))), [1.7, 1.7])
   assert((await scene.innerText()).includes('Seed 78'))
   await choose('miro')
   await alternate.click()

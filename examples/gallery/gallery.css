@@ -826,8 +826,6 @@ small {
 #scene .work [data-alternate] { font-size: .9em; min-height:44px }
 #scene[data-mode=ux] .work button[data-entry] { padding: 8px 12px; width:auto; min-height:44px; border:1px solid var(--line) }
 #scene .work [data-entry][aria-pressed=true] { background:var(--ink); color:var(--paper) }
-#scene .paired.large .art { min-height: min(40cqw,500px) }
-#scene .paired.large .art svg { transform:scale(1.7) }
 #scene .segment { display:flex; height:22px; background:var(--line); border-radius:4px; overflow:hidden }
 #scene .segment span { background:var(--accent) }
 #scene .work mark { background:var(--tint); color:var(--ink); text-decoration:underline }
