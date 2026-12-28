@@ -20,11 +20,13 @@ After **Preview retry** look for `3 jobs` · After **Cancel retry** look for `Te
 
 ## Transfer and evaluation · 迁移与验证
 
-For a data pipeline distinguish downstream consumers from reusable inputs. Ask for the exact rerun set before confirmation.
+Ask the release engineer to list the jobs that will start immediately, the ones that must wait and the results that can be reused. Repeat after another runner finishes Tests. If readers count every selected job as immediately running, keep the phase visible on each job during confirmation.
+
+请发布工程师分别列出立即运行、等待依赖和复用结果的任务。在另一台执行器完成测试后再问一次。若参与者把范围内所有任务都当成立即运行，应在确认时保留逐项阶段说明。
 
 ## Control choice and limits · 控件与适用边界
 
-[Retry boundary · 重试范围](../../../patterns/feedback/retry.md)　Place retry on the failed square stage and preview dependent jobs. Require a second decision when downstream jobs would deploy externally.
+[Retry boundary · 重试范围](../../../patterns/feedback/retry.md)　Place retry on the failed square stage and preview dependent jobs. Require a second decision when downstream jobs would deploy externally. See [pipeline job states](https://github.com/Billy775326/frontend-md/blob/main/ux/developer-tools/gitlab/DESIGN.md).
 
 阶段内重试先列依赖，触发外部部署需另行确认。
 
@@ -44,9 +46,34 @@ Show prerequisites above dependent jobs and identify previously successful work.
 
 **交互取舍**　沿流水线查看阻塞依赖，重试预览列出下游任务并明确已成功的构建不重跑。
 
+## Two ways to resume · 两条恢复路径
+
+The [local runner](../../../examples/gallery/gitlab.js) models a fictional form test. Select a job to inspect its own log. The selection does not change retry eligibility. Both editions preview, cancel, start and advance the same runner. No job is submitted to a service.
+
+| Event | DESIGN.md | DESIGN.md + UX.md |
+| --- | --- | --- |
+| Open Package | Read the log naming Tests. Select Tests and then Build in the graph. | Inspect the immediate prerequisite from each log. Trace both consumers back to the same failure. |
+| Preview retry | Read the list of three jobs and the reusable build. | Separate the failed test from the two jobs waiting for it. Put Build in the excluded set. |
+| Start three jobs | Tests runs first. Advance once to start Docs and Package, then again to finish. | Keep the dependency trace open as the job states and logs change. |
+| Another runner passes Tests | The old confirmation disappears. Refresh to inspect the new scope. | Name the newly reusable test result. Only Docs and Package remain, both ready now. |
+
+虚构的表单测试失败。选中任务只切换日志，不改变重试范围。两版均可预览、取消、确认和手动推进本地执行器，不连接真实服务。增强版可从日志回溯直接依赖，并标明等待条件和排除项。
+
+1. Preview takes a snapshot. Cancel or Escape returns focus to Preview retry and keeps the current job, trace and results. If another runner has already passed Tests, cancelling keeps that new result.
+2. Compare the reviewed version with the current one at confirmation. A changed version removes the old action. Refresh explicitly and review the smaller scope before starting. In production the service must perform the same check when accepting a run.
+3. Remove the start action while running. The simulated runner advances only on request. Restart exercise restores the failed snapshot after completion. It never deploys externally.
+
+**操作与恢复**
+
+1. 预览时记录当前版本。取消或按 Escape 后焦点回到预览入口，保留任务、依赖路径和当前结果。如果其他执行器已经通过测试，取消也应保留新结果。
+2. 确认时核对所审版本。状态改变后撤下旧入口，主动刷新并复核缩小后的范围。真实服务也应在接收运行请求时核对版本。
+3. 运行中移除启动按钮。演示由用户手动推进。完成后可重置为初始失败状态，不触发外部部署。
+
 ## Acceptance
 
-Select a failed job with two dependents. Preview exactly which jobs a retry includes.
+Select a failed job with two dependents. Preview exactly which jobs a retry includes. In the [browser check](../../../tests/gitlab.mjs), cancel the first three-job plan and verify Tests remains failed. Simulate a successful concurrent retry, refresh and start two jobs. Build and Tests must remain passed.
+
+取消三项预览后检查 Tests 仍然失败。模拟另一执行器通过测试，刷新后只启动两项，Build 和 Tests 应始终保持通过。
 
 ### Try the prototype · 本地验证
 

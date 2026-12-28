@@ -192,6 +192,12 @@ Open `index.html#github`. Jump to Jo and try the reproduction. Filter to open ta
 
 打开 `index.html#github`，跳至 Jo 并展开复现区域。只显示未关闭任务，打开第二行后按 Escape，焦点应回到 #43。增强版独立文件可通过 `#comment-18` 和 `#comment-19` 验证直接链接与已删除回复。
 
+## GitLab · Inspect a retry plan
+
+Open `index.html#gitlab`. Select Package and follow its prerequisite to Tests. Preview the three jobs, cancel and check the failure remains. Preview again, simulate Tests passing elsewhere and refresh. Start only Docs and Package, then advance the local runner.
+
+打开 `index.html#gitlab`，从 Package 回溯到 Tests。预览三项任务并取消，确认失败仍在。再次预览，模拟其他执行器通过测试并刷新，只启动 Docs 和 Package，再推进本地执行器。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -204,6 +210,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run gitlab:check` | Export `dist/gitlab_design.html` and `dist/gitlab_design_ux.html`. Check prerequisite navigation, stale previews, job order and reused results. |
 | `npm run github:check` | Export `dist/github_design.html` and `dist/github_design_ux.html`. Check linked comments, browser history, independent discussions and record-based focus. |
 | `npm run expo:check` | Export `dist/expo_design.html` and `dist/expo_design_ux.html`. Use jsQR to decode rendered symbols and check links, tester notes and missing builds. |
 | `npm run cursor:check` | Export `dist/cursor_design.html` and `dist/cursor_design_ux.html`. Check independent edits, measured widths, conflict recovery and downloads. |

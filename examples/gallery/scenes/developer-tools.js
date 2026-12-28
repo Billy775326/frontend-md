@@ -47,15 +47,15 @@ demo(
   },
 )
 
-demo('gitlab', 'Pipeline #240', 'Preview retry', '3 jobs in scope', (s) =>
-  stack(
-    row(tag('Build ✓'), '→', tag('Tests ×'), '→', tag('Docs · Blocked'), tag('Package · Blocked')),
-    code('test:forms     failed\nExpected input value to survive a retry'),
-    flip(s, 'Preview retry', 'Cancel retry'),
-    s
-      ? note(heading('3 jobs in scope'), 'Tests, Docs and Package · Build will be reused.')
-      : label('No retry scheduled'),
-  ),
+demo(
+  'gitlab',
+  'Pipeline #240',
+  'Preview retry',
+  '3 jobs in scope',
+  (step, ux) => {
+    if (ux) return ''
+    return pipelineReview(state, null)
+  },
 )
 
 demo('jenkins', 'Build 419 / Console', 'Jump to error', 'Line 082', (s) =>

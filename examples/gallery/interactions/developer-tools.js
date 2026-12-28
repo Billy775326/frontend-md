@@ -79,8 +79,8 @@ adapt(
   'Trace blockers',
   'Hide dependencies',
   'Tests → Docs',
-  (step, active, control, base) =>
-    stack(base, control, active && code('Tests → Docs\nTests → Package\nBuild · Reused')),
+  () =>
+    pipelineReview(state, interactions.get('gitlab')),
 )
 
 adapt(

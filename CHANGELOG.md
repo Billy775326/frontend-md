@@ -4,6 +4,8 @@
 
 ### Added
 
+- Trace two blocked GitLab jobs, preview their retry order and shrink the plan when another runner finishes the failed test.
+
 - Open a linked GitHub reply, recover a removed comment at its parent and reproduce a keyboard fix without leaving the discussion.
 
 - Check an Expo tester handoff against a device ID, download a matching note and recover from a missing platform build.

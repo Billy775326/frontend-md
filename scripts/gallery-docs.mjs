@@ -153,6 +153,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'gitlab'
+    ? repo + '/blob/main/examples/gallery/gitlab.js#L' + (read('examples/gallery/gitlab.js').split('\n').findIndex(line => line.startsWith('function pipelineReview(')) + 1)
     : id === 'github'
     ? repo + '/blob/main/examples/gallery/github.js#L' + (read('examples/gallery/github.js').split('\n').findIndex(line => line.startsWith('function issueThread(')) + 1)
     : id === 'expo'

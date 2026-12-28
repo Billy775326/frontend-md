@@ -48,7 +48,7 @@ route('gitlab', {
   goal: 'A release engineer wants to retry one broken test without rerunning a successful build.',
   exercise: '跟踪阻塞依赖，预览重跑范围，再取消并核对失败状态。',
   steps: [['Trace blockers'], ['Preview retry', '3 jobs'], ['Cancel retry', 'Tests → Docs']],
-  render: () => facts('Reused', 'Build', 'Retry', 'Tests', 'Dependents', 'Docs and Package'),
+  render: () => '',
 })
 
 route('jenkins', {
