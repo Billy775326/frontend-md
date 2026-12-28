@@ -59,17 +59,17 @@ adapt(
   'Jump to Jo',
   'Return to thread',
   'Linked reply',
-  (step, active, control, base) =>
-    inset(
-      control,
-      active
-        ? demos
-            .get('github')
-            .render(1)
-            .replace('Comment 18', 'Linked reply · Comment 18')
-            .replace(back('Collapse resolved thread'), '')
-        : base,
-    ),
+  () => {
+    const { action, undo } = interactions.get('github')
+
+    // The link can open a closed thread without changing the
+    // disclosure state restored by Return to thread.
+    const labels = {
+      action,
+      undo,
+    }
+    return issueThread(state, labels)
+  },
 )
 
 adapt(

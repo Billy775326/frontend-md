@@ -4,6 +4,8 @@
 
 ### Added
 
+- Open a linked GitHub reply, recover a removed comment at its parent and reproduce a keyboard fix without leaving the discussion.
+
 - Check an Expo tester handoff against a device ID, download a matching note and recover from a missing platform build.
 
 - Try the Cursor typography patch, measure relative and fixed widths, and download a working file after resolving a local edit.

@@ -40,7 +40,7 @@ route('github', {
     ['Collapse resolved thread'],
   ],
   first: true,
-  render: () => trail('Mira · question', 'Eli · change', 'Jo · verification', 2),
+  render: () => '',
 })
 
 route('gitlab', {

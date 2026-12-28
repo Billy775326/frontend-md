@@ -31,20 +31,20 @@ demo(
   },
 )
 
-demo('github', 'Issue #62 · Keyboard support', 'Reveal 2 replies', 'Comment 18', (s) =>
-  stack(
-    quote(heading('Mira · Maintainer'), 'Can we keep the focus on the same row?'),
-    flip(s, 'Reveal 2 replies', 'Collapse resolved thread'),
-    s
-      ? note(
-          label('Comment 17 · Eli'),
-          'Restored focus by record ID.',
-          heading('Comment 18 · Jo'),
-          'Verified in the filtered list.',
-        )
-      : label('Resolved thread'),
-    quote('Next topic · Narrow layouts'),
-  ),
+demo(
+  'github',
+  'Issue #62 · Keyboard support',
+  'Reveal 2 replies',
+  'Comment 18',
+  (step, ux) => {
+    if (ux) return ''
+    // Opening a shared reply may temporarily reveal the parent thread.
+    // Keep that separate from the reader’s own disclosure choice.
+    return issueThread(
+      state,
+      null,
+    )
+  },
 )
 
 demo('gitlab', 'Pipeline #240', 'Preview retry', '3 jobs in scope', (s) =>

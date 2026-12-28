@@ -186,6 +186,12 @@ Open `index.html#expo`. Prepare the iOS note and enter I-12. Switch to Android. 
 
 打开 `index.html#expo`，准备 iOS 交接说明并输入 I-12。切换 Android，更正为 A-28 后下载。应用候选渠道，检查二维码和链接均消失，再恢复内测渠道。示例地址不会安装应用。
 
+## GitHub · Verify a reply in context
+
+Open `index.html#github`. Jump to Jo and try the reproduction. Filter to open tasks, open the second result and press Escape. Focus should return to #43. Use the enhanced standalone file with `#comment-18` to test a direct link and `#comment-19` to test a removed reply.
+
+打开 `index.html#github`，跳至 Jo 并展开复现区域。只显示未关闭任务，打开第二行后按 Escape，焦点应回到 #43。增强版独立文件可通过 `#comment-18` 和 `#comment-19` 验证直接链接与已删除回复。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -198,6 +204,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run github:check` | Export `dist/github_design.html` and `dist/github_design_ux.html`. Check linked comments, browser history, independent discussions and record-based focus. |
 | `npm run expo:check` | Export `dist/expo_design.html` and `dist/expo_design_ux.html`. Use jsQR to decode rendered symbols and check links, tester notes and missing builds. |
 | `npm run cursor:check` | Export `dist/cursor_design.html` and `dist/cursor_design_ux.html`. Check independent edits, measured widths, conflict recovery and downloads. |
 | `npm run bitbucket:check` | Export `dist/bitbucket_design.html` and `dist/bitbucket_design_ux.html`. Check historical diffs, superseded approvals, withdrawal and focus. |
