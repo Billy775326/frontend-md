@@ -174,6 +174,12 @@ Open `index.html#bitbucket`. Load revision 8 and compare the approved timeout wi
 
 打开 `index.html#bitbucket`，载入修订 8 并核对已批超时值。请求缩短超时后载入修订 9，在批准弹窗中模拟新推送。核对新提交和网关余量，再批准修订 10。操作只在本地生效。
 
+## Cursor · Keep a relative unit
+
+Open `index.html#cursor`. Reject the change to px and accept the size change. Move the font slider to 20 px and compare the two widths. Inspect or download format.ts. Undo the size change, simulate a local edit and refresh the diff. Undo after accepting again should now restore 11em.
+
+打开 `index.html#cursor`，拒绝 px 并采纳尺寸修改。将字号调至 20 像素，比较两种宽度，查看或下载 format.ts。撤销数字，模拟本地修改并刷新差异。再次采纳并撤销应恢复为 11em。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -186,6 +192,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run cursor:check` | Export `dist/cursor_design.html` and `dist/cursor_design_ux.html`. Check independent edits, measured widths, conflict recovery and downloads. |
 | `npm run bitbucket:check` | Export `dist/bitbucket_design.html` and `dist/bitbucket_design_ux.html`. Check historical diffs, superseded approvals, withdrawal and focus. |
 | `npm run xai:check` | Export `dist/x.ai_design.html` and `dist/x.ai_design_ux.html`. Verify both response shapes, invalid drafts, keyboard switching and original downloads. |
 | `npm run voltagent:check` | Export `dist/voltagent_design.html` and `dist/voltagent_design_ux.html`. Check pause, filter, reconnect, missing events and frozen downloads. |

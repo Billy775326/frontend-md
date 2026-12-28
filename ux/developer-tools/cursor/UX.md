@@ -20,11 +20,13 @@ After **Accept first change** look for `All reviewed` · After **Undo first chan
 
 ## Transfer and evaluation · 迁移与验证
 
-Apply to translation segments with stable IDs. Inspect the final file for an accidental unit replacement.
+Give a developer the width change without naming the desired button. Ask what happens when the label font grows. Compare the downloaded source with the answer and count unintended unit changes. If a new size only works with a matching unit, group those edits and test the combined result.
+
+只说明宽度目标，让开发者预测字号增大时的变化，再核对实际下载文件，记录意外的单位替换。若新尺寸依赖新单位，应将两项作为一组验收。
 
 ## Control choice and limits · 控件与适用边界
 
-[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Offer apply inside the warm diff hunk. Couple related changes when accepting just one would leave an unresolved reference.
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Offer apply inside the warm diff hunk. Couple related changes when accepting just one would leave an unresolved reference. See [patch control states](https://github.com/Billy775326/frontend-md/blob/main/ux/developer-tools/cursor/DESIGN.md).
 
 按差异块采纳，相互依赖的修改需成组检查。
 
@@ -44,9 +46,33 @@ Tab between hunks in document order. On conflicts preserve the unapplied suggest
 
 **交互取舍**　逐块处理建议，拒绝单位修改后仍能采纳尺寸修改，计数跟随两项决定。
 
+## A label that follows its font · 随字号变化的标签
+
+The [fictional Atlas file](../../../examples/gallery/cursor.js) starts at 10em. A suggested patch changes the number to 12 and separately proposes px. The task is to widen a label while keeping it responsive to font size.
+
+| Decision | DESIGN.md | DESIGN.md + UX.md |
+| --- | --- | --- |
+| Keep the current unit | Apply the size and leave the unit pending. Inspect the file to check the result. | Reject the unit suggestion independently. Mark the decision complete and allow reopening. |
+| Predict width | Read the expression in the file. | Adjust the label font from 12 to 20 px using touch or arrow keys. With size 12, the relative width grows from 144 to 240 px. The fixed width stays at 12 px. |
+| Recover a local edit | Simulate a local change to 11 and refresh the stale size diff before accepting 12. | Keep the other decision and font setting while refreshing. Undo restores 11 and recomputes the preview. |
+
+虚构的 Atlas 文件初始宽度为 10em。建议分别把数字改成 12、把单位换成 px。基础版可只采纳数值，保持单位待处理。增强版可明确拒绝并重新打开单位建议。字号从 12 增至 20 像素时，12em 从 144 像素增至 240 像素，12px 保持不变。
+
+1. Count only undecided edits. Keep focus on the control that now reverses the decision. Rejecting a suggestion keeps the working value and disables acceptance until reopened.
+2. On a local size edit, block applying the stale suggestion. Show the current file immediately. Refresh only the affected diff and focus its accept action. Undo restores the latest local size.
+3. Keep Inspect file and Download format.ts in sync, even during a conflict. Escape closes the inspector and restores its trigger. Pending edits and font settings never enter the download. A reload starts a fresh local trial.
+
+**操作与恢复**
+
+1. 只统计待处理项，决定后焦点留在对应的撤销或重新打开按钮。拒绝后保留工作值，重新打开才能采纳。
+2. 本地数字被修改后，暂停采纳旧建议。立即显示最新文件。仅刷新受影响的差异，焦点回到采纳按钮，撤销时恢复最新本地数字。
+3. 展开文件和下载内容始终一致，包括冲突期间。Escape 收起文件并恢复焦点。未处理建议和预览字号不写入下载文件。刷新页面重置试用。
+
 ## Acceptance
 
-Reject one of two hunks and verify that only the accepted lines change.
+Reject one of two hunks and verify that only the accepted lines change. Reject the unit, apply 12 and verify 12em in the [download check](../../../tests/cursor.mjs). Undo the size and verify 10em with the unit still rejected. Next accept px, simulate a local edit, refresh, accept and undo the size. Expect 11px.
+
+拒绝单位后采纳 12，检查下载结果为 12em。撤销数字后应恢复 10em，单位仍为已拒绝。再采纳 px，模拟本地编辑、刷新、采纳并撤销数字，结果应为 11px。
 
 ### Try the prototype · 本地验证
 

@@ -8,15 +8,15 @@ demo(
   },
 )
 
-demo('cursor', 'Review suggested edits', 'Accept first change', '1 remaining', (s) =>
-  stack(
-    row(tag('format.ts'), label(s ? '1 remaining' : '2 suggestions')),
-    box(
-      code(s ? '✓ const size = 12' : '− const size = 10\n+ const size = 12'),
-      flip(s, 'Accept first change', 'Undo first change'),
-    ),
-    box(code('− const unit = "em"\n+ const unit = "px"'), label('Second change · Pending')),
-  ),
+demo(
+  'cursor',
+  'Review suggested edits',
+  'Accept first change',
+  '1 remaining',
+  (step, ux) => {
+    if (ux) return ''
+    return patchReview(state, null)
+  },
 )
 
 demo('expo', 'Share a test build', 'Android', 'Build A-28', (s) =>

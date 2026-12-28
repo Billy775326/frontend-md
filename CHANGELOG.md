@@ -4,6 +4,8 @@
 
 ### Added
 
+- Try the Cursor typography patch, measure relative and fixed widths, and download a working file after resolving a local edit.
+
 - Review a fictional Bitbucket pull request against an earlier approval. Request a shorter timeout and recover when a push replaces the commit during confirmation.
 
 - Check the Cohere result picker, missing scores and expanded query evidence against the retrieval example.

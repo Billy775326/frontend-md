@@ -153,6 +153,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'cursor'
+    ? repo + '/blob/main/examples/gallery/cursor.js#L' + (read('examples/gallery/cursor.js').split('\n').findIndex(line => line.startsWith('function patchReview(')) + 1)
     : id === 'bitbucket'
     ? repo + '/blob/main/examples/gallery/bitbucket.js#L' + (read('examples/gallery/bitbucket.js').split('\n').findIndex(line => line.startsWith('function atlasReview(')) + 1)
     : id === 'x.ai'

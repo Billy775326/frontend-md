@@ -17,7 +17,7 @@ route('cursor', {
     ['Undo first change', 'Unit retained'],
   ],
   first: true,
-  render: (state) => code(state.alternate ? 'size: 12em' : 'size: 12em  /* unit change pending */'),
+  render: () => '',
 })
 
 route('expo', {

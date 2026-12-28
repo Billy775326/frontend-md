@@ -20,16 +20,16 @@ adapt(
   'Reject unit change',
   'Reopen unit suggestion',
   'Unit retained',
-  (step, active, control, base) =>
-    stack(
-      active
-        ? base
-            .replace('2 suggestions', '1 suggestion')
-            .replace('1 remaining', 'All reviewed')
-            .replace('Second change · Pending', 'Unit retained · em')
-        : base,
-      control,
-    ),
+  () => {
+    const { action, undo } = interactions.get('cursor')
+
+    // Keep the unit decision independent of the working size.
+    // The file and its preview both read the accepted values.
+    return patchReview(state, {
+      action,
+      undo,
+    })
+  },
 )
 
 adapt(
