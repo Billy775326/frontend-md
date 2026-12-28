@@ -24,9 +24,9 @@ A trace of database queries needs transaction IDs too. Have the maintainer quote
 
 ## Control choice and limits · 控件与适用边界
 
-[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Use the call ancestry to disambiguate repeated node names. When a trace forks, return to the selected invocation before traversing another branch.
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Keep the run, parent and span together when copying a reference. A repeated tool name or its position after sorting cannot identify the invocation. For a multi-parent workflow, record the selected edge too. See [local visual states](https://github.com/Billy775326/frontend-md/blob/main/ux/ai/langchain/DESIGN.md).
 
-重复节点按调用链返回，切分支前定位原调用。
+复制时同时保留运行、父级和调用标识。同名工具排序后仍按原标识定位。多父节点的流程还应保留来自哪条路径。
 
 ## Design preservation · 视觉保护
 
@@ -44,6 +44,18 @@ A slow call should stay selected through timeline sorting. On narrow screens sho
 
 **交互取舍**　三次同名搜索用统一时间尺度比较，选中节点后沿父调用查看输入与结果。
 
+## Diagnose and hand off · 排查与交接
+
+1. Select a numbered search to read its input and result. Its number stays tied to the original call order. The baseline shows one duration at a time and copies the span ID.
+2. In the UX example, **Plot call times** shows all durations on a shared zero-based scale. **Slowest first** changes the display order only. **Select slowest** changes the selection. Arrow keys follow the visible order. Home and End reach its boundaries.
+3. **Inspect span** focuses the selected heading. **Back to graph** returns focus to the matching node. Opening run details, changing order or collapsing timings preserves the selected span. Escape closes the open JSON view before collapsing timings.
+4. **Copy reference** includes run, parent, span, original call name and duration. If clipboard access fails, select that same text for manual copying. Clear the old confirmation on selection changes.
+5. The ticket search omits its restricted result body from the fixture, JSON view and download. Keep its duration and count available. The local example exercises display behavior. A connected service must withhold restricted fields before sending a response.
+
+The three search durations add up to 618 ms. The routes call takes 415 ms, about 67% of that sum. This figure alone cannot establish the elapsed run time or the critical path. The sample has no start timestamps.
+
+先按同一标尺比较三次搜索。按耗时重排时保持原始编号和选中项，只有主动选择才切换调用。查看详情后可原路返回。工单交接只复制定位信息，受限正文不会出现在文件中。三次搜索用时合计 618 毫秒，不能由此推断整轮执行耗时。
+
 ## Acceptance
 
 Select the second of three calls with identical names. Graph, time and details all identify the same span.
@@ -55,7 +67,9 @@ Open the [gallery](../../../examples/gallery/README.md) at `index.html#langchain
 1. In either version, choose **Search 02** and check for **span_b2**.
 2. Reset, select **DESIGN.md + UX.md**, then choose **Plot call times**. Look for **415 ms**.
 3. Use **Collapse timings** to reverse the change. Repeat with the keyboard and on a phone.
+4. Reopen timings, choose **Search 03** and sort by duration. Confirm 81 ms and eight hits remain visible, with the ticket details withheld. Check the downloaded JSON.
+5. Select the slowest call and copy the reference. Verify `run_084 / planner_9 / span_b2 / Search 02 / 415 ms`. Ask a teammate to locate it without relying on the row number.
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-langchain) · [Profile](../../../profiles/ai/langchain.md) · [All UX specs](../../README.md#ai)
 
-[Interaction path](../../../examples/gallery/routes/ai.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)
+[Visual states](DESIGN.md) · [Offline controls](../../../tests/langchain.mjs) · [Interaction path](../../../examples/gallery/routes/ai.js) · [Browser checks](../../../tests/routes.mjs) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

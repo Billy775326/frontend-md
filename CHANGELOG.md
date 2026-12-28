@@ -4,6 +4,8 @@
 
 ### Added
 
+- Trace three LangChain search calls on one scale, keep the selected span when sorting and copy a reference for a teammate. Download the sample without restricted ticket details.
+
 - Review Portland design jobs in Jobright. Check portfolio evidence and on-site days, save a role or restore a dismissed job with its original filters.
 
 - Compare two Hugging Face model repositories, inspect their evaluation scores and copy an import pinned to a specific commit. Try recovering an unavailable revision offline.

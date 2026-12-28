@@ -151,6 +151,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'langchain'
+    ? repo + '/blob/main/examples/gallery/langchain.js#L' + (read('examples/gallery/langchain.js').split('\n').findIndex(line => line.startsWith('function railPage(')) + 1)
     : id === 'jobright'
     ? repo + '/blob/main/examples/gallery/jobright.js#L' + (read('examples/gallery/jobright.js').split('\n').findIndex(line => line.startsWith('function portlandPage(')) + 1)
     : id === 'huggingface'

@@ -1,0 +1,154 @@
+#scene .work.lc-trace {
+  --night:#030710; --ice:#e5f4ff; --sky:#7fc8ff; --steel:#2f4b68; --ink:#cce9ff;
+  --mono:"Aeonik Mono","JetBrains Mono",ui-monospace,monospace;
+  --sans:"TWK Lausanne",Inter,"Helvetica Neue",Arial,sans-serif;
+  width:100%; max-width:none; min-height:100svh; margin:0; padding:20px 0 0;
+  background:var(--night); color:var(--ink); font:300 16px/1.5 var(--sans); letter-spacing:normal
+}
+#scene .lc-trace * {box-sizing:border-box; min-width:0}
+#scene .lc-trace svg {display:block; width:18px; height:18px; flex:none}
+#scene .lc-inner {max-width:1500px; margin:auto; padding-inline:clamp(22px,5cqw,76px)}
+#scene .lc-trace button {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  background:transparent; color:var(--ink); border:1px solid var(--steel); box-shadow:none;
+  padding:12px 18px; border-radius:7px; min-height:46px; max-width:100%;
+  font:400 14px/1.3 var(--mono); text-align:center; cursor:pointer; scroll-margin-block:76px
+}
+#scene .lc-trace button:hover {background:#161f34; border-color:var(--sky); box-shadow:none}
+#scene .lc-trace button:active {background:#243e59}
+#scene .lc-trace :is(button,pre,textarea):focus-visible {outline:2px solid #fff; outline-offset:4px}
+#scene .lc-trace .brandbar {display:flex; gap:26px; align-items:center; border-radius:7px; background:#030710e6; border:1px solid #262c36; padding:11px 12px 11px 24px; color:var(--ink); letter-spacing:normal; font:400 13px var(--mono)}
+#scene .lc-trace .brandbar:before {display:none}
+#scene .lc-trace .brandbar strong {display:flex; align-items:center; gap:9px; color:#f2faff; font:600 23px/1 var(--sans); letter-spacing:-.9px}
+#scene .lc-trace .brandbar strong svg {width:37px; height:32px}
+#scene .lc-tools {display:flex; gap:10px; align-items:center}
+#scene .lc-trace .brandbar .lc-tools {margin-left:auto}
+#scene .lc-trace .brandbar>span {color:#9cb3c8; border-left:1px solid var(--steel); padding-left:24px}
+#scene .lc-trace [data-export],#scene .lc-trace [data-alternate][aria-expanded=true] {color:var(--night); background:var(--ice); border-color:var(--ice)}
+#scene .lc-trace [data-export]:hover,#scene .lc-trace [data-alternate][aria-expanded=true]:hover {background:#bfe1fd}
+#scene .lc-hero {position:relative; padding-block:48px 46px; overflow:hidden}
+#scene .lc-trace .lc-wave {position:absolute; width:61%; height:100%; inset:0 0 0 auto; mask-image:linear-gradient(to right,transparent,#000 42%,#000 91%,transparent); pointer-events:none}
+#scene .lc-label {display:flex; gap:12px; align-items:center; font:400 13px/1.5 var(--mono); color:var(--sky); text-transform:uppercase; letter-spacing:1.45px}
+#scene .lc-label i {width:6px; height:6px; background:var(--sky); border-radius:50%}
+#scene .lc-trace h2,#scene .lc-trace h3 {font:300 clamp(45px,5.6cqw,80px)/1.07 var(--sans); letter-spacing:-.05em; margin:14px 0; color:#f2faff}
+#scene .lc-trace p {font:300 17px/1.48 var(--sans); margin:0}
+#scene .lc-hero p {color:var(--sky); max-width:52%}
+#scene .lc-trace .lc-section {display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
+#scene .lc-trace h3 {margin:0; font-size:clamp(26px,2.65cqw,40px); color:var(--sky); letter-spacing:-.035em}
+#scene .lc-trace .lc-head {margin-bottom:18px; min-height:46px; border-top:1px solid #1a2231; padding-top:25px}
+#scene .lc-head>span,#scene .lc-scale,#scene .lc-legend {font:400 13px/1.45 var(--mono); color:#abbfd2}
+#scene .lc-canvas {border:1px solid #2f4b68; border-radius:18px; background:radial-gradient(#26405b70 .9px,transparent 1px) 0 0/19px 19px,radial-gradient(ellipse at center,#0d1b31,#060b15 78%); margin-bottom:38px}
+#scene .lc-graph {display:grid; grid-template-columns:minmax(135px,1fr) minmax(46px,1fr) minmax(300px,2fr) minmax(46px,1fr) minmax(135px,1fr); align-items:center; padding:32px clamp(18px,4.5cqw,74px)}
+#scene .lc-terminal {display:flex; align-items:center; justify-content:center; gap:12px; padding:15px 8px; color:#030710; background:#cce9ff; border-radius:8px; font:400 15px/1.35 var(--mono)}
+#scene .lc-terminal svg {width:23px; height:23px}
+#scene .lc-terminal small {display:block; margin-top:3px; font:400 13px/1.3 var(--mono); color:#365272}
+#scene .lc-graph .lc-wire {width:100%; height:198px; stroke:#5981ac; stroke-width:1.5; stroke-dasharray:4 5}
+#scene .lc-wire path {vector-effect:non-scaling-stroke}
+#scene .lc-wire .lc-lit {stroke:#99d3ff; stroke-width:2.5; stroke-dasharray:none; filter:drop-shadow(0 0 5px #469fea)}
+#scene .lc-reverse {transform:scaleX(-1)}
+#scene .lc-nodes {display:grid; gap:18px}
+#scene .lc-nodes [data-call] {position:relative; justify-content:space-between; width:100%; height:54px; padding:9px 16px; border-color:#48698b; background:#0d1728; font-size:15px}
+#scene .lc-nodes [data-call]:hover {border-color:var(--ice); background:#182944}
+#scene .lc-nodes [data-call][aria-pressed=true] {background:var(--ice); color:var(--night); border-color:#cce9ff; box-shadow:0 0 22px #57b1ff24}
+#scene .lc-name,#scene .lc-ms,#scene .lc-restricted {display:flex; align-items:center; gap:9px}
+#scene .lc-topic {opacity:.83; font-size:13px}
+#scene .lc-track {position:absolute; bottom:5px; left:15px; right:15px; height:3px; background:#45608073; border-radius:2px}
+#scene .lc-track span {display:block; height:100%; background:var(--sky); border-radius:inherit}
+#scene .lc-nodes [aria-pressed=true] .lc-track span {background:#006ddd}
+#scene .lc-plot .lc-track {height:7px}
+#scene .lc-plot .lc-name,#scene .lc-plot .lc-duration,#scene .lc-plot .lc-topic {margin-bottom:8px}
+#scene .lc-duration {font-variant-numeric:tabular-nums}
+#scene .lc-scale,#scene .lc-legend {display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 20px; background:#080f1b}
+#scene .lc-scale {border-bottom:1px solid #263850; border-radius:18px 18px 0 0}
+#scene .lc-legend {border-top:1px solid #263850; border-radius:0 0 18px 18px}
+#scene .lc-scale>div {display:flex; gap:5px}
+#scene .lc-trace :is(.lc-scale,.lc-legend) button {padding:8px 12px; min-height:44px; font-size:13px}
+#scene .lc-scale [data-order][aria-pressed=true] {background:var(--ice); color:var(--night); border-color:var(--ice)}
+#scene .lc-inspect {background:#f2faff; color:var(--night); padding:38px 0 22px}
+#scene .lc-inspect .lc-label {color:#095ea7}
+#scene .lc-inspect h3 {scroll-margin-top:104px; margin-top:8px; color:var(--night)}
+#scene .lc-inspect h3 span {color:#526781}
+#scene .lc-inspect button {color:var(--night); border-color:#9bb6d0}
+#scene .lc-inspect button:hover {background:#dcefff; border-color:var(--steel)}
+#scene .lc-inspect [data-copy] {background:var(--night); color:#fff; border-color:var(--night)}
+#scene .lc-inspect [data-copy]:hover {background:#1c3454}
+#scene .lc-inspect [aria-busy=true] {cursor:progress}
+#scene .lc-inspect [data-raw][aria-expanded=true] {background:#cce9ff; border-color:var(--steel)}
+#scene .lc-inspect :is(button,pre,textarea,h3):focus-visible {outline-color:#0063bf}
+#scene .lc-path {display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-top:22px; font:400 14px/1.5 var(--mono)}
+#scene .lc-path code {background:#dceeff; color:#132b49; padding:3px 6px; font:inherit}
+#scene .lc-ms {padding-left:13px; margin-left:4px; border-left:1px solid #91b0d3}
+#scene .lc-trace .lc-finding {display:flex; align-items:center; gap:10px; margin-top:18px; font:400 16px/1.5 var(--sans); color:#102a46; padding:0; border:none}
+#scene .lc-finding svg {color:#0065c6}
+#scene .lc-finding strong {font-weight:600}
+#scene .lc-trace pre,#scene .lc-trace textarea {display:block; background:#0d1322; color:#e5f4ff; border:1px solid var(--steel); border-radius:9px; padding:18px; margin:18px 0 0; font:400 14px/1.55 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; width:100%}
+#scene .lc-io {display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:24px}
+#scene .lc-io>div {border:1px solid transparent; border-radius:18px; padding:24px; background:linear-gradient(white,white) padding-box,linear-gradient(#99d3ff70,#99d3ff) border-box}
+#scene .lc-io p {margin:10px 0 0}
+#scene .lc-io .lc-restricted {color:#415675}
+#scene .lc-feedback:not(:empty),#scene .lc-footer {font:400 13px/1.5 var(--mono); margin-top:18px}
+#scene .lc-footer {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; color:#4e6177; margin-top:28px}
+@container (max-width: 960px) {
+  #scene .lc-trace .brandbar>span {display:none}
+  #scene .lc-inner {padding-inline:26px}
+  #scene .lc-graph {padding-inline:24px}
+  #scene .lc-hero p {max-width:50%}
+}
+@container (max-width: 768px) {
+  #scene .lc-trace .brandbar {gap:10px; padding:12px}
+  #scene .lc-trace .brandbar strong {font-size:20px}
+  #scene .lc-hero {padding-block:34px}
+  #scene .lc-trace button {padding-inline:12px; font-size:13px}
+  #scene .lc-graph {grid-template-columns:1fr; justify-items:center; padding:18px 24px; gap:14px}
+  #scene .lc-terminal {width:100%; font-size:14px; padding:8px 12px}
+  #scene .lc-terminal>div {display:flex; align-items:center; gap:10px}
+  #scene .lc-terminal small {margin:0}
+  #scene .lc-graph .lc-wire {display:none}
+  #scene .lc-nodes {position:relative; width:100%; gap:8px}
+  #scene .lc-nodes:before,#scene .lc-nodes:after {content:""; position:absolute; width:12px; border:1px solid #6398c1}
+  #scene .lc-nodes:before {left:-13px; top:-34px; bottom:27px; border-right:0; border-radius:6px 0 0 6px}
+  #scene .lc-nodes:after {right:-13px; bottom:-34px; top:27px; border-left:0; border-radius:0 6px 6px 0}
+  #scene .lc-branch {position:relative}
+  #scene .lc-branch:before,#scene .lc-branch:after {content:""; position:absolute; top:calc(50% - 1px); height:1px; width:13px; background:#6398c1}
+  #scene .lc-branch:before {left:-13px}
+  #scene .lc-branch:after {right:-13px}
+  #scene .lc-branch:has([aria-pressed=true]):before,#scene .lc-branch:has([aria-pressed=true]):after {background:var(--ice)}
+  #scene .lc-nodes [data-call] {font-size:14px; padding-inline:14px}
+  #scene .lc-io {grid-template-columns:1fr; gap:12px}
+  #scene .lc-scale,#scene .lc-legend {padding:10px 14px}
+  #scene .lc-legend {font-size:12px}
+  #scene .lc-inspect {padding-top:26px}
+}
+@container (max-width: 585px) {
+  #scene .work.lc-trace {padding-top:12px}
+  #scene .lc-inner {padding-inline:15px}
+  #scene .lc-trace .brandbar {flex-wrap:wrap; padding:12px}
+  #scene .lc-trace .brandbar .lc-tools {width:100%; margin:0}
+  #scene .lc-tools {width:100%; gap:6px}
+  #scene .lc-tools button {flex:1; padding-inline:4px; gap:6px}
+  #scene .lc-trace .lc-wave {width:60%; height:85px; top:15px; opacity:.67}
+  #scene .lc-trace .lc-hero {padding-block:24px}
+  #scene .lc-hero p {max-width:100%; font-size:15px}
+  #scene .lc-trace h2 {font-size:38px; letter-spacing:-.045em; margin:8px 0}
+  #scene .lc-trace .lc-label {font-size:11px; letter-spacing:.9px; gap:7px}
+  #scene .lc-trace .lc-head {padding-top:16px; gap:10px; margin-bottom:14px}
+  #scene .lc-trace .lc-head h3 {font-size:23px}
+  #scene .lc-trace .lc-head button {font-size:12px; padding:8px; gap:6px}
+  #scene .lc-trace .lc-canvas {margin-bottom:22px}
+  #scene .lc-scale>div {width:100%}
+  #scene .lc-trace .lc-legend button {font-size:12px; padding-inline:3px; gap:4px}
+  #scene .lc-scale>div button {flex:1; padding-inline:4px}
+  #scene .lc-io>div {padding:18px}
+  #scene .lc-path {font-size:13px; gap:5px}
+  #scene .lc-ms {width:100%; padding:0; margin:7px 0 0; border:0}
+  #scene .lc-trace .lc-finding {align-items:start; font-size:15px}
+  #scene .lc-trace .lc-finding svg {margin-top:3px}
+}
+@container (max-width: 410px) {
+  #scene .lc-plot .lc-topic {display:none}
+  #scene .lc-trace .lc-head button {width:100%}
+  #scene .lc-trace .lc-wave {right:-8%; width:40%}
+  #scene .lc-legend svg {display:none}
+  #scene .lc-legend span {font-size:11px}
+  #scene .lc-trace .lc-tools button {font-size:12px}
+}

@@ -84,6 +84,12 @@ Open `index.html#jobright`. Choose **Hybrid**. Check the job details and save a 
 
 选择混合办公，检查到岗天数未知和超过三天的职位如何呈现。隐藏最后一条结果后，撤销并核对收藏、筛选和展开状态。Orbit Works 首次隐藏模拟写入失败。刷新会清空本次选择。
 
+## LangChain · Trace a travel request
+
+Open `index.html#langchain`. Select each of three search calls and inspect its JSON. In the UX version, use **Plot call times**, then **Slowest first**. Check that sorting keeps the same span selected. Use **Select slowest** and copy its reference. Export the trace and check that the ticket result body is absent. The trace is fictional and runs offline.
+
+追踪一次旅行规划请求。按耗时排序，核对原调用和父级仍然一致。定位最慢搜索，复制完整引用，再检查导出中是否保留受限调用的耗时并省略正文。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -96,6 +102,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run langchain:check` | Export `dist/langchain_design.html` and `dist/langchain_design_ux.html`. Check graph selection, duration scales, ordering, restricted results, clipboard fallback and JSON downloads. |
 | `npm run jobright:check` | Export `dist/jobright_design.html` and `dist/jobright_design_ux.html`. Verify filters, portfolio criteria, saving, hidden jobs, recovery and keyboard or touch controls. |
 | `npm run huggingface:check` | Export `dist/huggingface_design.html` and `dist/huggingface_design_ux.html`. Check owner selection, release recovery, clipboard contents and keyboard or touch operation. |
 | `npm run gemini:check` | Export `dist/gemini_design.html` and `dist/gemini_design_ux.html`. Check report-only answers, upload recovery, chat isolation, download contents and menu focus. |

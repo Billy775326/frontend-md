@@ -141,21 +141,21 @@ adapt(
   'Plot call times',
   'Collapse timings',
   '415 ms',
-  (step, active, control, base) =>
-    stack(
-      row(heading('planner_9'), control),
-      active &&
-        cols(
-          ...[122, 415, 81].map((ms, i) =>
-            stack(
-              button('Call 0' + (i + 1), i, i === step ? 'primary' : ''),
-              stat('Duration', ms + ' ms', ms / 4.15),
-            ),
-          ),
-        ),
-      base,
-    ),
+  () => railPage(state, railControls()),
 )
+
+// Changing the sort never renumbers an invocation. Use the same labels
+// in the full gallery and in the independent trace file.
+function railControls() {
+  const {action,undo} = interactions.get('langchain')
+  return {
+    action,
+    undo,
+    sequence: 'Call order',
+    duration: 'Slowest first',
+    jump: 'Select slowest',
+  }
+}
 
 adapt(
   'midjourney',

@@ -77,8 +77,8 @@ route('langchain', {
   goal: 'An agent maintainer needs the slow invocation among three searches with the same display name.',
   exercise: '展开计时，定位第二次搜索，换到第三次再回来，核对调用标识和父级。',
   steps: [['Plot call times'], ['Search 02'], ['Search 03'], ['Search 02', 'span_b2']],
-  first: true,
-  render: () => trail('planner_9', 'span_b2', '415 ms', 1),
+  // The graph, comparison and inspector follow one span ID.
+  render: () => '',
 })
 
 route('midjourney', {

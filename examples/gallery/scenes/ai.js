@@ -76,23 +76,23 @@ demo(
   },
 )
 
-demo('langchain', 'Agent trace / run 084', 'Search 02', 'span_b2', (s) =>
-  stack(
-    row(tag('Planner'), '→', tabs(s, 'Search 01', 'Search 02', 'Search 03')),
-    cols(
-      box(stat('Selected call', ['122 ms', '415 ms', '81 ms'][s], [25, 87, 17][s])),
-      note(
-        code(
-          ['span_a1', 'span_b2', 'span_c3'][s] +
-            '\nparent: planner_9\ninput: ' +
-            ['cities', 'routes', 'tickets'][s] +
-            '\nhits: ' +
-            [6, 3, 8][s],
-        ),
-      ),
-    ),
-  ),
-)
+demo('langchain', 'Agent trace / run 084', 'Search 02', 'span_b2', () => {
+  if (state.ux) return ''
+  return railPage(state)
+})
+
+// Restricted result bodies never enter the fixture or its export.
+const railTrace = {
+  run: 'run_084', parent: 'planner_9',
+  request: 'Find cities with a direct train connection.',
+  calls: [
+    { id:'span_a1', topic:'Cities', ms:122, query:'Cities served from Portland Union Station', hits:6,
+      result:'Seattle, Eugene, Salem, Tacoma, Olympia and Vancouver.' },
+    { id:'span_b2', topic:'Routes', ms:415, query:'Direct rail routes from Portland to Seattle', hits:3,
+      result:'Three direct services. No transfers required.' },
+    { id:'span_c3', topic:'Tickets', ms:81, query:'Ticket options for the direct services', hits:8, restricted:true },
+  ],
+}
 
 demo('midjourney', 'Variation study', 'Candidate B', 'Seed 78', (s) =>
   stack(
