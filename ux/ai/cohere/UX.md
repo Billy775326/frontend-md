@@ -37,7 +37,7 @@ Ask a retrieval lead to advise on a support rollout using only the exported numb
 
 ## Control choice and limits · 控件与适用边界
 
-[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Keep the dataset choice above both scores. Expand the query beneath its topic so the ranks and sample size stay together. If the two query sets differ, show coverage and the required snapshot before ranking either run.
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Keep the dataset choice above both scores. Expand the query beneath its topic so the ranks and sample size stay together. If the two query sets differ, show coverage and the required snapshot before ranking either run. See [retrieval comparison states](https://github.com/Billy775326/frontend-md/blob/main/ux/ai/cohere/DESIGN.md).
 
 数据集决定两列的对照范围。原行下展开示例和排名。查询集不一致时只显示覆盖情况和所需版本。
 

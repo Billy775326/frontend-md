@@ -4,6 +4,8 @@
 
 ### Added
 
+- Check the Cohere result picker, missing scores and expanded query evidence against the retrieval example.
+
 - Inspect how Character.AI distinguishes an unsent draft, a bookmarked reply and a conversation download.
 
 - Review the visual states of Anthropic citations, missing evidence and saved notes alongside the reading workflow.
