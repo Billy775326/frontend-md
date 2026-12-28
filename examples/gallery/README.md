@@ -138,6 +138,12 @@ Open `index.html#replicate`. Set the seed to 92 and choose **Square**. In the en
 
 选择种子 92 和正方形，在体验版比较草稿与 Run 17。分别复制快照和草稿，在本地生成插图后切回原图。本次访问只保留原图和最近一次成功结果。
 
+## Runway · Trim a video shot
+
+Open `index.html#runwayml`. Trim the 16-second original to frames 96–239. In the enhanced edition, preview the loop and check that it stays in the valley. Adjust the marks, compare the pending loop with the applied duration and save the JSON edit list. The silent animation runs locally at a 24 fps time base.
+
+裁切 16 秒原片，保留第 96 至 239 帧。在体验版循环预览，确认没有切到湖面。修改标记，对照草稿循环与已应用片长，保存 JSON 剪辑清单。无声动画按每秒 24 帧的时间基准在本地绘制。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -150,6 +156,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run runway:check` | Export `dist/runwayml_design.html` and `dist/runwayml_design_ux.html`. Verify loop frames, touch and keyboard marks, invalid ranges, retry and edit lists. |
 | `npm run replicate:check` | Export `dist/replicate_design.html` and `dist/replicate_design_ux.html`. Compare downloaded PNG bytes, frozen inputs and editable drafts. Exercise invalid seeds, failed rendering and retry. |
 | `npm run perplexity:check` | Export `dist/perplexity_design.html` and `dist/perplexity_design_ux.html`. Check citation focus, rail resizing, unavailable evidence and notebook downloads. |
 | `npm run opencode:check` | Export `dist/opencode.ai_design.html` and `dist/opencode.ai_design_ux.html`. Check real browser paste, manual selection, format help, whitespace and delayed clipboard responses. |

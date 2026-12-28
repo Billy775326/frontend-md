@@ -4,6 +4,8 @@
 
 ### Added
 
+- Trim a silent two-shot animation in the Runway example. Preview a frame range, restore the original take and save the applied cut as a JSON edit list.
+
 - Reproduce a local mountain illustration in the Replicate example. Compare draft inputs with Run 17, recover from a failed render and download the selected PNG.
 
 - Compare sources beside individual claims in the Perplexity example. Recover an unavailable note from a saved copy and download selected passages with their references.

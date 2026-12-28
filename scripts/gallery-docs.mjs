@@ -152,6 +152,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'runwayml'
+    ? repo + '/blob/main/examples/gallery/runwayml.js#L' + (read('examples/gallery/runwayml.js').split('\n').findIndex(line => line.startsWith('function shotPage(')) + 1)
     : id === 'replicate'
     ? repo + '/blob/main/examples/gallery/replicate.js#L' + (read('examples/gallery/replicate.js').split('\n').findIndex(line => line.startsWith('function ridgePage(')) + 1)
     : id === 'perplexity'

@@ -175,8 +175,8 @@ route('runwayml', {
   goal: 'A film editor must check that a six-second loop ends before the next shot.',
   exercise: '裁到四至十秒，预览循环，退出后恢复完整片段。',
   steps: [['Trim to selection'], ['Preview range', '04–10'], ['Exit range preview'], ['Restore full clip']],
-  after: '.art',
-  render: () => rangeReview('Scrub selection', 4, 10, 's'),
+  // The player owns the source playhead and frame marks.
+  render: () => '',
 })
 
 route('together.ai', {

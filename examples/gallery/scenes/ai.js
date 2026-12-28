@@ -193,12 +193,12 @@ demo(
   },
 )
 
-demo('runwayml', 'Edit a shot', 'Trim to selection', 'Clip duration · 6 s', (s) =>
-  stack(
-    art(s ? '00:04 — 00:10' : '00:00 — 00:16', 4),
-    row(tag('In 00:04'), tag('Out 00:10'), label(s ? 'Clip duration · 6 s' : 'Source duration · 16 s')),
-    flip(s, 'Trim to selection', 'Restore full clip'),
-  ),
+demo(
+  'runwayml',
+  'Edit a shot',
+  'Trim to selection',
+  'Clip duration · 6 s',
+  (step, ux) => ux ? '' : shotPage(state, null),
 )
 
 demo('together.ai', 'Capacity planner', 'Double concurrency', '16 workers', (s) =>

@@ -304,13 +304,13 @@ adapt(
   'Preview range',
   'Exit range preview',
   'Loop · 04–10',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, label(active ? 'Loop · 04–10 · Simulated' : 'Timeline · 0–16 s')),
-      '<div class="segment"><span style="margin-left:25%;width:37.5%"></span></div>',
-      active && wave(2, 62),
-    ),
+  () => {
+    const { action, undo } = interactions.get('runwayml')
+    return shotPage(state, {
+      action,
+      undo,
+    })
+  },
 )
 
 adapt(

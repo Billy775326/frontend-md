@@ -97,7 +97,7 @@ try {
   await frame.getByRole('button', { name: 'Use 800 px' }).press('Enter')
   assert((await frame.innerText()).includes('100% of desktop'))
   const voice = await open('runwayml', 'Trim to selection')
-  const playhead = voice.getByRole('slider')
+  const playhead = voice.getByRole('slider', { name: 'Scrub selection' })
   await playhead.press('End')
   assert.equal(await playhead.inputValue(), '10')
   await playhead.press('ArrowLeft')
