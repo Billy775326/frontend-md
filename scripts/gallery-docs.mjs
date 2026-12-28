@@ -78,6 +78,7 @@ const renderers = new Map([
   ['posthog', 'checkoutReplay'],
   ['prisma', 'relationExplorer'],
   ['sanity', 'editorialPreview'],
+  ['sentry', 'incidentQueue'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

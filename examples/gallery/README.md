@@ -366,6 +366,12 @@ Open `index.html#sanity`. Edit and request twice. Fail the newest request and re
 
 打开 `index.html#sanity`。连续两次修改并请求预览，让最新请求失败，再接收两个旧响应。确认预览仍为 v18，v20 需要重试。重试并接收最新结果后再审阅 v20。
 
+## Sentry · Separate event frequency from user reach
+
+Open `index.html#sentry`. Compare impact, sort by users and verify Login still owns the stack. Refresh without Login. Select Upload, split the group and open E28 before merging.
+
+打开 `index.html#sentry`。展开影响比较，按用户数排序并确认堆栈仍属 Login。刷新移除 Login，选择 Upload，拆组并打开 E28 后再合并。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -378,6 +384,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run sentry:check` | Export `dist/sentry_design.html` and `dist/sentry_design_ux.html`. Check independent scales, sorting, historical stacks and event ownership after a split. |
 | `npm run sanity:check` | Export `dist/sanity_design.html` and `dist/sanity_design_ux.html`. Check revision matching, delayed results, retry, local review and trace focus. |
 | `npm run prisma:check` | Export `dist/prisma_design.html` and `dist/prisma_design_ux.html`. Verify repeated names, ancestor jumps, missing records, inverse reports and cycle recovery. |
 | `npm run posthog:check` | Export `dist/posthog_design.html` and `dist/posthog_design_ux.html`. Verify the playback clock, masked interval, independent bookmark, event return and keyboard seeking. |

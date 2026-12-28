@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['sentry', {render:'incidentQueue', bind:'bindIncidentQueue', title:'Error triage · Sentry', back:'Back to issues'}],
   ['sanity', {render:'editorialPreview', bind:'bindEditorialPreview', title:'Editorial preview · Sanity', back:'Back to editor'}],
   ['prisma', {render:'relationExplorer', bind:'bindRelationExplorer', title:'Model relations · Prisma', back:'Back to records'}],
   ['posthog', {render:'checkoutReplay', bind:'bindCheckoutReplay', title:'Checkout replay · PostHog', back:'Back to replay'}],

@@ -147,7 +147,7 @@ route('sentry', {
   exercise: '比较影响范围，按用户重排，再按事件恢复，分别找出两个第一名。',
   steps: [['Compare impact'], ['Sort by users', '42 users'], ['Sort by events', '420 events']],
   first: true,
-  render: () => bars('users', ['Upload', 42], ['Login', 6]),
+  render: () => '',
 })
 
 route('snowflake', {

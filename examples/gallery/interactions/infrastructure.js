@@ -247,16 +247,16 @@ adapt(
   'Compare impact',
   'Close impact',
   'Widest reach',
-  (step, active, control, base) =>
-    stack(
-      row(control, label('Peak by metric')),
-      active &&
-        cols(
-          note('Most frequent', heading('Login · 420 events')),
-          box('Widest reach', heading('Upload · 42 users')),
-        ),
-      base,
-    ),
+  () => {
+    const labels = interactions.get('sentry')
+
+    // Compute leaders from the visible snapshot while preserving
+    // the selected event across changes in ordering.
+    return incidentQueue(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

@@ -183,26 +183,26 @@ demo(
     ),
 )
 
-demo('sentry', 'Error triage', 'Sort by users', 'Most users first', (s) =>
-  stack(
-    row(flip(s, 'Sort by users', 'Sort by events'), label(s ? 'Most users first' : 'Most events first')),
-    grid(
-      [
-        ['Group', 'Events', 'Users'],
-        ...(s
-          ? [
-              ['Upload', '53', '42'],
-              ['Login', '420', '6'],
-            ]
-          : [
-              ['Login', '420', '6'],
-              ['Upload', '53', '42'],
-            ]),
-      ],
-      s ? 2 : 1,
-    ),
-    code('Selected: Login\n  auth.ts:87  Session expired'),
-  ),
+demo(
+  'sentry',
+  'Error triage',
+  'Sort by users',
+  'Most users first',
+  (
+    step,
+    ux,
+  ) => {
+    // The queue renderer also supplies the selected event.
+    // A rank change must not substitute the first issue
+    // for the issue that owns the sample stack.
+
+    if (ux) return ''
+
+    return incidentQueue(
+      state,
+      null,
+    )
+  },
 )
 
 demo('snowflake', 'Warehouse usage', 'Inspect spike', 'May 03', (s) =>

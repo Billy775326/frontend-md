@@ -4,6 +4,8 @@
 
 ### Added
 
+- Sentry now separates event frequency from affected users, keeps the selected stack during sorting and offers event selection when an issue splits.
+
 - Sanity now previews editable article snapshots and lets editors simulate delayed or failed responses. The UX example restricts review to the current successful revision.
 
 - Prisma now follows a self-referencing manager field through two users named Kai. The UX example identifies each step by depth and ID and links a cycle back to the first visit.
