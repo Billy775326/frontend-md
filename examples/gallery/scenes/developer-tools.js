@@ -19,16 +19,16 @@ demo(
   },
 )
 
-demo('expo', 'Share a test build', 'Android', 'Build A-28', (s) =>
-  cols(
-    art('Beta 3.4', s ? 2 : 1, 'mobile'),
-    stack(
-      tabs(s, 'iOS', 'Android'),
-      heading(s ? 'Build A-28' : 'Build I-12'),
-      code(s ? 'preview.example/android/a28' : 'preview.example/ios/i12'),
-      label('Internal channel · Sample link'),
-    ),
-  ),
+demo(
+  'expo',
+  'Share a test build',
+  'Android',
+  'Build A-28',
+  (step, ux) => {
+    if (ux) return ''
+
+    return deviceHandoff(state, null)
+  },
 )
 
 demo('github', 'Issue #62 · Keyboard support', 'Reveal 2 replies', 'Comment 18', (s) =>

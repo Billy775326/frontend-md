@@ -26,7 +26,7 @@ route('expo', {
   exercise: '先准备 iOS 测试信息，切到 Android，核对构建号和链接，再切回。',
   steps: [['Prepare tester note'], ['Android', 'Internal · Android'], ['iOS', 'Internal · iOS']],
   first: true,
-  render: () => checklist('Tester handoff', 'Android device', 'Internal channel', 'A-28 link verified'),
+  render: () => '',
 })
 
 route('github', {

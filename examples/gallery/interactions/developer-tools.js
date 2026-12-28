@@ -39,17 +39,17 @@ adapt(
   'Prepare tester note',
   'Discard note',
   'Internal · iOS',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        code(
-          step
-            ? 'Internal · Android · A-28\npreview.example/android/a28'
-            : 'Internal · iOS · I-12\npreview.example/ios/i12',
-        ),
-    ),
+  () => {
+    const { action, undo } = interactions.get('expo')
+
+    // The note and scan target share the selected build record.
+    // Switching a device must also update the access instructions.
+    return deviceHandoff(state, {
+      // Both labels come from the catalog walkthrough.
+      action,
+      undo,
+    })
+  },
 )
 
 adapt(

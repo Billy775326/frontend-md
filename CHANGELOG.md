@@ -4,6 +4,8 @@
 
 ### Added
 
+- Check an Expo tester handoff against a device ID, download a matching note and recover from a missing platform build.
+
 - Try the Cursor typography patch, measure relative and fixed widths, and download a working file after resolving a local edit.
 
 - Review a fictional Bitbucket pull request against an earlier approval. Request a shorter timeout and recover when a push replaces the commit during confirmation.
