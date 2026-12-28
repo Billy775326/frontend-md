@@ -1,0 +1,70 @@
+#scene[data-mode][data-kind] .work.rp-lab,#scene .work.rp-lab {
+  --rp-font:Inter,Arial,sans-serif;--rp-mono:ui-monospace,Consolas,monospace;
+  --rp-edge:rgba(32,32,32,.16);--rp-ink:#202020;--rp-bone:#f3f0e8;
+  display:block;color:#202020;background:#f9f7f3;padding:0 5cqw 72px;margin:auto;max-width:1480px;
+  width:100%;min-height:100svh;text-align:left;font:400 16px/1.5 var(--rp-font);letter-spacing:0
+}
+#scene .rp-lab * {box-sizing:border-box;min-width:0}
+#scene .rp-lab [hidden],#scene .rp-lab p:empty {display:none!important}
+#scene .rp-lab :is(button,a) {
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;
+  padding:10px 17px;margin:0;min-height:44px;letter-spacing:0;box-shadow:none;cursor:pointer;
+  font:500 15px/1.25 var(--rp-font);color:#202020;border:1px solid var(--rp-edge);background:white;text-decoration:none
+}
+#scene .rp-lab :is(button,a):hover {background:var(--rp-bone);border-color:#202020}
+#scene .rp-lab :is(button,a):active {background:#e0ded8}
+#scene .rp-lab :focus-visible {outline:3px solid #2865be;outline-offset:3px}
+#scene .rp-lab .brandbar,#scene .rp-row {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#scene .rp-lab .brandbar {
+  justify-content:start;gap:14px;background:none;font:500 17px var(--rp-mono);letter-spacing:0;
+  color:#646464;margin:0;padding:16px 0;border:0;border-bottom:1px solid var(--rp-edge);border-radius:0
+}
+#scene .rp-lab .brandbar:before {display:none}
+#scene .rp-lab .brandbar strong {font:650 25px/1 var(--rp-font);color:#202020;letter-spacing:-1.1px;display:flex;gap:10px;align-items:center}
+#scene .rp-lab .brandbar i {width:21px;height:21px;border:solid #202020;border-width:4px 0 0 4px;box-shadow:inset 3px 3px #f9f7f3,inset 7px 7px #202020}
+#scene .rp-lab .brandbar button {margin-left:auto}
+#scene .rp-lab h2 {font:600 clamp(48px,6.5cqw,94px)/1.03 rb-freigeist-neue,Arial,sans-serif;color:#202020;letter-spacing:-.061em;margin:54px 0 48px;text-align:left;max-width:none;padding:0}
+#scene .rp-lab h3 {font:600 28px/1.12 var(--rp-font);letter-spacing:-1px;margin:0;color:#202020}
+#scene .rp-lab h4,#scene .rp-lab label {display:block;font:600 16px/1.5 var(--rp-font);margin:24px 0 9px}
+#scene .rp-lab p {font:400 15px/1.45 var(--rp-font);color:#575757;margin:10px 0 0;padding:0;border:none;background:none;max-width:none}
+#scene .rp-grid {display:grid;grid-template-columns:1.12fr 1fr;gap:5cqw}
+#scene .rp-grid>div>.rp-row:first-child {min-height:52px;margin-bottom:16px}
+#scene .rp-output img {display:block;width:100%;height:auto;border-radius:16px;margin-bottom:12px;background:var(--rp-bone)}
+#scene .rp-output>.rp-row a {padding:8px 0;border:0;background:none}
+#scene .rp-output>.rp-row a:hover {text-decoration:underline}
+#scene .rp-lab .rp-code pre,#scene .rp-lab code {
+  font:400 15px/1.5 var(--rp-mono);letter-spacing:0;background:transparent;color:inherit;
+  border:0;margin:0;padding:0;box-shadow:none;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere
+}
+#scene .rp-code,#scene .rp-lab #rp-diff {border-radius:12px;background:var(--rp-bone);padding:18px 20px;margin-top:16px}
+#scene .rp-lab .rp-code pre {margin-top:12px}
+#scene .rp-lab input {min-width:80px;flex:1;width:80px;padding:13px 16px;background:white;border:1px solid #aaa;border-radius:9px;color:#202020;font:400 17px var(--rp-mono)}
+#scene .rp-lab input[aria-invalid=true] {border-color:#982902}
+#scene .rp-lab #rp-error {color:#982902}
+#scene .rp-lab .rp-status {font:500 15px/1.5 var(--rp-mono);margin:26px 0 12px}
+#scene .rp-group {display:flex;flex-wrap:wrap;gap:6px}
+#scene .rp-group button[aria-pressed=true] {background:#202020;color:white}
+#scene .rp-lab [data-render] {background:#ea2804;color:white;width:100%;font-size:18px;font-weight:bold;border:0;min-height:52px}
+#scene .rp-lab [data-render]:hover {background:#d22404}
+#scene .rp-lab [data-render]:active {background:#c01f00}
+#scene .rp-lab [data-render] span {font-size:23px}
+#scene .rp-lab button:disabled,#scene .rp-lab button:disabled:hover {background:#e5e2da;color:#5d5a55;cursor:not-allowed;border-color:transparent}
+#scene .rp-compare {border-top:1px solid var(--rp-edge);padding-top:24px;margin-top:32px}
+#scene .rp-lab #rp-diff {background:#202020;color:#fcfcfc}
+#scene .rp-lab .rp-foot {font-size:14px;margin-top:20px}
+@container (width < 1024px) {
+  #scene .rp-grid {grid-template-columns:1fr;gap:42px;max-width:720px;margin:auto}
+  #scene .rp-lab h2 {margin:38px auto;max-width:720px}
+}
+@container (width <= 550px) {
+  #scene .rp-lab h2 {font-size:clamp(35px,9.7cqw,48px);margin:32px 0}
+  #scene .rp-lab h3 {font-size:23px}
+  #scene .rp-lab .brandbar {gap:6px}
+  #scene .rp-lab .brandbar span {display:none}
+  #scene .rp-lab .brandbar strong {font-size:22px;gap:7px}
+  #scene .rp-lab :is(button,a) {font-size:14px;padding-inline:13px}
+  #scene .rp-lab .rp-code {padding:14px}
+  #scene .rp-code strong,#scene .rp-output .rp-row b {font-size:15px}
+  #scene .rp-lab .rp-code pre,#scene .rp-lab code {font-size:14px}
+  #scene .rp-output .rp-row a {padding-inline:0}
+}

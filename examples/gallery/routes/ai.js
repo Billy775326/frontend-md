@@ -166,8 +166,8 @@ route('replicate', {
   goal: 'A designer tweaking a seed wants to send a colleague the parameters that produced the saved image.',
   exercise: '改变种子，对比快照与草稿，再还原并确认没有差异。',
   steps: [['Change seed to 92'], ['Diff parameters', '+ seed 92'], ['Revert to 41', 'No changes']],
-  render: () =>
-    choice('Reproduction target', 'Run 17', 'ridge:v3 · seed 41', 'Experiment', 'Unsaved · seed 92'),
+  // Compare changes without mutating the run that produced the image.
+  render: () => '',
 })
 
 route('runwayml', {

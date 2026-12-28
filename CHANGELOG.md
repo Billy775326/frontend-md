@@ -4,6 +4,8 @@
 
 ### Added
 
+- Reproduce a local mountain illustration in the Replicate example. Compare draft inputs with Run 17, recover from a failed render and download the selected PNG.
+
 - Compare sources beside individual claims in the Perplexity example. Recover an unavailable note from a saved copy and download selected passages with their references.
 
 - Copy a single or multiline command from the OpenCode AI manual. Check pasted text for prompts, output and whitespace without running it.

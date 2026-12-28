@@ -109,8 +109,6 @@
 
 #scene[data-profile="perplexity"] .intro h2 { font-family:Georgia,serif;font-weight:400 }
 
-#scene[data-profile="replicate"] .art { border-radius:0 }
-#scene[data-profile="replicate"] .work pre { border-left:4px solid var(--accent) }
 
 #scene[data-profile="runwayml"] .art { border-radius:2px }
 #scene[data-profile="runwayml"] .work { font-variant-numeric:tabular-nums }

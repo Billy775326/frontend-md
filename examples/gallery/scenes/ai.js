@@ -181,16 +181,16 @@ demo(
   },
 )
 
-demo('replicate', 'Reproduce a run', 'Change seed to 92', 'Unsaved seed 92', (s) =>
-  cols(
-    stack(art('Run 17', 2), label('Generated with seed 41')),
-    box(
-      heading(s ? 'Unsaved seed 92' : 'Seed 41'),
-      flip(s, 'Change seed to 92', 'Revert to 41'),
-      label('Reproduce the saved output'),
-      code('model: ridge:v3\nseed: 41'),
-    ),
-  ),
+demo(
+  'replicate',
+  'Reproduce a run',
+  'Change seed to 92',
+  'Unsaved seed 92',
+  (step, ux) => {
+    if (ux) return ''
+    const labels = null
+    return ridgePage(state, labels)
+  },
 )
 
 demo('runwayml', 'Edit a shot', 'Trim to selection', 'Clip duration · 6 s', (s) =>

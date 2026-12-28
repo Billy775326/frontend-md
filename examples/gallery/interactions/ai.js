@@ -289,12 +289,12 @@ adapt(
   'Diff parameters',
   'Close diff',
   'No changes',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, tag('Run 17 · Read only')),
-      active && code(step ? 'ridge:v3\n− seed 41\n+ seed 92' : 'No changes · seed 41'),
-    ),
+  // The diff always uses run 17, even when another preview is selected.
+  // Editing the draft does not render another image.
+  () => {
+    const { action, undo } = interactions.get('replicate')
+    return ridgePage(state, { action, undo })
+  },
 )
 
 adapt(
