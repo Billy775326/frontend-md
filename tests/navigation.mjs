@@ -78,9 +78,21 @@ try {
   await focus(link('Monitoring'))
   await hint.waitFor()
   assert.equal(await hint.textContent(), 'Monitoring')
+  // A delayed resize event must neither dismiss a focused label nor revive a dismissed one.
+  const resizeRail = async height => {
+    await viewport(1056, height)
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  }
+  await toggle.dispatchEvent('pointerleave', { pointerType: 'mouse' })
+  await hint.dispatchEvent('pointerleave', { pointerType: 'mouse' })
+  assert(await hint.isVisible())
+  await resizeRail(360)
+  assert(await hint.isVisible())
+  assert.equal(await hint.textContent(), 'Monitoring')
   await key('Escape')
   assert(await hint.isHidden())
-  await viewport(1056, 280)
+  await resizeRail(280)
+  assert(await hint.isHidden())
   const positions = () => Promise.all([toggle.boundingBox(), link('Settings').boundingBox()])
   const before = await positions()
   for (const name of ['Run history', 'Schedule', 'Reports', 'Team']) {

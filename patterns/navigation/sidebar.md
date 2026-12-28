@@ -31,7 +31,7 @@ The [Carbon left panel guidance](https://www.carbondesignsystem.com/building-blo
 | --- | --- |
 | Desktop, 1056 CSS px and wider | Open at 218px by default. Use a borderless double left chevron on the right of the workspace heading with a 44 × 44px target. Hover gives a light gray background. |
 | Compact desktop | Use a 72px rail. Center the double right chevron in the same row. Name the control **Expand sidebar**. Identify the current destination with a bar, text or icon emphasis and `aria-current="page"`. |
-| Hints | Show names after 350ms of pointer dwell and immediately on keyboard focus. Escape hides a hint. Hovering the hint itself keeps it visible. The accessible name works without a hint. |
+| Hints | Show names after 350ms of pointer dwell and immediately on keyboard focus. Keep the focused name aligned while resizing the visible rail. Escape hides it until the next focus or hover. Hovering the hint itself keeps it visible. The accessible name works without a hint. |
 | Short viewport | Keep the heading and Settings outside the scrolling destinations. Verify that focus reveals every link. Check both edges of the sidebar for intercepted clicks. |
 | 1055px and below | Use a menu before the brand. Move navigation into a named modal. Close, backdrop and Escape restore the opener. Choosing a destination moves focus to its main heading. Resizing closes the dialog and restores the desktop choice. |
 | Preference | Settings and the toggle write one display preference. Retain only that preference locally. Explain session-only fallback if storage is unavailable. Avoid transition delays and respect reduced motion. |
@@ -45,6 +45,6 @@ Open `examples/navigation/index.html` from the extracted project. Filter for **A
 先判断是否反复跨模块。单页表格无需额外侧栏，长文按需展开目录，画布把工具放在不遮挡内容的边缘，营销页优先用短导航。此示例的品牌入口属于产品，开关只改变导航宽度。品牌两侧容易与回首页混淆，悬浮边缘易遮挡表格，放在底部设置里会增加往返。
 
 - 桌面从 1056px 起，展开宽 218px，标题行右端是无边框双左箭头。折叠至 72px 后同一行居中显示双右箭头。点击区均为 44 × 44px。固定的是导航内的位置关系，切换时保留焦点。
-- 悬停浅灰底，350ms 后显示名称，键盘聚焦立即显示，Esc 收起提示。当前页有选中标识。中间独立滚动，顶部开关与底部设置持续可达。
+- 悬停浅灰底，350ms 后显示名称，键盘聚焦立即显示，调整窗口时提示跟随可见的焦点项。Esc 收起后，单独调整窗口不会再次展开。当前页有选中标识。中间独立滚动，顶部开关与底部设置持续可达。
 - 1055px 及以下从品牌左侧打开模态导航。关闭、遮罩和 Esc 返回入口，选页后聚焦主标题。恢复桌面时沿用原偏好。设置与开关同步，只保存显示方式。存储不可用时说明本页有效。
 - 用 Atlas 筛选和未提交备注跨断点验证。另观察初次使用者能否找到展开、分清图标和连续点中。若误触集中，比较常显文字或固定顶栏。尺寸只适用于此例。

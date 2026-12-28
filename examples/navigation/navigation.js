@@ -9,6 +9,7 @@ const desktop = matchMedia('(width >= 1056px)')
 const preference = 'frontend-md.navigation.compact'
 let compact = false
 let timer
+let hintOwner
 
 for (const link of links) link.setAttribute('aria-label', link.textContent.trim())
 for (const icon of document.querySelectorAll('svg')) icon.setAttribute('aria-hidden', 'true')
@@ -46,12 +47,14 @@ toggle.onclick = () => {
 }
 
 function hideHint() {
+  hintOwner = null
   clearTimeout(timer)
   hint.hidden = true
 }
 function showHint(target, delay) {
   hideHint()
   if (!desktop.matches || (target !== toggle && !compact)) return
+  hintOwner = target
   function reveal() {
     const box = target.getBoundingClientRect()
     hint.textContent = target.getAttribute('aria-label')
@@ -68,18 +71,21 @@ for (const target of [toggle, ...links]) {
     if (event.pointerType === 'mouse') showHint(target, 350)
   }
   target.onpointerleave = event => {
-    if (event.relatedTarget !== hint) hideHint()
+    if (hintOwner === target && event.relatedTarget !== hint && !target.matches(':focus-visible')) hideHint()
   }
   target.onfocus = () => { if (target.matches(':focus-visible')) showHint(target, 0) }
   target.onblur = hideHint
 }
-hint.onpointerleave = hideHint
+hint.onpointerleave = () => {
+  if (!hintOwner?.matches(':focus-visible')) hideHint()
+}
 const destinations = find('#destinations')
-destinations.onscroll = () => {
+function repositionHint() {
   const active = document.activeElement
-  if (!hint.hidden && destinations.contains(active) && active.matches(':focus-visible')) {
+  if (!hint.hidden && desktop.matches && hintOwner === active && active.matches(':focus-visible')) {
     const box = active.getBoundingClientRect()
-    const viewport = destinations.getBoundingClientRect()
+    const viewport = destinations.contains(active)
+      ? destinations.getBoundingClientRect() : { top: 0, bottom: innerHeight }
     if (box.bottom > viewport.top && box.top < viewport.bottom) {
       showHint(active, 0)
       return
@@ -87,7 +93,8 @@ destinations.onscroll = () => {
   }
   hideHint()
 }
-window.addEventListener('resize', hideHint)
+destinations.onscroll = repositionHint
+window.addEventListener('resize', repositionHint)
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') hideHint()
 })
