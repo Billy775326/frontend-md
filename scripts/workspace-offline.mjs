@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['supabase', {render:'memberTable', bind:'bindMemberTable', title:'Member editor · Supabase', back:'Back to editor'}],
   ['snowflake', {render:'warehouseUsage', bind:'bindWarehouseUsage', title:'Warehouse usage · Snowflake', back:'Back to usage'}],
   ['sentry', {render:'incidentQueue', bind:'bindIncidentQueue', title:'Error triage · Sentry', back:'Back to issues'}],
   ['sanity', {render:'editorialPreview', bind:'bindEditorialPreview', title:'Editorial preview · Sanity', back:'Back to editor'}],

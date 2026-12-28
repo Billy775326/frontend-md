@@ -287,13 +287,5 @@ adapt(
   'Review row #7',
   'Edit draft',
   'Pending · #7',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        '<div data-preview>' +
-          quote(heading('Pending · #7'), 'Oslo → ' + plain(drafts.get('City · draft') ?? 'Bergen')) +
-          '</div>',
-    ),
+  () => memberTable(state, interactions.get('supabase')),
 )

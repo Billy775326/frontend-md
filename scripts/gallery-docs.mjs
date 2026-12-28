@@ -80,6 +80,7 @@ const renderers = new Map([
   ['sanity', 'editorialPreview'],
   ['sentry', 'incidentQueue'],
   ['snowflake', 'warehouseUsage'],
+  ['supabase', 'memberTable'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

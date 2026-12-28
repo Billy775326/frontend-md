@@ -4,6 +4,8 @@
 
 ### Added
 
+- Supabase now keeps city drafts by member ID through sorting and filtering. Version conflicts preserve the input and require a new review before saving in the UX example.
+
 - Snowflake now reconciles four sample jobs across midnight. Its UX example recalculates daily totals in UTC and UTC+08 while retaining the selected job.
 
 - Sentry now separates event frequency from affected users, keeps the selected stack during sorting and offers event selection when an issue splits.

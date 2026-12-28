@@ -162,11 +162,7 @@ scene.oninput = (e) => {
   if (runJourneyEvent('input', e)) return
   if (!e.target.dataset.field) return
   drafts.set(e.target.dataset.field, e.target.value)
-  if (current.id === 'supabase') {
-    const pending = scene.querySelector('.revision ins')
-    if (pending) pending.textContent = e.target.value || 'Empty city'
-  }
-  if (state.alternate && ['slack','supabase'].includes(current.id)) {
+  if (state.alternate && current.id === 'slack') {
     state.alternate = false
     scene.querySelector('[data-preview]')?.remove()
     if (state.ux) scene.querySelector('[data-alternate]').textContent = interactions.get(current.id).action

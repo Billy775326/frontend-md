@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict'
+import { checkWorkspace } from './workspace.mjs'
+
+await checkWorkspace({
+  id:'supabase',selector:'.su-table',controls:'button,.su-edit,.su-data,pre,.su-line,[role=cell],.su-diff',
+  guide:'Table schema',back:'Back to editor',entries:['Primary key','City','Role'],
+},async ({page,get,act,focused,fits,ux,width,gallery})=>{
+  const search = get('[type=search]')
+  const draft = get('[type=text]')
+  const save = get('[data-save]')
+  const city = id=>get('[data-key="'+id+'"] [role=cell]').nth(1).innerText()
+  const rows = ()=>get('[data-key]:visible').evaluateAll(nodes=>nodes.map(n=>n.dataset.key))
+  if (ux) {
+    await act('Review row #7')
+    await act('Edit draft')
+    await act('Review row #7')
+  }
+  await act('Reverse sort')
+  assert.deepEqual(await rows(),['8','7'])
+  assert.equal(await get('[data-select="7"]').getAttribute('aria-pressed'),'true')
+  assert.equal(await draft.inputValue(),'Bergen')
+  assert(await save.isEnabled())
+  await search.fill('Tokyo')
+  assert.match(await get('[data-count]').innerText(),/Editing #7 outside filter/)
+  assert.deepEqual(await rows(),['8'])
+  await search.fill('Nobody')
+  assert.match(await get('[data-count]').innerText(),/No matches/)
+  await act('Clear filter')
+  assert(await focused('[type=search]'))
+  await act('#8')
+  assert.equal(await draft.inputValue(),'Tokyo')
+  await draft.fill('Sapporo')
+  await act('#7')
+  assert.equal(await draft.inputValue(),'Bergen')
+  await draft.fill('   ')
+  assert(await save.isDisabled())
+  assert.equal(await draft.getAttribute('aria-invalid'),'true')
+  await draft.fill('Trondheim')
+  if (ux) {
+    await act('Review row #7')
+    await page.keyboard.press('Escape')
+    assert(await focused('[data-alternate]'))
+    await act('Review row #7')
+    if (gallery) {
+      await page.click('#before')
+      await draft.fill('Bodø')
+      await page.click('#after')
+      assert(await save.isDisabled())
+      await draft.fill('Trondheim')
+      await act('Review row #7')
+    }
+  }
+  await act('Simulate another edit')
+  assert(await save.isDisabled())
+  assert.equal(await city(7),'Tromsø')
+  assert.equal(await draft.inputValue(),'Trondheim')
+  await fits()
+  await act('Table schema')
+  await page.keyboard.press('Escape')
+  assert.match(await get('.su-conflict').innerText(),/v3 to v4/)
+  await act('Use stored city')
+  assert.equal(await draft.inputValue(),'Tromsø')
+  await act('Restore draft')
+  assert.equal(await draft.inputValue(),'Trondheim')
+  await act('Simulate another edit')
+  await act('Compare with latest')
+  await act('Ascending order')
+  if (ux) {
+    assert(await save.isDisabled())
+    await act('Review row #7')
+    assert.equal(await get('pre').innerText(),'Oslo → Trondheim')
+  }
+  await act('Save #7')
+  assert.match(await get('#su-status').innerText(),/Saved locally · #7 · v6/)
+  assert(await save.isDisabled())
+  assert.equal(await city(7),'Trondheim')
+  assert.equal(await city(8),'Tokyo')
+  await act('#8')
+  assert.equal(await draft.inputValue(),'Sapporo')
+  await draft.fill('<b>Kyoto & Nara</b>')
+  if (ux) await act('Review row #8')
+  await act('Save #8')
+  assert.equal(await city(8),'<b>Kyoto & Nara</b>')
+  assert.equal(await get('[data-key="8"] b').count(),0)
+  assert.equal(await city(7),'Trondheim')
+  if (width===390&&!gallery) for (const w of [901,900,521,520,390]) {
+    await page.setViewportSize({width:w,height:785})
+    await fits()
+  }
+  await search.fill('Author')
+  await search.press('Escape')
+  assert.deepEqual(await rows(),['7','8'])
+})

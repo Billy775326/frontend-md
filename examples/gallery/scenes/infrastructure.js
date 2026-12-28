@@ -213,24 +213,6 @@ demo(
     ux ? '' : warehouseUsage(state, null),
 )
 
-demo('supabase', 'Row editor', 'Reverse sort', 'Descending', (s) =>
-  stack(
-    row(flip(s, 'Reverse sort', 'Ascending order'), label(s ? 'Descending by ID' : 'Ascending by ID')),
-    grid(
-      [
-        ['Key', 'City', 'Role'],
-        ...(s
-          ? [
-              [8, 'Tokyo', 'Reader'],
-              [7, 'Oslo', 'Author'],
-            ]
-          : [
-              [7, 'Oslo', 'Author'],
-              [8, 'Tokyo', 'Reader'],
-            ]),
-      ],
-      s ? 2 : 1,
-    ),
-    note(row(tag('Editing #7'), label('Stored city · Oslo')), field('City · draft', 'Bergen')),
-  ),
+demo('supabase', 'Row editor', 'Reverse sort', 'Descending', (step, ux) =>
+  ux ? '' : memberTable(state, null),
 )

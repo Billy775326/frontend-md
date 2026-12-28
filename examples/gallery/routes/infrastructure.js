@@ -177,11 +177,5 @@ route('supabase', {
   goal: 'An administrator editing a city must keep the draft on its original row after the grid reverses.',
   exercise: '检查第七行草稿，倒序排列再恢复，核对待保存的城市与主键。',
   steps: [['Review row #7'], ['Reverse sort', 'Pending · #7'], ['Ascending order', 'Oslo']],
-  after: '[role=table]',
-  render: () =>
-    compareValues(
-      'City draft · #7',
-      'Oslo',
-      drafts.has('City · draft') ? drafts.get('City · draft') || 'Empty city' : 'Bergen',
-    ),
+  render: () => '',
 })

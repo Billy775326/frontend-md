@@ -378,6 +378,12 @@ Open `index.html#snowflake`. Inspect job 918. Compare its daily totals in UTC an
 
 打开 `index.html#snowflake`。检查任务 918，在 UTC 与东八区比较每日小计，模拟偏移失败后重试。选择索引任务 919，核对最后一个小时的 7 单位中有 4 单位来自它。
 
+## Supabase · Save one row after sorting
+
+Open `index.html#supabase`. Review #7 and reverse the table. Draft a change to #8 and return to #7. Simulate another edit, compare with the latest version, review again and save. Check that the stored city for #8 is still Tokyo and its draft survives.
+
+打开 `index.html#supabase`。核对 #7 后反转排序。给 #8 写入草稿再回到 #7。模拟他人编辑，比较最新值，重新核对并保存。确认 #8 的已存城市仍为 Tokyo，草稿也还在。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -390,6 +396,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run supabase:check` | Export `dist/supabase_design.html` and `dist/supabase_design_ux.html`. Verify draft ownership, sorting, filtering, conflict recovery and single-row saves. |
 | `npm run snowflake:check` | Export `dist/snowflake_design.html` and `dist/snowflake_design_ux.html`. Verify all job shares, daily totals, offset recovery and keyboard navigation. |
 | `npm run sentry:check` | Export `dist/sentry_design.html` and `dist/sentry_design_ux.html`. Check independent scales, sorting, historical stacks and event ownership after a split. |
 | `npm run sanity:check` | Export `dist/sanity_design.html` and `dist/sanity_design_ux.html`. Check revision matching, delayed results, retry, local review and trace focus. |
