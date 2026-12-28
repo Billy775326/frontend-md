@@ -208,12 +208,12 @@ adapt(
   'Check All mail',
   'Back to invoices',
   'All mail · North Studio',
-  (step, active, control, base) =>
-    stack(
-      row(control, active && tag('All mail · North Studio')),
-      active && quote('March invoice · 09:45', step ? 'Archived' : 'Unread'),
-      base,
-    ),
+  () => {
+    const labels = interactions.get('superhuman')
+    return invoiceDesk(
+      state, labels,
+    )
+  },
 )
 
 adapt(

@@ -240,6 +240,12 @@ Open `index.html#storybook`. Set the canvas to 640 px and choose Error variant. 
 
 打开 `index.html#storybook`，把画布设为 640 像素后选择错误变体。收起目录，复制链接到新标签页，核对宽度并重试。文件路径不同时，在 `storybook_design_ux.html` 中用 **Save example** 保存 HTML 交接。
 
+## Superhuman · Recover an archived invoice
+
+Open `index.html#superhuman`. View the March invoice and archive it. Check All mail, find NS-031 and undo. For a second trial, archive Paper Club under All invoices first, then North Studio under Unread only. Restore Paper Club first in All mail. Try Fail next sync before undo to check recovery.
+
+打开 `index.html#superhuman`，查看三月发票并归档，在全部邮件找到 NS-031 并撤销。再从全部发票归档 Paper Club，从未读视图归档 North Studio，回到全部邮件先恢复 Paper Club。可在撤销前模拟同步失败并重试。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -252,6 +258,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run superhuman:check` | Export `dist/superhuman_design.html` and `dist/superhuman_design_ux.html`. Check last-message focus, per-invoice undo, filter restoration and failed sync. |
 | `npm run storybook:check` | Export `dist/storybook_design.html` and `dist/storybook_design_ux.html`. Check canvas sizing, story navigation, copied links, portable files and upload recovery. |
 | `npm run retool:check` | Export `dist/retool_design.html` and `dist/retool_design_ux.html`. Check row identity, blank policies, missing fields and the downloaded mapping. |
 | `npm run replit:check` | Export `dist/replit_design.html` and `dist/replit_design_ux.html`. Check setup, lost responses, workspace isolation and the running JSON snapshot. |

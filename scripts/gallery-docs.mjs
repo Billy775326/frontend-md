@@ -153,6 +153,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'superhuman'
+    ? repo + '/blob/main/examples/gallery/superhuman.js#L' + (read('examples/gallery/superhuman.js').split('\n').findIndex(line => line.startsWith('function invoiceDesk(')) + 1)
     : id === 'storybook'
     ? repo + '/blob/main/examples/gallery/storybook.js#L' + (read('examples/gallery/storybook.js').split('\n').findIndex(line => line.startsWith('function storyCanvas(')) + 1)
     : id === 'retool'

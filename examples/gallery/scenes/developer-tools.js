@@ -152,18 +152,18 @@ demo(
   },
 )
 
-demo('superhuman', 'Inbox · Invoices', 'Archive', 'No invoices left', (s) =>
-  inset(
-    s
-      ? note(heading('No invoices left'), label('1 message archived'), back('Undo archive'))
-      : box(
-          row(tag('Unread'), label('09:45')),
-          heading('March invoice'),
-          label('North Studio · Accounts'),
-          lead('Your statement is ready for review.'),
-          button('Archive'),
-        ),
-  ),
+demo(
+  'superhuman',
+  'Inbox · Invoices',
+  'Archive',
+  'No invoices left',
+  (step, ux) => {
+    if (ux) return ''
+    return invoiceDesk(
+      state,
+      null,
+    )
+  },
 )
 
 demo('svelte', 'A lesson in state', 'Reset counter', 'Count · 0', (s) =>

@@ -130,7 +130,7 @@ route('superhuman', {
   goal: 'A bookkeeper archives the last invoice and needs to know where it went before undoing.',
   exercise: '归档最后一封账单，在全部邮件确认位置，撤销并检查发件人。',
   steps: [['Archive'], ['Check All mail', 'Archived'], ['Undo archive', 'North Studio']],
-  render: () => hint('Inbox empty · North Studio is still in All mail'),
+  render: () => '',
 })
 
 route('svelte', {

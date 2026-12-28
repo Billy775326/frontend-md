@@ -4,6 +4,8 @@
 
 ### Added
 
+- Trace a Superhuman invoice after archiving, undo from All mail and retry a failed sync with the original filter and selection.
+
 - Reopen a Storybook upload state at the same canvas width from a link or a portable offline example.
 
 - Compare Retool city bindings by account, handle empty and missing fields separately and download the mapping without customer records.

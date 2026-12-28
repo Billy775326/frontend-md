@@ -1,0 +1,95 @@
+#scene[data-mode][data-kind] .work.sh-mail,#scene .work.sh-mail {
+  --sh-face:"Super Sans VF",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sh-ink:#292827;--sh-navy:#1b1938;--sh-muted:#676461;--sh-line:#e8e4dd;
+  display:block;width:100%;max-width:none;margin:0;padding:0;color:var(--sh-ink);background:#fff;
+  text-align:left;font:460 16px/1.5 var(--sh-face);letter-spacing:0;overflow-wrap:anywhere
+}
+#scene .sh-mail * {box-sizing:border-box;min-width:0}
+#scene .sh-mail :is(.brandbar,.sh-row,.sh-tools,.sh-undo,.sh-footer,.sh-label,.sh-list button span) {
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px
+}
+#scene .sh-mail .sh-sky {
+  padding:0 max(5%,(100% - 1024px)/2);color:#fff;
+  background:radial-gradient(ellipse 60% 146% at 90% 120%,#aed4fa 0%,#ab92f2 34%,#574998 60%,transparent 88%),linear-gradient(105deg,#171432,#312b61)
+}
+#scene .sh-mail .brandbar {margin:0;padding:18px 0;color:white;background:transparent;border:0;border-bottom:1px solid #ffffff35;font:inherit}
+#scene .sh-mail .brandbar:before {display:none}
+#scene .sh-mail .brandbar strong {display:flex;gap:8px;align-items:center;letter-spacing:-1px;font:600 23px/1.2 var(--sh-face)}
+#scene .sh-mail button {
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px;min-height:44px;
+  border:1px solid #3f3a52;background:white;border-radius:8px;color:var(--sh-navy);text-transform:none;
+  margin:0;box-shadow:none;letter-spacing:0;cursor:pointer;font:600 14px/1.35 var(--sh-face);scroll-margin-block:98px
+}
+#scene .sh-mail button:hover {background:#f2eefc}
+#scene .sh-mail button:active {background:#ded5f5}
+#scene .sh-mail button:focus-visible {outline:3px solid #7950d2;outline-offset:3px}
+#scene .sh-mail .brandbar button {border:0;background:#c9b4fa;border-radius:999px}
+#scene .sh-mail .brandbar button:hover {background:#dfd1ff}
+#scene .sh-mail .brandbar button:active {background:#ab91e3}
+#scene .sh-mail .brandbar button:focus-visible {outline-color:white}
+#scene .sh-mail .sh-intro {position:relative;padding:34px 0 42px;font-size:14px}
+#scene .sh-mail .sh-flight {position:absolute;bottom:0;right:0;width:42%;max-height:94%}
+#scene .sh-mail h2 {margin:10px 0 0;padding:0;color:white;font:540 clamp(42px,6cqw,64px)/1 var(--sh-face);letter-spacing:-1.5px}
+#scene .sh-mail .sh-body {margin:auto;padding:24px max(5%,(100% - 1024px)/2) 36px}
+#scene .sh-tools [role=group] {display:flex;gap:4px;flex-wrap:wrap;background:#f3f2f0;padding:4px;border-radius:28px}
+#scene .sh-mail [data-filter] {border:0;border-radius:999px;background:transparent;color:var(--sh-muted)}
+#scene .sh-mail [data-filter]:hover {background:#e7e4ef}
+#scene .sh-mail [data-filter][aria-pressed=true] {background:white;color:var(--sh-navy);box-shadow:0 1px 3px #0002}
+#scene .sh-mail .sh-desk {display:grid;grid-template-columns:30% 1fr;border-block:1px solid var(--sh-line);margin:22px 0}
+#scene .sh-mail .sh-list {padding:28px 24px 28px 0;border-right:1px solid var(--sh-line)}
+#scene .sh-mail .sh-label {color:var(--sh-muted);font-size:14px;margin:0 0 16px}
+#scene .sh-mail .sh-label b {color:#1b1938;background:#ede8fb;border-radius:5px;padding:2px 8px}
+#scene .sh-mail .sh-list button {display:block;border:1px solid transparent;text-align:left;padding:16px;width:100%;color:var(--sh-ink);font-weight:460}
+#scene .sh-mail .sh-list button[aria-pressed=true] {background:#f4f1fd;border-color:#d3c5f2}
+#scene .sh-mail .sh-list button span {gap:4px;margin-bottom:5px}
+#scene .sh-mail :is(small,time,.sh-footer,.sh-list p) {display:block;color:var(--sh-muted);font-size:14px}
+#scene .sh-mail .sh-reader {padding:32px 0 36px clamp(28px,5cqw,60px)}
+#scene .sh-mail .sh-reader h3 {margin:28px 0 20px;color:var(--sh-ink);font:540 30px/1.14 var(--sh-face);letter-spacing:-.65px}
+#scene .sh-mail p {margin:12px 0;font:460 16px/1.6 var(--sh-face);color:inherit}
+#scene .sh-mail .sh-badge {display:grid;place-items:center;width:44px;height:44px;background:#dcd3fc;color:#342664;border-radius:50%;font-weight:600}
+#scene .sh-mail .sh-badge+div {margin-right:auto}
+#scene .sh-mail button.sh-main {background:#1b1938;color:white;border:0}
+#scene .sh-mail button.sh-main:hover {background:#38305a}
+#scene .sh-mail button.sh-main:active {background:#0e0c1f}
+#scene .sh-mail kbd {color:white;font:500 12px var(--sh-face);border:1px solid #ffffff7a;padding:1px 5px;border-radius:4px}
+#scene .sh-mail .sh-bill {margin-top:28px;border:1px solid var(--sh-line);border-radius:12px;padding:18px 24px;background:#fafaf8}
+#scene .sh-mail #sh-invoice:not([hidden]) {display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--sh-line);margin-top:18px;padding-top:18px}
+#scene .sh-mail .sh-undo {margin:20px 0 0;padding:16px 20px;background:#fafaf8;border:1px solid var(--sh-line);border-radius:12px;font:460 15px/1.5 var(--sh-face);color:var(--sh-ink)}
+#scene .sh-mail .sh-undo.decision-note {background:#0e3030;color:white;border:0}
+#scene .sh-mail .sh-undo span {display:block;color:#deeeed;font-size:14px}
+#scene .sh-mail .sh-undo button {border-color:#b3b3b3}
+#scene .sh-mail .sh-undo button:focus-visible {outline-color:#ae90fb}
+#scene .sh-mail .sh-empty {text-align:center;padding:38px 0 54px}
+#scene .sh-mail .sh-empty span {display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e8e1fc;color:#382561;font-size:25px}
+#scene .sh-mail .sh-empty h3 {margin:16px 0}
+#scene .sh-mail .sh-empty p {margin:4px 0;color:var(--sh-muted)}
+#scene .sh-mail .sh-footer {display:flex}
+#scene .sh-mail [data-fail] {color:var(--sh-muted);border-color:var(--sh-line)}
+#scene .sh-mail [data-fail][aria-pressed=true],#scene .sh-mail .sh-error {background:#fff1ed;color:#8b3017;border-color:#9d452a}
+#scene .sh-mail :is(.sh-error,.sh-result) {padding:12px 16px;margin-top:16px;border-radius:8px}
+#scene .sh-mail .sh-result {background:#e7f6ef;color:#0e3030}
+@container (max-width:760px) {
+  #scene .sh-mail .sh-desk {grid-template-columns:100%}
+  #scene .sh-mail .sh-list {border-right:0;border-bottom:1px solid var(--sh-line);padding:18px 0}
+  #scene .sh-mail .sh-reader {padding:24px 0}
+  #scene .sh-mail .sh-empty {padding:8px 0 16px}
+  #scene .sh-mail .sh-label {margin-bottom:8px}
+  #scene .sh-mail .sh-list button {padding:10px 14px}
+}
+@container (max-width:520px) {
+  #scene .sh-mail .sh-intro {padding:22px 0 26px}
+  #scene .sh-mail .sh-flight {width:38%;bottom:7px}
+  #scene .sh-mail .sh-body {padding-block:16px}
+  #scene .sh-mail .sh-bill {padding:14px}
+  #scene .sh-mail button {padding-inline:12px}
+  #scene .sh-mail .sh-tools [role=group] {border-radius:20px}
+  #scene .sh-mail .sh-desk {margin:16px 0}
+  #scene .sh-mail .sh-undo {padding:16px}
+  #scene .sh-mail .sh-intro span {font-size:13px}
+}
+@container (max-width:400px) {
+  #scene .sh-mail .brandbar {gap:8px}
+  #scene .sh-mail .brandbar strong {font-size:18px;gap:4px}
+  #scene .sh-mail .brandbar button {font-size:13px;padding-inline:10px}
+  #scene .sh-mail .sh-sky {background:radial-gradient(ellipse 48% 110% at 102% 100%,#baaafa 12%,#594898 60%,transparent 100%),#1b1938}
+}
