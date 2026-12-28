@@ -4,6 +4,8 @@
 
 ### Added
 
+- Copy a single or multiline command from the OpenCode AI manual. Check pasted text for prompts, output and whitespace without running it.
+
 - Browse two years of fictional research in the OpenAI example. Return to a filtered article after resizing, recover from empty results and keep a reading list during the visit.
 
 - Practice Ollama setup on macOS, Linux or Windows. Save a guide, copy commands separately and compare terminal output with the expected version. Each platform keeps its own draft.

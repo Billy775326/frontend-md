@@ -157,15 +157,15 @@ demo(
   },
 )
 
-demo('opencode.ai', 'Command reference', 'Show command only', 'Ready to copy', (s) =>
-  stack(
-    row(tag('inspect'), label('--format · output type')),
-    code(s ? 'sample inspect --format json' : '$ sample inspect --format json\n{ "files": 12 }'),
-    row(
-      flip(s, 'Show command only', 'Show transcript'),
-      label(s ? 'Ready to copy · 1 line' : 'Shell transcript · prompt and output'),
-    ),
-  ),
+demo(
+  'opencode.ai',
+  'Command reference',
+  'Show command only',
+  'Ready to copy',
+  (step, ux) => {
+    if (ux) return ''
+    return manualPage(state, null)
+  },
 )
 
 demo('perplexity', 'Why do leaves change color?', '[2] Leaf pigments', 'Source 02', (s) =>

@@ -148,8 +148,8 @@ route('opencode.ai', {
   goal: 'A terminal novice wants to paste an inspection command without its prompt or the sample output.',
   exercise: '查看格式参数，只保留命令一行，恢复记录，核对输出没有混入命令。',
   steps: [['Explain --format'], ['Show command only', '1 line'], ['Show transcript', 'Single JSON object']],
-  after: 'pre',
-  render: () => facts('Executable', 'sample', 'Subcommand', 'inspect', 'Format', 'json'),
+  // Copy and compare use the same raw invocation.
+  render: () => '',
 })
 
 route('perplexity', {

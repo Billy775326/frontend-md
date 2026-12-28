@@ -249,11 +249,11 @@ adapt(
   'Explain --format',
   'Hide argument help',
   'Single JSON object',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, active ? code('--format json → Single JSON object') : label('Argument reference')),
-    ),
+  // The manual owns the expanded argument and paste check.
+  () => {
+    const { action, undo } = interactions.get('opencode.ai')
+    return manualPage(state, { action, undo })
+  },
 )
 
 adapt(

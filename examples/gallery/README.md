@@ -120,6 +120,12 @@ Open `index.html#openai`. Choose **2024** and **Reports only**. In the enhanced 
 
 选择 2024 年和仅报告。在体验版筛选水资源，打开并收藏《A place for rain》。展开附录后返回，核对文章焦点。进入清单移除收藏，回到原先的筛选。六篇出版物均为虚构示例。
 
+## OpenCode AI · Compare terminal commands
+
+Open `index.html#opencode.ai`. Choose **Multiline** and copy the command. In the enhanced page open **Explain --format**, paste the command and choose **Compare text**. Add the shell prompt or append the output and compare again. The fictional command is never executed.
+
+选择多行并复制命令。在体验版展开格式参数说明，粘贴命令并核对。加入提示符或在末尾附加输出后再次核对。示例使用虚构命令，全程不执行。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -132,6 +138,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run opencode:check` | Export `dist/opencode.ai_design.html` and `dist/opencode.ai_design_ux.html`. Check real browser paste, manual selection, format help, whitespace and delayed clipboard responses. |
 | `npm run openai:check` | Export `dist/openai_design.html` and `dist/openai_design_ux.html`. Exercise every publication, browser history, focus after reflow, empty results and reading list removal. |
 | `npm run ollama:check` | Export `dist/ollama_design.html` and `dist/ollama_design_ux.html`. Check platform drafts, command copying, guide downloads, the open picker and version recovery. |
 | `npm run mistral:check` | Export `dist/mistral.ai_design.html` and `dist/mistral.ai_design_ux.html`. Check picker states, capacity failures, path isolation, recovery and plan downloads. |
