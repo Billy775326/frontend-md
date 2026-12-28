@@ -150,6 +150,12 @@ Open `index.html#together.ai`. Double the eight-worker baseline, then use hourly
 
 打开 `index.html#together.ai`，把基线翻倍并切到小时口径。区分每小时比原来多处理的 4,800 个请求和满足需求后剩余的 1,500 个请求。按需求匹配到 14 个进程，清空并恢复速率，检查所选方案是否保留。
 
+## v0 · Recover an earlier preview
+
+Open `index.html#v0`. Compare Terra with Blue horizon. Restore v1, return to v2 and reopen the new copy. Build a headline with **Import route menu** checked to reproduce a missing file. Edit the draft before retrying the failed entry with local routes. Expand **Routes & access** and check which headline was recovered. All builds are local simulations.
+
+打开 `index.html#v0`，比较两个封面。恢复 v1、返回 v2 并重新打开副本。勾选导入路线菜单触发缺少文件的错误。先改写草稿，再用本地路线重试失败版本。展开路线信息并核对标题。所有构建均在本地模拟。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -162,6 +168,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run v0:check` | Export `dist/v0_design.html` and `dist/v0_design_ux.html`. Verify revision copies, interactive comparisons, draft retention and failed builds. |
 | `npm run together:check` | Export `dist/together.ai_design.html` and `dist/together.ai_design_ux.html`. Check demand matching, unit conversion, malformed rates and recovery. |
 | `npm run runway:check` | Export `dist/runwayml_design.html` and `dist/runwayml_design_ux.html`. Verify loop frames, touch and keyboard marks, invalid ranges, retry and edit lists. |
 | `npm run replicate:check` | Export `dist/replicate_design.html` and `dist/replicate_design_ux.html`. Compare downloaded PNG bytes, frozen inputs and editable drafts. Exercise invalid seeds, failed rendering and retry. |

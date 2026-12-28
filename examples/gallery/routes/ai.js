@@ -197,7 +197,7 @@ route('v0', {
   exercise: '比较可用版本，恢复 v1，切回 v2，确认失败的 v3 仍有记录。',
   steps: [['Compare with v1'], ['Restore v1', 'v1 restored'], ['Return to v2', 'v2']],
   first: true,
-  render: () => trail('v3 failed', 'v1 restored', 'v2 available', 1),
+  render: () => '',
 })
 
 route('voltagent', {

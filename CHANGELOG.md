@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare a landing page with an earlier cover in the v0 example. Restore a copy, revisit later versions and recover a failed route import while keeping the current draft.
+
 - Plan inference capacity in the Together AI example. Compare hourly estimates, distinguish spare capacity from gains over baseline and match a sample queue to a whole number of workers.
 
 - Trim a silent two-shot animation in the Runway example. Preview a frame range, restore the original take and save the applied cut as a JSON edit list.

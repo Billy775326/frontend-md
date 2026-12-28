@@ -217,19 +217,19 @@ demo(
   },
 )
 
-demo('v0', 'Landing page revisions', 'Restore v1', 'v1 restored', (s) =>
-  cols(
-    box(
-      heading('Project history'),
-      label('v3 · Build failed'),
-      tag('v2 · Blue horizon'),
-      flip(s, 'Restore v1', 'Return to v2'),
-    ),
-    stack(
-      art(s ? 'Terra' : 'Horizon', s ? 0 : 1),
-      label(s ? 'v1 restored · v2 retained' : 'Showing last successful build · v2'),
-    ),
-  ),
+demo(
+  'v0',
+  'Landing page revisions',
+  'Restore v1',
+  'v1 restored',
+  (step, ux) => {
+    // Keep the active revision and the editable headline across versions.
+    // The enhanced renderer owns the second preview.
+    if (ux) return ''
+
+    const comparison = null
+    return revisionPage(state, comparison)
+  },
 )
 
 demo('voltagent', 'Live event stream', 'Pause and inspect', '3 newer events', (s) =>

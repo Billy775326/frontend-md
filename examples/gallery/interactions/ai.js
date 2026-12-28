@@ -339,20 +339,20 @@ adapt(
   'Compare with v1',
   'Close comparison',
   'Restore target',
-  (step, active, control, base) =>
-    stack(
-      row(control, tag('v3 · Failed navigation build')),
-      active
-        ? cols(
-            stack(art('Terra', 0), label('Restore target · v1')),
-            stack(art('Horizon', 1), label('Last working build · v2')),
-            stack(
-              step ? 'v1 restored · v2 retained' : 'Active · v2',
-              flip(step, 'Restore v1', 'Return to v2'),
-            ),
-          )
-        : base,
-    ),
+  () => {
+    // Comparison changes only the visible previews.
+    // A restore appends a copy and changes the active revision.
+
+    // The first comparison targets v1. The second shows the approved v2.
+    const labels = interactions.get('v0')
+
+    const comparison = {
+      action: labels.action,
+      undo: labels.undo,
+    }
+
+    return revisionPage(state, comparison)
+  },
 )
 
 adapt(
