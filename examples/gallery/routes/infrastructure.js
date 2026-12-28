@@ -129,7 +129,7 @@ route('prisma', {
   exercise: '展示记录编号，向上跟随一次，再回到 Kai，确认重复模型没有混淆层级。',
   steps: [['Trace record IDs'], ['Follow manager', 'Morgan #302'], ['Back to Kai', 'Kai #117']],
   first: true,
-  render: () => trail('User', 'Kai #117', 'Morgan #302', 2),
+  render: () => '',
 })
 
 route('sanity', {

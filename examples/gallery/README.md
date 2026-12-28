@@ -354,6 +354,12 @@ Open `index.html#posthog`. Bookmark 00:06. Choose Address entered and inspect th
 
 打开 `index.html#posthog`。标记第 6 秒，选择地址事件后查错，核对第 42 秒缺少邮编。选择支付事件，确认画面保持。返回第 18 秒，再通过书签回到第 6 秒。
 
+## Prisma · Tell two managers apart
+
+Open `index.html#prisma`. Trace the IDs, follow Morgan and simulate a missing record. Restore it, follow Kai #541 and check the cycle back to Kai #117. Compare a single step back with returning to depth one.
+
+打开 `index.html#prisma`。展开编号路径，进入 Morgan 后模拟记录缺失。恢复后继续到 Kai #541，核对指向 Kai #117 的循环。比较返回上一层和直接返回第一层。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -366,6 +372,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run prisma:check` | Export `dist/prisma_design.html` and `dist/prisma_design_ux.html`. Verify repeated names, ancestor jumps, missing records, inverse reports and cycle recovery. |
 | `npm run posthog:check` | Export `dist/posthog_design.html` and `dist/posthog_design_ux.html`. Verify the playback clock, masked interval, independent bookmark, event return and keyboard seeking. |
 | `npm run planetscale:check` | Export `dist/planetscale_design.html` and `dist/planetscale_design_ux.html`. Check branch reversal, affected values, failure recovery, focus and local review invalidation. |
 | `npm run oracle:check` | Export `dist/oracle_design.html` and `dist/oracle_design_ux.html`. Verify line quantities, split deliveries, lookup retry and filter recovery. |

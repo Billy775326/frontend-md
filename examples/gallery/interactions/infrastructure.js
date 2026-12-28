@@ -218,15 +218,15 @@ adapt(
   'Trace record IDs',
   'Hide ID path',
   'Depth 1 · Kai',
-  (step, active, control, base) =>
-    stack(
-      row(
-        control,
-        active && (step ? back('Depth 1 · Kai #117') : tag('Depth 1 · Kai #117')),
-        active && step ? tag('Depth 2 · Morgan #302') : '',
-      ),
-      base,
-    ),
+  () => {
+    const labels = interactions.get('prisma')
+    // One ordered path drives the query and the visible records.
+    // The disclosure changes only the visibility of its ancestors.
+    return relationExplorer(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

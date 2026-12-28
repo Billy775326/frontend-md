@@ -4,6 +4,8 @@
 
 ### Added
 
+- Prisma now follows a self-referencing manager field through two users named Kai. The UX example identifies each step by depth and ID and links a cycle back to the first visit.
+
 - PostHog now replays a simulated checkout with a masked interval. The UX version keeps a saved bookmark separate from the position where error inspection started.
 
 - PlanetScale now compares two order schemas offline. The UX example identifies populated values at risk and clears the local review when direction changes or the snapshot becomes unavailable.

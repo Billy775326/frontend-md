@@ -162,14 +162,14 @@ demo(
     ux ? '' : checkoutReplay(state, null),
 )
 
-demo('prisma', 'Model relations', 'Follow manager', 'manager.manager', (s) =>
-  stack(
-    row(tag('User'), '→', tag('manager'), s ? '→ manager' : ''),
-    cols(
-      box(heading(s ? 'Morgan' : 'Kai'), label('Model · User'), flip(s, 'Follow manager', 'Back to Kai')),
-      code(s ? 'user.manager.manager\nid: 302' : 'user.manager\nid: 117'),
-    ),
-  ),
+demo(
+  'prisma',
+  'Model relations',
+  'Follow manager',
+  'manager.manager',
+  (step, ux) => ux
+    ? ''
+    : relationExplorer(state, null),
 )
 
 demo('sanity', 'Editorial preview', 'Receive late preview', 'Older response ignored', (s) =>
