@@ -94,7 +94,7 @@ route('raycast', {
     ['Open calendar', 'Calendar opened'],
     ['Return to commands'],
   ],
-  render: (state) => (state.alternate ? '' : hint('Return to commands to reuse the cal query.')),
+  render: () => '',
 })
 
 route('replit', {

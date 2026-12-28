@@ -131,17 +131,17 @@ adapt(
   'Preview calculator',
   'Back to matches',
   'Calculator · Local',
-  (step, active, control, base) =>
-    active
-      ? inset(
-          box(
-            label('Workspace / Personal · cal'),
-            heading('Calculator · Local'),
-            code('12 + 24 = 36'),
-            control,
-          ),
-        )
-      : inset(base, control),
+  () => {
+    const { action, undo } = interactions.get('raycast')
+    // Opening the preview leaves the active command and query intact.
+    // Only an explicit launch counts as opening an application.
+    return launcher(
+      state,
+      {
+        action, undo,
+      },
+    )
+  },
 )
 
 adapt(

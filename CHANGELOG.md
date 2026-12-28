@@ -4,6 +4,8 @@
 
 ### Added
 
+- Try the Raycast command palette, preview arithmetic without an extra launch and undo personal shortcut removal.
+
 - Filter a Nuxt module command by framework and rendering mode, see held selections and catch outdated copies.
 
 - Explore a Lovable sample without replacing your brief, choose book club pages and recover an interrupted local preview.

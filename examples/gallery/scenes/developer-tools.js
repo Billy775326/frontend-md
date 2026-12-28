@@ -99,15 +99,15 @@ demo(
   },
 )
 
-demo('raycast', 'Quick actions', 'Open calendar', 'Calendar opened', (s) =>
-  inset(
-    box(
-      label('Workspace / Personal'),
-      s
-        ? stack(heading('Calendar opened'), tag('Friday · 09:30 Stand-up'), back('Return to commands'))
-        : stack(heading('Search · cal'), button('Open calendar'), label('Other match · Calculator')),
-    ),
-  ),
+demo(
+  'raycast',
+  'Quick actions',
+  'Open calendar',
+  'Calendar opened',
+  (step, ux) => {
+    if (ux) return ''
+    return launcher(state, null)
+  },
 )
 
 demo('replit', 'Create a workspace', 'Retry first run', 'Running on port 3000', (s) =>
