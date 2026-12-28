@@ -169,10 +169,11 @@
 #scene .writer del { text-decoration-thickness:1px; color:#716960 }
 #scene .writer ins { text-decoration:underline; text-underline-offset:4px; text-decoration-color:#978772 }
 #scene .writer .reason, #scene .writer output { display:block; color:#60594f; font:14px/1.5 Arial,sans-serif; margin:13px 0 16px }
-#scene .writer .choice-actions .accept { background:#cc785c; color:#171410; font-weight:600; border:1px solid #b96448 }
-#scene .writer .choice-actions .accept:hover { background:#a24f36; color:white }
+#scene .writer .choice-actions .accept { font-weight:600; border:1px solid transparent }
+#scene .writer .choice-actions .accept:enabled { background:#cc785c; color:#171410; border-color:#b96448 }
+#scene .writer .choice-actions .accept:enabled:is(:hover,:active) { background:#a9583e; color:white; border-color:#a9583e }
 #scene .writer .choice-actions .keep, #scene .writer .next-edit { background:#faf9f5; border:1px solid #c8c0b3 }
-#scene .writer button:disabled { background:#dfdad1; color:#66615c; cursor:default; border-color:#cbc4b9 }
+#scene .writer .choice-actions button:disabled { background:#e6dfd8; color:#66615c; cursor:default; border-color:#cbc4b9; text-decoration:none }
 #scene .writer .rewrite textarea { width:100%; display:block; margin-top:6px; padding:10px 13px; resize:vertical; background:#fffdf9; border:1px solid #a69c8c; font:19px/1.5 Georgia,serif }
 #scene .writer .rewrite textarea[aria-invalid=true] { border-color:#a33d26 }
 #scene .writer .rewrite textarea[aria-invalid=true]+output { color:#8c351e }
@@ -219,7 +220,8 @@
   #scene .writer .story-meta { display:block }
   #scene .writer .story-meta span { margin:0 4px }
   #scene .writer .choice-actions { display:grid; grid-template-columns:1fr 1fr; align-items:stretch }
-  #scene .writer .choice-actions .rewrite-button { grid-column:1/-1; min-height:38px; text-decoration:underline; text-underline-offset:3px }
+  #scene .writer .choice-actions .rewrite-button { grid-column:1/-1; min-height:38px }
+  #scene .writer .choice-actions .rewrite-button:enabled { text-decoration:underline; text-underline-offset:3px }
   #scene .writer .proof-bar { display:grid; grid-template-columns:1fr; gap:5px }
   #scene .writer .proof-bar [data-alternate] { min-height:42px }
   #scene .writer .choice-title { gap:0 8px }

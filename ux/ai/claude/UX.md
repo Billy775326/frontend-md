@@ -51,7 +51,7 @@ Ask a writer to make the passage shorter while retaining first-person narration.
 
 ## Design preservation · 视觉保护
 
-Use the same warm paper, serif title, small coastal illustration and column measure across both versions. Keep the comparison inside the reading column on a phone. Reserve solid coral buttons for applying a change.
+Use the same warm paper, serif title, small coastal illustration and column measure across both versions. Keep the comparison inside the reading column on a phone. See the [local DESIGN.md](DESIGN.md) for available, focused, pressed and disabled states.
 
 **Trade-off** — An accept button on every paragraph distracts from the argument.
 
@@ -63,11 +63,19 @@ Let the author try a sentence next to its neighbor without scrolling back to the
 
 **交互取舍**　在原段落中对照字数和人称，试读自己的改写。下载只包含已确认的修改，撤销只影响所选句。
 
+## Recover from a blank rewrite · 空白改写与恢复
+
+When the sentence contains only whitespace, keep focus in the editor and explain what to enter beside the field. Disable **Apply my wording** and, where available, **Try in paragraph**. Tab moves from the empty field to **Cancel**. Cancelling and resuming retains the text and its validation state. As soon as the author enters nonblank wording, restore the actions and replace the error with the count or voice feedback. Only applying the change updates the download.
+
+清空句子或只输入空白时，在原处提示如何修正，禁用应用和试读，保留取消入口。按 Tab 可直接到取消。关闭后继续改写时保留输入和校验状态。补入有效文字后立即恢复操作和字数或人称提示，确认应用后才更新下载稿。
+
 ## Access and trust · 可访问性与信任
 
 Read the old and proposed phrases with explicit labels. The author must be able to reject a voice change without relying on coral emphasis or strikethrough alone.
 
 ## Acceptance
+
+On desktop and mobile, clear a rewrite and try spaces. Check the disabled actions at rest and under the pointer or finger. Cancel and resume, correct the sentence and confirm that a preview leaves the download unchanged.
 
 Reject the second suggestion and verify the first accepted change survives and the cursor returns to the passage.
 

@@ -16,6 +16,16 @@ try {
   const edit = writer.getByRole('region', { name: 'Edit 2' })
   const field = writer.getByRole('textbox', { name: 'Your wording' })
   const active = () => page.evaluate(() => document.activeElement.dataset.intent)
+  const appearance = (control) => control.evaluate((el) => {
+    const style = getComputedStyle(el)
+    return {
+      fill: style.backgroundColor,
+      ink: style.color,
+      border: style.borderColor,
+      decoration: style.textDecorationLine,
+      cursor: style.cursor,
+    }
+  })
   const fits = async () => {
     assert(
       await writer.evaluate(
@@ -62,10 +72,35 @@ try {
         if (ux) assert.match(await edit.innerText(), /“We” is missing/)
         await button('Rewrite', edit).click()
         assert.equal(await active(), 'field-1')
+        const apply = button('Apply my wording')
+        const preview = button('Try in paragraph')
+        await page.mouse.move(0, 0)
+        const enabled = await appearance(apply)
+        assert.equal(enabled.fill, 'rgb(204, 120, 92)')
         await field.fill('   ')
-        assert(await button('Apply my wording').isDisabled())
         assert.equal(await field.getAttribute('aria-invalid'), 'true')
+        assert.match(await edit.locator('output').innerText(), /Enter your wording/)
+        for (const control of ux ? [apply, preview] : [apply]) {
+          assert(await control.isDisabled())
+          const disabled = await appearance(control)
+          assert.equal(disabled.fill, 'rgb(230, 223, 216)')
+          assert.equal(disabled.decoration, 'none')
+          assert.notEqual(disabled.cursor, 'pointer')
+          await control.hover()
+          assert.deepEqual(await appearance(control), disabled)
+        }
+        await field.press('Tab')
+        assert.equal(await active(), 'cancel-1')
+        await page.keyboard.press('Enter')
+        await button('Resume rewrite', edit).click()
+        assert.equal(await field.inputValue(), '   ')
+        assert(await apply.isDisabled())
+        await page.mouse.move(0, 0)
         await field.fill('w'.repeat(405))
+        assert(await apply.isEnabled())
+        if (ux) assert(await preview.isEnabled())
+        assert.deepEqual(await appearance(apply), enabled)
+        assert.equal(await field.getAttribute('aria-invalid'), 'false')
         assert.equal((await field.inputValue()).length, 400)
         await fits()
         await field.fill(custom)
