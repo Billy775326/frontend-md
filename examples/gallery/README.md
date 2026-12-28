@@ -222,6 +222,12 @@ Open `index.html#raycast`. Preview Calculator, try an expression and press Escap
 
 打开 `index.html#raycast`。预览计算器，输入算式并按 Esc。打开日历核对启动次数。回到搜索框，按两次向下键再回车。先取消移除，再确认一次并撤销。操作仅影响本地演练。
 
+## Replit · Recover a first run
+
+Open `index.html#replit`. Show launch history, simulate a lost retry response and change the brief. Create Field notes, then switch back to Notebook API. Check the process, open the preview and run the latest draft. Compare both responses and workspace IDs. No local server starts.
+
+打开 `index.html#replit`。展开启动历史，模拟重试回执丢失并修改草稿。创建 Field notes，切回 Notebook API，检查进程、打开预览并运行最新草稿。核对两次响应和工作区编号。演练不会启动本地服务器。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -234,6 +240,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run replit:check` | Export `dist/replit_design.html` and `dist/replit_design_ux.html`. Check setup, lost responses, workspace isolation and the running JSON snapshot. |
 | `npm run raycast:check` | Export `dist/raycast_design.html` and `dist/raycast_design_ux.html`. Check command focus, filtering, arithmetic previews, launch counts and shortcut recovery. |
 | `npm run nuxt:check` | Export `dist/nuxt_design.html` and `dist/nuxt_design_ux.html`. Check version and rendering changes, held choices, clipboard contents and manual copy recovery. |
 | `npm run lovable:check` | Export `dist/lovable_design.html` and `dist/lovable_design_ux.html`. Check sample isolation, selection, outline changes, failure recovery and editable previews. |

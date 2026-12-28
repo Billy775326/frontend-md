@@ -153,6 +153,8 @@ for (const sample of examples) {
   sample.pageSource = sourceURL('examples/gallery/pages.js', 'page', id)
   sample.routeCode = sample.standalone ? null : sourceURL('examples/gallery/routes/' + group + '.js', 'route', id)
   sample.dataSource = sample.standalone ? sourceURL('examples/gallery/journeys/' + id + '.js', 'journey', id)
+    : id === 'replit'
+    ? repo + '/blob/main/examples/gallery/replit.js#L' + (read('examples/gallery/replit.js').split('\n').findIndex(line => line.startsWith('function notebookStudio(')) + 1)
     : id === 'raycast'
     ? repo + '/blob/main/examples/gallery/raycast.js#L' + (read('examples/gallery/raycast.js').split('\n').findIndex(line => line.startsWith('function launcher(')) + 1)
     : id === 'nuxt'

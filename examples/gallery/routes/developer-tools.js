@@ -103,7 +103,7 @@ route('replit', {
   exercise: '重试首次启动，检查两次端口记录，重现失败后核对环境编号。',
   steps: [['Retry first run'], ['Show launch history', 'Attempt 2'], ['Replay failure', 'Attempt 1']],
   first: true,
-  render: () => trail('Workspace #8', 'Port 3001 busy', 'Port 3000 live', 2),
+  render: () => '',
 })
 
 route('retool', {

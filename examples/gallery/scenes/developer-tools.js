@@ -110,14 +110,14 @@ demo(
   },
 )
 
-demo('replit', 'Create a workspace', 'Retry first run', 'Running on port 3000', (s) =>
-  cols(
-    box(heading('Notebook API'), tag('Workspace #8 · Ready'), label('Template · Node server')),
-    stack(
-      code(s ? 'workspace_8\nRunning on port 3000' : 'workspace_8\nPort 3001 unavailable'),
-      flip(s, 'Retry first run', 'Replay failure'),
-    ),
-  ),
+demo(
+  'replit', 'Create a workspace',
+  'Retry first run',
+  'Running on port 3000',
+  (step, ux) => {
+    if (ux) return ''
+    return notebookStudio(state, null)
+  },
 )
 
 demo('retool', 'Bind customer fields', 'Billing city', 'Lyon', (s) =>

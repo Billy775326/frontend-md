@@ -4,6 +4,8 @@
 
 ### Added
 
+- Retry the Replit notebook service without creating another workspace and compare the current draft with the running response.
+
 - Try the Raycast command palette, preview arithmetic without an extra launch and undo personal shortcut removal.
 
 - Filter a Nuxt module command by framework and rendering mode, see held selections and catch outdated copies.

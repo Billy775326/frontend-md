@@ -151,13 +151,13 @@ adapt(
   'Show launch history',
   'Hide history',
   'Attempt 1',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        code('workspace_8\nAttempt 1 · Port 3001 busy' + (step ? '\nAttempt 2 · Listening on 3000' : '')),
-    ),
+  () => {
+    const labels = interactions.get('replit')
+    return notebookStudio(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(
