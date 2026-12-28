@@ -62,18 +62,18 @@ demo(
   },
 )
 
-demo('jobright', 'Design roles in Portland', 'Dismiss', '1 job hidden', (s) =>
-  stack(
-    row(tag('Full-time'), label('Portland · Hybrid')),
-    s
-      ? note('1 job hidden', back('Undo dismissal'))
-      : box(
-          heading('Interaction designer'),
-          'Field Lab · Portfolio matches the prototyping requirement',
-          button('Dismiss'),
-        ),
-    box(heading('Design engineer'), 'Paper Studio · Experience with accessible components'),
-  ),
+demo(
+  'jobright',
+  'Design roles in Portland',
+  'Dismiss',
+  '1 job hidden',
+  () => {
+    // Both modes share the current search and ranked job records.
+    // The baseline recovers a dismissed role from Hidden.
+    if (state.ux) return ''
+
+    return portlandPage(state)
+  },
 )
 
 demo('langchain', 'Agent trace / run 084', 'Search 02', 'span_b2', (s) =>

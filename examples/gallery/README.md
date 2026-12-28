@@ -78,6 +78,12 @@ Open `index.html#huggingface`. Find **field/atlas** and compare Shipping scores.
 
 给同事交接 field 维护的模型。在两版分别复制导入代码，检查仓库名和提交号。展开版本菜单选择历史版本，验证失败后能否重试并恢复预览。所有评测和版本均为本地样例。
 
+## Jobright · Triage design roles in Portland
+
+Open `index.html#jobright`. Choose **Hybrid**. Check the job details and save a role. In the UX example, compare the evidence under **Check portfolio fit** and apply **Fits my schedule**. Hide the last result and undo. Orbit Works simulates a failed first dismissal so you can test Retry. All jobs, scores and portfolio projects are local examples.
+
+选择混合办公，检查到岗天数未知和超过三天的职位如何呈现。隐藏最后一条结果后，撤销并核对收藏、筛选和展开状态。Orbit Works 首次隐藏模拟写入失败。刷新会清空本次选择。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -90,6 +96,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run jobright:check` | Export `dist/jobright_design.html` and `dist/jobright_design_ux.html`. Verify filters, portfolio criteria, saving, hidden jobs, recovery and keyboard or touch controls. |
 | `npm run huggingface:check` | Export `dist/huggingface_design.html` and `dist/huggingface_design_ux.html`. Check owner selection, release recovery, clipboard contents and keyboard or touch operation. |
 | `npm run gemini:check` | Export `dist/gemini_design.html` and `dist/gemini_design_ux.html`. Check report-only answers, upload recovery, chat isolation, download contents and menu focus. |
 | `npm run elevenlabs:check` | Export `dist/elevenlabs_design.html` and `dist/elevenlabs_design_ux.html`. Check cue playback, voice switching, recovery and downloaded audio. |

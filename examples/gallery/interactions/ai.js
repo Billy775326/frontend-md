@@ -121,18 +121,18 @@ adapt(
   'Check portfolio fit',
   'Hide criteria',
   'Accessible forms',
-  (step, active, control, base) =>
-    stack(
-      row(control, label('Portland · Portfolio evidence')),
-      base,
-      active &&
-        grid([
-          ['Role', 'Evidence'],
-          ...(step ? [] : [['Interaction designer', 'Product prototypes']]),
-          ['Design engineer', 'Accessible forms'],
-        ]),
-    ),
+  () => {
+    // The shortlisted job owns its evidence and schedule constraints.
+    // Restoring a dismissal uses the original saved search.
+    const {action, undo} = interactions.get('jobright')
+
+    return portlandPage(state, {
+      action,
+      undo,
+    })
+  },
 )
+
 
 adapt(
   'langchain',

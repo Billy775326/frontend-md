@@ -4,6 +4,8 @@
 
 ### Added
 
+- Review Portland design jobs in Jobright. Check portfolio evidence and on-site days, save a role or restore a dismissed job with its original filters.
+
 - Compare two Hugging Face model repositories, inspect their evaluation scores and copy an import pinned to a specific commit. Try recovering an unavailable revision offline.
 
 - Try the Gemini bike-share briefing. Check sources, retry a chart transfer or revise a report-only update. Choose a short paragraph or a bulleted list for the answer and its download.

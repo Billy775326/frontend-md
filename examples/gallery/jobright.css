@@ -1,0 +1,165 @@
+#scene .work.jr-board {
+  --mint:#00f0a0; --wash:#ecffe0; --dim:#4d5855; --rule:#dce3e0;
+  --title:"Titillium Web","Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
+  font:400 16px/1.5 Inter,Arial,sans-serif; letter-spacing:normal; color:#090b0a;
+  width:100%; max-width:none; padding:0; margin:0; background:white; min-height:100svh
+}
+#scene .jr-board * {box-sizing:border-box; min-width:0}
+#scene .jr-board [hidden] {display:none!important}
+#scene .jr-board svg {width:18px; height:18px; display:block; flex:none}
+#scene .jr-board button {
+  display:inline-flex; justify-content:center; align-items:center; gap:8px; min-height:44px; max-width:100%;
+  margin:0; padding:10px 18px; font:600 14px/1.25 Inter,Arial,sans-serif; letter-spacing:0;
+  border-radius:99px; border:1px solid var(--rule); box-shadow:none; background:white; color:#080b09;
+  cursor:pointer; text-align:center; scroll-margin-block:76px; -webkit-tap-highlight-color:transparent
+}
+#scene .jr-board button:hover {background:#eef5f1; border-color:#96a09d; box-shadow:none}
+#scene .jr-board button:active {background:#dbebe3}
+#scene .jr-board :is(button,h4):focus-visible {outline:3px solid #00754f; outline-offset:3px}
+#scene .jr-board button.jr-dark {background:black; color:white; border-color:black}
+#scene .jr-board button.jr-dark:hover {background:#27322e}
+#scene .jr-board button.jr-dark:active {background:#124939}
+#scene .jr-board .brandbar,#scene .jr-wrap {max-width:1220px; margin:auto; padding-inline:clamp(22px,4cqw,56px)}
+#scene .jr-board .brandbar {display:flex; align-items:center; gap:36px; border:0; background:white; padding-block:15px}
+#scene .jr-board .brandbar:before {display:none}
+#scene .jr-board .brandbar strong {display:flex; align-items:center; gap:5px; font:800 28px/1 Arial,sans-serif; letter-spacing:-1.6px}
+#scene .jr-board .brandbar strong svg {width:37px; height:37px}
+#scene .jr-board .brandbar [data-view] {margin-left:auto}
+#scene .jr-lists {display:flex; gap:6px}
+#scene .jr-lists button {padding-inline:14px; border:none; color:var(--dim); font-weight:500}
+#scene .jr-lists button[aria-pressed=true] {background:var(--wash); color:#070907; font-weight:700}
+#scene .jr-lists button span {font-size:13px; font-variant-numeric:tabular-nums}
+#scene .jr-hero {background:var(--wash)}
+#scene .jr-hero .jr-wrap {position:relative; padding-block:42px 40px; isolation:auto}
+#scene .jr-board .jr-sky {position:absolute; right:3%; bottom:10%; width:39%; height:auto; pointer-events:none}
+#scene .jr-kicker {display:flex; align-items:center; gap:10px; font-size:12px; letter-spacing:1.6px; font-weight:700}
+#scene .jr-kicker i {width:6px; height:6px; background:#00bd7f; border-radius:50%}
+#scene .jr-board h2 {position:relative; max-width:60%; margin:12px 0 22px; font:700 clamp(40px,5.1cqw,66px)/1.04 var(--title); letter-spacing:-.047em; color:black}
+#scene .jr-filters {position:relative; display:flex; gap:9px; flex-wrap:wrap; align-items:center}
+#scene .jr-filters button {font-weight:500; border-color:#d3e3d0; padding-inline:15px}
+#scene .jr-filter {position:relative}
+#scene .jr-filter button[aria-expanded=true] {border-color:black; background:#fff}
+#scene .jr-board button[aria-expanded=true]:is([data-filter],[data-details]) svg:last-child {transform:rotate(180deg)}
+#scene .jr-board [data-limit] span {display:grid; place-items:center; width:16px; height:16px; border:1px solid currentColor; border-radius:5px}
+#scene .jr-board [data-limit] span svg {width:14px; height:14px}
+#scene .jr-board [data-limit][aria-pressed=true] {color:#03160d; background:var(--mint); border-color:#00bb80}
+#scene .jr-board [data-clear] {border:0; background:var(--wash); text-decoration:underline; text-underline-offset:4px}
+#scene .jr-pop {position:absolute; left:0; top:calc(100% + 8px); z-index:5; width:max(100%,198px); background:white; padding:6px; border:1px solid var(--rule); border-radius:20px; box-shadow:0 12px 30px #12352920}
+#scene .jr-pop button {justify-content:space-between; width:100%; border:0; padding-inline:14px; border-radius:14px}
+#scene .jr-pop button[aria-pressed=true] {background:var(--wash); color:#06352a; font-weight:700}
+#scene .jr-pop button[aria-pressed=true]:hover {background:#cefac8}
+#scene .jr-pop button:focus-visible {outline-offset:-3px}
+#scene .jr-band {background:black; color:white}
+#scene .jr-band .jr-wrap {min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:14px; padding-block:12px; font-size:15px}
+#scene .jr-band b {color:var(--mint)}
+#scene .jr-board .jr-band button {background:var(--mint); border-color:transparent; font-size:14px}
+#scene .jr-band button:hover {background:#40ffbc}
+#scene .jr-band button[aria-expanded=true] {background:white}
+#scene .jr-band button:focus-visible {outline-color:white}
+#scene .jr-board .jr-guide {color:var(--dim); font-size:14px; margin-top:22px; border:0; padding:0}
+#scene .jr-board h3 {display:flex; align-items:center; gap:10px; margin:24px 0 14px; color:black; font:700 30px/1.12 var(--title); letter-spacing:-.7px}
+#scene .jr-board h3 span {font:600 14px/1 Arial,sans-serif; letter-spacing:normal; background:var(--wash); border-radius:40px; padding:7px 11px}
+#scene .jr-card {display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:16px; align-items:center; padding:24px 28px; border:1px solid var(--rule); border-radius:32px 32px 32px 6px; margin-bottom:16px; box-shadow:0 5px 14px #153b2610; background:white}
+#scene .jr-row {display:flex; align-items:center; gap:16px; grid-column:1/-1}
+#scene .jr-board .jr-logo {width:54px; height:54px; padding:8px; border-radius:16px; color:white; background:black}
+#scene .jr-board .jr-paper {background:var(--mint); color:black}
+#scene .jr-board .jr-north {color:var(--mint); background:black}
+#scene .jr-board .jr-orbit {color:black; background:#d5f9c0}
+#scene .jr-title {color:var(--dim); font-size:14px}
+#scene .jr-board h4 {font:700 26px/1.12 var(--title); color:black; margin:0 0 4px; letter-spacing:-.45px; border-radius:4px; scroll-margin:84px}
+#scene .jr-ring {flex:none; margin-left:auto; width:68px; height:68px; display:flex; align-items:center; justify-content:center; flex-direction:column; background:radial-gradient(circle closest-side,white 82%,transparent 84%),conic-gradient(var(--mint) var(--fit),#e5ece9 0); border-radius:50%; font:600 10px/1.2 Arial,sans-serif; text-transform:uppercase; letter-spacing:.3px}
+#scene .jr-ring b {font:700 20px/1.15 var(--title); letter-spacing:-.5px}
+#scene .jr-meta,#scene .jr-meta span,#scene .jr-reason {display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+#scene .jr-meta {font-size:14px; color:var(--dim); margin:12px 0}
+#scene .jr-meta span+span:before {content:""; height:3px; width:3px; background:#7c8a83; border-radius:50%; margin-inline:4px}
+#scene .jr-meta span:last-child {font-weight:600; color:#18211c}
+#scene .jr-meta svg {width:16px; height:16px}
+#scene .jr-reason {font-size:14px; color:#17563e; font-weight:600; grid-column:1; align-self:start}
+#scene .jr-status {color:#34423b; font-weight:400}
+#scene .jr-status:before {content:"·"; margin-right:7px}
+#scene .jr-actions {display:flex; gap:8px; flex-wrap:wrap; grid-column:2; grid-row:2/4; justify-content:flex-end; margin-top:10px}
+#scene .jr-actions button {padding-inline:15px}
+#scene .jr-actions .jr-quiet {border-color:transparent; color:#485550}
+#scene .jr-actions [data-save][aria-pressed=true] {background:var(--wash); color:black; border-color:#92dcae}
+#scene .jr-actions [data-save][aria-pressed=true] svg {fill:var(--mint)}
+#scene .jr-evidence,#scene .jr-description,#scene .jr-error {grid-column:1/-1; padding:16px 20px; margin-top:18px; border-radius:18px; font-size:15px; background:var(--wash)}
+#scene .jr-board p {margin:5px 0 0; font-size:15px; color:#34423b}
+#scene .jr-description {background:#f2f4f5}
+#scene .jr-error,#scene .jr-notice {display:flex; align-items:center; gap:10px; justify-content:space-between; flex-wrap:wrap}
+#scene .jr-error {border:1px solid #bf6a42; color:#852c0d; background:#fff7ed}
+#scene .jr-notice {position:sticky; top:12px; z-index:2; background:var(--wash); margin-top:20px; border-radius:20px; padding:10px 16px; font-size:15px; font-weight:600}
+article#scene .jr-notice {top:78px}
+.full #scene .jr-notice {top:12px}
+#scene .jr-notice button {border-color:transparent; color:white; background:black}
+#scene .jr-notice button:hover {background:#263c32}
+#scene .jr-empty {padding-block:24px}
+#scene .jr-foot {margin-top:32px; padding:20px 0; border-top:1px solid var(--rule); font-size:13px; color:var(--dim)}
+@container (min-width: 791px) {
+  #scene .jr-filters {max-width:60%}
+}
+@container (max-width: 990px) {
+  #scene .jr-board .brandbar {gap:14px}
+  #scene .jr-hero .jr-wrap {padding-block:32px}
+  #scene .jr-board .jr-sky {width:36%; bottom:auto; top:15%}
+  #scene .jr-actions {grid-column:1/-1; grid-row:auto; justify-content:flex-start; margin-top:18px}
+  #scene .jr-meta {grid-column:1/-1}
+  #scene .jr-reason {grid-column:1/-1}
+}
+@container (max-width: 790px) {
+  #scene .jr-board .brandbar {flex-wrap:wrap; gap:6px; padding-block:12px 8px}
+  #scene .jr-lists {order:2; width:100%; gap:4px}
+  #scene .jr-board .jr-lists button {flex:1; padding-inline:6px}
+  #scene .jr-board .brandbar strong {font-size:24px}
+  #scene .jr-board .brandbar strong svg {width:30px; height:30px}
+  #scene .jr-hero .jr-wrap {padding-block:24px}
+  #scene .jr-board .jr-sky {top:17%; width:38%}
+  #scene .jr-board h2 {max-width:57%; font-size:42px}
+  #scene .jr-card {padding:20px}
+}
+@container (max-width: 575px) {
+  #scene .jr-board .brandbar,#scene .jr-wrap {padding-inline:16px}
+  #scene .jr-board .brandbar [data-view] {font-size:13px; padding-inline:12px}
+  #scene .jr-board h2 {font-size:37px; max-width:60%; margin:10px 0 16px}
+  #scene .jr-kicker {font-size:10px}
+  #scene .jr-board .jr-sky {width:42%; top:21%}
+  #scene .jr-filters {display:grid; grid-template-columns:1.2fr 1fr; gap:8px}
+  #scene .jr-filters button {padding-inline:8px; gap:5px; font-size:13px}
+  #scene .jr-filter>button {width:100%}
+  #scene .jr-filter:nth-child(2) .jr-pop {left:auto; right:0}
+  #scene .jr-board [data-limit] {grid-column:1/-1}
+  #scene .jr-board [data-clear] {grid-column:1/-1; padding:5px}
+  #scene .jr-band .jr-wrap {font-size:13px; gap:8px; min-height:64px}
+  #scene .jr-band .jr-wrap span b {display:block}
+  #scene .jr-band .jr-wrap span {font-size:0}
+  #scene .jr-band .jr-wrap span b {font-size:15px}
+  #scene .jr-board .jr-band button {padding-inline:12px; font-size:13px}
+  #scene .jr-card {padding:17px 15px; border-radius:24px 24px 24px 5px}
+  #scene .jr-row {gap:10px}
+  #scene .jr-board h4 {font-size:22px}
+  #scene .jr-board .jr-logo {width:42px; height:42px; padding:6px; border-radius:12px}
+  #scene .jr-title {font-size:13px}
+  #scene .jr-ring {width:56px; height:56px; font-size:9px}
+  #scene .jr-ring b {font-size:17px}
+  #scene .jr-meta {font-size:13px; gap:6px 10px}
+  #scene .jr-meta span+span:before {display:none}
+  #scene .jr-reason {font-size:13px}
+  #scene .jr-status {width:100%; margin-left:24px}
+  #scene .jr-status:before {display:none}
+  #scene .jr-notice {gap:2px; padding:6px 10px}
+  #scene .jr-notice button {padding-inline:9px; font-size:13px}
+  #scene .jr-actions {gap:5px; flex-wrap:nowrap}
+  #scene .jr-actions button {flex:1; padding-inline:5px; font-size:13px; gap:4px}
+  #scene .jr-actions .jr-dark {flex:1.25}
+  #scene .jr-notice {font-size:14px}
+}
+@container (max-width: 375px) {
+  #scene .jr-board .brandbar [data-view] svg,#scene .jr-filters [data-filter] svg:first-child,#scene .jr-actions .jr-quiet svg {display:none}
+  #scene .jr-board .brandbar [data-view] {padding-inline:9px; font-size:12px}
+  #scene .jr-board .brandbar strong {font-size:21px}
+  #scene .jr-board h2 {font-size:32px}
+  #scene .jr-board .jr-sky {top:23%}
+  #scene .jr-actions button {padding-inline:3px; font-size:12px}
+  #scene .jr-actions button svg {width:15px; height:15px}
+  #scene .jr-meta {gap:5px 9px}
+  #scene .jr-board .jr-lists button {font-size:13px; gap:4px}
+}

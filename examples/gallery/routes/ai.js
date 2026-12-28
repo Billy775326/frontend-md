@@ -68,8 +68,8 @@ route('jobright', {
   goal: 'A candidate screening hybrid roles wants to reconsider a dismissal after checking evidence from a portfolio.',
   exercise: '检查无障碍作品匹配项，忽略职位，再撤销并确认匹配依据仍在。',
   steps: [['Check portfolio fit'], ['Dismiss'], ['Undo dismissal', 'Accessible forms']],
-  first: true,
-  render: () => hint('Hidden for this visit. Your portfolio and other applications are unchanged.'),
+  // The shortlist owns its recovery notice and the expanded portfolio evidence.
+  render: () => '',
 })
 
 route('langchain', {
