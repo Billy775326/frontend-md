@@ -156,6 +156,12 @@ Open `index.html#v0`. Compare Terra with Blue horizon. Restore v1, return to v2 
 
 打开 `index.html#v0`，比较两个封面。恢复 v1、返回 v2 并重新打开副本。勾选导入路线菜单触发缺少文件的错误。先改写草稿，再用本地路线重试失败版本。展开路线信息并核对标题。所有构建均在本地模拟。
 
+## VoltAgent · Inspect a timeout
+
+Open `index.html#voltagent`. Pause the local replay and filter to failures. Capture the selected timeout, simulate a disconnect and reconnect. Recover event #7, resume the stream and download the snapshot. Eight rows should be available, with just one event in the file.
+
+打开 `index.html#voltagent`，暂停回放并筛选失败项。截取超时记录，模拟断线再重连。补回第 7 条，恢复跟随后下载快照。当前列表应有 8 条，文件中仍只有 1 条。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -168,6 +174,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run voltagent:check` | Export `dist/voltagent_design.html` and `dist/voltagent_design_ux.html`. Check pause, filter, reconnect, missing events and frozen downloads. |
 | `npm run v0:check` | Export `dist/v0_design.html` and `dist/v0_design_ux.html`. Verify revision copies, interactive comparisons, draft retention and failed builds. |
 | `npm run together:check` | Export `dist/together.ai_design.html` and `dist/together.ai_design_ux.html`. Check demand matching, unit conversion, malformed rates and recovery. |
 | `npm run runway:check` | Export `dist/runwayml_design.html` and `dist/runwayml_design_ux.html`. Verify loop frames, touch and keyboard marks, invalid ranges, retry and edit lists. |

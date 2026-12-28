@@ -206,7 +206,7 @@ route('voltagent', {
   exercise: '暂停定位超时，只看失败，取消筛选再恢复跟随。',
   steps: [['Pause and inspect'], ['Failures only', '1 timeout'], ['All events'], ['3 newer events · Resume']],
   first: true,
-  render: () => facts('Pinned event', '09:12:44', 'Following', 'Paused', 'Waiting', '3 events'),
+  render: () => '',
 })
 
 route('x.ai', {

@@ -362,11 +362,11 @@ adapt(
   'Failures only',
   'All events',
   '1 timeout',
-  (step, active, control, base) =>
-    stack(
-      row(control, label(active ? '1 timeout · fetch' : 'Importer · All levels')),
-      active ? base.replace(/<pre>.*?<\/pre>/s, code('09:12:44   fetch    failed')) : base,
-    ),
+  () => {
+    // Filter the view independently of the transport cursor.
+    const filter = interactions.get('voltagent')
+    return tracePage(state, filter)
+  },
 )
 
 adapt(

@@ -232,16 +232,16 @@ demo(
   },
 )
 
-demo('voltagent', 'Live event stream', 'Pause and inspect', '3 newer events', (s) =>
-  stack(
-    code(
-      '09:12:43   auth     ok\n09:12:44   fetch    failed\n09:12:45   retry    ok' +
-        (s === 2 ? '\n09:12:46   parse    ok\n09:12:47   store    ok\n09:12:48   exit     ok' : ''),
-    ),
-    s === 1
-      ? note('09:12:44 · fetch failed · timeout', button('3 newer events · Resume', 2))
-      : row(tag('Live'), button('Pause and inspect')),
-  ),
+demo(
+  'voltagent',
+  'Live event stream',
+  'Pause and inspect',
+  '3 newer events',
+  (step, ux) => {
+    if (ux) return ''
+
+    return tracePage(state, null)
+  },
 )
 
 demo('x.ai', 'Model releases', 'v2.1', 'March 18', (s) =>
