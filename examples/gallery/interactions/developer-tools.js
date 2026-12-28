@@ -90,7 +90,7 @@ adapt(
   'Pin failure',
   'Remove bookmark',
   '082 · missing sample.csv',
-  (step, active, control, base) => stack(row(control, active && tag('082 · missing sample.csv')), base),
+  () => consoleReview(state, interactions.get('jenkins')),
 )
 
 adapt(

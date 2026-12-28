@@ -57,7 +57,7 @@ route('jenkins', {
   exercise: '定位第 82 行并固定，返回最新日志，再用阶段入口核对文件名。',
   steps: [['Jump to error'], ['Pin failure'], ['Back to latest', '082 · missing'], ['Jump to error']],
   first: true,
-  render: () => trail('Prepare', 'Unit tests · 082', 'Report pending', 1),
+  render: () => '',
 })
 
 route('lovable', {

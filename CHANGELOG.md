@@ -4,6 +4,8 @@
 
 ### Added
 
+- Diagnose a Jenkins build with growing output, bookmark a five-line excerpt and compare it with the current log after rotation.
+
 - Trace two blocked GitLab jobs, preview their retry order and shrink the plan when another runner finishes the failed test.
 
 - Open a linked GitHub reply, recover a removed comment at its parent and reproduce a keyboard fix without leaving the discussion.

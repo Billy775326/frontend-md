@@ -198,6 +198,12 @@ Open `index.html#gitlab`. Select Package and follow its prerequisite to Tests. P
 
 打开 `index.html#gitlab`，从 Package 回溯到 Tests。预览三项任务并取消，确认失败仍在。再次预览，模拟其他执行器通过测试并刷新，只启动 Docs 和 Package，再推进本地执行器。
 
+## Jenkins · Recover a failure after log rotation
+
+Open `index.html#jenkins`. Jump to the error, pin it and append three lines twice. Check that 082 stays put. Return to the tail, revisit the error and rotate the log. Compare the saved lines 080–084 with the current download 092–099. Restart and try rotation without a bookmark.
+
+打开 `index.html#jenkins`。跳到错误行并固定，连续两次追加三行。检查 082 行位置。读完最新日志，返回错误行并轮换。对比保存的 080–084 和当前下载的 092–099。重新演练，试一次未固定就轮换。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -210,6 +216,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run jenkins:check` | Export `dist/jenkins_design.html` and `dist/jenkins_design_ux.html`. Check reading position, follow mode, rotation and the contents of both downloads. |
 | `npm run gitlab:check` | Export `dist/gitlab_design.html` and `dist/gitlab_design_ux.html`. Check prerequisite navigation, stale previews, job order and reused results. |
 | `npm run github:check` | Export `dist/github_design.html` and `dist/github_design_ux.html`. Check linked comments, browser history, independent discussions and record-based focus. |
 | `npm run expo:check` | Export `dist/expo_design.html` and `dist/expo_design_ux.html`. Use jsQR to decode rendered symbols and check links, tester notes and missing builds. |

@@ -1,0 +1,81 @@
+#scene[data-mode][data-kind] .work.jk-build,#scene .work.jk-build {
+  --jk-type:system-ui,Arial,sans-serif;--jk-mono:"SFMono-Regular",Consolas,monospace;
+  color:#000c1a;background:white;font:400 16px/1.5 var(--jk-type);text-align:left;letter-spacing:0;
+  display:block;padding:0;margin:0;width:100%;max-width:none
+}
+#scene .jk-build * {box-sizing:border-box;min-width:0}
+#scene .jk-build .brandbar,#scene .jk-toolbar,#scene .jk-top,#scene .jk-actions,#scene .jk-build .jk-pin {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px
+}
+#scene .jk-build .brandbar {padding:12px max(5%,(100% - 1160px)/2);background:#212529;color:white;border:0;border-radius:0;letter-spacing:0;font:400 15px/1.4 var(--jk-type)}
+#scene .jk-build .brandbar:before {display:none}
+#scene .jk-build .brandbar strong {display:flex;gap:10px;align-items:center;font:700 29px/1 Georgia,serif}
+#scene .jk-build .brandbar span {margin-right:auto;color:#d4d8dc;padding-left:16px}
+#scene .jk-build :is(button,a) {
+  display:inline-flex;justify-content:center;align-items:center;cursor:pointer;background:#eceff3;color:#000c1a;margin:0;
+  border:0;box-shadow:none;letter-spacing:0;font:600 14px/1.35 var(--jk-type);border-radius:24px;text-align:center;
+  text-decoration:none;min-height:44px;padding:8px 18px;scroll-margin-block:100px
+}
+#scene .jk-build :is(button:enabled,a):hover {background:#dae0e8}
+#scene .jk-build :is(button:enabled,a):active {background:#cad5e2}
+#scene .jk-build button.jk-primary,#scene .jk-build button[data-alternate]:enabled {background:#e5f0fe;color:#005bbf}
+#scene .jk-build button:is(.jk-primary,[data-alternate]):enabled:hover {background:#cce2ff}
+#scene .jk-build button:is(.jk-primary,[data-alternate]):enabled:active {background:#bad6ff}
+#scene .jk-build button:disabled {color:#596270;background:#f2f3f3;cursor:default}
+#scene .jk-build :focus-visible,#scene .jk-build .jk-log:focus,#scene .jk-tools h3:focus {outline:2px solid #006cf6;outline-offset:3px}
+#scene .jk-build .brandbar :focus-visible {outline-color:#cce2ff}
+#scene .jk-body {width:min(90%,1160px);margin:auto;padding:38px 0 50px}
+#scene .jk-top {border-bottom:1px solid #e5e6e8;padding-bottom:26px;margin-bottom:26px}
+#scene .jk-build p {font:400 15px/1.5 var(--jk-type);color:#476485;margin:0;max-width:none}
+#scene .jk-build h2 {font:700 clamp(38px,5cqw,64px)/1.15 Georgia,serif;letter-spacing:-.035em;color:inherit;margin:8px 0 0;background:none}
+#scene .jk-top strong {color:#a11a32;font-size:16px}
+#scene .jk-layout {display:grid;grid-template-columns:minmax(200px,23%) minmax(0,1fr);gap:4%;align-items:start}
+#scene .jk-build h3 {font:700 23px/1.26 Georgia,serif;letter-spacing:0;color:#000c1a;margin:0}
+#scene .jk-index {display:grid;align-content:start;gap:6px;border-right:1px solid #e5e6e8;padding:7px 24px 20px 0}
+#scene .jk-index h3 {margin:0 0 12px 12px}
+#scene .jk-index button[data-stage] {background:transparent;justify-content:start;text-align:left;border-radius:5px;padding-inline:12px;gap:16px}
+#scene .jk-index [data-stage] span {font:400 13px var(--jk-mono);color:#476485}
+#scene .jk-index button[aria-pressed=true] {background:#e5f0fe;color:#005bbf;box-shadow:inset 3px 0 #006cf6}
+#scene .jk-index button.jk-primary {margin-top:12px}
+#scene .jk-toolbar {min-height:44px}
+#scene .jk-toolbar span,#scene .jk-reading-status {color:#476485;font-size:14px}
+#scene .jk-reading-status {margin:12px 0}
+#scene .jk-build .jk-pin {background:#f2f7fe;border:0;border-left:3px solid #006cf6;border-radius:0;padding:12px 16px;margin:12px 0 0;font:400 14px/1.5 var(--jk-type);color:#333d48}
+#scene .jk-pin strong {font:600 14px var(--jk-mono)}
+#scene .jk-build .jk-pin :is(button,a) {background:white}
+#scene .jk-build .jk-pin :is(button,a):hover {background:#dde9fa}
+#scene .jk-build .jk-log {
+  display:block;position:relative;background:#f9f9fa;color:#000c1a;white-space:pre;overflow:auto;overflow-anchor:none;
+  width:100%;max-width:100%;height:auto;max-height:282px;padding:0;margin:0 0 14px;border:1px solid #e5e6e8;border-radius:4px;
+  font:400 14px/28px var(--jk-mono);letter-spacing:0;scroll-margin:100px
+}
+#scene .jk-build .jk-entry {display:flex;gap:16px;min-width:100%;width:max-content;align-items:center;height:28px;padding-right:14px}
+#scene .jk-entry b {position:sticky;left:0;flex:0 0 58px;color:#476485;background:#eceff3;text-align:center;font:400 14px/28px var(--jk-mono)}
+#scene .jk-entry code {font:inherit;white-space:pre;padding:0;background:transparent;color:inherit;border:0;letter-spacing:0}
+#scene .jk-entry[data-line="82"] {color:#a11a32}
+#scene .jk-entry[aria-current] {box-shadow:inset 0 -2px #006cf6;background:#e5f0fe;font-weight:600}
+#scene .jk-entry[aria-current] b {background:#cee4ff;color:#003f8a;font-weight:700}
+#scene .jk-tools {margin:26px 0 0;border-top:1px solid #e5e6e8;padding-top:20px}
+#scene .jk-actions {justify-content:start;gap:8px}
+#scene .jk-tools .jk-actions {margin:14px 0 10px}
+#scene .jk-build .jk-footer {background:#1077ad;color:white;font-size:15px;padding:24px max(5%,(100% - 1160px)/2)}
+@container(max-width:800px) {
+  #scene .jk-build .brandbar span {display:none}
+  #scene .jk-body {padding:24px 0;width:92%}
+  #scene .jk-top {padding-bottom:18px;margin-bottom:16px}
+  #scene .jk-layout {grid-template-columns:minmax(0,1fr);gap:22px}
+  #scene .jk-index {border:0;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;gap:6px}
+  #scene .jk-index h3,#scene .jk-index .jk-primary {grid-column:1/-1;margin:0}
+  #scene .jk-index button[data-stage] {display:grid;justify-content:center;gap:3px;text-align:center;padding:6px 2px;font-size:13px}
+  #scene .jk-build .jk-entry {gap:10px}
+  #scene .jk-entry b {flex-basis:42px}
+  #scene .jk-build .jk-log {font-size:13px}
+}
+@container(max-width:470px) {
+  #scene .jk-build .brandbar {gap:5px;padding-inline:3%}
+  #scene .jk-build .brandbar strong {font-size:23px;gap:2px}
+  #scene .jk-build .brandbar button {font-size:13px;padding-inline:11px}
+  #scene .jk-actions>* {flex:1 1 auto}
+  #scene .jk-reading .jk-toolbar>* {flex:1 1 100%}
+  #scene .jk-build .jk-pin {padding:10px}
+}

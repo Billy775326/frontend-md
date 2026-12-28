@@ -58,19 +58,19 @@ demo(
   },
 )
 
-demo('jenkins', 'Build 419 / Console', 'Jump to error', 'Line 082', (s) =>
-  cols(
-    box(heading('Stages'), label('01 · Prepare ✓'), button('Jump to error'), label('03 · Report pending')),
-    stack(
-      label(s ? 'Line 082 · Unit tests' : 'Latest output'),
-      code(
-        s
-          ? '081 loading fixture\n082 missing sample.csv\n083 tests stopped'
-          : '091 collecting logs\n092 writing report\n093 build failed',
-      ),
-      s ? back('Back to latest') : tag('93 lines'),
-    ),
-  ),
+demo(
+  'jenkins',
+  'Build 419 / Console',
+  'Jump to error',
+  'Line 082',
+  (step, ux) => {
+    if (ux) return ''
+
+    return consoleReview(
+      state,
+      null,
+    )
+  },
 )
 
 demo('lovable', 'What shall we build?', 'Try a sample', 'Sample outline', (s) =>
