@@ -39,15 +39,15 @@ demo(
   },
 )
 
-demo('kraken', 'Price alert', 'Below', 'falls below', (s) =>
-  inset(
-    box(
-      row(tag('Demo pair · AUR / USD'), tag('100 USD')),
-      tabs(s, 'Above', 'Below'),
-      lead('Notify me when AUR ' + (s ? 'falls below' : 'rises above') + ' $100.'),
-      label('Rule preview · No notification sent'),
-    ),
-  ),
+demo(
+  'kraken',
+  'Price alert',
+  'Below',
+  'falls below',
+  (step, ux) => {
+    if (ux) return ''
+    return thresholdAlert(state, null)
+  },
 )
 
 demo('mastercard', 'Travel benefits', 'Region B', 'Unavailable in Region B', (s) =>

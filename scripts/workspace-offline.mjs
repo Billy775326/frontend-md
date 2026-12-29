@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['kraken', {render:'thresholdAlert', bind:'bindThresholdAlert', title:'Price alert · Kraken', back:'Back to alert'}],
   ['coinbase', {render:'walletActivity', bind:'bindWalletActivity', title:'Wallet activity · Coinbase', back:'Back to activity'}],
   ['chase', {render:'accountComparison', bind:'bindAccountComparison', title:'Account comparison · Chase', back:'Back to comparison'}],
   ['binance', {render:'marketWatch', bind:'bindMarketWatch', title:'Market watch · Binance', back:'Back to watchlist'}],

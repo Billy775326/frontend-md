@@ -4,6 +4,8 @@
 
 ### Added
 
+- Test Kraken alert conditions on either side of a threshold, keep per-currency drafts and review changes before replacing a local rule.
+
 - Reconcile Coinbase sample transfers by reference, verify an unknown status and keep late or repeated events out of the settled total.
 
 - Compare fictional Chase account minimums and require a new review when the selected terms change.

@@ -58,17 +58,17 @@ adapt(
   'Test threshold',
   'Close test',
   '$100 · No alert',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        row(
-          tag(step ? '$99 · Alert' : '$99 · No alert'),
-          tag('$100 · No alert'),
-          tag(step ? '$101 · No alert' : '$101 · Alert'),
-        ),
-    ),
+  () => {
+    // Sample quotes and the saved sentence share the same currency and direction.
+    // Opening the test does not persist the rule.
+    // The same action toggles the complete three-price test.
+    const labels = interactions.get('kraken')
+
+    return thresholdAlert(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

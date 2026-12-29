@@ -546,6 +546,12 @@ Open `index.html#coinbase`. Open TR-907, lose its confirmation and refresh. Repe
 
 打开 `index.html#coinbase`，展开 TR-907，模拟确认丢失再刷新。重复发送完成通知并重放早先的待处理状态，核对总额仍为 8 AUR，再比较两张收据。重启模拟后回到 5 AUR。
 
+## Kraken · Price alert
+
+Open `index.html#kraken`. Choose Below and Test threshold. Compare $99.99, $100 and $100.01. Switch to Above and check that equality still gives no alert. Save a local rule, switch to EUR and verify that the saved USD rule survives editing.
+
+打开 `index.html#kraken`，选择低于并测试阈值。比较 99.99、100 和 100.01 美元。切到高于后，等值仍不触发。保存本地规则，切到欧元，核对已保存的美元规则仍然存在。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -558,6 +564,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run kraken:check` | Export `dist/kraken_design.html` and `dist/kraken_design_ux.html`. Check equality, cent boundaries, currency drafts, review invalidation and removal undo. |
 | `npm run coinbase:check` | Export `dist/coinbase_design.html` and `dist/coinbase_design_ux.html`. Check independent receipts, unknown status, duplicate confirmations and late events. |
 | `npm run chase:check` | Export `dist/chase_design.html` and `dist/chase_design_ux.html`. Check cent differences, missing terms, changed minimums and per-account acknowledgment. |
 | `npm run binance:check` | Export `dist/binance_design.html` and `dist/binance_design_ux.html`. Check paused rows, sort focus, skipped samples, history and end-of-replay recovery. |

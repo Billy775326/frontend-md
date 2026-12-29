@@ -34,7 +34,7 @@ route('kraken', {
   goal: 'A user drafting a simulated price alert needs to understand strict inequality at the threshold.',
   exercise: '切成低于条件，测试临界值，再切成高于，核对等于阈值时的结果。',
   steps: [['Below'], ['Test threshold', 'No alert'], ['Above', 'No alert']],
-  render: () => choice('Try a sample value', '$99', 'Below 100 · would trigger', '$100', 'Equal · no alert'),
+  render: () => '',
 })
 
 route('mastercard', {
