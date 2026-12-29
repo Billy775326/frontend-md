@@ -4,6 +4,8 @@
 
 ### Added
 
+- Trace Zapier field dependencies and retest a mapping with two form samples before previewing a local notification.
+
 - Capture Todoist tasks with removable weekday suggestions, reminder previews and undo that protects the current draft.
 
 - Try Slack thread replies and explicit channel sharing offline with independent drafts and recovery after a failed post.

@@ -20,11 +20,11 @@ After **Change source field** look for `stale` · After **Restore tested mapping
 
 ## Transfer and evaluation · 迁移与验证
 
-For ETL invalidate only dependent stages. Ask which step can safely run and which mapping requires a fresh sample.
+Change the address field while the notification preview is open. Ask which results remain valid and what must happen before another preview. If people trust the old address or retest the independent region lookup, reconsider the path and status labels. 在通知预览打开时更改地址字段，请参与者指出仍有效的结果和重新预览的前提。若仍信任旧地址或重测无关的地区查询，应调整路径和状态文字。
 
 ## Control choice and limits · 控件与适用边界
 
-[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Keep mapping and sample output together in the warm step sequence. After an upstream edit, mark only dependent steps for another test.
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Keep mapping and sample output together in the warm step sequence. After an upstream edit, mark only dependent steps for another test. See [workflow states](https://github.com/Billy775326/frontend-md/blob/main/ux/productivity/zapier/DESIGN.md).
 
 映射与样本同一步展示，上游变更只标记受影响的下游。
 
@@ -43,6 +43,22 @@ Follow the source field through the mapping before notifying. Mark stale downstr
 Invalidate sample results only on dependent steps. If retesting fails, keep the corrected mapping and identify the first failed dependency. Show the paused notification state even when steps stack.
 
 **交互取舍**　沿来源字段查看受影响步骤，改字段后旧测试失效，通知等待重测。
+
+## Retest the affected steps · 重测受影响步骤
+
+1. Match each test to its source field and sample. Changing either closes the notification preview, clears the dependent output and pauses Notify. Retain the independent region result.
+2. Trace dependencies to inspect Source, Map or Notify. Move keyboard focus to the requested stage. Escape closes the notification preview first, then the path, restoring focus to the corresponding control.
+3. An empty Work email in sample A fails Map. Preserve that field, identify the failure and focus the sample switch. Loading B supplies a value but still requires a new test.
+4. After a passing test, preview the verified address without sending a notification. Restoring the original mapping also restores its tested sample A. Reset clears the local edits and previews.
+
+### 中文操作规则
+
+1. 测试结果同时绑定来源字段和样本。任一变化即关闭通知预览，清空相关输出并暂停通知，保留独立地区查询结果。
+2. 展开依赖路径，可定位来源、映射或通知，键盘焦点随之移动。按 Escape 先关闭通知预览，再收起依赖路径，分别恢复触发控件的焦点。
+3. 样本 A 的工作邮箱为空时映射失败。保留字段选择，说明失败原因，焦点移至切换样本按钮。载入 B 后有值，仍需重新测试。
+4. 测试通过后可预览已验证的地址，不对外发通知。恢复原映射时一起恢复已测试的样本 A。重置清除本地修改与预览。
+
+[Example · 示例实现](../../../examples/gallery/zapier.js) · [Browser checks · 浏览器验证](../../../tests/zapier.mjs)
 
 ## Acceptance
 

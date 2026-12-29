@@ -145,5 +145,5 @@ route('zapier', {
   exercise: '显示依赖，替换来源字段，找出暂停步骤，恢复测试过的映射。',
   steps: [['Trace dependencies'], ['Change source field', 'stale'], ['Restore tested mapping', 'Email → Map']],
   first: true,
-  render: () => trail('Work email', 'Map needs retest', 'Notify paused', 1),
+  render: () => '',
 })

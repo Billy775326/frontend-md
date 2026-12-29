@@ -189,17 +189,10 @@ demo(
   },
 )
 
-demo('zapier', 'New lead automation', 'Change source field', 'Retest required', (s) =>
-  stack(
-    cols(
-      box(label('01 · Source'), heading(s ? 'Work email' : 'Email'), tag('Customer form')),
-      note(
-        label('02 · Map contact'),
-        heading(s ? 'Retest required' : 'Test passed'),
-        s ? 'Preview out of date' : 'Valid sample',
-      ),
-      box(label('03 · Notify'), heading(s ? 'Paused' : 'Ready')),
-    ),
-    flip(s, 'Change source field', 'Restore tested mapping'),
-  ),
+demo(
+  'zapier',
+  'New lead automation',
+  'Change source field',
+  'Retest required',
+  (step, ux) => ux ? '' : leadAutomation(state, null),
 )

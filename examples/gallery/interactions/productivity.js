@@ -241,11 +241,5 @@ adapt(
   'Trace dependencies',
   'Hide dependency path',
   'Email → Map',
-  (step, active, control, base) =>
-    stack(
-      row(control, label('Customer form')),
-      active &&
-        code(step ? 'Work email → Map [stale] → Notify [paused]' : 'Email → Map [passed] → Notify [ready]'),
-      base,
-    ),
+  () => leadAutomation(state, interactions.get('zapier')),
 )

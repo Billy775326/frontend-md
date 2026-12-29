@@ -474,6 +474,12 @@ Open `index.html#todoist`. Remove the date, preview and add the task. Confirm th
 
 打开 `index.html#todoist`。移除日期、预览并添加，确认标题仍含 Friday，提醒已关闭。撤销后输入 **Compare Monday and Friday reports**，可选择日期或无日期保存。示例以 2027 年 5 月 3 日所在周为准。
 
+## Zapier · Retest a changed field
+
+Open `index.html#zapier` and trace the dependencies. Change the source and test the mapping. Sample A lacks a work email. Load sample B, retest and preview the notification. Restore the original mapping and verify that the old preview closed. Nothing is sent.
+
+打开 `index.html#zapier`，展开依赖路径，切换来源并测试。样本 A 缺少工作邮箱，载入 B 后重测并预览通知。恢复原映射，确认旧预览关闭。全程不会对外发送。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -486,6 +492,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run zapier:check` | Export `dist/zapier_design.html` and `dist/zapier_design_ux.html`. Check field and sample changes, failed mappings, focus and notification gates. |
 | `npm run todoist:check` | Export `dist/todoist_design.html` and `dist/todoist_design_ux.html`. Check weekday choices, preserved titles, completion and draft-safe undo. |
 | `npm run slack:check` | Export `dist/slack_design.html` and `dist/slack_design_ux.html`. Check drafts, channel preview, keyboard shortcuts and failed posts. |
 | `npm run sap:check` | Export `dist/sap_design.html` and `dist/sap_design_ux.html`. Check exact limits, changed quotes, revoked delegation and historical decisions. |
