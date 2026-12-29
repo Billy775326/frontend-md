@@ -223,15 +223,15 @@ adapt(
   'Preview task',
   'Edit task',
   'Due · Friday',
-  (step, active, control, base) =>
-    active
-      ? inset(
-          control,
-          heading(plain(drafts.get('Task title') ?? 'Write the Friday update')),
-          row(tag('Studio'), tag(step ? 'No due date' : 'Due · Friday')),
-          flip(step, 'Remove date', 'Restore suggestion'),
-        )
-      : inset(base, control),
+  () => {
+    // The preview reads the draft without rewriting the title.
+    // Date removal is independent of the editor and preview modes.
+    const labels = interactions.get('todoist')
+    return quickTask(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

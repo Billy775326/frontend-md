@@ -4,6 +4,8 @@
 
 ### Added
 
+- Capture Todoist tasks with removable weekday suggestions, reminder previews and undo that protects the current draft.
+
 - Try Slack thread replies and explicit channel sharing offline with independent drafts and recovery after a failed post.
 
 - Review SAP purchase requests offline with amount comparisons, delegation changes and separate Finance handoffs.

@@ -179,14 +179,14 @@ demo(
   },
 )
 
-demo('todoist', 'Quick capture', 'Remove date', 'No due date', (s) =>
-  inset(
-    box(
-      field('Task title', 'Write the Friday update'),
-      row(tag('Studio'), tag(s ? 'No due date' : 'Friday · Suggested')),
-      flip(s, 'Remove date', 'Restore suggestion'),
-    ),
-  ),
+demo(
+  'todoist',
+  'Quick capture',
+  'Remove date',
+  'No due date',
+  (step, ux) => {
+    return ux ? '' : quickTask(state, null)
+  },
 )
 
 demo('zapier', 'New lead automation', 'Change source field', 'Retest required', (s) =>

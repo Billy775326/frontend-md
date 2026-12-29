@@ -136,7 +136,7 @@ route('todoist', {
   goal: 'A writer uses Friday in the title of a recurring report without intending to set a due date.',
   exercise: '去掉自动日期，预览任务，恢复建议后核对标题中的 Friday 没有丢。',
   steps: [['Remove date'], ['Preview task', 'No due date'], ['Edit task'], ['Restore suggestion']],
-  render: () => hint('Friday remains in the title. No reminder will be scheduled.'),
+  render: () => '',
 })
 
 route('zapier', {

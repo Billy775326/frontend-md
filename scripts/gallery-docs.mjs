@@ -94,6 +94,7 @@ const renderers = new Map([
   ['resend', 'deliveryTrace'],
   ['sap', 'purchaseInbox'],
   ['slack', 'threadRoom'],
+  ['todoist', 'quickTask'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

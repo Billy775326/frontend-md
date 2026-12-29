@@ -1,0 +1,55 @@
+#scene .work.td-capture,#scene[data-kind][data-mode] .work.td-capture {
+  --td-font:Inter,Arial,sans-serif;display:block;max-width:none;width:100%;padding:0;margin:0;background:#fefdfc;color:#25221e;
+  text-align:left;overflow-wrap:anywhere;font:400 16px/1.5 var(--td-font)
+}
+#scene .td-capture * {box-sizing:border-box;min-width:0}
+#scene .td-capture :is(.brandbar,.td-bottom,.td-actions,.td-choice,.td-days) {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#scene .td-capture .brandbar {background:none;border:0;border-bottom:1px solid #e4e4e4;width:92%;max-width:1088px;margin:auto;justify-content:space-between;padding:16px 0}
+#scene .td-capture .brandbar:before {display:none}
+#scene .td-capture .brandbar strong {font:bold 28px/1 Graphik,Arial,sans-serif;letter-spacing:-.05em;color:#d03324}
+#scene .td-inner {width:92%;max-width:1088px;margin:auto;padding:48px 0}
+#scene .td-top span,#scene .td-capture small,#scene .td-bottom span {color:#625e59;font:400 15px/1.45 var(--td-font)}
+#scene .td-capture h2 {font:600 clamp(38px,5.2cqi,64px)/1.1 Graphik,Arial,sans-serif;letter-spacing:-.045em;color:#25221e;margin:10px 0 32px}
+#scene .td-capture h3,#scene .td-editor>label {display:block;font:600 22px/1.3 Graphik,Arial,sans-serif;letter-spacing:-.02em;color:#25221e;margin:0 0 16px}
+#scene .td-capture p {font:400 17px/1.5 var(--td-font);margin:12px 0;color:#514c45;white-space:pre-wrap}
+#scene .td-space {display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:start}
+#scene .td-editor,#scene .td-notebook {padding:32px;border-radius:20px;background:white;border:1px solid #d8d7d6}
+#scene .td-notebook {background:#fff6f0;border-color:transparent}
+#scene .td-tag {display:inline-block;background:#ffdfc8;border-radius:10px;padding:5px 12px;margin-bottom:18px;color:#703820}
+#scene .td-editor textarea {display:block;width:100%;resize:vertical;background:#f9f7f6;color:#25221e;font:500 20px/1.45 var(--td-font);border:1px solid #d8d7d6;border-radius:12px;padding:16px;margin:0 0 10px}
+#scene .td-editor textarea:hover {border-color:#6f6c69}
+#scene .td-editor textarea::placeholder {color:#6f6c69}
+#scene .td-capture button,#brief.todoist-notes button {font:600 15px/1.35 Inter,Arial,sans-serif;padding:10px 14px;border:1px solid #d8d7d6;margin:0;background:#fff;color:#25221e;border-radius:10px;min-height:44px;box-shadow:none;cursor:pointer;scroll-margin-block:96px 24px}
+#scene .td-capture .td-add {margin-left:auto;background:#e34432;border:none;box-shadow:0 5px #ffb399;color:white;font-size:19px;font-weight:700;padding:14px 24px;min-height:56px;border-radius:15px}
+#scene .td-capture button[aria-pressed=true],#scene .td-capture button[aria-expanded=true] {border-color:#36603a;background:#ebf5f0;box-shadow:inset 0 -2px #36603a}
+#scene .td-capture button:enabled:hover,#brief.todoist-notes button:hover {border-color:#625e59;background:#f0efef}
+#scene .td-capture .td-add:enabled:hover {background:#c73326}
+#scene .td-capture button:enabled:active,#brief.todoist-notes button:active {box-shadow:inset 0 0 0 2px #625e59}
+#scene .td-capture .td-add:enabled:active {box-shadow:0 1px #ffb399;transform:translateY(3px)}
+#scene .td-capture :is(button,textarea,input):focus-visible,#brief.todoist-notes button:focus-visible {outline:3px solid #0f66ae;outline-offset:3px}
+#scene .td-capture button:disabled {color:#6f6c69;background:#f0efef;cursor:default;box-shadow:none}
+#scene .td-choice {margin:24px 0}
+#scene .td-choice [role=status] {padding:10px 14px;background:#f0f6df;color:#355731;font-weight:600;border-radius:10px}
+#scene .td-choice small {width:100%}
+#scene .td-actions {border-top:1px solid #e4e4e4;padding-top:20px}
+#scene .td-capture .td-actions .decision-note {border:0;background:none;margin:0;padding:0}
+#scene .td-proof {background:#fff5db;padding:20px;border-radius:14px}
+#scene .td-proof small,#scene .td-notebook small {display:block;margin-top:8px}
+#scene .td-notebook ol {padding:0;margin:0 0 20px;list-style:none}
+#scene .td-notebook li {padding:12px 0;border-top:1px solid #d8d7d6}
+#scene .td-notebook label {display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;white-space:pre-wrap}
+#scene .td-notebook input {width:22px;height:22px;flex:none;accent-color:#466b41}
+#scene .td-notebook input:checked+span {text-decoration:line-through;color:#625e59}
+#scene .td-bottom {margin-top:32px;justify-content:space-between}
+#brief.todoist-notes {border:1px solid #d8d7d6;border-radius:20px;background:#fff6f0;font:400 16px/1.5 Arial,sans-serif;color:#25221e}
+@container (max-width:800px) {
+  #scene .td-space {grid-template-columns:1fr}
+  #scene .td-inner {max-width:620px;padding:28px 0}
+  #scene .td-editor,#scene .td-notebook {padding:20px}
+}
+@container (max-width:440px) {
+  #scene .td-editor textarea {font-size:17px}
+  #scene .td-capture .td-add {width:100%}
+  #scene .td-choice {margin:16px 0}
+  #scene .td-capture h2 {margin-bottom:20px}
+}
