@@ -576,6 +576,12 @@ Open `index.html#paypal`. Compare #91 with the saved trip and open review. Follo
 
 打开 `index.html#paypal`。对照行程记录复核 91 号，转到 92 号，取消再打开。模拟撤回，切走再返回后重新加载。恢复样例，试着保存并撤销本地复核。
 
+## Ramp · Recover a missing receipt
+
+Open `index.html#ramp`. Enable **Pause retry at 60%**, retry the hotel file and refresh the list. Simulate a lost reply, check the attachment and inspect both attempt counts. Replay, filter to failures and finish the retry without pausing.
+
+打开 `index.html#ramp`。启用 60% 暂停，重试酒店单据并刷新列表。模拟丢失回执，核查附件和两行的尝试次数。重放后只看失败项，再直接完成重试。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -588,6 +594,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run ramp:check` | Export `dist/ramp_design.html` and `dist/ramp_design_ux.html`. Check receipt previews, queue reordering, cancellation, lost replies and the empty filtered result. |
 | `npm run paypal:check` | Export `dist/paypal_design.html` and `dist/paypal_design_ux.html`. Check same-amount requests, field matches, cancellation focus, withdrawal and undo by ID. |
 | `npm run nerdwallet:check` | Export `dist/nerdwallet_design.html` and `dist/nerdwallet_design_ux.html`. Check period changes, ties, cost reversals, one-time charges and recovery from a missing base rate. |
 | `npm run mercury:check` | Export `dist/mercury_design.html` and `dist/mercury_design_ux.html`. Check source crops, draft retention, correction failure, retry and undo against the unchanged invoice. |

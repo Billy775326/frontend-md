@@ -152,20 +152,20 @@ adapt(
   'Failed receipts only',
   'Show all expenses',
   '1 file needs attention',
-  (step, active, control, base) =>
-    stack(
-      control,
-      active
-        ? step
-          ? note('Hotel receipt attached · No failures left', back('Replay upload'))
-          : box(
-              heading('1 file needs attention'),
-              tag('Hotel · $84'),
-              label('stay.pdf · Failed'),
-              button('Retry hotel'),
-            )
-        : base,
-    ),
+  () => {
+    // Filtering changes which rows are visible.
+    // Refreshing changes their order.
+    // Neither operation starts another upload.
+    const { action, undo } = interactions.get('ramp')
+
+    const labels = {
+      action,
+      undo,
+    }
+
+    return receiptQueue(state, labels)
+
+  },
 )
 
 adapt(

@@ -82,7 +82,7 @@ route('ramp', {
   goal: 'A traveler wants to retry one failed upload without touching receipts that already succeeded.',
   exercise: '筛选失败收据，重试酒店发票，查看空结果，再还原失败场景。',
   steps: [['Failed receipts only'], ['Retry hotel', 'No failures left'], ['Replay upload', '1 file']],
-  render: () => hint('Hotel is attached. No other expense was resubmitted.'),
+  render: () => '',
 })
 
 route('revolut', {

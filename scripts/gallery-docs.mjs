@@ -112,6 +112,7 @@ const renderers = new Map([
   ['mercury', 'invoiceEvidence'],
   ['nerdwallet', 'subscriptionCosts'],
   ['paypal', 'requestReview'],
+  ['ramp', 'receiptQueue'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

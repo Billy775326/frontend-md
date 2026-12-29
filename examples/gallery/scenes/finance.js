@@ -100,18 +100,18 @@ demo(
   },
 )
 
-demo('ramp', 'Missing receipts', 'Retry hotel', 'Hotel receipt attached', (s) =>
-  stack(
-    grid(
-      [
-        ['Expense', 'File', 'Status'],
-        ['Train · $18', 'rail.pdf', 'Attached'],
-        ['Hotel · $84', 'stay.pdf', s ? 'Attached' : 'Failed'],
-      ],
-      2,
-    ),
-    s ? note('Hotel receipt attached · Train unchanged', back('Replay upload')) : button('Retry hotel'),
-  ),
+demo(
+  'ramp',
+  'Missing receipts',
+  'Retry hotel',
+  'Hotel receipt attached',
+  (step, ux) => {
+    if (ux) return ''
+    return receiptQueue(
+      state,
+      null,
+    )
+  },
 )
 
 demo('revolut', 'My accounts', 'Travel · EUR', '€820.00', (s) =>

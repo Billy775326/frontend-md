@@ -4,6 +4,8 @@
 
 ### Added
 
+- Retry a failed Ramp receipt, keep progress attached to its expense during list refresh and recover a lost reply without uploading the file again.
+
 - Check equal PayPal requests against a sample trip, cancel or undo a local review and discard previous matches when a request is withdrawn.
 
 - Compare NerdWallet sample team plans for one month or a year with shared seat counts, an optional one-time export and an itemized cost difference.
