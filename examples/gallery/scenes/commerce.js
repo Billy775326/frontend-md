@@ -21,17 +21,17 @@ demo(
   },
 )
 
-demo('mydealz', 'Community offers', 'Expire offer', 'Offer ended', (s) =>
-  cols(
-    art('Studio Mini', 2, 'device'),
-    stack(
-      row(tag('482 votes'), label('Pixel Market')),
-      heading('Portable screen · $80'),
-      s
-        ? note('Offer ended · Code unavailable', back('View active offer'))
-        : stack(label('Members only · While supplies last'), button('Expire offer')),
-    ),
-  ),
+demo('mydealz',
+  'Community offers',
+  'Expire offer',
+  'Offer ended',
+  (step, ux) => {
+    if (ux) return ''
+    return marketOffer(
+      state,
+      null,
+    )
+  },
 )
 
 demo('nike', 'Track runner', 'Sunset', 'Size 42 unavailable', (s) =>

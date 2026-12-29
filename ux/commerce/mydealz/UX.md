@@ -20,11 +20,11 @@ After **Expire offer** look for `Offer ended` · After **View active offer** loo
 
 ## Transfer and evaluation · 迁移与验证
 
-For event listings keep past ratings separate from ticket availability. Count attempts to redeem an expired code.
+After restocking an expired offer, ask whether the 482 votes make the code usable. If readers still attempt to claim the old price, revise the distinction between stock and code status. 已过期的优惠补货后，询问 482 票是否说明还能用码。若参与者仍试图领取旧优惠，应加强库存和优惠码状态的区分。
 
 ## Control choice and limits · 控件与适用边界
 
-[Live updates · 实时变化](../../../patterns/feedback/live.md)　Give expiry a separate line from the heat score. Renewed terms warrant a new offer link so comments on the old price remain intelligible.
+[Live updates · 实时变化](../../../patterns/feedback/live.md)　Give expiry a separate line from the heat score. Renewed terms warrant a new offer link so comments on the old price remain intelligible. See [voting, price and availability states](https://github.com/Billy775326/frontend-md/blob/main/ux/commerce/mydealz/DESIGN.md).
 
 热度独立于有效期，新条款另开优惠入口。
 
@@ -43,6 +43,24 @@ Separate historic votes from current eligibility. Keep the conditions readable a
 Recheck expiry at redemption time. When the offer ends, remove redemption and keep the historical comments and terms. Announce the state change to a reader already on the offer.
 
 **交互取舍**　把历史票数和当前资格分开，过期后保留条件和评价，移除可兑换暗示。
+
+## After a popular deal expires · 热门优惠到期后
+
+1. Count one local vote per reader. Switching from cold to hot changes the score without adding another vote. Press the same arrow again to withdraw. Freeze the score and vote count when the offer ends.
+2. Track inventory and code validity independently. Sold out removes the claim action while the code is still valid. Restocking an expired offer cannot restore the action. View active offer replays the earlier example and keeps the chosen inventory state.
+3. Keep the eligibility disclosure open across stock and code changes. Update its rows, preserve saved status and open replies, announce the change and focus the availability message in the UX version.
+4. Require the sample membership check before showing the example code. A failed check returns focus to membership and retains the expiry simulation. Clear the error when corrected. Cancel or Escape drops the draft.
+5. Recheck the offer at confirmation. A simulated late expiry closes the dialog, focuses the new status and leaves no code action. The successful branch displays a fictional code locally. No order or merchant request is made.
+
+### 中文操作规则
+
+1. 每位读者本地计一票。由冷改热只改热度，不增加第二票。再次按同一箭头撤票。优惠结束时冻结热度与票数。
+2. 库存和优惠码分别维护。缺货时即使码仍有效也移除领码入口。已过期时补货不能恢复领码。查看有效优惠仅回放此前的示例，保留已选库存状态。
+3. 改库存或有效性时保留资格区展开状态并更新各项，保留收藏与展开的回复。体验版播报变化并聚焦可用性提示。
+4. 展示示例码前核对模拟会员状态。校验失败回焦会员勾选项并保留过期模拟选项。纠正后清除错误。取消或按 Escape 放弃草稿。
+5. 确认时再次核对有效性。模拟临时过期会关闭弹窗，聚焦新的状态说明并移除领码入口。正常分支仅在本地展示虚构优惠码，不会下单或请求商家。
+
+[Example · 示例实现](../../../examples/gallery/mydealz.js) · [Browser checks · 浏览器验证](../../../tests/mydealz.mjs)
 
 ## Acceptance
 

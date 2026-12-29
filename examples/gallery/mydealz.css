@@ -1,0 +1,75 @@
+#scene .work.mz-feed,#scene[data-kind][data-mode] .work.mz-feed {
+  --mz-font:"Averta CY",Arial,sans-serif;display:block;padding:0;margin:0;max-width:none;width:100%;
+  color:#111;background:#f3f5f7;font:400 16px/1.4 var(--mz-font);text-align:left;overflow-wrap:anywhere
+}
+#scene .mz-feed * {box-sizing:border-box;min-width:0}
+#scene .mz-feed :is(.brandbar,.mz-flex,.mz-heat,.mz-price,.mz-post,dl div) {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#scene .mz-feed .brandbar {background:white;color:#111;border:0;border-bottom:1px solid #dfe1e4;font:700 15px/1.3 var(--mz-font);padding:12px 5%;gap:24px;letter-spacing:0}
+#scene .mz-feed .brandbar:before {display:none}
+#scene .mz-feed .brandbar strong {color:#197e25;font:900 32px/1 var(--mz-font);letter-spacing:-1.8px;margin:0}
+#scene .mz-feed button,#brief.mydealz-notes button {background:white;color:#111;border:1px solid #c8ccd0;box-shadow:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:44px;padding:10px 16px;border-radius:540px;font:700 15px/1.3 Arial,sans-serif;margin:0}
+#scene .mz-feed [data-view],#scene .mz-feed [data-alternate],#scene .mz-feed [data-save][aria-pressed=true] {border-color:#197e25;color:#197e25}
+#scene .mz-feed [data-view] {margin-left:auto}
+#scene .mz-feed .mz-primary,#brief.mydealz-notes button {color:white;background:#197e25;border-color:#197e25;margin-left:auto}
+#scene .mz-page {width:92%;max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,28%);gap:16px;padding:24px 0 40px}
+#scene .mz-page :is(main,aside) {display:grid;align-content:start;gap:12px;position:static;width:100%;padding:0;background:none;border:0;overflow:visible}
+#scene .mz-feed .mz-box {display:block;background:white;border:1px solid #dfe1e4;border-radius:12px;padding:16px;margin:0}
+#scene .mz-feed h2,#scene .mz-feed h3 {font:700 24px/1.2 var(--mz-font);margin:6px 0;color:#111;letter-spacing:-.02em}
+#scene .mz-feed h3 {font-size:19px;margin:0 0 8px}
+#scene .mz-feed p {margin:4px 0 0;font:400 15px/1.4 var(--mz-font);color:#55585d}
+#scene .mz-feed .mz-top {font-size:14px;color:#55585d}
+#scene .mz-feed .mz-heat {border-radius:540px;border:1px solid #dfe1e4;gap:4px;flex-wrap:nowrap;font:700 20px/1 var(--mz-font);color:#ce1736}
+#scene .mz-heat button {border:none;font-size:23px;color:#ce1736;padding:0;width:44px}
+#scene .mz-heat button[data-vote="-1"] {color:#034eb1}
+#scene .mz-heat button[aria-pressed=true] {background:#ce1736;color:white}
+#scene .mz-heat button[data-vote="-1"][aria-pressed=true] {background:#034eb1;color:white}
+#scene .mz-heat button:disabled {background:#f3f5f7;color:#666;cursor:not-allowed}
+#scene .mz-time {background:#f3f5f7;border-radius:8px;padding:4px 8px;margin-left:auto}
+#scene .mz-deal {display:grid;grid-template-columns:28% 1fr;gap:24px;align-items:center;margin:20px 0}
+#scene .mz-monitor {margin:10px auto 16px;width:93%;max-width:228px;position:relative;isolation:isolate;transform:perspective(600px) rotateY(14deg) rotateZ(-4deg)}
+#scene .mz-monitor div {aspect-ratio:1.65;border-radius:6px;border:5px solid #272a31;border-bottom-width:10px;box-shadow:4px 3px 0 #616876,0 12px 16px #101d3420;background:radial-gradient(ellipse at 75% 130%,#102b75 40%,transparent 41%),radial-gradient(ellipse at 80% 116%,#076693 45%,transparent 46%),radial-gradient(circle at 72% 34%,#fff3bb 7%,transparent 8%),linear-gradient(23deg,#13518e 30%,#fa9f7d 31%,#fac69b 48%,#8cb4da 75%)}
+#scene .mz-monitor:after {content:"";position:absolute;z-index:-1;inset:58% -4% -7% 10%;background:linear-gradient(145deg,#181d25,#4a5365);transform:skewX(12deg);border-radius:4px}
+#scene .mz-price {margin:8px 0}
+#scene .mz-price strong {color:#197e25;font-size:26px}
+#scene .mz-price s {color:#6b6d70}
+#scene .mz-price span {background:#defde4;color:#197e25;font-weight:700;border-radius:6px;padding:3px 8px}
+#scene .mz-past strong,#scene .mz-past span {background:white;color:#616469}
+#scene .mz-availability {padding:12px 16px;border-radius:8px;background:#defde4;color:#145e1e;border-left:4px solid #30a83c}
+#scene .mz-availability.mz-unavailable {background:#faf9ca;color:#884c06;border-color:#b57116}
+#scene .mz-feed .decision-note {display:block;font:400 15px/1.4 var(--mz-font);color:#111;margin:14px 0 0;background:white;border:0;padding:0}
+#scene .mz-feed .decision-note p {margin-bottom:12px}
+#scene .mz-feed button[aria-expanded=true],#scene .mz-feed [data-save][aria-pressed=true] {background:#defde4;color:#145e1e;border-color:#197e25}
+#scene .mz-feed dl {margin:8px 0 0}
+#scene .mz-feed dl div {border-top:1px solid #dfe1e4;padding:10px 0;justify-content:space-between;font-size:15px;gap:6px}
+#scene .mz-feed dd {margin:0;font-weight:700}
+#scene .mz-foot {border-top:1px solid #dfe1e4;padding-top:14px;margin-top:16px}
+#scene .mz-feed .mz-post {align-items:start;flex-wrap:nowrap;padding-top:12px;margin-top:12px;border-top:1px solid #dfe1e4}
+#scene .mz-post span {display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#145e1e;background:#defde4;flex:none;font-weight:700}
+#scene .mz-sim button {width:100%;margin-top:12px}
+#scene .mz-feed dialog,#brief.mydealz-notes {font:400 16px/1.4 Arial,sans-serif;padding:24px;width:min(92vw,430px);max-height:92dvh;background:white;color:#111;border:0;border-radius:16px}
+#scene .mz-feed dialog::backdrop,#brief.mydealz-notes::backdrop {background:#17233280}
+#scene .mz-feed dialog label {display:flex;gap:10px;align-items:center;min-height:46px;margin-top:8px;cursor:pointer}
+#scene .mz-feed input {appearance:auto;width:20px;height:20px;margin:0;padding:0;flex:none;accent-color:#197e25}
+#scene .mz-feed dialog strong {font:700 24px/1.3 monospace}
+#scene .mz-feed dialog p[role=alert] {color:#b6142b}
+#scene .mz-feed dialog :is(.mz-flex,[data-close]:last-child) {margin-top:16px}
+#scene .mz-feed button:enabled:hover,#brief.mydealz-notes button:hover {box-shadow:0 0 0 2px #1112;text-decoration:underline}
+#scene .mz-feed button:enabled:active,#brief.mydealz-notes button:active {box-shadow:inset 0 0 0 3px #0003}
+#scene .mz-feed :is(button,input,[tabindex]):focus-visible,#brief.mydealz-notes button:focus-visible {outline:3px solid #034eb1;outline-offset:3px}
+@container (max-width:820px) {
+  #scene .mz-feed .mz-page {grid-template-columns:1fr;gap:12px}
+  #scene .mz-page aside {grid-template-columns:1fr 1fr}
+}
+@container (max-width:560px) {
+  #scene .mz-feed .brandbar {gap:8px}
+  #scene .mz-feed .brandbar span {display:none}
+  #scene .mz-feed .brandbar strong {font-size:27px}
+  #scene .mz-page aside,#scene .mz-deal {grid-template-columns:1fr}
+  #scene .mz-deal {gap:8px;margin:12px 0}
+  #scene .mz-monitor {max-width:158px}
+  #scene .mz-feed h2 {font-size:21px}
+  #scene .mz-feed .mz-primary {width:100%}
+  #scene .mz-feed .mz-time {margin-left:0}
+  #scene .mz-feed .mz-foot button {flex:1 0 auto}
+  #scene .mz-feed .mz-box {padding:14px}
+}

@@ -21,7 +21,7 @@ route('mydealz', {
   exercise: '先核对会员要求，让优惠过期，再回到有效状态复核可用性。',
   steps: [['Check eligibility'], ['Expire offer', 'Offer ended'], ['View active offer', 'Membership required']],
   first: true,
-  render: () => facts('Interest', '482 votes', 'Redemption', 'Closed'),
+  render: () => '',
 })
 
 route('nike', {

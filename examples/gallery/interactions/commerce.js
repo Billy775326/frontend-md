@@ -46,12 +46,12 @@ adapt(
   'Check eligibility',
   'Hide eligibility',
   'Membership required',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, active && tag(step ? 'Expired · No redemption' : 'Membership required')),
-      active && label('482 votes reflect interest only.'),
-    ),
+  () => {
+    const labels = interactions.get('mydealz')
+    // Expiry and stock come from the offer, independent of the vote score.
+
+    return marketOffer(state, labels)
+  },
 )
 
 adapt(

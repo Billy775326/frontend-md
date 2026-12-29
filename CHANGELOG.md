@@ -4,6 +4,8 @@
 
 ### Added
 
+- Separate community votes from current stock and code validity in the mydealz example. Replay a late expiry without losing saved status or discussion.
+
 - Check the Meta example against two fictional dock revisions, compare both generations and preview a compatible dock while retaining the owned model.
 
 - Compare two lakeside homes in the Airbnb example. Edit dates and guests, check the fee breakdown and return from the map to the selected listing.

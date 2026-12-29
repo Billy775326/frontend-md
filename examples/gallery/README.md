@@ -618,6 +618,12 @@ Open `index.html#meta`. Compare the two generations on D10, select Generation 2 
 
 打开 `index.html#meta`。用 D10 对比两代眼镜，选择二代并预览 D20。关闭预览，确认自有底座仍为 D10。先尝试无法辨认的标签，再确认 D20。设备系列、图片与库存均为示例。
 
+## mydealz · Check a popular deal
+
+Open `index.html#mydealz`. Vote, expand replies and check eligibility. Sell out the item, expire the offer and restock it. The archived vote and replies remain, with no code action. Replay the active offer and simulate expiry during confirmation.
+
+打开 `index.html#mydealz`。投票、展开回复并核对资格。依次模拟缺货、过期和补货，确认历史投票与回复仍在，领码入口已移除。回放有效状态，在确认领码时模拟过期。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -630,6 +636,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run mydealz:check` | Export `dist/mydealz_design.html` and `dist/mydealz_design_ux.html`. Check vote changes, membership errors, independent stock and expiry updates and late confirmation. |
 | `npm run meta:check` | Export `dist/meta_design.html` and `dist/meta_design_ux.html`. Check both connector directions, unreadable labels, stock alternatives and dialog focus. |
 | `npm run airbnb:check` | Export `dist/airbnb_design.html` and `dist/airbnb_design_ux.html`. Check map return, saved homes, price arithmetic and guest limits. |
 | `npm run wise:check` | Export `dist/wise_design.html` and `dist/wise_design_ux.html`. Check decimal input, fee subtraction, signed changes, failed refresh, old terms and expiry during review. |
