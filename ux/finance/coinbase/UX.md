@@ -20,11 +20,11 @@ After **Complete transfer** look for `Settled balance · 8` · After **Replay pe
 
 ## Transfer and evaluation · 迁移与验证
 
-For reward credits reconcile by transaction ID. Ask whether the same three units should be added again.
+Ask a reader why two equal amounts belong to different receipts and whether a delayed event changes the confirmed total. Check for double counting after a duplicate completion and for confusion between unknown and pending states. 请参与者解释两笔相同金额对应的不同凭据，判断迟到通知会不会改变已确认总额。观察是否重复计入同一笔入账或混淆待处理与状态未知。
 
 ## Control choice and limits · 控件与适用边界
 
-[Live updates · 实时变化](../../../patterns/feedback/live.md)　Update one pending asset receipt in place. A separate settlement identifier needs a linked history so duplicate-looking amounts stay distinguishable.
+[Live updates · 实时变化](../../../patterns/feedback/live.md)　Update one pending asset receipt in place. A separate settlement identifier needs a linked history so duplicate-looking amounts stay distinguishable. See [balance, receipt and recovery states](https://github.com/Billy775326/frontend-md/blob/main/ux/finance/coinbase/DESIGN.md).
 
 同一凭据原位更新，独立结算号需关联历史。
 
@@ -43,6 +43,24 @@ Reconcile the balance by transaction ID. Move the transfer from pending to settl
 Key the receipt and balance adjustment to one transfer reference. A duplicate completion must have no second effect. An unknown status requires refresh before another action.
 
 **交互取舍**　打开同一流水凭据，待入账金额单列，完成后核对余额只增加一次。
+
+## Reconcile the receipt · 凭据核对
+
+1. Start with 2 AUR and one confirmed incoming transfer of 3 AUR, TR-906. Keep the equal-sized TR-907 outside the 5 AUR balance until confirmed. The two receipts can open independently.
+2. Update TR-907 in place. Include each confirmed ID once in chronological settlement order. Show the time, earlier balance, change and resulting balance on that receipt. Keep the earlier receipt unchanged.
+3. Lose confirmation leaves the last known amount at 5 AUR. Show an unknown state and require Refresh status before another simulation action. In this fixture, refresh returns the confirmed transfer.
+4. Count repeated completions as ignored events. Replaying the older pending notice records it in history and keeps TR-907 complete. Only Restart simulation returns the fixture to its initial state.
+5. Closing a receipt with its control or Escape restores focus to the same reference. Wallet details preserve the open receipts and current status. All transfers are local fictional events.
+
+### 中文操作规则
+
+1. 初始 2 AUR 加已确认的 TR-906 入账 3 AUR。金额相同的 TR-907 在确认前不计入这 5 AUR。两张收据可独立展开。
+2. 原位更新 TR-907，按结算顺序每个已确认编号只计一次。收据列出时间、原余额、变动与结果，早先收据保持不变。
+3. 模拟确认丢失时保留最近已知的 5 AUR，显示状态未知，刷新前暂停其他模拟操作。本例刷新后得到已确认的流水。
+4. 重复完成通知只累计忽略次数。重放早先的待处理通知时将其放入历史，TR-907 仍为已完成。只有重启模拟才恢复初始状态。
+5. 通过按钮或 Escape 收起收据，焦点返回同一编号。查看钱包说明时保留已展开的收据和当前状态。所有流水都是本地虚构事件。
+
+[Example · 示例实现](../../../examples/gallery/coinbase.js) · [Browser checks · 浏览器验证](../../../tests/coinbase.mjs)
 
 ## Acceptance
 

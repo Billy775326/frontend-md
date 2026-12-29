@@ -26,7 +26,7 @@ route('coinbase', {
     ['Replay pending status', 'Pending · 3 AUR'],
   ],
   after: '[role=table]',
-  render: () => ledger(['Earlier balance', '5 AUR'], ['TR-907', '+3 AUR'], ['Settled balance', '8 AUR']),
+  render: () => '',
 })
 
 route('kraken', {

@@ -106,6 +106,7 @@ const renderers = new Map([
   ['webflow', 'sitePreflight'],
   ['binance', 'marketWatch'],
   ['chase', 'accountComparison'],
+  ['coinbase', 'walletActivity'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

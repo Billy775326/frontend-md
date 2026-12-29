@@ -1,0 +1,56 @@
+#scene .work.cb-wallet,#scene[data-mode][data-kind] .work.cb-wallet {
+  --cb-display:"Coinbase Display",system-ui,sans-serif;--cb-type:"Coinbase Sans",Arial,sans-serif;
+  width:100%;max-width:none;margin:0;padding:0;display:block;background:#fff;color:#0a0b0d;
+  font:400 16px/1.5 var(--cb-type);text-align:left;overflow-wrap:anywhere
+}
+#scene .cb-wallet * {box-sizing:border-box;min-width:0}
+#scene .cb-wallet :is(.brandbar,.cb-hero,.cb-line,.cb-actions,.cb-asset) {display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+#scene .cb-wallet .brandbar {padding:12px 5%;border:0;border-bottom:1px solid #dee1e6;color:#0a0b0d;background:white;font:400 16px/1.5 var(--cb-type)}
+#scene .cb-wallet .brandbar:before {display:none}
+#scene .cb-wallet .brandbar strong {font:600 30px/1 var(--cb-type);letter-spacing:-.06em;color:#0052ff}
+#scene .cb-wallet .brandbar span {margin-right:auto}
+#scene .cb-body {max-width:1200px;width:90%;padding:36px 0;margin:auto}
+#scene .cb-wallet h2 {font:400 clamp(42px,5.2cqi,68px)/1.1 var(--cb-display);color:#0a0b0d;letter-spacing:-.045em;margin:0 0 28px}
+#scene .cb-wallet h3 {font:500 24px/1.25 var(--cb-display);color:#0a0b0d;letter-spacing:-.03em;margin:0}
+#scene .cb-wallet p {font:400 16px/1.5 var(--cb-type);color:#5b616e;margin:8px 0 0}
+#scene .cb-wallet span {color:#5b616e}
+#scene .cb-wallet :is(.cb-hero,.cb-line) {justify-content:space-between}
+#scene .cb-hero {padding:28px 32px;background:#f7f7f7;border-radius:20px}
+#scene .cb-asset {font-weight:600}
+#scene .cb-asset .cb-token {display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#0052ff;color:white}
+#scene .cb-hero svg {width:26%;max-width:300px}
+#scene .cb-balance {font:400 clamp(26px,3.5cqi,48px)/1.2 var(--cb-display);letter-spacing:-.035em;margin-top:16px}
+#scene .cb-heading {margin:32px 0 20px}
+#scene .cb-record {border-top:1px solid #dee1e6}
+#scene .cb-entry {display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:16px;padding:20px 0}
+#scene .cb-entry span {display:block}
+#scene .cb-wallet button,#brief.coinbase-notes button {font:600 16px/1.3 Arial,sans-serif;padding:12px 20px;min-height:44px;max-width:100%;color:#0a0b0d;background:#eef0f3;border:0;border-radius:100px;box-shadow:none;cursor:pointer;letter-spacing:0;margin:0;scroll-margin-block:96px 20px}
+#scene .cb-wallet [data-receipt] {min-width:202px}
+#scene .cb-wallet .cb-primary,#brief.coinbase-notes button {color:white;background:#0052ff}
+#scene .cb-wallet button[aria-expanded=true] {background:#e8f0ff;color:#003ecc}
+#scene .cb-wallet button:enabled:hover,#brief.coinbase-notes button:hover {box-shadow:inset 0 0 0 2px #0052ff}
+#scene .cb-wallet button:enabled:active,#brief.coinbase-notes button:active {background:#003ecc;color:white}
+#scene .cb-wallet button:disabled {color:#566273;background:#e2e7ef;cursor:default}
+#scene .cb-wallet button:focus-visible,#brief.coinbase-notes button:focus-visible {outline:3px solid #0052ff;outline-offset:3px}
+#scene .cb-receipt {border:1px solid #dee1e6;border-left:4px solid #0052ff;padding:20px 24px;border-radius:8px;margin-bottom:20px}
+#scene .cb-receipt .cb-line {margin-top:10px}
+#scene .cb-controls {background:#f7f7f7;padding:24px 32px;border-radius:20px;margin-top:16px}
+#scene .cb-wallet .decision-note {border:0;background:none;color:#363c45;font:400 16px/1.5 var(--cb-type);margin:12px 0 20px;padding:0}
+#brief.coinbase-notes {font:400 16px/1.5 Arial,sans-serif;color:#0a0b0d;background:white;border:1px solid #dee1e6;border-radius:20px}
+@container (max-width:790px) {
+  #scene .cb-hero svg {display:none}
+  #scene .cb-wallet .brandbar span {width:100%;order:1}
+  #scene .cb-wallet .brandbar {justify-content:space-between}
+  #scene .cb-body {padding:24px 0}
+  #scene .cb-controls,#scene .cb-hero,#scene .cb-receipt {padding:18px}
+}
+@container (max-width:610px) {
+  #scene .cb-entry {grid-template-columns:1.35fr 1fr;gap:10px}
+  #scene .cb-entry div:nth-child(2) {text-align:right}
+  #scene .cb-entry button {grid-column:1/-1;justify-self:start}
+  #scene .cb-wallet button {padding:12px 14px}
+  #scene .cb-wallet [data-receipt] {min-width:0}
+  #scene .cb-wallet .cb-line {gap:6px}
+  #scene .cb-wallet .cb-actions button {width:100%}
+}
+#scene .cb-balance b {font-weight:inherit;white-space:nowrap}

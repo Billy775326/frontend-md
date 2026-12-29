@@ -540,6 +540,12 @@ Open `index.html#chase`. Compare $500 and review Everyday Plus. Check the acknow
 
 打开 `index.html#chase`，试算 500 美元并复核 Everyday Plus。勾选后打开示例条款，切换到 750 美元。确认应当失效，试算差额为 250 美元。切换至条款不可用后复核 Everyday。
 
+## Coinbase · Wallet activity
+
+Open `index.html#coinbase`. Open TR-907, lose its confirmation and refresh. Repeat completion and replay the older pending status. Verify the 8 AUR total and compare the two receipts. Restart the simulation to return to 5 AUR.
+
+打开 `index.html#coinbase`，展开 TR-907，模拟确认丢失再刷新。重复发送完成通知并重放早先的待处理状态，核对总额仍为 8 AUR，再比较两张收据。重启模拟后回到 5 AUR。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -552,6 +558,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run coinbase:check` | Export `dist/coinbase_design.html` and `dist/coinbase_design_ux.html`. Check independent receipts, unknown status, duplicate confirmations and late events. |
 | `npm run chase:check` | Export `dist/chase_design.html` and `dist/chase_design_ux.html`. Check cent differences, missing terms, changed minimums and per-account acknowledgment. |
 | `npm run binance:check` | Export `dist/binance_design.html` and `dist/binance_design_ux.html`. Check paused rows, sort focus, skipped samples, history and end-of-replay recovery. |
 | `npm run webflow:check` | Export `dist/webflow_design.html` and `dist/webflow_design_ux.html`. Check issue IDs, draft recovery, link navigation, blocked publishing and local retries. |

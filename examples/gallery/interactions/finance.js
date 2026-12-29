@@ -39,16 +39,16 @@ adapt(
   'View TR-907 receipt',
   'Close receipt',
   'Pending · 3 AUR',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        quote(
-          heading('TR-907 · Wallet 19'),
-          step ? '5 + 3 = 8 AUR settled' : 'Pending · 3 AUR · Settled amount unchanged',
-        ),
-    ),
+  () => {
+    // An out-of-order pending update belongs in receipt history.
+    // Only restarting the sample reverts the completed transfer.
+    const labels = interactions.get('coinbase')
+
+    return walletActivity(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

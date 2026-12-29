@@ -4,6 +4,8 @@
 
 ### Added
 
+- Reconcile Coinbase sample transfers by reference, verify an unknown status and keep late or repeated events out of the settled total.
+
 - Compare fictional Chase account minimums and require a new review when the selected terms change.
 
 - Replay two fictional Binance quote streams, compare timestamps and inspect reconnect gaps without losing the watched pair.

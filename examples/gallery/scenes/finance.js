@@ -24,19 +24,19 @@ demo(
   },
 )
 
-demo('coinbase', 'Asset activity', 'Complete transfer', 'Settled balance · 8', (s) =>
-  stack(
-    row(tag('Sample asset · AUR'), label('Wallet 19')),
-    lead(s ? 'Settled balance · 8 AUR' : 'Settled balance · 5 AUR'),
-    grid(
-      [
-        ['Reference', 'Amount', 'State'],
-        ['TR-907', '+3 AUR', s ? 'Complete' : 'Pending'],
-      ],
-      1,
-    ),
-    flip(s, 'Complete transfer', 'Replay pending status'),
-  ),
+demo(
+  'coinbase',
+  'Asset activity',
+  'Complete transfer',
+  'Settled balance · 8',
+  (step, ux) => {
+    if (ux) return ''
+    // Both receipts contribute at most once to the settled balance.
+    return walletActivity(
+      state,
+      null,
+    )
+  },
 )
 
 demo('kraken', 'Price alert', 'Below', 'falls below', (s) =>
