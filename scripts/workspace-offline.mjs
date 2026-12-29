@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['airbnb', {render:'stayShortlist', bind:'bindStayShortlist', title:'A weekend away · Airbnb', back:'Back to stays'}],
   ['wise', {render:'transferQuote', bind:'bindTransferQuote', title:'Transfer quote · Wise', back:'Back to quote'}],
   ['stripe', {render:'deliveryConsole', bind:'bindDeliveryConsole', title:'Webhook delivery · Stripe', back:'Back to event'}],
   ['squareup', {render:'cafeRegister', bind:'bindCafeRegister', title:'Studio Café · Square', back:'Back to order'}],
@@ -63,6 +64,7 @@ if (!pages.has(id)) throw new Error('Unknown offline workspace')
 const config = pages.get(id)
 const dir = new URL('../examples/gallery/', import.meta.url)
 const read = file=>readFileSync(new URL(file, dir),'utf8')
+  .replace('url("airbnb-stays.webp")',()=> 'url("data:image/webp;base64,'+readFileSync(new URL('airbnb-stays.webp',dir),'base64')+'")')
 const browser = await chromium.launch()
 try {
   const page = await browser.newPage({offline:true})

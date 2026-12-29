@@ -606,6 +606,12 @@ Open `index.html#wise`. Expand the math, fail one refresh and retry. Compare £1
 
 打开 `index.html#wise`。展开算式，让刷新失败一次再重试。对照 100 英镑在费用变化前后的换算结果。查看旧报价，返回后在复核弹窗中模拟到期。修改金额，检查之前的复核结果已清除。
 
+## Airbnb · Compare stays near Lake Iris
+
+Open `index.html#airbnb`. Show nightly averages and locate Sunrise loft. Apply three nights for three guests, then restore two guests. Check the $465 trip total, open its breakdown and return to the same loft. Both editions share the same generated photographs and fictional rates.
+
+打开 `index.html#airbnb`。显示均价并定位阁楼，改为三晚三人后调回两人。核对 465 美元总价，查看明细并返回同一房源。两版共用生成的照片和虚构价格。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -618,6 +624,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run airbnb:check` | Export `dist/airbnb_design.html` and `dist/airbnb_design_ux.html`. Check map return, saved homes, price arithmetic and guest limits. |
 | `npm run wise:check` | Export `dist/wise_design.html` and `dist/wise_design_ux.html`. Check decimal input, fee subtraction, signed changes, failed refresh, old terms and expiry during review. |
 | `npm run stripe:check` | Export `dist/stripe_design.html` and `dist/stripe_design_ux.html`. Check endpoint scope, HTTP attempt labels, late replies, timeout reconciliation and replay. |
 | `npm run squareup:check` | Export `dist/squareup_design.html` and `dist/squareup_design_ux.html`. Check item and line totals, aligned amounts, preview persistence, jam recovery and digital copies. |

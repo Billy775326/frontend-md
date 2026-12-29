@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare two lakeside homes in the Airbnb example. Edit dates and guests, check the fee breakdown and return from the map to the selected listing.
+
 - Compare fictional Wise quotes, retain the sender amount through failed refreshes and require another review if the quote expires.
 
 - Inspect Stripe webhook attempts by destination, separate a queued retry from the last HTTP response and reconcile a timeout without resending the event.

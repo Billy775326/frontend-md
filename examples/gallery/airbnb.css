@@ -1,0 +1,102 @@
+#scene:has(.ab-stay) {container-name:stay}
+#scene .work.ab-stay,#scene[data-kind][data-mode] .work.ab-stay {
+  --ab-font:"Airbnb Cereal VF",Circular,-apple-system,system-ui,sans-serif;
+  --ab-float:0 0 0 1px #00000005,0 2px 6px #0000000a,0 4px 8px #0000001a;
+  display:block;background:white;color:#222;font:400 15px/1.4 var(--ab-font);
+  text-align:left;width:100%;max-width:none;margin:0;padding:0;overflow-wrap:anywhere
+}
+#scene .ab-stay * {box-sizing:border-box;min-width:0}
+#scene .ab-stay :is(.ab-line,.brandbar,.ab-actions,.ab-cost) {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#scene .ab-stay .brandbar {background:white;border:0;border-bottom:1px solid #ebebeb;padding:18px 5%;margin:0;color:#222;letter-spacing:normal;text-transform:none}
+#scene .ab-stay .brandbar:before {display:none}
+#scene .ab-stay .brandbar strong {margin:0;flex:0 0 auto;font:700 28px/1 var(--ab-font);color:#e00b41;letter-spacing:-1.5px}
+#scene .ab-stay button,#brief.airbnb-notes button {font:600 14px/1.35 system-ui,sans-serif;margin:0;max-width:100%;display:inline-flex;align-items:center;justify-content:center;background:white;color:#222;border:0;border-radius:32px;padding:10px 14px;min-height:44px;cursor:pointer;box-shadow:none}
+#scene .ab-stay .brandbar button {margin:0}
+#scene .ab-stay .ab-search {padding:6px 8px 6px 18px;border:1px solid #ddd;box-shadow:var(--ab-float);min-height:64px}
+#scene .ab-search span {padding:0 14px}
+#scene .ab-search span+span {border-left:1px solid #ddd}
+#scene .ab-search svg {width:48px;height:48px;padding:14px;background:#ff385c;border-radius:50%;stroke:white;stroke-width:2.6;fill:none;flex:none}
+#scene .ab-main {width:90%;max-width:1100px;margin:auto;padding:36px 0 48px}
+#scene .ab-stay h2,#scene .ab-stay h3 {font:600 26px/1.25 var(--ab-font);letter-spacing:-.035em;color:#222;margin:0}
+#scene .ab-stay h3 {font-size:18px;letter-spacing:-.02em}
+#scene .ab-stay p {font:400 15px/1.4 var(--ab-font);margin:4px 0 0;color:#646464}
+#scene .ab-stay .ab-toolbar {margin-bottom:24px;gap:12px}
+#scene .ab-stay .ab-actions {justify-content:start}
+#scene .ab-stay [data-switch],#scene .ab-stay [data-alternate][aria-pressed=true],#brief.airbnb-notes button {background:#222;color:white;padding:12px 20px}
+#scene .ab-stay [data-alternate] {border:1px solid #ddd}
+#scene .ab-homes,#scene .ab-results.ab-mapped {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#scene .ab-mapped .ab-homes {display:flex;flex-direction:column;justify-content:center;gap:12px}
+#scene .ab-home {margin:0;padding:0;border:0;display:block;background:white;border-radius:14px}
+#scene .ab-home:hover {box-shadow:var(--ab-float)}
+#scene .ab-visual {position:relative}
+#scene .ab-photo {border-radius:14px;background:#e8e6df url("airbnb-stays.webp") left center/201% auto no-repeat;aspect-ratio:1.55}
+#scene [data-home="27"] .ab-photo {background-position:right center}
+#scene .ab-stay [data-save] {position:absolute;top:8px;right:8px;background:transparent;width:44px;height:44px;padding:9px}
+#scene [data-save] svg {width:26px;fill:#2229;stroke:white;stroke-width:2;filter:drop-shadow(0 1px 3px #2226)}
+#scene [data-save][aria-pressed=true] svg {fill:#ff385c}
+#scene .ab-meta {padding:12px 8px 4px}
+#scene .ab-meta .ab-line span {font-size:14px}
+#scene .ab-stay .ab-cost {justify-content:start;gap:0 12px}
+#scene .ab-stay :is([data-cost],[data-home-pin],[data-adjust]) {text-decoration:underline;padding:6px 0;text-underline-offset:3px;border-radius:6px}
+#scene .ab-stay [data-cost] {font-size:16px}
+#scene .ab-stay [data-home-pin][aria-pressed=true] {background:#222;color:white;padding:8px 14px;border-radius:24px;text-decoration:none}
+#scene .ab-mapped .ab-home {display:grid;grid-template-columns:40% 1fr;gap:10px;align-items:stretch;border:1px solid #ddd;padding:8px}
+#scene .ab-mapped .ab-home:has([data-home-pin][aria-pressed=true]) {border-color:#222;box-shadow:inset 0 0 0 1px #222}
+#scene .ab-mapped .ab-visual {overflow:hidden;border-radius:12px}
+#scene .ab-mapped .ab-photo {position:absolute;inset:0;aspect-ratio:auto;background-size:201% auto}
+@container stay (min-width:691px) {
+  #scene .ab-mapped .ab-home:not(:only-child) .ab-visual {container-type:size}
+  #scene .ab-mapped .ab-home:not(:only-child) .ab-photo {background-size:max(201%,201cqh) auto}
+}
+#scene .ab-mapped .ab-meta {padding:8px}
+#scene .ab-mapped .ab-homes:has(:only-child.ab-home) .ab-home {display:block;border:0}
+#scene .ab-mapped .ab-homes:has(:only-child.ab-home) .ab-photo {position:static;aspect-ratio:1.8}
+#scene .ab-map {position:relative;min-height:340px;overflow:hidden;border-radius:14px}
+#scene .ab-map svg {position:absolute;width:100%;height:100%;inset:0}
+#scene .ab-map span,#scene .ab-map button {position:absolute;transform:translate(-50%,-50%);top:26%;left:25%;box-shadow:var(--ab-float);white-space:nowrap}
+#scene .ab-map span {top:13%;font-size:14px;font-weight:600;color:#3f523c;box-shadow:none}
+#scene .ab-map span:nth-of-type(2) {top:47%;left:51%;color:#22526c;font-style:italic}
+#scene .ab-map span:nth-of-type(3) {top:85%;left:72%}
+#scene .ab-map button[data-pin="27"] {top:70%;left:72%}
+#scene .ab-map button[aria-pressed=true] {background:#222;color:white}
+#scene .ab-stay .decision-note {order:1;grid-column:1/-1;display:block;border:0;background:#f7f7f7;color:#222;padding:16px;margin:0;font:500 15px/1.5 var(--ab-font);border-radius:14px}
+#scene .ab-stay dialog,#brief.airbnb-notes {font:400 16px/1.5 system-ui,sans-serif;color:#222;background:white;border-radius:20px;border:0;width:min(92vw,420px);padding:24px;max-height:90dvh}
+#scene .ab-stay dialog::backdrop,#brief.airbnb-notes::backdrop {background:#0008}
+#scene .ab-stay dialog .ab-line {margin:16px 0}
+#scene .ab-stay dialog strong {border-top:1px solid #ddd;padding-top:16px}
+#scene .ab-stay fieldset {margin:16px 0;padding:8px 12px;border:1px solid #ddd;border-radius:14px}
+#scene .ab-stay label {display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px}
+#scene .ab-stay input {appearance:auto;accent-color:#222;width:20px;height:20px;margin:0;padding:0;flex:none}
+#scene .ab-stay [data-count] {width:44px;padding:0;font-size:20px;border:1px solid #929292}
+#scene .ab-stay [data-apply] {border-radius:8px;background:#e00b41;color:white;padding:14px 24px}
+#scene .ab-stay [data-close] {text-decoration:underline}
+#scene .ab-stay .ab-error {color:#c13515}
+#scene .ab-stay button:disabled {color:#929292;border-color:#ddd;cursor:not-allowed}
+#scene .ab-stay button:enabled:hover,#brief.airbnb-notes button:hover {box-shadow:var(--ab-float);text-decoration:underline}
+#scene .ab-stay [data-save]:hover {background:#0003}
+#scene .ab-stay button:enabled:active,#brief.airbnb-notes button:active {box-shadow:inset 0 0 0 2px #e00b41}
+#scene .ab-stay .ab-search:active svg {background:#e00b41}
+#scene .ab-stay :is(button,input):focus-visible,#brief.airbnb-notes button:focus-visible {outline:3px solid #222;outline-offset:3px;box-shadow:0 0 0 3px white}
+@container stay (max-width:900px) {
+  #scene .ab-stay .ab-results.ab-mapped {grid-template-columns:1fr}
+  #scene .ab-map {min-height:300px}
+  #scene .ab-stay .decision-note {order:0;grid-column:1;margin:0}
+}
+@container stay (max-width:690px) {
+  #scene .ab-stay .ab-search {order:3;width:100%;padding:6px;font-size:13px;min-height:54px}
+  #scene .ab-search span {padding:0 7px}
+  #scene .ab-search svg {width:36px;height:36px;padding:9px}
+  #scene .ab-homes {grid-template-columns:1fr}
+  #scene .ab-main {padding:24px 0}
+  #scene .ab-stay .brandbar {padding:10px 5%}
+  #scene .ab-stay h2 {font-size:23px}
+  #scene .ab-stay .ab-mapped .ab-home {display:block}
+  #scene .ab-stay .ab-mapped .ab-homes .ab-home .ab-photo {position:static;aspect-ratio:1.9}
+  #scene .ab-stay .ab-toolbar {gap:16px}
+}
+@container stay (max-width:370px) {
+  #scene .ab-map button[data-pin="12"] {left:32%}
+  #scene .ab-map button[data-pin="27"] {left:65%}
+  #scene .ab-stay .ab-search {font-size:12px}
+  #scene .ab-search span {padding:0 5px}
+}

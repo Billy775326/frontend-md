@@ -1,13 +1,13 @@
-demo('airbnb', 'A weekend away', 'Map view', 'Pin 12 selected', (s) =>
-  stack(
-    row(tag('May 08 – 10'), tag('2 guests'), flip(s, 'Map view', 'Return to list')),
-    cols(
-      stack(art('Hill house', 2, 'house'), heading('Hill house · $280 total'), label('Saved · #12')),
-      s
-        ? stack(art('Pin 12', 1, 'route'), tag('Pin 12 selected · $280'))
-        : stack(art('Sunrise loft', 0, 'loft'), heading('Sunrise loft · $320 total')),
-    ),
-  ),
+demo('airbnb', 'A weekend away',
+  'Map view',
+  'Pin 12 selected',
+  (step, ux) => {
+    if (ux) return ''
+    return stayShortlist(
+      state,
+      null,
+    )
+  },
 )
 
 demo('meta', 'Device compatibility', 'Generation 2', 'Adapter required', (s) =>

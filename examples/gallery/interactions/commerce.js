@@ -5,15 +5,15 @@ adapt(
   'Show nightly average',
   'Totals only',
   '$140 / night',
-  (step, active, control, base) =>
-    stack(
-      row(control, label('2 nights · May 08–10')),
-      active
-        ? base
-            .replace('$280 total', '$280 total · $140 / night')
-            .replace('$320 total', '$320 total · $160 / night')
-        : base,
-    ),
+  () => {
+    // Both views use the applied dates and selected listing.
+    const labels = interactions.get('airbnb')
+
+    return stayShortlist(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

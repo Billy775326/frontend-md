@@ -4,7 +4,7 @@ route('airbnb', {
   exercise: '展开每晚均价，切地图找 12 号房源，再回列表核对人数与两晚总价。',
   steps: [['Show nightly average'], ['Map view', 'Pin 12 selected'], ['Return to list', '$140']],
   first: true,
-  render: () => ledger(['Hill house · May 08–10', '2 nights'], ['Guests', '2'], ['Stay total', '$280']),
+  render: () => '',
 })
 
 route('meta', {
