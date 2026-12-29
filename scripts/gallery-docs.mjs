@@ -97,6 +97,7 @@ const renderers = new Map([
   ['todoist', 'quickTask'],
   ['zapier', 'leadAutomation'],
   ['airtable', 'storyBase'],
+  ['clay', 'enrichmentDesk'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

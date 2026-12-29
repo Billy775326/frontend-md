@@ -13,7 +13,7 @@ route('clay', {
   exercise: '只看冲突，保留原城市，再次审阅，核对团队规模没有被丢弃。',
   steps: [['Conflicts only'], ['Keep original city', 'All resolved'], ['Review again', '1 conflict']],
   after: '[role=table]',
-  render: () => compareValues('Rejected suggestion → retained city', 'Lisbon', 'Porto'),
+  render: () => '',
 })
 
 route('dribbble', {

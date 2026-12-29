@@ -17,20 +17,20 @@ demo(
   },
 )
 
-demo('clay', 'Enrich company records', 'Keep original city', 'City preserved', (s) =>
-  stack(
-    grid(
-      [
-        ['Field', 'Existing', 'Supplier'],
-        ['City', 'Porto', 'Lisbon'],
-        ['Team size', '—', '32'],
-      ],
-      1,
-    ),
-    s
-      ? note('City preserved · Porto', label('Team size · 32 added'), back('Review again'))
-      : button('Keep original city'),
-  ),
+demo(
+  'clay',
+  'Enrich company records',
+  'Keep original city',
+  'City preserved',
+  (step, ux) => {
+    // Review both provider fields before applying a merge.
+    // Only the city starts with competing values.
+    if (ux) return ''
+    return enrichmentDesk(
+      state,
+      null,
+    )
+  },
 )
 
 demo('dribbble', 'Studio shortlist', 'Save Orbit', '2 saved', (s) =>

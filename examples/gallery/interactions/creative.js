@@ -16,11 +16,11 @@ adapt(
   'Conflicts only',
   'All fields',
   '1 conflict',
-  (step, active, control, base) =>
-    stack(
-      row(control, active && tag(step ? 'All resolved' : '1 conflict')),
-      active ? base.replace(/<div role="row"[^>]*><span role="cell">Team size.*?<\/div>/, '') : base,
-    ),
+  () => {
+    // The filter changes visibility without discarding a field choice.
+    // A supplier update invalidates the revised field only.
+    return enrichmentDesk(state, interactions.get('clay'))
+  },
 )
 
 adapt(

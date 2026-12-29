@@ -486,6 +486,12 @@ Open `index.html#airtable`. Rename Valley to Orbit and select #31. Turn on **In 
 
 打开 `index.html#airtable`，把 Valley 改名为 Orbit，选中 #31。开启 **In review only** 并批准 #31。在画廊用 **Locate in grid** 回表格定位，撤销批准后确认 #32 仍为草稿。再模拟一次阶段变更被拒并重试。
 
+## Clay · Keep the city and review a changed headcount
+
+Open `index.html#clay`, choose **Conflicts only** and keep Porto. Use **Update supplier**. Verify that only the headcount needs review. Choose 38, simulate a failed merge and retry. Check both sources on the receipt.
+
+打开 `index.html#clay`，选择 **Conflicts only** 并保留 Porto。点 **Update supplier**，确认仅需复核人数。选择 38，模拟合并失败后重试，在结果中核实两个字段的来源。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -498,6 +504,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run clay:check` | Export `dist/clay_design.html` and `dist/clay_design_ux.html`. Check conflict filtering, changed supplier values and merge recovery. |
 | `npm run airtable:check` | Export `dist/airtable_design.html` and `dist/airtable_design_ux.html`. Check same-name stories, hidden selection, draft recovery and rejected approval. |
 | `npm run zapier:check` | Export `dist/zapier_design.html` and `dist/zapier_design_ux.html`. Check field and sample changes, failed mappings, focus and notification gates. |
 | `npm run todoist:check` | Export `dist/todoist_design.html` and `dist/todoist_design_ux.html`. Check weekday choices, preserved titles, completion and draft-safe undo. |

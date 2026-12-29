@@ -4,6 +4,8 @@
 
 ### Added
 
+- Review Clay enrichment one field at a time and preserve independent decisions across supplier changes and failed merges.
+
 - Edit Airtable stories across grid and gallery layouts, recover filtered selections and retry rejected approvals by record ID.
 
 - Trace Zapier field dependencies and retest a mapping with two form samples before previewing a local notification.
