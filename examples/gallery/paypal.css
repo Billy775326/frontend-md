@@ -1,0 +1,69 @@
+#scene .work.pp-requests,#scene[data-kind][data-mode] .work.pp-requests {
+  --pp-type:"PayPal Pro",Arial,sans-serif;width:100%;max-width:none;background:white;display:block;color:black;
+  font:500 17px/1.4 var(--pp-type);text-align:left;overflow-wrap:anywhere;padding:0;margin:0
+}
+#scene .pp-requests * {box-sizing:border-box;min-width:0}
+#scene .pp-width,#scene .pp-requests .brandbar {width:91%;max-width:1140px;margin:auto}
+#scene .pp-requests :is(.brandbar,.pp-title,.pp-pick,.pp-actions,.pp-id) {display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#scene .pp-requests .brandbar {padding:16px 0;min-height:78px;border:0;background:white;color:black}
+#scene .pp-requests .brandbar:before {display:none}
+#scene .pp-requests .brandbar strong {font:italic 900 32px/1 var(--pp-type);letter-spacing:-.06em}
+#scene .pp-band {background:#60cdff}
+#scene .pp-band>.pp-width {display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;padding:56px 0}
+#scene .pp-requests h2,#scene .pp-requests h3,#scene .pp-requests h4 {font:900 clamp(58px,8cqi,96px)/.98 var(--pp-type);color:black;margin:20px 0 36px;letter-spacing:-.045em}
+#scene .pp-requests h3,#scene .pp-requests h4 {font-size:clamp(28px,3cqi,40px);line-height:1.04;margin:0}
+#scene .pp-requests p {color:inherit;font:500 18px/1.4 var(--pp-type);margin:8px 0 0}
+#scene .pp-requests .pp-pick,#scene .pp-requests .pp-actions {justify-content:start;gap:12px}
+#scene .pp-requests button,#brief.paypal-notes button {font:700 17px/1.2 "PayPal Pro",Arial,sans-serif;letter-spacing:-.015em;background:white;color:black;border:3px solid black;border-radius:32px;padding:12px 26px;margin:0;min-height:48px;max-width:100%;cursor:pointer;box-shadow:none}
+#scene .pp-requests :is(.pp-primary,[aria-pressed=true],[aria-expanded=true]),#brief.paypal-notes button {color:white;background:black}
+#scene .pp-requests .pp-stub {border-radius:32px;background:white;padding:28px 32px;position:relative}
+#scene .pp-stub svg {position:absolute;right:7%;width:22%;top:27%;color:#002991}
+#scene .pp-requests .pp-id {font-size:20px}
+#scene .pp-id span {font-weight:bold;font-size:15px;padding:4px 10px;background:#ffd140;color:#001c64;border-radius:8px}
+#scene .pp-owner {width:72%;margin:28px 0}
+#scene .pp-keep {white-space:nowrap}
+#scene .pp-amount {font:900 clamp(50px,6cqi,80px)/1 var(--pp-type);letter-spacing:-.045em;border-top:2px dashed #929496;padding-top:22px}
+#scene .pp-amount span {font-size:.46em;letter-spacing:0}
+#scene .pp-check {padding:36px 0 48px}
+#scene .pp-requests .decision-note {margin:24px 0 0;border:none;border-radius:16px;padding:16px 22px;background:#f0f2f9;color:#001c64;font:700 20px/1.35 var(--pp-type)}
+#scene #pp-evidence {padding:28px;background:#002991;color:white;border-radius:24px;margin:16px 0}
+#scene #pp-evidence h4 {color:white;font-size:30px}
+#scene .pp-fields {margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#scene .pp-fields span {font-size:15px}
+#scene .pp-fields strong {display:block;font-size:21px;line-height:1.3;margin:4px 0}
+#scene .pp-fields span:last-child {color:#60cdff;font-weight:700}
+#scene .pp-requests .pp-actions {margin-top:24px}
+#scene .pp-actions span {color:#545d68}
+#scene .pp-requests dialog,#brief.paypal-notes {border:none;border-radius:24px;width:min(92vw,520px);padding:30px;font:500 17px/1.4 "PayPal Pro",Arial,sans-serif;color:black;background:white}
+#scene .pp-requests dialog>strong {display:block;margin:16px 0;font-size:32px}
+#scene .pp-requests dialog::backdrop {background:#001c6477}
+#scene .pp-requests button[data-change] {display:block;margin-top:24px;border:0;background:#f0f2f9;color:#001c64;font-size:16px}
+#scene .pp-requests button:hover,#brief.paypal-notes button:hover {border-color:#002991;box-shadow:0 0 0 2px white,0 0 0 4px #002991}
+#scene .pp-requests button:focus-visible,#brief.paypal-notes button:focus-visible {outline:3px solid #002991;outline-offset:4px}
+#scene .pp-requests button:active,#brief.paypal-notes button:active {transform:scale(.97)}
+@container (max-width:940px) {
+  #scene .pp-band>.pp-width {gap:24px;padding:36px 0}
+  #scene .pp-requests button {padding-inline:16px}
+  #scene .pp-requests .pp-stub {padding:24px}
+  #scene .pp-fields {grid-template-columns:repeat(2,1fr)}
+}
+@container (max-width:760px) {
+  #scene .pp-band>.pp-width {grid-template-columns:1fr;padding:24px 0}
+  #scene .pp-width {max-width:540px}
+  #scene .pp-requests h2 {font-size:clamp(36px,8.5cqi,54px);margin:12px 0 22px}
+  #scene .pp-check {padding:28px 0}
+  #scene .pp-requests .brandbar {min-height:68px;gap:8px}
+  #scene .pp-requests .brandbar strong {font-size:26px}
+  #scene .pp-requests button {font-size:16px;padding-inline:14px}
+  #scene .pp-owner {margin:18px 0}
+  #scene .pp-stub svg {max-width:78px}
+}
+@container (max-width:430px) {
+  #scene .pp-requests .pp-stub,#scene #pp-evidence,#scene .pp-requests dialog {padding:20px}
+  #scene .pp-requests .pp-pick {gap:8px}
+  #scene .pp-requests .pp-pick button {padding-inline:10px;flex:auto}
+  #scene .pp-fields {grid-template-columns:1fr}
+  #scene .pp-fields div {border-top:1px solid #ffffff66;padding-top:8px}
+  #scene .pp-fields strong {font-size:18px}
+  #scene .pp-requests .decision-note {font-size:18px;padding:16px}
+}

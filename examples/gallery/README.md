@@ -570,6 +570,12 @@ Open `index.html#nerdwallet`. Show the calculation and switch from one month to 
 
 打开 `index.html#nerdwallet`。展开算式，从一个月切换到全年。选择三人并取消导出可见同价。改为一人且包含导出，再比较两个周期。保持明细展开，模拟 B 缺价并恢复。
 
+## PayPal · Find the train request
+
+Open `index.html#paypal`. Compare #91 with the saved trip and open review. Follow the link to #92, cancel and reopen review. Simulate withdrawal, switch away and back, then reload. Restore the sample and try saving and undoing the local review.
+
+打开 `index.html#paypal`。对照行程记录复核 91 号，转到 92 号，取消再打开。模拟撤回，切走再返回后重新加载。恢复样例，试着保存并撤销本地复核。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -582,6 +588,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run paypal:check` | Export `dist/paypal_design.html` and `dist/paypal_design_ux.html`. Check same-amount requests, field matches, cancellation focus, withdrawal and undo by ID. |
 | `npm run nerdwallet:check` | Export `dist/nerdwallet_design.html` and `dist/nerdwallet_design_ux.html`. Check period changes, ties, cost reversals, one-time charges and recovery from a missing base rate. |
 | `npm run mercury:check` | Export `dist/mercury_design.html` and `dist/mercury_design_ux.html`. Check source crops, draft retention, correction failure, retry and undo against the unchanged invoice. |
 | `npm run mastercard:check` | Export `dist/mastercard_design.html` and `dist/mastercard_design_ux.html`. Check exclusions, inclusive dates, comparison visibility, guide focus and retries for individual trips. |

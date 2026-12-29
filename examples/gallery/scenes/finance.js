@@ -88,16 +88,16 @@ demo(
   },
 )
 
-demo('paypal', 'Requests for $48', 'Request 92', 'Rina Patel', (s) =>
-  inset(
-    tabs(s, 'Request 91', 'Request 92'),
-    box(
-      label('Requested by'),
-      heading(s ? 'Rina Patel' : 'Evan Park'),
-      lead('48.00 USD'),
-      label(s ? '#92 · Train tickets' : '#91 · Studio supplies'),
-    ),
-  ),
+demo(
+  'paypal',
+  'Requests for $48',
+  'Request 92',
+  'Rina Patel',
+  (step, ux) => {
+    if (ux) return ''
+
+    return requestReview(state, null)
+  },
 )
 
 demo('ramp', 'Missing receipts', 'Retry hotel', 'Hotel receipt attached', (s) =>

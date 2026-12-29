@@ -4,6 +4,8 @@
 
 ### Added
 
+- Check equal PayPal requests against a sample trip, cancel or undo a local review and discard previous matches when a request is withdrawn.
+
 - Compare NerdWallet sample team plans for one month or a year with shared seat counts, an optional one-time export and an itemized cost difference.
 
 - Review a fictional Mercury invoice by field, magnify the first character and retry or undo a correction while preserving the original scan.

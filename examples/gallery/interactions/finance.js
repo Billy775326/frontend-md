@@ -131,18 +131,18 @@ adapt(
   'Verify requester',
   'Close verification',
   'Evan Park · #91',
-  (step, active, control, base) =>
-    stack(
-      control,
-      active
-        ? inset(
-            tabs(step, 'Request 91', 'Request 92'),
-            heading(step ? 'Rina Patel · #92' : 'Evan Park · #91'),
-            lead('48.00 USD'),
-            tag(step ? 'Train tickets' : 'Studio supplies'),
-          )
-        : base,
-    ),
+  () => {
+    // Recompute the evidence for the selected ID every time.
+    // The previous request may have the same amount.
+    const { action, undo } = interactions.get('paypal')
+
+    const labels = {
+      action,
+      undo,
+    }
+
+    return requestReview(state, labels)
+  },
 )
 
 adapt(

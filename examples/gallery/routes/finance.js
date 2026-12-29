@@ -74,7 +74,7 @@ route('paypal', {
   exercise: '先核对 91 的请求人，切到 92 找出车票，再回到原请求。',
   steps: [['Verify requester'], ['Request 92', 'Rina Patel'], ['Request 91', 'Evan Park']],
   first: true,
-  render: () => trail('Request 92', 'Rina Patel', 'Train tickets', 1),
+  render: () => '',
 })
 
 route('ramp', {
