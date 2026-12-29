@@ -4,7 +4,7 @@ route('arc', {
   exercise: '跳到六月生效日，展开导出步骤，回到四月重读通知。',
   steps: [['Jump to June'], ['Show export steps', 'Open Settings'], ['Close steps'], ['Back to April']],
   first: true,
-  render: () => trail('April notice', 'June 30', 'Migration', 1),
+  render: () => '',
 })
 
 route('basecamp', {

@@ -5,12 +5,12 @@ adapt(
   'Show export steps',
   'Close steps',
   '1 · Open Settings',
-  (step, active, control, base) =>
-    inset(
-      base,
-      control,
-      active && quote(...['1 · Open Settings', '2 · Choose Library', '3 · Export saved pages'].map(label)),
-    ),
+  () => {
+    const labels = interactions.get('arc')
+
+    // Keep export progress outside the chosen milestone.
+    return readerLetter(state, labels)
+  },
 )
 
 adapt(

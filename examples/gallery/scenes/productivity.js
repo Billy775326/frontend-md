@@ -1,14 +1,14 @@
-demo('arc', 'A letter to our readers', 'Jump to June', 'June 30', (s) =>
-  inset(
-    lead('Our old reading room is closing. Your saved pages can travel with you.'),
-    row(tag('April · Notice'), flip(s, 'Jump to June', 'Back to April')),
-    s
-      ? quote(
-          heading('June 30 · Migration deadline'),
-          'Export your list from Settings → Library before the archive closes.',
-        )
-      : label('April 8 · Service announcement'),
-  ),
+demo(
+  'arc',
+  'A letter to our readers',
+  'Jump to June',
+  'June 30',
+  (step, ux) => {
+    // The signed announcement and both dated entries belong to
+    // the letter in either edition.
+    if (ux) return ''
+    return readerLetter(state, null)
+  },
 )
 
 demo('basecamp', 'Weekly check-ins', 'Reply to May 1', 'May 1 · Answered', (s) =>

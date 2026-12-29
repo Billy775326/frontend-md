@@ -1,0 +1,61 @@
+#scene .work.ar-letter,#scene[data-kind][data-mode] .work.ar-letter {
+  --serif:"Exposure VAR",Georgia,serif;--sans:"ABC Oracle",Arial,sans-serif;
+  margin:0;padding:0;background:white;color:#0b0b0b;display:block;text-align:left;
+  font:400 17px/1.55 var(--sans);width:100%;max-width:none;overflow-wrap:anywhere
+}
+#scene .ar-letter * {box-sizing:border-box;min-width:0}
+#scene .ar-letter .brandbar {display:flex;align-items:center;gap:12px;justify-content:space-between;margin:0;background:#0b0b0b;color:white;padding:16px max(5%,(100% - 1069px)/2);border:0}
+#scene .ar-letter .brandbar:before {display:none}
+#scene .ar-letter .brandbar strong {font:500 24px/1.1 var(--serif);letter-spacing:-.04em}
+#scene .ar-ink {position:relative;background:#0b0b0b;padding:8px 0 32px;overflow:hidden;color:white}
+#scene .ar-ink svg {display:block;width:min(95%,1100px);margin:auto}
+#scene .ar-ink:after {content:"";height:20px;background:radial-gradient(circle at 50% 100%,white 15px,transparent 16px) 0 0/32px 20px repeat-x;position:absolute;inset:auto 0 -1px}
+#scene .ar-copy {max-width:660px;width:90%;margin:64px auto 88px}
+#scene .ar-copy span {display:block;text-align:center;font-size:15px;color:#606060}
+#scene .ar-letter :is(h2,h3,h4) {font:500 clamp(40px,6cqi,68px)/1.1 var(--serif);letter-spacing:-.055em;color:black;margin:16px 0 32px;text-align:center}
+#scene .ar-letter p {font:400 19px/1.5 var(--sans);letter-spacing:-.015em;margin:0 0 16px;color:#262626}
+#scene .ar-by {margin-top:24px;font-size:16px}
+#scene .ar-by i {font:italic 24px/1.5 var(--serif);letter-spacing:-.035em}
+#scene .ar-dates {width:90%;max-width:1069px;margin:auto;display:grid;grid-template-columns:2fr 3fr;gap:48px;padding-bottom:72px}
+#scene .ar-letter h3 {text-align:left;font-size:clamp(32px,4cqi,46px);margin:0 0 24px}
+#scene .ar-entry {position:relative;padding-left:40px;border-left:1px solid #d2d2d2}
+#scene .ar-entry:before {content:"";position:absolute;left:-6px;top:11px;width:11px;height:11px;background:#0b0b0b;border-radius:50%}
+#scene .ar-milestone b {font:500 28px/1.25 var(--serif);letter-spacing:-.03em}
+#scene .ar-entry p {font-size:17px;margin:8px 0 16px}
+#scene .ar-path {font:500 16px/1.5 var(--sans);margin:24px 0 12px}
+#scene .ar-letter button,#brief.arc-notes button {min-height:48px;padding:12px 22px;margin:0;font:500 16px/1.4 "ABC Oracle",Arial,sans-serif;letter-spacing:-.01em;background:white;border:1px solid #0b0b0b;border-radius:12px;box-shadow:none;cursor:pointer;color:black;text-align:center;scroll-margin-block:100px 24px}
+#scene .ar-letter button:is([data-date],[data-file],[data-prepare],[data-view]) {background:#282828;border-color:#282828;color:white;border-radius:99px}
+#scene .ar-letter button:hover,#brief.arc-notes button:hover {background:#e3e3e3;color:black}
+#scene .ar-letter button:active,#brief.arc-notes button:active {background:#ccc;color:black}
+#scene .ar-letter button:focus-visible,#brief.arc-notes button:focus-visible {outline:2px solid black;outline-offset:3px}
+#scene .ar-letter .brandbar button:focus-visible {outline-color:white}
+#scene .ar-letter button[aria-expanded=true],#scene .ar-letter [data-test][aria-pressed=true] {background:#0b0b0b;color:white}
+#scene .ar-entry pre {margin:16px 0 0;background:none;border:0;border-radius:0;white-space:pre-wrap;padding:0;font:400 15px/1.5 var(--sans);color:#555}
+#scene .ar-library {margin-top:20px;padding:24px 0 0;border-top:1px solid #e3e3e3}
+#scene .ar-letter h4 {text-align:left;margin:24px 0 12px;font:600 18px/1.3 var(--sans);letter-spacing:-.025em}
+#scene .ar-letter h4:first-child {margin-top:0}
+#scene .ar-options,#scene .ar-actions {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#scene .ar-options {gap:4px;padding:4px;border-radius:26px;background:#f4f4f4;width:fit-content}
+#scene .ar-options button {border-color:transparent;border-radius:22px;background:none;padding:9px 16px;min-height:44px;flex:auto}
+#scene .ar-options button[aria-pressed=true] {background:white;box-shadow:0 2px 6px #0002; font-weight:600}
+#scene .ar-actions {margin-top:12px}
+#scene .ar-letter [role=alert] {padding-left:12px;border-left:3px solid black;font-weight:600}
+#scene .ar-signoff {border-top:1px solid #e3e3e3;text-align:center;padding:24px;font-size:14px;color:#606060}
+#brief.arc-notes {background:white;color:black;border-radius:20px;border:1px solid #d2d2d2;font:400 16px/1.5 Arial,sans-serif}
+#brief.arc-notes h2 {font:500 30px/1.2 Georgia,serif}
+@container (max-width:760px) {
+  #scene .ar-ink svg {width:700px;max-width:none;position:relative;left:50%;transform:translateX(-50%)}
+  #scene .ar-copy {margin:40px auto 56px}
+  #scene .ar-letter .brandbar button {padding:10px 14px;font-size:14px}
+  #scene .ar-letter .brandbar strong {font-size:20px}
+  #scene .ar-dates {grid-template-columns:1fr;gap:24px}
+  #scene .ar-entry {padding-left:18px}
+  #scene .ar-letter p {font-size:17px}
+  #scene .ar-options button {padding-inline:10px;font-size:14px}
+}
+#scene .ar-copy,#scene .ar-dates {scroll-margin-top:104px}
+#scene .ar-copy [data-date] {display:block;margin:12px auto 24px}
+#scene .ar-letter button:is([data-view],[data-date],[data-prepare],[data-file]):hover {background:#444;color:white}
+#scene .ar-letter button:is([data-view],[data-date],[data-prepare],[data-file]):active {background:black;color:white}
+#scene .ar-letter button:is([aria-expanded=true],[aria-pressed=true]):hover {box-shadow:inset 0 0 0 2px #999}
+#scene .ar-letter button:is([aria-expanded=true],[aria-pressed=true]):active {background:#ccc;color:black}

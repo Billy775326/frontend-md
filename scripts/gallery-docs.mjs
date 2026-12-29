@@ -81,6 +81,7 @@ const renderers = new Map([
   ['sentry', 'incidentQueue'],
   ['snowflake', 'warehouseUsage'],
   ['supabase', 'memberTable'],
+  ['arc', 'readerLetter'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

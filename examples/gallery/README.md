@@ -384,6 +384,12 @@ Open `index.html#supabase`. Review #7 and reverse the table. Draft a change to #
 
 打开 `index.html#supabase`。核对 #7 后反转排序。给 #8 写入草稿再回到 #7。模拟他人编辑，比较最新值，重新核对并保存。确认 #8 的已存城市仍为 Tokyo，草稿也还在。
 
+## Arc · Check an exported reading list
+
+Open `index.html#arc`. Jump to June and open the export steps. Select Field notes, fail the next export and retry from April. Download the JSON and check its two sample links before confirming.
+
+打开 `index.html#arc`。跳到六月并展开导出步骤。选中 Field notes，模拟失败并回到四月重试。下载 JSON，打开核对两条模拟链接后再确认。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -396,6 +402,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run arc:check` | Export `dist/arc_design.html` and `dist/arc_design_ux.html`. Verify date navigation, folder retention, retry, JSON file contents and confirmation. |
 | `npm run supabase:check` | Export `dist/supabase_design.html` and `dist/supabase_design_ux.html`. Verify draft ownership, sorting, filtering, conflict recovery and single-row saves. |
 | `npm run snowflake:check` | Export `dist/snowflake_design.html` and `dist/snowflake_design_ux.html`. Verify all job shares, daily totals, offset recovery and keyboard navigation. |
 | `npm run sentry:check` | Export `dist/sentry_design.html` and `dist/sentry_design_ux.html`. Check independent scales, sorting, historical stacks and event ownership after a split. |

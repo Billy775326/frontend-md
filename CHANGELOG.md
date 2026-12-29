@@ -4,6 +4,8 @@
 
 ### Added
 
+- The Arc-inspired transition letter for a fictional library now exports two local sample collections. Its UX version keeps the selected folder and separates download requests from reader confirmation.
+
 - Supabase now keeps city drafts by member ID through sorting and filtering. Version conflicts preserve the input and require a new review before saving in the UX example.
 
 - Snowflake now reconciles four sample jobs across midnight. Its UX example recalculates daily totals in UTC and UTC+08 while retaining the selected job.

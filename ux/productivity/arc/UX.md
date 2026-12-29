@@ -20,11 +20,11 @@ After **Show export steps** look for `Open Settings`.
 
 ## Transfer and evaluation · 迁移与验证
 
-In a service migration separate the notice date from cutover. Ask when access ends and where export starts.
+Ask readers for the cutoff, where to start and whether their file has been checked. Confusing April with closure or a download request with an inspected copy would challenge the design. 请读者说明截止时刻、导出入口以及文件是否已核对。若将四月当成关闭日期或把发起下载当成已核对，需要调整。
 
 ## Control choice and limits · 控件与适用边界
 
-[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Place migration directly on the dated milestone below the signed letter. An expired route should lead to current instructions with its old date intact.
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Place migration directly on the dated milestone below the signed letter. An expired route should lead to current instructions with its old date intact. See [notice and export states](https://github.com/Billy775326/frontend-md/blob/main/ux/productivity/arc/DESIGN.md).
 
 迁移入口紧邻生效时间，过期指引保留日期并转向现行说明。
 
@@ -43,6 +43,22 @@ Turn the migration paragraph into a small export checklist. Keep its progress vi
 Keep the effective date beside the export link. On failure retain the selected collection and offer another export. A request alone cannot be labeled as a completed backup.
 
 **交互取舍**　把迁移步骤放在信件时间线里，切到截止日期时保留导出路径。
+
+## Notice, deadline and backup · 通知、截止与备份
+
+1. Separate the April notice from the June cutoff. Jump directly to the effective date and show Settings → Library → Export nearby. Returning to April preserves export progress.
+2. The expanded steps keep the collection and its link count together. Switching collections clears preparation and verification for the previous selection. Escape closes the steps and restores focus.
+3. On preparation failure, keep the selected folder and offer Retry export. Generate the sample JSON locally with titles and placeholder URLs. No article text or real reading history is included.
+4. Show a download request separately from a confirmed check. Only the reader can confirm the count after opening the file. Support undo and clear confirmation on another download.
+
+### 中文操作规则
+
+1. 将四月通知与六月截止时间分开。直达生效日期后，就近显示设置、资料库和导出路径。回到四月时保留进度。
+2. 展开步骤时并列展示收藏夹和链接数。更换收藏夹时清除上一份文件的生成与核对状态。Escape 关闭步骤并恢复焦点。
+3. 生成失败时保留所选文件夹并提供重试。仅在本地生成包含标题与示例网址的 JSON，不含文章原文或真实阅读记录。
+4. 区分请求下载与完成核对。读者打开文件后可自行确认数量，支持撤销，再次下载时清除确认。
+
+[Example · 示例实现](../../../examples/gallery/arc.js) · [Browser checks · 浏览器验证](../../../tests/arc.mjs)
 
 ## Acceptance
 
