@@ -96,7 +96,7 @@ route('notion', {
   exercise: '先预览层级，缩进发布计划，再撤销，核对子项顺序。',
   steps: [['Preview hierarchy'], ['Indent launch', 'Applied'], ['Undo indent']],
   first: true,
-  render: () => trail('Planning', 'Launch', '2 child blocks', 1),
+  render: () => '',
 })
 
 route('resend', {

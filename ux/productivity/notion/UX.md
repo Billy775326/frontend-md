@@ -20,11 +20,13 @@ After **Indent launch** look for `Applied`.
 
 ## Transfer and evaluation · 迁移与验证
 
-In a file tree preserve descendants and their relative paths. Ask which items moved and which stayed at root.
+Ask a handbook editor to update a rollout date after moving Launch, then undo just the indent. Check for missing notes, reordered children and lost edits. For a file tree with multiple potential parents, test a destination picker with the descendants excluded.
+
+请手册编辑者在移动发布计划后修改日期，再只撤销缩进。检查子块缺失、顺序变化与内容丢失。若文件树有多个候选父级，另测排除子孙节点的目标选择器。
 
 ## Control choice and limits · 控件与适用边界
 
-[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Show the destination parent beside a moving block. For a nested document, prevent choosing one of its descendants as the new parent.
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Show the destination parent beside a moving block. For a nested document, prevent choosing one of its descendants as the new parent. See [outline states](https://github.com/Billy775326/frontend-md/blob/main/ux/productivity/notion/DESIGN.md).
 
 移动时预览目标父级，禁止把块移入自己的子树。
 
@@ -43,6 +45,22 @@ Preview the entire subtree before changing indentation. Show the resulting path 
 Prevent nesting a block inside itself or its descendants. Keep focus on the moved block and make its new depth audible. Limit visual indentation on narrow screens.
 
 **交互取舍**　缩进前预览整棵子树，改变层级时保留两个子块，撤销后回原位置。
+
+## Change the parent without rolling back edits · 仅改变父级
+
+1. Keep Launch and its two child notes together. In this example the only destinations are the handbook root and Planning. The UX preview shows the ordered checklist and current completion states without changing the document.
+2. Indenting expands Planning and focuses Launch. Announce the new level and keep Launch’s own disclosure state. Undo restores the original sibling position without rolling back any text or checks.
+3. Lock Planning to prevent either hierarchy change. Keep content editable, explain the lock, and check it for shortcuts too. Unlocking preserves the proposed hierarchy and does not commit it.
+4. On Launch controls use Ctrl or Command with the right bracket to indent and the left bracket to undo. Leave text editing shortcuts alone. Escape outside the editors closes an open preview and restores its trigger.
+
+### 中文操作规则
+
+1. 发布计划与两个子块作为整体。示例仅允许根目录和规划作为父级。体验版预览列出子块顺序及完成状态，不改动文档。
+2. 缩进后展开规划并聚焦发布计划。播报新层级，保留发布计划自身的折叠状态。撤销只恢复原同级位置，保留文字与勾选。
+3. 锁定规划后阻止两个方向的层级变化。保留内容编辑与锁定原因，快捷键也检查锁定状态。解锁后保留预览，不自动应用。
+4. 在发布计划的控件上，用 Ctrl 或 Command 加右方括号缩进、加左方括号撤销。保留文本编辑快捷键。在编辑框外按 Escape 关闭预览并归还焦点。
+
+[Example · 示例实现](../../../examples/gallery/notion.js) · [Browser checks · 浏览器验证](../../../tests/notion.mjs)
 
 ## Acceptance
 

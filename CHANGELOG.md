@@ -4,6 +4,8 @@
 
 ### Added
 
+- Move a Notion handbook section with editable child notes, check its proposed hierarchy and undo indentation while preserving subsequent edits.
+
 - Edit monday.com release statuses in place. Track saved progress while another row is being edited and retry a rejected Preview change without reverting Copy.
 
 - Try Mintlify document limits in JavaScript and Python with locally generated responses, last-valid examples and a manual copy fallback.

@@ -149,12 +149,12 @@ adapt(
   'Preview hierarchy',
   'Close hierarchy',
   'Planning / Launch',
-  (step, active, control, base) =>
-    stack(
-      row(control, active && tag(step ? 'Applied' : 'Proposed')),
-      active && code('Planning / Launch\n  01 Checklist\n  02 Rollout dates'),
-      base,
-    ),
+  () => {
+    const labels = interactions.get('notion')
+    return handbookOutline(
+      state, labels,
+    )
+  },
 )
 
 adapt(

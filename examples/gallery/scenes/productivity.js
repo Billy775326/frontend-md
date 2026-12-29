@@ -117,17 +117,17 @@ demo(
   },
 )
 
-demo('notion', 'Project handbook', 'Indent launch', 'Nested under planning', (s) =>
-  inset(
-    heading('01   Planning'),
-    s
-      ? quote(heading('↳ Launch'), quote('Checklist', 'Rollout dates'))
-      : stack(heading('02   Launch'), quote('Checklist', 'Rollout dates')),
-    row(
-      flip(s, 'Indent launch', 'Undo indent'),
-      label(s ? 'Nested under planning' : 'Two top-level sections'),
-    ),
-  ),
+demo(
+  'notion',
+  'Project handbook',
+  'Indent launch',
+  'Nested under planning',
+  (step, ux) => {
+    if (ux) return ''
+    return handbookOutline(
+      state, null,
+    )
+  },
 )
 
 demo('resend', 'Delivery events', 'Retry failed recipient', 'Attempt 2 queued', (s) =>
