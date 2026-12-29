@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['loom', {render:'walkthroughPlayer', bind:'bindWalkthroughPlayer', title:'Walkthrough feedback · Loom', back:'Back to player'}],
   ['intercom', {render:'supportDesk', bind:'bindSupportDesk', title:'Shipping inbox · Intercom', back:'Back to case'}],
   ['gitbook', {render:'versionGuide', bind:'bindVersionGuide', title:'Developer guide · GitBook', back:'Back to guide'}],
   ['gamma', {render:'deckEditor', bind:'bindDeckEditor', title:'Product story · Gamma', back:'Back to deck'}],

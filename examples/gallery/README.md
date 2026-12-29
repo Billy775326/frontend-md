@@ -426,6 +426,12 @@ Open `index.html#linear.app`. Choose **Match task names**, fail the next save on
 
 打开 `index.html#linear.app`，选择 **Match task names**，让 #3 下次保存失败并切到 #2。返回重试 #3。选择 **Running only** 与 **Finish sample run**。从空结果清除筛选，核对两条任务的审阅状态。
 
+## Loom · Check a comment timestamp
+
+Open `index.html#loom`. Pin 00:16 in the UX edition and seek to 01:10. Choose **Fail next post**, post and retry. Open the posted timestamp to return to the original frame.
+
+打开 `index.html#loom`，在体验版锁定 00:16，跳到 01:10。选择 **Fail next post** 后发布并重试。打开已发布评论的时间，核对原始画面。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -438,6 +444,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run loom:check` | Export `dist/loom_design.html` and `dist/loom_design_ux.html`. Exercise playback, pointer and keyboard seeks, locking, retiming, failed posting and timestamp navigation. |
 | `npm run linear:check` | Export `dist/linear.app_design.html` and `dist/linear.app_design_ux.html`. Check same-name selection, failed reviews and undo, empty filters and keyboard return from the inspector. |
 | `npm run intercom:check` | Export `dist/intercom_design.html` and `dist/intercom_design_ux.html`. Check both cases, private and public drafts, preview isolation, recipient changes, retry and undo. |
 | `npm run gitbook:check` | Export `dist/gitbook_design.html` and `dist/gitbook_design_ux.html`. Check version-scoped examples, topic filtering, empty results, Escape order and return to a weekly schedule. |

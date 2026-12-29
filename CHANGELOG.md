@@ -4,6 +4,8 @@
 
 ### Added
 
+- Play a simulated Loom walkthrough offline and leave comments at their original time. The UX edition adds a timeline marker, a timestamp lock and explicit retiming.
+
 - Review Linear monitoring plans in two offline pages, retry failed changes by task ID and recover an empty running queue without changing human review decisions.
 
 - Review an Intercom support transfer across two local shipping cases with separate private summaries and unsent replies. The UX edition isolates customer preview and rechecks recipients.

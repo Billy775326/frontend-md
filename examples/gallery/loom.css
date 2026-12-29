@@ -1,0 +1,72 @@
+#scene .work.lo-room,#scene[data-mode][data-kind] .work.lo-room {
+  --lo-text:"Charlie Text",Arial,sans-serif;--lo-title:"Charlie Display",Arial,sans-serif;
+  display:block;width:100%;max-width:none;padding:0;margin:0;background:white;color:#292a2e;
+  font:400 16px/1.5 var(--lo-text);text-align:left;overflow-wrap:anywhere
+}
+#scene .lo-room * {box-sizing:border-box;min-width:0}
+#scene .lo-room :is(.brandbar,.lo-row,.lo-foot,.lo-browser) {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#scene .lo-room .brandbar {background:white;color:#292a2e;border:0;border-bottom:1px solid #e4e2e7;margin:auto;padding:16px 4%;justify-content:space-between}
+#scene .lo-room .brandbar:before {display:none}
+#scene .lo-room .brandbar strong {display:flex;align-items:center;gap:8px;font:700 33px/1 var(--lo-title);letter-spacing:-.045em}
+#scene .lo-room .brandbar i {width:32px;height:32px;background:repeating-conic-gradient(#1868db 0deg 18deg,transparent 18deg 30deg);border-radius:50%;mask:radial-gradient(transparent 21%,black 22%)}
+#scene .lo-page {width:92%;max-width:1200px;margin:auto;padding:32px 0 40px}
+#scene .lo-room h2 {font:700 clamp(32px,4.3cqi,54px)/1.08 var(--lo-title);margin:0;letter-spacing:-.035em;color:#292a2e}
+#scene .lo-room h3 {font:700 26px/1.2 var(--lo-title);letter-spacing:-.02em;margin:0;color:#292a2e}
+#scene .lo-room p,#scene .lo-room .lo-comments .decision-note {margin:12px 0;color:#515968;background:none;border:0;padding:0;font:400 15px/1.5 var(--lo-text)}
+#scene .lo-body {margin-top:24px;display:grid;grid-template-columns:1.85fr 1fr;align-items:start;gap:24px}
+#scene .lo-room .lo-media {background:#1f1f21;border-radius:32px;overflow:hidden}
+#scene .lo-stage {background:linear-gradient(130deg,#e9f2fe,#4d8ced);padding:8%}
+#scene .lo-stage[data-part=Review] {background:linear-gradient(130deg,#f8eefe,#c38fe9)}
+#scene .lo-stage[data-part=Introduction] {background:linear-gradient(130deg,#e9f2fe,#b0edda)}
+#scene .lo-screen {background:white;box-shadow:0 16px 34px #183a6926;position:relative;border-radius:16px}
+#scene .lo-room .lo-browser {padding:12px 18px;border-bottom:1px solid #e4e2e7;gap:5px;font-size:13px}
+#scene .lo-browser i {width:9px;height:9px;border-radius:50%;background:#d9dce3}
+#scene .lo-browser i:last-child {margin-right:12px}
+#scene .lo-document {display:grid;grid-template-columns:1fr 1.15fr;gap:6%;align-items:center;padding:8% 6%;min-height:240px}
+#scene .lo-document svg {width:100%;display:block}
+#scene .lo-document small {color:#175fc6;font:600 14px/1.4 var(--lo-text);margin-bottom:8px;display:block}
+#scene .lo-document p {margin-bottom:0}
+#scene .lo-pointer {position:absolute;color:#1f1f21;font-size:24px;transform:rotate(-130deg);filter:drop-shadow(0 0 2px white)}
+#scene .lo-controls {padding:22px 24px;color:white;font-size:15px;font-variant-numeric:tabular-nums}
+#scene .lo-room button,#brief.loom-notes button {border-radius:99px;background:white;color:#124da5;border:1px solid #a3c6f7;margin:0;padding:10px 16px;font:600 14px/1.4 "Charlie Text",Arial,sans-serif;min-height:44px;letter-spacing:0;cursor:pointer;box-shadow:none;scroll-margin-block:96px 20px}
+#scene .lo-room .lo-controls button {background:#2b2c2f;color:white;border-color:#676d78}
+#scene .lo-room .lo-primary,#scene .lo-room button[aria-pressed=true],#scene .lo-room button[data-play] {background:#1868db;color:white;border-color:transparent}
+#scene .lo-room button:enabled:hover,#brief.loom-notes button:hover {box-shadow:0 0 0 3px #87b9ff}
+#scene .lo-room button:enabled:active,#brief.loom-notes button:active {transform:translateY(1px) scale(.98)}
+#scene .lo-room button:disabled {background:#e4e2e7;color:#555967;border-color:transparent;cursor:default}
+#scene .lo-room .lo-controls button:disabled {background:#2b2c2f;color:#acb0be;border-color:transparent}
+#scene .lo-room :is(input,button,textarea):focus-visible,#brief.loom-notes button:focus-visible {outline:3px solid #1868db;outline-offset:3px}
+#scene .lo-room .lo-controls :focus-visible {outline-color:#96beff}
+#scene .lo-track {position:relative;margin:10px 8px 4px}
+#scene .lo-track i {position:absolute;height:12px;width:12px;top:0;transform:translateX(-50%) rotate(45deg);background:#e9c0ff;pointer-events:none}
+#scene .lo-room input[type=range] {appearance:none;display:block;height:44px;background:transparent;width:100%;padding:0;border:0;cursor:pointer;margin:0;box-shadow:none;scroll-margin:100px}
+#scene .lo-room input::-webkit-slider-runnable-track {border-radius:8px;height:6px;background:linear-gradient(to right,#74afff var(--progress),#777984 var(--progress))}
+#scene .lo-room input::-webkit-slider-thumb {appearance:none;background:white;width:18px;height:18px;margin-top:-6px;border-radius:50%}
+#scene .lo-room input::-moz-range-track {height:6px;background:#777984}
+#scene .lo-room input::-moz-range-progress {background:#74afff}
+#scene .lo-room input::-moz-range-thumb {background:white;border-radius:50%;width:18px;height:18px}
+#scene .lo-room .lo-comments {border-radius:28px;background:#e9f2fe;padding:24px}
+#scene .lo-room .lo-comments .lo-anchor {font-weight:600;color:#124da5}
+#scene .lo-room label {display:block;font-weight:600}
+#scene .lo-room textarea {display:block;background:white;color:#292a2e;resize:vertical;min-height:116px;width:100%;max-width:none;border:1px solid #8094ad;border-radius:14px;padding:14px;margin:8px 0;font:400 16px/1.5 var(--lo-text)}
+#scene .lo-comments button {margin:4px 0}
+#scene .lo-comments .lo-posts p {white-space:pre-wrap;color:#292a2e}
+#scene .lo-posts>div {border-bottom:1px solid #a3c6f7;padding-top:12px}
+#scene .lo-room .lo-foot {margin-top:22px;justify-content:space-between;font-size:14px;color:#515968}
+#brief.loom-notes {border-radius:24px;background:white;color:#292a2e;border:0;font:400 16px/1.5 Arial,sans-serif}
+@container (max-width:920px) {
+  #scene .lo-body {grid-template-columns:1fr}
+  #scene .lo-page {max-width:680px}
+}
+@container (max-width:620px) {
+  #scene .lo-document {grid-template-columns:1fr;gap:12px;padding:20px}
+  #scene .lo-document svg {width:104px}
+  #scene .lo-document h3 {font-size:21px}
+  #scene .lo-controls {padding:18px}
+  #scene .lo-stage {padding:18px}
+  #scene .lo-room .lo-comments {padding:18px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #scene .lo-room button:enabled:active,#brief.loom-notes button:active {transform:none}
+  #scene .lo-room .lo-pointer {display:none}
+}

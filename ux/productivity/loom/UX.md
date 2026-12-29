@@ -20,11 +20,13 @@ After **Seek to 01:10** look for `Pinned · 00:16`.
 
 ## Transfer and evaluation · 迁移与验证
 
-For recorded demos store the frame at draft creation. Ask where another viewer will land when opening the comment.
+Ask a reviewer to draft at 00:16, inspect 01:10 and predict where a colleague will land. Compare wrong timestamps and unnecessary seeks. If reviewers routinely need to refer to an interval, test a range annotation.
+
+请审阅人在第 16 秒起草，跳到 1 分 10 秒，再预测同事会看到的画面。比较时间误绑和多余跳转次数。若反馈常涉及连续片段，改测区间批注。
 
 ## Control choice and limits · 控件与适用边界
 
-[Playback and time · 播放与时间定位](../../../patterns/layout/playhead.md)　Anchor the comment action to the video time at draft creation. Seeking during composition only changes the anchor on explicit request.
+[Playback and time · 播放与时间定位](../../../patterns/layout/playhead.md)　Anchor the comment action to the video time at draft creation. Seeking during composition only changes the anchor on explicit request. See [player and comment states](https://github.com/Billy775326/frontend-md/blob/main/ux/productivity/loom/DESIGN.md).
 
 评论锚定起草时刻，拖动后需主动重定时间。
 
@@ -43,6 +45,22 @@ Let reviewers return from a seek to the original comment time. Leave the editabl
 Capture the time when the draft starts and offer an explicit way to change it. If posting fails retain both timestamp and comment. Make the timestamp a keyboard-accessible seek target.
 
 **交互取舍**　时间戳可直接定位评论起点，拖动播放器后返回原时间继续输入。
+
+## Playback and comment time · 播放位置与评论时间
+
+1. Start with a sample draft at 00:16. Focus or typing pauses playback. A new draft takes its time from the first nonblank input. Clearing the text releases the old anchor.
+2. Seeking changes the frame and caption. Return to comment seeks back without discarding text. In the UX edition Pin locks retiming. Unpin preserves the anchor until Use current time explicitly replaces it.
+3. On a simulated failure retain the draft and its timestamp. A successful retry creates one local comment, clears the draft and focuses the editor. Opening the posted time leaves any new draft attached to its own moment.
+4. Stop playback on chapter lookup, navigation and redraw. End at 01:30. Replay starts at zero. The silent local walkthrough uses one-second positions.
+
+### 中文操作规则
+
+1. 初始草稿位于第 16 秒。聚焦或输入时暂停播放。新草稿以首次非空输入的时刻为准，清空文字释放原绑定。
+2. 跳转仅改变画面和说明。返回评论定位原时刻并保留内容。体验版可锁定时间，解锁后保留原时刻，直到主动选择使用当前时间。
+3. 模拟失败保留草稿与时间。重试成功仅新增一条本地评论，清空草稿并聚焦编辑器。打开旧评论时间不改变新草稿的绑定。
+4. 查看章节、离开页面或重绘时停止播放。演示在 1 分 30 秒结束，重播从零开始。无声本地演示按秒定位。
+
+[Example · 示例实现](../../../examples/gallery/loom.js) · [Browser checks · 浏览器验证](../../../tests/loom.mjs)
 
 ## Acceptance
 

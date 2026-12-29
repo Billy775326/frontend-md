@@ -101,8 +101,8 @@ adapt(
   'Pin comment time',
   'Unpin time',
   'Pinned · 00:16',
-  (step, active, control, base) =>
-    stack(base, row(control, active && tag('Pinned · 00:16'), active && step ? back('Jump to comment') : '')),
+  () =>
+    walkthroughPlayer(state, interactions.get('loom')),
 )
 
 adapt(

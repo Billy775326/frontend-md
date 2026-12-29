@@ -65,7 +65,7 @@ route('loom', {
   exercise: '固定十六秒评论，跳到一分十秒，再回到评论时刻。',
   steps: [['Pin comment time'], ['Seek to 01:10', 'Pinned · 00:16'], ['Return to comment']],
   after: '.art',
-  render: () => rangeReview('Inspect a second near the comment', 12, 20, 's · annotation fixed at 16 s'),
+  render: () => '',
 })
 
 route('mintlify', {

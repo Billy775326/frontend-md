@@ -77,19 +77,19 @@ demo(
   },
 )
 
-demo('loom', 'Walkthrough feedback', 'Seek to 01:10', 'Player · 01:10', (s) =>
-  cols(
-    stack(
-      art('Walkthrough 01', 1, 'clip'),
-      meter(s ? 78 : 18),
-      label(s ? 'Player · 01:10' : 'Player · 00:16'),
-    ),
-    box(
-      tag('Comment anchored to 00:16'),
-      field('Draft', 'Please slow down here.'),
-      flip(s, 'Seek to 01:10', 'Return to comment'),
-    ),
-  ),
+demo(
+  'loom',
+  'Walkthrough feedback',
+  'Seek to 01:10',
+  'Player · 01:10',
+  (step, ux) => {
+    // Both editions start at the same second of the walkthrough.
+    if (ux) return ''
+    return walkthroughPlayer(
+      state,
+      null,
+    )
+  },
 )
 
 demo('mintlify', 'List documents', 'Python', 'client.list', (s) =>
