@@ -71,22 +71,22 @@ demo(
   },
 )
 
-demo('miro', 'Workshop vote', 'Move idea B', 'now in slot 1', (s) =>
-  stack(
-    row(tag('Round 01 · 2 votes left'), flip(s, 'Move idea B', 'Undo move')),
-    block('map')(
-      cols(
-        ...(s ? ['B · 4 votes', 'A · 1 vote'] : ['A · 1 vote', 'B · 4 votes']).map((title, i) =>
-          note(
-            label('Slot ' + (i + 1)),
-            heading(title),
-            title.startsWith('B') ? 'Better search' : 'Quick export',
-          ),
-        ),
-      ),
-    ),
-    label(s ? 'B · 4 votes now in slot 1' : 'Move an idea without losing its votes.'),
-  ),
+demo(
+  'miro',
+  'Workshop vote',
+  'Move idea B',
+  'now in slot 1',
+  (step, ux) => {
+    if (ux) return ''
+
+    // Both editions share the same board order and vote ledger.
+    // The basic ballot has no secondary window.
+
+    return workshopBoard(
+      state,
+      null,
+    )
+  },
 )
 
 demo('sketch', 'Symbol overrides', 'Reset label', 'Label restored', (s) =>

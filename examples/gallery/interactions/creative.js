@@ -76,11 +76,11 @@ adapt(
   'Vote for B',
   'Withdraw vote',
   'B · 5 votes',
-  (step, active, control, base) =>
-    stack(
-      row(control, label('Better search · Idea B')),
-      active ? base.replace('2 votes left', '1 vote left').replaceAll('B · 4 votes', 'B · 5 votes') : base,
-    ),
+  () => {
+    // Distinct objects can share a title and still have separate ballots.
+    const labels = interactions.get('miro')
+    return workshopBoard(state, labels)
+  },
 )
 
 adapt(

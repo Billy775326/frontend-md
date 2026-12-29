@@ -67,7 +67,7 @@ route('miro', {
   exercise: '投给 B，移到第一格，撤回一票再还原布局，核对票没有留在位置上。',
   steps: [['Vote for B'], ['Move idea B', 'B · 5 votes'], ['Withdraw vote', 'B · 4 votes'], ['Undo move']],
   first: true,
-  render: (state) => bars('votes', ['B', state.alternate ? 5 : 4], ['A', 1]),
+  render: () => '',
 })
 
 route('sketch', {

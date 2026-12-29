@@ -1,0 +1,64 @@
+#scene .work.mr-workshop,#scene[data-mode][data-kind] .work.mr-workshop {
+  --mr-type:"Roobert PRO",Arial,sans-serif;display:block;width:100%;margin:0;max-width:none;padding:0;
+  font:400 16px/1.4 var(--mr-type);color:#1c1c1e;background:white;text-align:left;overflow-wrap:anywhere
+}
+#scene .mr-workshop * {box-sizing:border-box;min-width:0}
+#scene .mr-workshop :is(.brandbar,.mr-session,.mr-tools,.mr-title) {display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#scene .mr-workshop .brandbar {background:#fff;border:0;border-bottom:1px solid #e0e2e8;font:500 16px/1.35 var(--mr-type);color:#1c1c1e;padding:14px 4%}
+#scene .mr-workshop .brandbar:before {display:none}
+#scene .mr-workshop .brandbar strong {font:700 30px/1 var(--mr-type);letter-spacing:-.065em;background:#ffd02f;border-radius:9px;padding:6px 10px 9px}
+#scene .mr-workshop .brandbar button {margin-left:auto}
+#scene .mr-title {padding:32px 4%;justify-content:space-between}
+#scene .mr-workshop h2 {font:500 clamp(38px,5.2cqi,66px)/1.05 var(--mr-type);color:#1c1c1e;letter-spacing:-.035em;margin:0}
+#scene .mr-title span {font:400 clamp(16px,1.7cqi,20px)/1.35 var(--mr-type);color:#555a6a}
+#scene .mr-session {position:sticky;top:0;z-index:1;background:#ffd02f;padding:14px 4%;border-bottom:1px solid #fcb900}
+@media (min-width:861px) {body:not(.full) .shell #scene .mr-session {top:74px}}
+#scene .mr-session strong {font:600 21px/1.1 var(--mr-type);margin-left:auto}
+#scene .mr-session span:last-child {border-left:1px solid #746019;padding-left:14px}
+#scene .mr-board {background:radial-gradient(#ced1db 1px,transparent 1.2px) 0 0/20px 20px #f7f8fa;padding:30px 4% 60px}
+#scene .mr-tools {justify-content:center}
+#scene .mr-workshop .decision-note {border:0;border-radius:0;background:transparent;color:#1c1c1e;font:500 16px/1.45 var(--mr-type);padding:0;text-align:center;margin:14px auto 24px}
+#scene .mr-grid {display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:clamp(24px,5cqi,64px)}
+#scene .mr-note {display:flex;flex-direction:column;flex:0 1 310px;max-width:100%;scroll-margin-block:185px 24px}
+#scene .mr-slot {font-weight:600;align-self:start;background:white;padding:4px 10px;border-radius:8px;margin-bottom:8px}
+#scene .mr-paper {position:relative;display:flex;flex:1;flex-direction:column;align-items:center;padding:22px 20px 26px;background:#ffd8f4;text-align:center;box-shadow:0 12px 32px -4px #0500381a,0 3px 3px #0500380d}
+#scene .mr-paper:after {content:'';position:absolute;right:0;bottom:0;border:10px solid #0500381c;border-right-color:#f7f8fa;border-bottom-color:#f7f8fa}
+#scene [data-idea=B] .mr-paper {background:#c3faf5}
+#scene [data-idea=C] .mr-paper {background:#ffe6cd}
+#scene .mr-paper strong {align-self:start}
+#scene .mr-paper svg {width:106px;height:74px;margin:4px 0;fill:none;stroke:#1c1c1e;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#scene .mr-workshop h3 {font:500 32px/1.15 var(--mr-type);letter-spacing:-.03em;color:#1c1c1e;margin:4px 0}
+#scene .mr-workshop p {font:400 16px/1.4 var(--mr-type);color:#1c1c1e;margin:8px 0 18px}
+#scene .mr-owner {margin:auto 0 10px;font-weight:600}
+#scene .mr-workshop button,#brief.miro-notes button {font:500 16px/1.25 Arial,sans-serif;color:#1c1c1e;background:white;border:1px solid #1c1c1e;border-radius:40px;min-height:44px;padding:10px 20px;cursor:pointer;letter-spacing:0;box-shadow:none;scroll-margin-block:190px 28px}
+#scene .mr-workshop :is([data-move],[data-ballot]),#brief.miro-notes button {background:#1c1c1e;color:white}
+#scene .mr-workshop button:enabled:active,#brief.miro-notes button:active {background:#2c2c34;color:#fff}
+#scene .mr-workshop button:disabled {color:#555a6a;background:#e0e2e8;border-color:#e0e2e8;cursor:default}
+#scene .mr-workshop :is(button,.mr-note):focus-visible,#brief.miro-notes button:focus-visible {outline:3px solid #2a41b6;outline-offset:3px}
+#scene .mr-review {padding:20px 4% 30px;border-top:1px solid #e0e2e8}
+#scene .mr-review .mr-tools {justify-content:space-between}
+#scene .mr-review button[aria-expanded=true] {background:#ffd02f}
+#scene .mr-review #mr-second {margin-top:20px;background:#f5f3ff;padding:24px;border-radius:20px}
+#scene .mr-review #mr-second .mr-tools {justify-content:start}
+#scene .mr-review p[role] {font-weight:600;margin:14px 0 0}
+#scene .mr-review p[role=alert] {color:#600000}
+#brief.miro-notes {background:white;border:0;color:#1c1c1e;border-radius:20px;font:400 16px/1.5 Arial,sans-serif;box-shadow:0 16px 48px -8px #0500381f}
+@container (max-width:740px) {
+  #scene .mr-workshop .brandbar span {order:1;width:100%}
+  #scene .mr-title {padding:20px 4%}
+  #scene .mr-workshop .mr-session {gap:6px;font-size:14px}
+  #scene .mr-session strong {font-size:17px}
+  #scene .mr-session span:last-child {border:none;width:100%;padding:0}
+  #scene .mr-board {padding:18px 4% 36px}
+  #scene .mr-workshop button {padding:10px 14px}
+  #scene .mr-workshop .mr-tools {gap:8px}
+  #scene .mr-review #mr-second {padding:16px}
+}
+#scene .mr-session button[data-locate] {width:44px;height:44px;border:1px solid #1c1c1e;background:white;padding:0;font-weight:600}
+#scene .mr-session:has([data-locate]) {padding-block:7px}
+#scene .mr-workshop .decision-note span {display:inline-block;margin-left:12px}
+#scene .mr-paper p+button {margin-top:auto}
+#scene .mr-review [data-receipt]:focus {outline:2px solid #2a41b6;outline-offset:4px}
+@container (max-width:450px) {
+  #scene .mr-workshop .decision-note span {display:block;margin-left:0}
+}

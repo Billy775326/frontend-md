@@ -510,6 +510,12 @@ Open `index.html#framer`. Enter 712 px on a narrow screen. Compare to desktop sh
 
 打开 `index.html#framer`，在窄屏输入 712 px。即使预览缩小，桌面对照仍应显示 89% 和 −88 px。依次查看 639 与 640 px，再一步返回 712 px。输入 1601 px 后按 Escape 恢复原值。
 
+## Miro · Workshop vote
+
+Open `index.html#miro`. Vote for B, move it and duplicate it. C should have zero votes. Open the second ballot, use the last vote for A on the board and submit C from the stale ballot. Remove A in the second ballot, submit C again and locate B from the yellow strip.
+
+打开 `index.html#miro`。投给 B，移动后复制它。C 应为零票。打开第二张选票，在白板把最后一票投给 A，再用旧选票提交 C。在第二张选票撤回 A，重投 C，从黄色会话栏定位 B。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -522,6 +528,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run miro:check` | Export `dist/miro_design.html` and `dist/miro_design_ux.html`. Check moves, identical copies, exhausted credit, focus and stale ballot recovery. |
 | `npm run framer:check` | Export `dist/framer_design.html` and `dist/framer_design_ux.html`. Check layout geometry, display scaling, scroll, invalid input and breakpoint return. |
 | `npm run figma:check` | Export `dist/figma_design.html` and `dist/figma_design_ux.html`. Check pin alignment, pan, reflow, resolution and layer replacement. |
 | `npm run dribbble:check` | Export `dist/dribbble_design.html` and `dist/dribbble_design_ux.html`. Check all eight credits, filtered returns, resize and save failures. |

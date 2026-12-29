@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['miro', {render:'workshopBoard', bind:'bindWorkshopBoard', title:'Workshop vote · Miro', back:'Back to workshop'}],
   ['framer', {render:'journalCanvas', bind:'bindJournalCanvas', title:'North journal · Framer', back:'Back to canvas'}],
   ['figma', {render:'annotationBoard', bind:'bindAnnotationBoard', title:'Landing page annotations · Figma', back:'Back to artboard'}],
   ['dribbble', {render:'shotCollection', bind:'bindShotCollection', title:'Studio shortlist · Dribbble', back:'Back to collection'}],

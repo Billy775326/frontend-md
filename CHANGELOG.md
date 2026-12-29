@@ -4,6 +4,8 @@
 
 ### Added
 
+- Keep Miro votes with their original sticky notes through moves and duplication, locate personal votes and resolve stale ballot submissions.
+
 - Preview the Framer journal at a custom CSS width, compare it with the desktop cover and return after checking both sides of its breakpoint.
 
 - Inspect Figma annotations at two zoom levels and explicitly reconnect a detached discussion after replacing its heading.
