@@ -93,6 +93,7 @@ const renderers = new Map([
   ['notion', 'handbookOutline'],
   ['resend', 'deliveryTrace'],
   ['sap', 'purchaseInbox'],
+  ['slack', 'threadRoom'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

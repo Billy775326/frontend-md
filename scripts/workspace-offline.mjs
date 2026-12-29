@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['slack', {render:'threadRoom', bind:'bindThreadRoom', title:'Design conversations · Slack', back:'Back to thread'}],
   ['sap', {render:'purchaseInbox', bind:'bindPurchaseInbox', title:'Purchase approval · SAP', back:'Back to approvals'}],
   ['resend', {render:'deliveryTrace', bind:'bindDeliveryTrace', title:'Delivery events · Resend', back:'Back to events'}],
   ['notion', {render:'handbookOutline', bind:'bindHandbookOutline', title:'Project handbook · Notion', back:'Back to handbook'}],

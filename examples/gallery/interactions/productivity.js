@@ -198,22 +198,22 @@ adapt(
   'Preview channel share',
   'Cancel preview',
   'Evan → #product',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        '<div data-preview>' +
-          note(
-            heading((step ? 'Mina' : 'Evan') + ' → #product'),
-            plain(
-              drafts.get(step ? 'Reply to Mina' : 'Reply to Evan') ??
-                (step ? 'Prototype reviewed' : 'Waiting for QA'),
-            ),
-            label('Preview only · Nothing posted'),
-          ) +
-          '</div>',
-    ),
+  () => {
+    // The UX edition requires a fresh channel preview after:
+    // - a change of parent
+    // - editing the text
+    // - a failed send
+    // The draft belongs to the thread across those changes.
+    // A preview includes the exact message and the broader audience.
+    // Canceling returns focus to the author’s reply field.
+    const labels = interactions.get('slack')
+
+    // Pass the preview controls to the same conversation renderer.
+    return threadRoom(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

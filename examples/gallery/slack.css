@@ -1,0 +1,69 @@
+#scene .work.sl-room,#scene[data-mode][data-kind] .work.sl-room {
+  --sl-type:"Lato",Arial,sans-serif;display:block;width:100%;max-width:none;margin:0;padding:0;color:#1d1d1d;
+  background:linear-gradient(115deg,#f4ede4,#f9f0ff 70%);text-align:left;font:400 16px/1.5 var(--sl-type);overflow-wrap:anywhere
+}
+#scene .sl-room * {box-sizing:border-box;min-width:0}
+#scene .sl-room .brandbar {background:#4a154b;color:white;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:0;border:0;padding:14px 5%}
+#scene .sl-room .brandbar:before {display:none}
+#scene .sl-room .brandbar strong {font:700 26px/1 var(--sl-type);letter-spacing:-.04em}
+#scene .sl-room .brandbar span {color:#f9f0ff}
+#scene .sl-inner {width:90%;max-width:1100px;margin:auto;padding:40px 0}
+#scene .sl-heading {color:#4a154b;font-weight:600;margin-bottom:28px}
+#scene .sl-room h2 {font:700 clamp(32px,4.2cqi,54px)/1.12 "Salesforce-Avant-Garde",system-ui,sans-serif;color:#4a154b;letter-spacing:-.03em;margin:8px 0}
+#scene .sl-room h3 {font:700 20px/1.35 var(--sl-type);margin:0;color:inherit}
+#scene .sl-room p {font:400 17px/1.5 var(--sl-type);white-space:pre-wrap;color:#1d1d1d;margin:6px 0}
+#scene .sl-board {display:grid;grid-template-columns:26% 1fr;border-radius:18px;background:#fff}
+#scene .sl-list {background:#4a154b;color:white;border-radius:18px 0 0 18px;padding:28px 18px}
+#scene .sl-list h3 {margin:0 0 18px 12px}
+#scene .sl-main {padding:32px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+#scene .sl-parent {display:flex;align-items:start;gap:14px}
+#scene .sl-avatar {flex:none;display:grid;place-items:center;color:#4a154b;background:#f9f0ff;border-radius:10px;width:48px;height:48px;font:bold 22px var(--sl-type)}
+#scene .sl-post {padding:12px 0;border-top:1px solid #e6e6e6;color:#1264a3}
+#scene .sl-compose {border:1px solid #ababab;padding:20px;border-radius:14px}
+#scene .sl-compose label {display:block;font-weight:700}
+#scene .sl-compose textarea {display:block;resize:vertical;background:white;color:#1d1d1d;font:400 16px/1.5 var(--sl-type);padding:12px;border:1px solid #989898;margin:10px 0;width:100%;border-radius:8px}
+#scene .sl-compose textarea:hover {border-color:#4a154b}
+#scene .sl-compose textarea::placeholder {color:#696969}
+#scene .sl-room #sl-status {font-size:15px;color:#505050}
+#scene .sl-room button,#brief.slack-notes button {font:700 15px/1.35 Arial,sans-serif;border-radius:90px;padding:10px 20px;min-height:44px;cursor:pointer;color:#4a154b;background:white;border:2px solid #4a154b;letter-spacing:0;margin:0;box-shadow:none;scroll-margin-block:96px 24px}
+#scene .sl-room .brandbar button {margin-left:auto;border-color:white;color:white;background:#4a154b}
+#scene .sl-room .sl-main-action,#brief.slack-notes button {background:#4a154b;color:white}
+#scene .sl-room .sl-list button {display:grid;gap:4px;width:100%;text-align:left;padding:14px 12px;border-radius:10px;background:#4a154b;color:white;border:0}
+#scene .sl-room .sl-list button span {color:#d9bdde;font-weight:400}
+#scene .sl-room .sl-list button[aria-pressed=true],#scene .sl-room button[aria-expanded=true],#scene .sl-room button[aria-pressed=true] {background:#f9f0ff;color:#4a154b}
+#scene .sl-room .sl-list button[aria-pressed=true] span {color:#4a154b}
+#scene .sl-room .sl-list button[aria-pressed=true] b {text-decoration:underline;text-underline-offset:3px}
+#scene .sl-room button:enabled:hover,#brief.slack-notes button:hover {box-shadow:0 0 0 2px #a57cad}
+#scene .sl-room button:enabled:active,#brief.slack-notes button:active {color:white;background:#611f69}
+#scene .sl-room .sl-list button:enabled:active span {color:white}
+#scene .sl-room :is(button,textarea):focus-visible,#brief.slack-notes button:focus-visible {outline:3px solid #1264a3;outline-offset:3px}
+#scene .sl-room :is(.brandbar,.sl-list) button:focus-visible {outline-color:#f9f0ff}
+#scene .sl-room button:disabled {background:#eee;color:#626262;border-color:#eee;cursor:default}
+#scene .sl-room .sl-compose .decision-note {font:400 16px/1.5 var(--sl-type);background:none;border:0;padding:0;margin:16px 0 0}
+#scene .sl-room [data-preview] {background:#f9f0ff;color:#4a154b;padding:20px;border-radius:12px;margin-top:12px}
+#scene .sl-room [data-preview] span {display:block;margin:12px 0}
+#scene .sl-controls,#scene .sl-tools {display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+#scene .sl-tools {margin-top:24px;color:#4a154b;font-size:15px}
+#scene .sl-tools span {margin-right:auto}
+#brief.slack-notes {background:#fff;color:#4a154b;border:0;border-radius:18px;font:400 16px/1.5 Arial,sans-serif}
+@container (max-width:820px) {
+  #scene .sl-board {grid-template-columns:1fr}
+  #scene .sl-list {border-radius:18px 18px 0 0;padding:12px}
+  #scene .sl-list h3 {display:none}
+  #scene .sl-list [role=group] {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #scene .sl-main {padding:20px}
+  #scene .sl-tools span {width:100%}
+}
+@container (max-width:510px) {
+  #scene .sl-room .brandbar {gap:8px}
+  #scene .sl-room .brandbar span {display:none}
+  #scene .sl-inner {padding:22px 0}
+  #scene .sl-heading {margin-bottom:18px}
+  #scene .sl-main,#scene .sl-compose,#scene .sl-room [data-preview] {padding:12px}
+  #scene .sl-room button {padding:10px 14px}
+  #scene .sl-room .sl-list button {padding:10px 8px}
+  #scene .sl-room .sl-list button span {font-size:14px}
+  #scene .sl-avatar {width:36px;height:36px}
+  #scene .sl-parent {gap:10px}
+}
+#scene .sl-room .sl-controls[hidden] {display:none}

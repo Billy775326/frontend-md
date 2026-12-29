@@ -167,16 +167,16 @@ demo(
   },
 )
 
-demo('slack', 'Design conversations', 'Sprint notes', 'Thread 2', (s, ux) =>
-  (ux ? cols : stack)(
-    box(heading('# product'), tabs(s, 'Launch plan', 'Sprint notes'), label('Two open threads')),
-    note(
-      label(s ? 'Thread 2 · Mina' : 'Thread 1 · Evan'),
-      heading(s ? 'What changed?' : 'Ready to launch?'),
-      field(s ? 'Reply to Mina' : 'Reply to Evan', s ? 'Prototype reviewed' : 'Waiting for QA'),
-      ux ? label('Thread only · Channel sharing off') : label('Reply in thread'),
-    ),
-  ),
+demo(
+  'slack',
+  'Design conversations',
+  'Sprint notes',
+  'Thread 2',
+  (step, ux) => {
+    // Both editions share the drafts for these two parent messages.
+    if (ux) return ''
+    return threadRoom(state, null)
+  },
 )
 
 demo('todoist', 'Quick capture', 'Remove date', 'No due date', (s) =>

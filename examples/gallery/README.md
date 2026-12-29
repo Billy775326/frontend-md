@@ -462,6 +462,12 @@ Open `index.html#sap`. Check the gap on PO-48, then select PO-49 and review the 
 
 打开 `index.html#sap`。核对 PO-48 的差额，选择 PO-49 进入复核，点 **Receive revised quote**。重新核对金额，将整笔 2,240 美元转交财务。返回队列确认结果。重置后再模拟复核中授权到期。
 
+## Slack · Check where a reply will appear
+
+Open `index.html#slack`. Write separate replies in **Launch plan** and **Sprint notes**. Preview sharing, switch threads and return. Check the draft, use **Fail next post**, then confirm a channel share. Retry from the preserved reply. No external messages are sent.
+
+打开 `index.html#slack`，分别在 **Launch plan** 和 **Sprint notes** 写回复。预览分享后切换讨论串再返回。核对草稿，选 **Fail next post**，再确认分享到频道。用保留的草稿重试。本例不会对外发送消息。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -474,6 +480,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run slack:check` | Export `dist/slack_design.html` and `dist/slack_design_ux.html`. Check drafts, channel preview, keyboard shortcuts and failed posts. |
 | `npm run sap:check` | Export `dist/sap_design.html` and `dist/sap_design_ux.html`. Check exact limits, changed quotes, revoked delegation and historical decisions. |
 | `npm run resend:check` | Export `dist/resend_design.html` and `dist/resend_design_ux.html`. Check late delivery, lost acknowledgments, trace filters and duplicate receipts. |
 | `npm run notion:check` | Export `dist/notion_design.html` and `dist/notion_design_ux.html`. Exercise nested disclosures, locked destinations, keyboard indentation and preservation of child edits. |

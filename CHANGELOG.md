@@ -4,6 +4,8 @@
 
 ### Added
 
+- Try Slack thread replies and explicit channel sharing offline with independent drafts and recovery after a failed post.
+
 - Review SAP purchase requests offline with amount comparisons, delegation changes and separate Finance handoffs.
 
 - Trace Resend delivery attempts by recipient, reconcile missing acknowledgments and replay receipts in two offline pages.

@@ -128,7 +128,7 @@ route('slack', {
     ['Preview channel share', 'Evan'],
   ],
   first: true,
-  render: () => facts('Thread', 'Sprint notes', 'Author', 'Mina', 'Channel', '#product'),
+  render: () => '',
 })
 
 route('todoist', {

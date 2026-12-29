@@ -162,12 +162,6 @@ scene.oninput = (e) => {
   if (runJourneyEvent('input', e)) return
   if (!e.target.dataset.field) return
   drafts.set(e.target.dataset.field, e.target.value)
-  if (state.alternate && current.id === 'slack') {
-    state.alternate = false
-    scene.querySelector('[data-preview]')?.remove()
-    if (state.ux) scene.querySelector('[data-alternate]').textContent = interactions.get(current.id).action
-    updateHint()
-  }
 }
 scene.onkeydown = event => {
   if (!event.isComposing && event.keyCode !== 229) runJourneyEvent('key', event)
@@ -200,7 +194,6 @@ scene.onclick = (e) => {
     return
   } else if (to !== undefined) {
     if (current.id === 'framer' && Number(to) === 0) delete state.flow.width
-    if (current.id === 'slack') state.alternate = false
     state.step = Number(to)
   } else return
   draw(control.textContent)
