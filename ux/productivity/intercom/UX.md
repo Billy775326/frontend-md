@@ -20,11 +20,13 @@ After **Preview customer message** look for `Unsent`.
 
 ## Transfer and evaluation · 迁移与验证
 
-For internal case notes separate audience and delivery state. Any disclosure of the private summary fails the test.
+Ask an agent to switch between two delivery cases, cancel a handoff and identify the exact text intended for each customer. Any private phrase or reply from the other case in preview fails the exercise. In production also verify the outgoing payload and recipient permissions.
+
+请客服在两张配送工单间切换，取消交接并指出每位客户将看到的文字。预览出现任何内部内容或其他工单的回复即失败。正式接入时还需核对发送载荷与接收权限。
 
 ## Control choice and limits · 控件与适用边界
 
-[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Keep the handoff recipient beside the warm conversation preview. An external message must start from its own draft after cancelling an internal transfer.
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Keep the handoff recipient beside the warm conversation preview. An external message must start from its own draft after cancelling an internal transfer. See [handoff and preview states](https://github.com/Billy775326/frontend-md/blob/main/ux/productivity/intercom/DESIGN.md).
 
 转交预览紧邻接收人，取消后内外草稿仍隔离。
 
@@ -43,6 +45,22 @@ Isolate the customer view from the internal handoff. Render only the current uns
 Scope drafts by case and audience. If transfer fails, retain the private summary without leaking it into the customer composer. On narrow screens name the audience above each editor.
 
 **交互取舍**　切到客户可见预览时只显示对外回复，内部联系摘要留在原处，返回后分别恢复。
+
+## Case, audience and transfer state · 工单、受众与交接状态
+
+1. Store the reply, private note, team and transfer state per case. An empty note blocks only handoff. A blank reply remains blank in preview and never inherits the private note.
+2. In the UX edition render only the unsent reply as the message in customer preview. Remove the handoff editor and other cases from that view. Back or Escape restores the previous step and focuses the preview trigger.
+3. Before confirmation show the team, one included customer message, the internal note and the excluded reply. Editing or changing teams requires a fresh review. Cancel keeps both drafts, clears pending failure simulation and focuses Review transfer.
+4. Failure preserves ownership and both drafts. Focus Retry and allow corrections. A successful local transfer names the team and removes the commit button. Undo restores editing. No customer message or assignment leaves the browser.
+
+### 中文操作规则
+
+1. 按工单分别保存回复、内部摘要、团队和交接状态。摘要为空仅阻止转交。回复为空时预览保持空状态，绝不回填内部摘要。
+2. 体验版的客户预览只使用未发送回复作为消息正文。移除交接编辑器和其他工单。返回或按 Escape 恢复原步骤并聚焦预览入口。
+3. 确认前列明团队、包含的一条客户消息与内部摘要，以及排除的回复。编辑或更换团队后重新复核。取消保留两份草稿，清除待触发的失败模拟并聚焦重新查看交接的按钮。
+4. 失败后保留归属和两份草稿，聚焦重试并允许修正。模拟转交成功后显示接收团队，移除提交按钮。撤销恢复编辑。示例不会向外发送消息或分派工单。
+
+[Example · 示例实现](../../../examples/gallery/intercom.js) · [Browser checks · 浏览器验证](../../../tests/intercom.mjs)
 
 ## Acceptance
 

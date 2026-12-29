@@ -56,7 +56,7 @@ route('intercom', {
     ['Review transfer'],
   ],
   first: true,
-  render: (state) => (state.alternate ? '' : facts('Handoff', 'Canceled', 'Customer reply', 'Unsent')),
+  render: () => '',
 })
 
 route('loom', {

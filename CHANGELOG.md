@@ -4,6 +4,8 @@
 
 ### Added
 
+- Review an Intercom support transfer across two local shipping cases with separate private summaries and unsent replies. The UX edition isolates customer preview and rechecks recipients.
+
 - Browse a GitBook import guide by version and filter its topics offline. The UX edition keeps a return path to the weekly example while reading an older release.
 
 - Reorder a nine-slide Gamma presentation by chapter, rehearse the new sequence and recover a failed move. The UX edition can locate Timeline and undo a move from another slide.

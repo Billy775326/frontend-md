@@ -83,15 +83,15 @@ adapt(
   'Preview customer message',
   'Back to handoff',
   'Customer preview',
-  (step, active, control, base) =>
-    active
-      ? inset(
-          control,
-          heading('Customer preview'),
-          quote(plain(drafts.get('Unsent reply') ?? 'I will check with dispatch.')),
-          label('Unsent'),
-        )
-      : stack(base, control),
+  () => {
+    // Only the unsent public draft belongs in customer preview.
+    // Keep confirmation separate from the preview state.
+    const labels = interactions.get('intercom')
+    return supportDesk(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

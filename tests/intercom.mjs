@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict'
+import { checkWorkspace } from './workspace.mjs'
+
+await checkWorkspace({
+  id:'intercom',selector:'.ic-inbox',controls:'button,.ic-pair,.ic-actions,.ic-preview,.ic-chat,.ic-handoff,blockquote',
+  guide:'Case details',back:'Back to case',entries:['Order','Queue','Visibility'],
+},async ({page,root,get,act,focused,fits,ux,width,gallery})=>{
+  const reply = get('[data-draft=reply]')
+  const summary = get('[data-draft=note]')
+  const note = 'Private-418 · <b>Do not send</b> '+ 'Z'.repeat(105)
+  const publicText = 'Checking your order, Billy.\n<Shipping> '+ 'R'.repeat(78)
+  const preview = async expected=>{
+    await act('Preview customer message')
+    assert.equal(await get('blockquote').textContent(),expected)
+    assert.equal(await get('textarea,[data-case],[data-team],[data-commit],blockquote b').count(),0)
+    assert.doesNotMatch(await root.innerHTML(),/Private-418|Private-419|Dispatch|Hold parcel|#114/)
+    assert.match(await get('.ic-preview p').innerText(),/Unsent/)
+    await fits()
+    await page.keyboard.press('Escape')
+    assert(await focused('[data-alternate]'))
+  }
+  await summary.fill('  ')
+  assert(await get('[data-submit]').isDisabled())
+  assert.equal(await summary.getAttribute('aria-invalid'),'true')
+  await summary.fill(note)
+  await reply.fill('')
+  if (ux) await preview('No reply drafted.')
+  await reply.fill(publicText)
+  await act('Store')
+  await act('Cancel transfer')
+  assert(await focused('[data-review]'))
+  if (ux) await preview(publicText)
+  await act('#419 · Mae')
+  assert.equal(await summary.inputValue(),'Hold parcel #215 for collection.')
+  await summary.fill('Private-419')
+  await reply.fill('Pickup tomorrow')
+  if (ux) await preview('Pickup tomorrow')
+  await act('#418 · Billy')
+  await act('Review transfer')
+  assert(await focused('[data-draft=note]'))
+  assert.equal(await summary.inputValue(),note)
+  assert.equal(await reply.inputValue(),publicText)
+  assert.equal(await get('[data-team=Store]').getAttribute('aria-pressed'),'true')
+  if (ux) {
+    await get('[data-submit]').press('Enter')
+    assert(await focused('[data-commit]'))
+    assert.equal(await get('[data-text=note]').textContent(),note)
+    assert.match(await get('.ic-handoff h3').innerText(),/Store/)
+    await page.keyboard.press('Escape')
+    assert(await focused('[data-draft=note]'))
+    await act('Check handoff')
+    await act('Cancel transfer')
+    await act('Review transfer')
+  }
+  await act('Fail next transfer')
+  await act('Allow next transfer')
+  const fail = async ()=>{
+    await act('Fail next transfer')
+    if (ux) await act('Check handoff')
+    await act(ux?'Confirm transfer':'Transfer case')
+    assert.match(await get('[role=alert]').innerText(),/failed/)
+    assert(await focused(ux?'[data-commit]':'[data-submit]'))
+    assert.equal(await reply.inputValue(),publicText)
+    await fits()
+  }
+  await fail()
+  if (ux) {
+    await preview(publicText)
+    await act('Edit handoff')
+  }
+  await act('Dispatch')
+  assert.equal(await get('[data-commit],[role=alert]').count(),0)
+  assert.equal(await summary.inputValue(),note)
+  await fail()
+  if (width===390&&!gallery) for (const w of [821,820,390]) {
+    await page.setViewportSize({width:w,height:785})
+    await fits()
+  }
+  await act('Retry transfer')
+  assert(await focused('[data-reverse]'))
+  assert.equal(await get('.ic-handoff h3').innerText(),'Transferred to Dispatch')
+  assert.equal(await get('[data-text=note]').textContent(),note)
+  assert.equal(await get('[data-commit],[data-submit]').count(),0)
+  if (ux) await preview(publicText)
+  await act('Undo transfer')
+  assert.equal(await summary.inputValue(),note)
+  assert.equal(await reply.inputValue(),publicText)
+  await act('#419 · Mae')
+  assert.equal(await summary.inputValue(),'Private-419')
+  assert.equal(await reply.inputValue(),'Pickup tomorrow')
+})

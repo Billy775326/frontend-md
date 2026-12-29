@@ -62,19 +62,19 @@ demo(
   },
 )
 
-demo('intercom', 'Case #418 · Delivery', 'Cancel transfer', 'Transfer canceled', (s) =>
-  cols(
-    box(
-      label('Customer · 11:28'),
-      lead('Has my parcel left yet?'),
-      field('Unsent reply', 'I will check with dispatch.'),
-    ),
-    note(
-      heading('Dispatch team'),
-      field('Internal summary', 'Check tracking scan #114'),
-      s ? stack('Transfer canceled · Drafts retained', back('Review transfer')) : button('Cancel transfer'),
-    ),
-  ),
+demo(
+  'intercom',
+  'Case #418 · Delivery',
+  'Cancel transfer',
+  'Transfer canceled',
+  (step, ux) => {
+    // The conversation and handoff have different recipients.
+    if (ux) return ''
+    return supportDesk(
+      state,
+      null,
+    )
+  },
 )
 
 demo('loom', 'Walkthrough feedback', 'Seek to 01:10', 'Player · 01:10', (s) =>

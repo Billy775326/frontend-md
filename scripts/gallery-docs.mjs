@@ -86,6 +86,7 @@ const renderers = new Map([
   ['cal', 'bookingReview'],
   ['gamma', 'deckEditor'],
   ['gitbook', 'versionGuide'],
+  ['intercom', 'supportDesk'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'
