@@ -113,15 +113,15 @@ adapt(
   'nerdwallet',
   'Compare the difference using the same term for both plans. Include the multiplier so switching periods cannot hide a change of units.',
   '两方案按同一周期算差额，同时列出月差额和月份乘数。',
-  'Calculate difference',
+  'Show calculation',
   'Hide calculation',
   '1 × $4 = $4',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, active && heading(step ? '12 × $4 = $48' : '1 × $4 = $4')),
-      active && label('Plan B minus plan A · USD'),
-    ),
+  () => {
+    // Keep both plans on the same billing period and seat count.
+    const labels = interactions.get('nerdwallet')
+
+    return subscriptionCosts(state, labels)
+  },
 )
 
 adapt(

@@ -26,11 +26,11 @@ Compare the difference using the same term for both plans. Include the multiplie
 
 **试走路径**　展开月差额，切换十二个月，核对年差额后回到单月。
 
-`Calculate difference` → `12 months` → `1 month`
+`Show calculation` → `12 months` → `1 month`
 
 **Reset for a separate trial · 重置后另试**
 
-**UX.md**　`Calculate difference` → `1 × $4 = $4`　·　Undo / 返回　`Hide calculation`
+**UX.md**　`Show calculation` → `1 × $4 = $4`　·　Undo / 返回　`Hide calculation`
 
 <details>
 <summary>Implementation and rules · 实现与规范</summary>
@@ -39,7 +39,7 @@ Both views use the same fictional data. 两版使用相同的模拟数据。
 
 [UX.md · 06. Lists and tables](../../UX.md#06-lists-and-tables)
 
-[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L725) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L80) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L112) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L62)
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L725) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/nerdwallet.js#L1) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L112) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L62)
 
 </details>
 

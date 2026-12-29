@@ -77,15 +77,15 @@ demo(
   },
 )
 
-demo('nerdwallet', 'Compare plan costs', '12 months', '12-month totals', (s) =>
-  stack(
-    tabs(s, '1 month', '12 months'),
-    heading(s ? '12-month totals' : 'Monthly totals'),
-    cols(
-      box(stat('Plan A · $12 monthly', s ? '$144' : '$12', 75)),
-      note(stat('Plan B · $16 monthly', s ? '$192' : '$16', 100)),
-    ),
-  ),
+demo(
+  'nerdwallet',
+  'Compare plan costs',
+  '12 months',
+  '12-month totals',
+  (step, ux) => {
+    if (ux) return ''
+    return subscriptionCosts(state, null)
+  },
 )
 
 demo('paypal', 'Requests for $48', 'Request 92', 'Rina Patel', (s) =>

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare NerdWallet sample team plans for one month or a year with shared seat counts, an optional one-time export and an itemized cost difference.
+
 - Review a fictional Mercury invoice by field, magnify the first character and retry or undo a correction while preserving the original scan.
 
 - Compare Mastercard lounge access for a fixed card and visit date, see when a partner is excluded or an offer expires, and retry one region without changing the trip.

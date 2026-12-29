@@ -564,6 +564,12 @@ Open `index.html#mercury`. Inspect the vendor, total and reference on Scan 19. C
 
 打开 `index.html#mercury`。核对原件中的供应商、总额与编号，放大首字符。把建议值改为 8 并提交，再输入 B，勾选模拟下次更正失败，依次更正、重试和撤销。逐步核对原件和识别值。
 
+## NerdWallet · Separate monthly charges from a single export
+
+Open `index.html#nerdwallet`. Show the calculation and switch from one month to a year. At three seats the plans tie without an export. Return to one seat and include an export. Compare the two periods again, then remove and restore the Plan B rate while the details are open.
+
+打开 `index.html#nerdwallet`。展开算式，从一个月切换到全年。选择三人并取消导出可见同价。改为一人且包含导出，再比较两个周期。保持明细展开，模拟 B 缺价并恢复。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -576,6 +582,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run nerdwallet:check` | Export `dist/nerdwallet_design.html` and `dist/nerdwallet_design_ux.html`. Check period changes, ties, cost reversals, one-time charges and recovery from a missing base rate. |
 | `npm run mercury:check` | Export `dist/mercury_design.html` and `dist/mercury_design_ux.html`. Check source crops, draft retention, correction failure, retry and undo against the unchanged invoice. |
 | `npm run mastercard:check` | Export `dist/mastercard_design.html` and `dist/mastercard_design_ux.html`. Check exclusions, inclusive dates, comparison visibility, guide focus and retries for individual trips. |
 | `npm run kraken:check` | Export `dist/kraken_design.html` and `dist/kraken_design_ux.html`. Check equality, cent boundaries, currency drafts, review invalidation and removal undo. |

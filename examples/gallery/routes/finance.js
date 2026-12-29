@@ -63,9 +63,9 @@ route('nerdwallet', {
   format: 'spread',
   goal: 'A reader comparing sample plans needs to tell a monthly gap from a full-year difference.',
   exercise: '展开月差额，切换十二个月，核对年差额后回到单月。',
-  steps: [['Calculate difference'], ['12 months', '$48'], ['1 month', '$4']],
+  steps: [['Show calculation'], ['12 months', '$48'], ['1 month', '$4']],
   first: true,
-  render: () => bars('per year in USD', ['Plan A', 144], ['Plan B', 192]),
+  render: () => '',
 })
 
 route('paypal', {
