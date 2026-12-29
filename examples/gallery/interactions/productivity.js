@@ -112,8 +112,8 @@ adapt(
   'Limit to 10',
   'Restore 25',
   '10 documents',
-  (step, active, control, base) =>
-    stack(row(control, label('limit · GET /documents')), active ? base.replaceAll('25', '10') : base),
+  () =>
+    apiManual(state, interactions.get('mintlify')),
 )
 
 adapt(

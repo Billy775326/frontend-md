@@ -92,15 +92,15 @@ demo(
   },
 )
 
-demo('mintlify', 'List documents', 'Python', 'client.list', (s) =>
-  stack(
-    row(tag('GET /documents'), tabs(s, 'JavaScript', 'Python')),
-    cols(
-      box(heading('Parameters'), label('limit · integer'), lead('25 documents')),
-      code(s ? 'client.list(limit=25)' : 'await api.list({ limit: 25 })'),
-    ),
-    label('Example request · No network connection'),
-  ),
+demo(
+  'mintlify',
+  'List documents',
+  'Python',
+  'client.list',
+  (step, ux) => {
+    if (ux) return ''
+    return apiManual(state, null)
+  },
 )
 
 demo('monday', 'Release board', 'Mark ready', 'Preview · Ready', (s) =>

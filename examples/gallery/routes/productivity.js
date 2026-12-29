@@ -74,7 +74,7 @@ route('mintlify', {
   exercise: '限制为十条，切到 Python，回 JavaScript，核对参数后恢复默认。',
   steps: [['Limit to 10'], ['Python', '10 documents'], ['JavaScript'], ['Restore 25']],
   first: true,
-  render: () => facts('Client', 'Python', 'Method', 'GET', 'Path', '/documents'),
+  render: () => '',
 })
 
 route('monday', {

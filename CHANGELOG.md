@@ -4,6 +4,8 @@
 
 ### Added
 
+- Try Mintlify document limits in JavaScript and Python with locally generated responses, last-valid examples and a manual copy fallback.
+
 - Play a simulated Loom walkthrough offline and leave comments at their original time. The UX edition adds a timeline marker, a timestamp lock and explicit retiming.
 
 - Review Linear monitoring plans in two offline pages, retry failed changes by task ID and recover an empty running queue without changing human review decisions.
