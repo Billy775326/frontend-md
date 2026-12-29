@@ -12,7 +12,7 @@ route('meta', {
   goal: 'A customer with an existing dock needs to check a second-generation device before choosing an accessory.',
   exercise: '对照接口再切第二代，找出转接需求，切回第一代复核。',
   steps: [['Compare connectors'], ['Generation 2', 'Adapter required'], ['Generation 1']],
-  render: () => trail('Studio II', 'Adapter', 'Charging dock', 1),
+  render: () => '',
 })
 
 route('mydealz', {

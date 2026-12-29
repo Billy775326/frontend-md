@@ -10,15 +10,15 @@ demo('airbnb', 'A weekend away',
   },
 )
 
-demo('meta', 'Device compatibility', 'Generation 2', 'Adapter required', (s) =>
-  cols(
-    art(s ? 'Studio II' : 'Studio I', s ? 4 : 1, 'device'),
-    stack(
-      tabs(s, 'Generation 1', 'Generation 2'),
-      heading('Charging dock'),
-      s ? note('Adapter required · Different connector') : tag('Direct connection'),
-    ),
-  ),
+demo(
+  'meta',
+  'Device compatibility',
+  'Generation 2',
+  'Adapter required',
+  (step, ux) => {
+    if (ux) return ''
+    return studioDock(state, null)
+  },
 )
 
 demo('mydealz', 'Community offers', 'Expire offer', 'Offer ended', (s) =>

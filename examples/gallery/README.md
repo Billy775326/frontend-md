@@ -612,6 +612,12 @@ Open `index.html#airbnb`. Show nightly averages and locate Sunrise loft. Apply t
 
 打开 `index.html#airbnb`。显示均价并定位阁楼，改为三晚三人后调回两人。核对 465 美元总价，查看明细并返回同一房源。两版共用生成的照片和虚构价格。
 
+## Meta · Check a desktop dock
+
+Open `index.html#meta`. Compare the two generations on D10, select Generation 2 and preview D20. Close the preview and confirm the dock still reads D10. Try an unreadable label before confirming D20. The device family, image and inventory are illustrative.
+
+打开 `index.html#meta`。用 D10 对比两代眼镜，选择二代并预览 D20。关闭预览，确认自有底座仍为 D10。先尝试无法辨认的标签，再确认 D20。设备系列、图片与库存均为示例。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -624,6 +630,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run meta:check` | Export `dist/meta_design.html` and `dist/meta_design_ux.html`. Check both connector directions, unreadable labels, stock alternatives and dialog focus. |
 | `npm run airbnb:check` | Export `dist/airbnb_design.html` and `dist/airbnb_design_ux.html`. Check map return, saved homes, price arithmetic and guest limits. |
 | `npm run wise:check` | Export `dist/wise_design.html` and `dist/wise_design_ux.html`. Check decimal input, fee subtraction, signed changes, failed refresh, old terms and expiry during review. |
 | `npm run stripe:check` | Export `dist/stripe_design.html` and `dist/stripe_design_ux.html`. Check endpoint scope, HTTP attempt labels, late replies, timeout reconciliation and replay. |

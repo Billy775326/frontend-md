@@ -1,8 +1,10 @@
+import { inlineGalleryPhotos } from './gallery-photos.mjs'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['meta', {render:'studioDock', bind:'bindStudioDock', title:'Studio charging dock · Meta', back:'Back to dock'}],
   ['airbnb', {render:'stayShortlist', bind:'bindStayShortlist', title:'A weekend away · Airbnb', back:'Back to stays'}],
   ['wise', {render:'transferQuote', bind:'bindTransferQuote', title:'Transfer quote · Wise', back:'Back to quote'}],
   ['stripe', {render:'deliveryConsole', bind:'bindDeliveryConsole', title:'Webhook delivery · Stripe', back:'Back to event'}],
@@ -64,7 +66,6 @@ if (!pages.has(id)) throw new Error('Unknown offline workspace')
 const config = pages.get(id)
 const dir = new URL('../examples/gallery/', import.meta.url)
 const read = file=>readFileSync(new URL(file, dir),'utf8')
-  .replace('url("airbnb-stays.webp")',()=> 'url("data:image/webp;base64,'+readFileSync(new URL('airbnb-stays.webp',dir),'base64')+'")')
 const browser = await chromium.launch()
 try {
   const page = await browser.newPage({offline:true})
@@ -91,7 +92,7 @@ body {margin:0}
 #brief::backdrop {background:#13142555}
 #brief h2 {margin:0}
 #brief button {padding:12px 18px;cursor:pointer;min-height:44px}
-${read(id+'.css')}
+${inlineGalleryPhotos(read(id+'.css'))}
 </style>
 <main id="scene"></main>
 <dialog id="brief" class="${id}-notes" aria-labelledby="brief-title">

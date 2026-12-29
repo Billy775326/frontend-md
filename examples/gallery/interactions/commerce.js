@@ -23,20 +23,20 @@ adapt(
   'Compare connectors',
   'Close matrix',
   'Studio II · Adapter',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        grid(
-          [
-            ['Device', 'Dock'],
-            ['Studio I', 'Direct'],
-            ['Studio II · Adapter', 'Different connector'],
-          ],
-          step + 1,
-        ),
-    ),
+  (step, alternate) => {
+    // Preserve the owned revision across generation and comparison changes.
+    // A suggested replacement is only a preview, never a new selection.
+    const { action, undo } = interactions.get('meta')
+    return studioDock(
+      {
+        step,
+        alternate,
+        ux: true,
+        flow: state.flow,
+      },
+      { action, undo },
+    )
+  },
 )
 
 adapt(

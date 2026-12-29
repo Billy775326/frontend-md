@@ -4,6 +4,8 @@
 
 ### Added
 
+- Check the Meta example against two fictional dock revisions, compare both generations and preview a compatible dock while retaining the owned model.
+
 - Compare two lakeside homes in the Airbnb example. Edit dates and guests, check the fee breakdown and return from the map to the selected listing.
 
 - Compare fictional Wise quotes, retain the sender amount through failed refreshes and require another review if the quote expires.

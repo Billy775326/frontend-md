@@ -1,0 +1,75 @@
+#scene .work.mt-store,#scene[data-kind][data-mode] .work.mt-store {
+  --mt-type:"Optimistic VF",Arial,system-ui,sans-serif;display:block;width:100%;max-width:none;
+  background:white;color:#0a1317;font:400 16px/1.45 var(--mt-type);margin:0;padding:0;text-align:left;overflow-wrap:anywhere
+}
+#scene .mt-store * {min-width:0;box-sizing:border-box}
+#scene .mt-store :is(.brandbar,.mt-pair,.mt-owned,.brandbar strong) {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#scene .mt-store .brandbar {color:#0a1317;background:white;padding:16px 4%;border:0;border-bottom:1px solid #dee3e9;letter-spacing:0;font:500 16px/1.3 var(--mt-type)}
+#scene .mt-store .brandbar:before {display:none}
+#scene .mt-store .brandbar strong {font-size:27px;letter-spacing:-1px;gap:4px;margin:0 16px 0 0}
+#scene .mt-store .brandbar svg {width:40px;fill:none;stroke:#0064e0;stroke-width:5}
+#scene .mt-body {display:grid;grid-template-columns:1.5fr 1fr;align-items:start;gap:5%;width:92%;max-width:1220px;margin:auto;padding:48px 0 64px}
+#scene .mt-store button,#brief.meta-notes button {font:600 15px/1.3 Arial,system-ui,sans-serif;min-height:46px;cursor:pointer;border-radius:100px;border:1px solid #adb5bf;padding:12px 20px;max-width:100%;margin:0;background:white;color:#0a1317;box-shadow:none}
+#scene .mt-store .brandbar button {margin-left:auto}
+#scene .mt-store .mt-photo {width:100%;aspect-ratio:4/3;display:block;position:relative;background:#f1f4f7 url("meta-dock.webp") center/cover no-repeat;border:none;border-radius:32px;cursor:zoom-in}
+#scene .mt-photo span {position:absolute;bottom:16px;right:16px;display:grid;place-items:center;border-radius:50%;width:44px;height:44px;font-size:24px;background:white;color:#0a1317}
+#scene .mt-store .mt-rail {max-width:440px;padding-top:12px}
+#scene .mt-store h2,#scene .mt-store h3 {font:500 clamp(36px,4cqi,52px)/1.15 var(--mt-type);color:#0a1317;margin:4px 0 28px;letter-spacing:-.045em}
+#scene .mt-store h3 {font-size:21px;letter-spacing:-.025em;margin:20px 0 10px}
+#scene .mt-store p {font:400 16px/1.42 var(--mt-type);color:#444950;margin:0}
+#scene .mt-store .mt-pair {gap:8px}
+#scene .mt-store .mt-pair button {flex:1;padding-inline:12px}
+#scene .mt-store [data-gen][aria-pressed=true],#scene .mt-store [data-alternate],#brief.meta-notes button {color:white;background:#0a1317;border-color:#0a1317}
+#scene .mt-store .mt-owned {justify-content:space-between}
+#scene .mt-store .mt-owned strong {font-size:17px;font-weight:500}
+#scene .mt-store [data-model] {border:0;text-decoration:underline;text-underline-offset:4px;padding:8px}
+#scene .mt-store .decision-note {display:block;font:400 16px/1.45 var(--mt-type);border:0;color:#0a1317;background:#f1f4f7;margin:20px 0 0;border-radius:24px;padding:24px}
+#scene .mt-store .decision-note small,#scene .mt-store #mt-matrix small {display:block;font:600 14px/1.4 var(--mt-type);color:#0457cb}
+#scene .mt-store .decision-note h3 {font-size:25px;margin:6px 0 8px}
+#scene .mt-store .decision-note strong {display:block;margin:16px 0 2px}
+#scene .mt-choice {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));text-align:left;border-top:1px solid #ced0d4;margin-top:20px;gap:16px;padding-top:20px}
+#scene .mt-choice strong {display:block;font-size:18px;margin-bottom:4px}
+#scene .mt-store .mt-primary {background:#0064e0;border:0;color:white}
+#scene .mt-store [data-other] {width:100%;margin-top:16px}
+#scene .mt-store .mt-compare {margin-top:20px;text-align:center}
+#scene .mt-store [data-alternate][aria-expanded=true] {color:#0a1317;background:white;border:2px solid #0a1317}
+#scene #mt-matrix {width:100%;table-layout:fixed;border-collapse:collapse;font:400 16px/1.4 var(--mt-type);text-align:left;margin-top:16px;color:#0a1317}
+#scene #mt-matrix caption {text-align:left;font-size:20px;padding:12px 0}
+#scene #mt-matrix :is(td,th) {padding:12px;border-bottom:1px solid #dee3e9;background:transparent;color:inherit;text-align:left;white-space:normal;vertical-align:top}
+#scene #mt-matrix tr[aria-current=true] {background:#f1f4f7;box-shadow:inset 3px 0 #0064e0}
+#scene #mt-matrix th:nth-child(2) {width:23%}
+#scene .mt-store dialog,#brief.meta-notes {font:400 16px/1.45 Arial,sans-serif;color:#0a1317;background:white;width:min(92vw,420px);max-height:92dvh;padding:28px;border:0;border-radius:24px}
+#scene .mt-store dialog::backdrop,#brief.meta-notes::backdrop {background:#0a131780}
+#scene .mt-store dialog.mt-zoom {width:min(92vw,780px)}
+#scene .mt-store dialog .mt-photo {cursor:auto;margin-bottom:12px}
+#scene .mt-store dialog h3:first-child {font-size:26px;margin:0 0 14px}
+#scene .mt-store dialog p {margin-bottom:12px}
+#scene .mt-store dialog .mt-pair {margin-top:20px}
+#scene .mt-store fieldset {border:1px solid #ced0d4;padding:8px 16px;border-radius:16px;margin:20px 0 0}
+#scene .mt-store label {display:flex;align-items:center;gap:10px;cursor:pointer;min-height:46px}
+#scene .mt-store input {appearance:auto;width:20px;height:20px;accent-color:#0064e0;margin:0;flex:none;padding:0}
+#scene .mt-store button:active,#brief.meta-notes button:active {box-shadow:inset 0 0 0 2px #444950}
+#scene .mt-store :is([data-gen][aria-pressed=true],[data-alternate]):active {background:#444950;color:white}
+#scene .mt-store .mt-primary:active {background:#0457cb}
+#scene .mt-store :is(button,input):focus-visible,#brief.meta-notes button:focus-visible {outline:3px solid #0457cb;outline-offset:4px}
+@container (max-width:960px) {
+  #scene .mt-body {gap:24px;grid-template-columns:1.2fr 1fr}
+  #scene .mt-store .mt-rail {padding:0}
+  #scene .mt-store .decision-note {padding:18px}
+}
+@container (max-width:760px) {
+  #scene .mt-body {display:flex;flex-direction:column;gap:24px;padding:24px 0;max-width:540px}
+  #scene .mt-hero,#scene .mt-store .mt-rail {width:100%;max-width:none}
+  #scene .mt-store .mt-photo {border-radius:24px}
+  #scene .mt-store h2 {margin-bottom:20px}
+  #scene .mt-store .brandbar span {display:none}
+  #scene .mt-store .brandbar strong {margin:0;font-size:23px}
+  #scene .mt-store .brandbar button {padding-inline:12px}
+  #scene .mt-store .mt-pair button {padding-inline:6px}
+}
+@container (max-width:480px) {
+  #scene #mt-matrix {font-size:14px}
+  #scene #mt-matrix :is(th,td) {padding:10px 5px}
+  #scene #mt-matrix th:nth-child(2) {width:29%}
+  #scene .mt-store dialog {padding:20px}
+}

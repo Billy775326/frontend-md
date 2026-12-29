@@ -118,6 +118,7 @@ const renderers = new Map([
   ['stripe', 'deliveryConsole'],
   ['wise', 'transferQuote'],
   ['airbnb', 'stayShortlist'],
+  ['meta', 'studioDock'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'
