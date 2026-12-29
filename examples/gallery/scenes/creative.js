@@ -89,17 +89,17 @@ demo(
   },
 )
 
-demo('sketch', 'Symbol overrides', 'Reset label', 'Label restored', (s) =>
-  stack(
-    cols(
-      box(label('Master'), heading('→ Continue'), 'Padding · 12'),
-      note(label('Instance'), heading(s ? '★ Continue' : '★ Save draft'), 'Padding · 18'),
-    ),
-    row(
-      flip(s, 'Reset label', 'Restore label override'),
-      tag(s ? 'Label restored · Icon and padding kept' : '3 overrides'),
-    ),
-  ),
+demo(
+  'sketch',
+  'Symbol overrides',
+  'Reset label',
+  'Label restored',
+  (step, ux) => {
+    if (ux) return ''
+
+    // Both specimens resolve the same library revision.
+    return symbolStudio(state, null)
+  },
 )
 
 demo('webflow', 'Preflight review', 'Fix missing title', '2 blockers left', (s) =>

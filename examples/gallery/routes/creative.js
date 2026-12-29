@@ -80,7 +80,7 @@ route('sketch', {
     ['Restore padding', 'Label restored'],
     ['Restore label override'],
   ],
-  render: (state) => facts('Label', 'Master', 'Icon', 'Local', 'Padding', state.alternate ? 'Master' : 'Local'),
+  render: () => '',
 })
 
 route('webflow', {

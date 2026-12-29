@@ -90,16 +90,16 @@ adapt(
   'Reset padding',
   'Restore padding',
   '2 overrides',
-  (step, active, control, base) =>
-    stack(
-      active
-        ? base
-            .replace('Padding · 18', 'Padding · 12')
-            .replace('3 overrides', '2 overrides')
-            .replace('Icon and padding kept', 'Icon kept · 1 override')
-        : base,
-      control,
-    ),
+  () => {
+    // A library preview is separate from the committed master.
+    // Switching editions preserves each local property.
+    const labels = interactions.get('sketch')
+
+    return symbolStudio(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

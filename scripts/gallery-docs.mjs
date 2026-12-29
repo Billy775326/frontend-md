@@ -102,6 +102,7 @@ const renderers = new Map([
   ['figma', 'annotationBoard'],
   ['framer', 'journalCanvas'],
   ['miro', 'workshopBoard'],
+  ['sketch', 'symbolStudio'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

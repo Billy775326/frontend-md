@@ -516,6 +516,12 @@ Open `index.html#miro`. Vote for B, move it and duplicate it. C should have zero
 
 打开 `index.html#miro`。投给 B，移动后复制它。C 应为零票。打开第二张选票，在白板把最后一票投给 A，再用旧选票提交 C。在第二张选票撤回 A，重投 C，从黄色会话栏定位 B。
 
+## Sketch · Symbol overrides
+
+Open `index.html#sketch`. Reset the instance label and preview library v2. Apply it and verify Next step with the star and 18 px spacing. Reset padding to inherit 16 px and restore just the label override. The button should read Save draft with 16 px spacing.
+
+打开 `index.html#sketch`。重置实例标签，预览并应用组件库 v2，核对文字为 Next step、保留星形图标和 18 px 间距。重置间距使其继承 16 px，再单独恢复标签覆盖值。此时应显示 Save draft 与 16 px 间距。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -528,6 +534,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run sketch:check` | Export `dist/sketch_design.html` and `dist/sketch_design_ux.html`. Check measured spacing, independent resets, library previews and draft recovery. |
 | `npm run miro:check` | Export `dist/miro_design.html` and `dist/miro_design_ux.html`. Check moves, identical copies, exhausted credit, focus and stale ballot recovery. |
 | `npm run framer:check` | Export `dist/framer_design.html` and `dist/framer_design_ux.html`. Check layout geometry, display scaling, scroll, invalid input and breakpoint return. |
 | `npm run figma:check` | Export `dist/figma_design.html` and `dist/figma_design_ux.html`. Check pin alignment, pan, reflow, resolution and layer replacement. |
