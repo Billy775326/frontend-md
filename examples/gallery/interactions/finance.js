@@ -230,14 +230,5 @@ adapt(
   'Show conversion math',
   'Hide conversion',
   '£97 × 1.20',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        note(
-          step ? '£96 × 1.20 = €115.20' : '£97 × 1.20 = €116.40',
-          step ? 'Recipient change · −€1.20' : 'Expired · Reference only',
-        ),
-    ),
+  () => transferQuote(state, interactions.get('wise')),
 )

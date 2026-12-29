@@ -160,12 +160,10 @@ demo(
   },
 )
 
-demo('wise', 'Transfer quote', 'Refresh expired quote', '€115.20', (s) =>
-  inset(
-    note(label('You send'), heading('£100.00'), label('Recipient gets'), heading(s ? '€115.20' : '€116.40')),
-    row(tag(s ? 'Fee £4' : 'Fee £3'), label('£1 = €1.20 · Sample rate')),
-    s
-      ? stack('Terms changed · Review before continuing.', back('View expired quote'))
-      : button('Refresh expired quote'),
-  ),
+demo(
+  'wise',
+  'Transfer quote',
+  'Refresh expired quote',
+  '€115.20',
+  (step, ux) => ux ? '' : transferQuote(state, null),
 )

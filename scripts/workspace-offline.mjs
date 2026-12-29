@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['wise', {render:'transferQuote', bind:'bindTransferQuote', title:'Transfer quote · Wise', back:'Back to quote'}],
   ['stripe', {render:'deliveryConsole', bind:'bindDeliveryConsole', title:'Webhook delivery · Stripe', back:'Back to event'}],
   ['squareup', {render:'cafeRegister', bind:'bindCafeRegister', title:'Studio Café · Square', back:'Back to order'}],
   ['revolut', {render:'accountWallet', bind:'bindAccountWallet', title:'My accounts · Revolut', back:'Back to accounts'}],

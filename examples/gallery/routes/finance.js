@@ -119,5 +119,5 @@ route('wise', {
   exercise: '核对过期报价的算式，刷新后检查费用与到账额，再查看原报价。',
   steps: [['Show conversion math'], ['Refresh expired quote', '€115.20'], ['View expired quote', '£97']],
   first: true,
-  render: () => ledger(['Starting amount', '£100'], ['Updated fee', '−£4'], ['For conversion', '£96']),
+  render: () => '',
 })

@@ -1,0 +1,64 @@
+#scene .work.ws-quote,#scene[data-kind][data-mode] .work.ws-quote {
+  --ws-font:"Wise Sans",Inter,system-ui,sans-serif;display:block;padding:0;margin:0;max-width:none;width:100%;
+  background:#e8ebe6;color:#0e0f0c;font:500 17px/1.45 var(--ws-font);text-align:left;overflow-wrap:anywhere
+}
+#scene .ws-quote * {box-sizing:border-box;min-width:0}
+#scene .ws-quote :where(.brandbar,.ws-terms>div,.ws-actions,label,.ws-in) {display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+#scene .ws-quote .brandbar,#scene .ws-body {width:92%;max-width:1200px;margin:auto}
+#scene .ws-quote .brandbar {padding:18px 0;color:#163300;background:none;border:0}
+#scene .ws-quote .brandbar:before {display:none}
+#scene .ws-quote .brandbar strong {font:italic 900 36px/1 var(--ws-font);letter-spacing:-.06em}
+#scene .ws-body {display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:start;padding:48px 0}
+#scene .ws-title {padding-top:40px}
+#scene .ws-quote h2,#scene .ws-quote h3 {font:900 clamp(60px,8.2cqi,112px)/.94 var(--ws-font);letter-spacing:-.06em;color:#0e0f0c;margin:0}
+#scene .ws-quote h3 {font-size:34px;line-height:1.1}
+#scene .ws-quote p {font:500 16px/1.45 var(--ws-font);color:#454745;margin:12px 0}
+#scene .ws-title p {font:600 24px/1.3 var(--ws-font);margin:28px 0 12px}
+#scene .ws-title span {display:inline-block;padding:8px 16px;background:#c5edab;color:#163300;border-radius:24px;font-size:15px}
+#scene .ws-panel {background:white;border-radius:28px;padding:32px}
+#scene .ws-quote label {justify-content:start;cursor:pointer;font-size:16px}
+#scene .ws-quote .ws-in {flex-wrap:nowrap;justify-content:start;gap:6px;border:1px solid #868685;border-radius:16px;padding:8px 16px;margin-top:8px}
+#scene .ws-in span,#scene .ws-in input,#scene .ws-value strong {color:#0e0f0c;font:800 clamp(32px,4cqi,52px)/1.15 var(--ws-font);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#scene .ws-in input {flex:1;width:100%;background:white;border:0;box-shadow:none;margin:0;padding:0;outline:none}
+#scene .ws-in:focus-within {outline:3px solid #163300;outline-offset:2px}
+#scene .ws-in:has([aria-invalid=true]) {border:2px solid #a72027}
+#scene .ws-quote p[role=alert] {color:#a72027}
+#scene .ws-quote #ws-help {font-size:14px;margin:8px 0 18px}
+#scene .ws-terms {border-block:1px solid #d2d9cd;padding:10px 0}
+#scene .ws-terms>div {margin:8px 0;font-size:16px}
+#scene .ws-terms strong {font-weight:600}
+#scene .ws-expired {color:#4a3b1c;background:#ffd11a;padding:4px 10px;border-radius:24px}
+#scene .ws-active {color:#054d28}
+#scene .ws-value {margin:20px 0}
+#scene .ws-value strong {display:block;margin-top:6px}
+#scene .ws-quote .decision-note {font:500 16px/1.5 var(--ws-font);color:#163300;background:#e2f6d5;border:0;padding:16px;border-radius:16px;margin:0 0 16px}
+#scene .ws-quote .decision-note p {color:#163300;margin:0 0 4px}
+#scene .ws-quote .decision-note>strong {display:block;margin-bottom:12px}
+#scene #ws-formula {padding-top:14px}
+#scene .ws-quote button,#brief.wise-notes button {display:inline-block;max-width:100%;background:white;color:#0e0f0c;border:1px solid #0e0f0c;border-radius:24px;cursor:pointer;box-shadow:none;padding:12px 18px;margin:0;font:600 16px/1.3 "Wise Sans",Inter,system-ui,sans-serif;min-height:48px}
+#scene .ws-quote :is(.ws-primary,[data-view],[aria-expanded=true]),#brief.wise-notes button {background:#9fe870;border-color:#9fe870;color:#163300}
+#scene .ws-quote .ws-actions {justify-content:start;gap:12px;margin-top:18px}
+#scene .ws-actions label {width:100%;min-height:44px}
+#scene .ws-actions input {appearance:auto;accent-color:#163300;width:20px;height:20px;margin:0;flex:none}
+#scene .ws-quote button:enabled:hover,#brief.wise-notes button:hover {background:#cdffad;border-color:#163300}
+#scene .ws-quote button:enabled:active,#brief.wise-notes button:active {background:#c5edab}
+#scene .ws-quote button:disabled {color:#62645e;background:#e8ebe6;border-color:#e8ebe6;cursor:default}
+#scene .ws-quote :is(button,[type=checkbox]):focus-visible,#brief.wise-notes button:focus-visible {outline:3px solid #163300;outline-offset:3px}
+#scene .ws-quote dialog,#brief.wise-notes {border:0;border-radius:24px;color:#0e0f0c;background:white;width:min(92vw,500px);padding:24px;font:500 16px/1.45 "Wise Sans",Inter,system-ui,sans-serif}
+#scene .ws-quote dialog::backdrop {background:#16330066}
+#scene .ws-summary {margin-top:24px;font-size:20px}
+@container (max-width:960px) {
+  #scene .ws-body {grid-template-columns:1fr 1.15fr;gap:24px}
+  #scene .ws-panel {padding:24px}
+  #scene .ws-quote h2 {font-size:7.5cqi}
+}
+@container (max-width:760px) {
+  #scene .ws-body {max-width:520px;grid-template-columns:1fr;padding:24px 0}
+  #scene .ws-title {padding:0}
+  #scene .ws-quote h2 {font-size:clamp(40px,11cqi,58px)}
+  #scene .ws-title p {font-size:19px;margin:14px 0}
+  #scene .ws-panel {padding:20px}
+  #scene .ws-quote .ws-actions button {width:100%}
+  #scene .ws-quote button {padding-inline:14px}
+  #scene .ws-title span {padding:6px 10px;font-size:14px}
+}

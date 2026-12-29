@@ -600,6 +600,12 @@ Open `index.html#stripe`. Review retry scope and queue /billing. Replay the prev
 
 打开 `index.html#stripe`。核对重试范围，让账单端点排队。重放旧响应，核对当前尝试。收到 503 后重试并模拟超时。检查第三次尝试的核查结果，确认订单端点仍为一次。
 
+## Wise · Explain a changed quote
+
+Open `index.html#wise`. Expand the math, fail one refresh and retry. Compare £100 before and after the fee changes. Visit the expired quote, return and simulate expiry in the review dialog. Try another amount to check that earlier review results disappear.
+
+打开 `index.html#wise`。展开算式，让刷新失败一次再重试。对照 100 英镑在费用变化前后的换算结果。查看旧报价，返回后在复核弹窗中模拟到期。修改金额，检查之前的复核结果已清除。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -612,6 +618,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run wise:check` | Export `dist/wise_design.html` and `dist/wise_design_ux.html`. Check decimal input, fee subtraction, signed changes, failed refresh, old terms and expiry during review. |
 | `npm run stripe:check` | Export `dist/stripe_design.html` and `dist/stripe_design_ux.html`. Check endpoint scope, HTTP attempt labels, late replies, timeout reconciliation and replay. |
 | `npm run squareup:check` | Export `dist/squareup_design.html` and `dist/squareup_design_ux.html`. Check item and line totals, aligned amounts, preview persistence, jam recovery and digital copies. |
 | `npm run revolut:check` | Export `dist/revolut_design.html` and `dist/revolut_design_ux.html`. Check account colors, masked markup and accessible names, detail focus, late responses and retry. |

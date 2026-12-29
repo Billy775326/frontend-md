@@ -775,7 +775,7 @@ page('wise', 'flow', 4,
   "Compare the quoted destination amount before the transfer is confirmed.",
   "Quote details",
   "Route · Pounds to euros in a fictional example.",
-  "Fee · Three pounds deducted before conversion.",
+  "Fee · The sample fee alternates between three and four pounds before conversion.",
   "Validity · Refresh expired terms before continuing.",
 )
 page('airbnb', 'market', 6,
