@@ -56,7 +56,7 @@ route('mercury', {
     ['Undo correction', 'Scan · B'],
   ],
   first: true,
-  render: () => checklist('Compare with Scan 19', 'B102 matches the document', 'Total remains $640'),
+  render: () => '',
 })
 
 route('nerdwallet', {

@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['mercury', {render:'invoiceEvidence', bind:'bindInvoiceEvidence', title:'Invoice review · Mercury', back:'Back to invoice'}],
   ['mastercard', {render:'travelBenefits', bind:'bindTravelBenefits', title:'Travel benefits · Mastercard', back:'Back to benefits'}],
   ['kraken', {render:'thresholdAlert', bind:'bindThresholdAlert', title:'Price alert · Kraken', back:'Back to alert'}],
   ['coinbase', {render:'walletActivity', bind:'bindWalletActivity', title:'Wallet activity · Coinbase', back:'Back to activity'}],

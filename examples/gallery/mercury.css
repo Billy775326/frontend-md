@@ -1,0 +1,72 @@
+#scene .work.my-invoice,#scene[data-kind][data-mode] .work.my-invoice {
+  --my-sans:arcadia,Arial,sans-serif;--my-display:arcadiaDisplay,Arial,sans-serif;
+  display:block;color:#28253b;background:#fbfcfd;font:400 16px/1.5 var(--my-sans);text-align:left;
+  width:100%;max-width:none;padding:0 0 60px;margin:0;overflow-wrap:anywhere
+}
+#scene .my-invoice * {box-sizing:border-box;min-width:0}
+#scene .my-invoice .brandbar,#scene .my-head,#scene .my-edit,#scene .my-invoice .my-fail {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#scene .my-invoice .brandbar {min-height:72px;background:#171721;color:#ededf3;padding:14px 4%;margin:0;border:0;border-radius:0}
+#scene .my-invoice .brandbar:before {display:none}
+#scene .my-invoice .brandbar strong {font:480 26px/1 var(--my-display);letter-spacing:-.04em}
+#scene .my-invoice .brandbar span {color:#c3c3cc;margin-left:24px;font-size:14px}
+#scene .my-body {width:92%;max-width:1100px;margin:auto}
+#scene .my-head {justify-content:space-between;color:#554e7b;font-size:14px;gap:8px}
+#scene .my-body>.my-head {margin:40px 0 32px}
+#scene .my-invoice h2,#scene .my-invoice h3 {margin:0;color:#28253b;letter-spacing:0;font:480 clamp(34px,5cqi,52px)/1.1 var(--my-display)}
+#scene .my-invoice h3 {font-size:26px}
+#scene .my-spread {display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+#scene .my-paper,#scene .my-fields {border-radius:16px;padding:32px;background:#edecfb}
+#scene .my-sheet {display:block;width:100%;box-shadow:0 6px 20px #28253b12;margin-top:24px}
+#scene .my-fields {background:white;box-shadow:0 2px 18px #28253b09;border:1px solid #e6e5ee}
+#scene .my-fields>.my-head {margin-bottom:16px}
+#scene .my-invoice button,#brief.mercury-notes button {background:#5266eb19;color:#28253b;font:450 16px/1.25 var(--my-sans,Arial,sans-serif);border:1px solid transparent;border-radius:99px;box-shadow:none;min-height:44px;padding:10px 20px;cursor:pointer;margin:0;max-width:100%}
+#scene .my-invoice .brandbar button {margin-left:auto;background:#edecfb2e;color:#ededf3;border-color:#edecfb55}
+#scene .my-invoice button[data-source],#scene .my-line {display:flex;align-items:center;gap:16px;width:100%;padding:14px 0;color:#554e7b;border:0;border-radius:0;border-bottom:1px solid #d9d8e4;background:white;flex-wrap:wrap;text-align:left}
+#scene .my-invoice :is([data-source],.my-line) strong {font:450 20px/1.3 var(--my-sans);margin-left:auto;color:#28253b}
+#scene .my-invoice [data-source] span:last-child {color:#4152c3;font-size:22px}
+#scene .my-invoice .my-source {padding:12px 16px;background:#fbfbff;color:#554e7b;font-size:14px}
+#scene .my-source .my-crop {display:block;max-width:100%;height:56px;margin-top:6px}
+#scene .my-invoice [data-alternate] {margin-top:20px}
+#scene .my-invoice button[aria-expanded=true] {background:#edecfb;color:#3546b7}
+#scene #my-proof:not([hidden]) {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+#scene #my-proof div {border-radius:12px;background:#edecfb;padding:12px 4px;text-align:center;color:#554e7b;font-size:14px}
+#scene #my-proof svg {display:block;width:68px;height:84px;margin:8px auto 0;color:#28253b;background:white}
+#scene .my-invoice .decision-note {padding:0;margin:28px 0 18px;border:none;background:none;font:450 16px/1.45 var(--my-sans);color:#28253b}
+#scene .my-invoice .decision-note strong {font:480 24px/1.2 var(--my-display)}
+#scene .my-invoice p {font:400 16px/1.45 var(--my-sans);color:#554e7b;margin:8px 0 0}
+#scene .my-invoice label {font:450 15px/1.45 var(--my-sans);color:#554e7b;display:block}
+#scene .my-edit {flex-wrap:nowrap;gap:0;border:1px solid #c3c3cc;padding:3px 3px 3px 12px;border-radius:28px;margin:8px 0}
+#scene .my-edit input {font:400 21px/1 monospace;width:48px;padding:6px;text-align:center;border:1px solid #a7abd3;border-radius:14px;height:44px;color:#28253b;background:#fbfbff}
+#scene .my-edit span {font:400 21px/1 monospace;margin:0 8px 0 4px}
+#scene .my-invoice :is(.my-primary,[data-undo]),#brief.mercury-notes button {margin-left:auto;background:#5266eb;color:white}
+#scene .my-invoice .my-fail {gap:10px;margin-top:24px;min-height:44px;cursor:pointer;width:fit-content}
+#scene .my-fail input {appearance:auto;accent-color:#5266eb;margin:0;width:20px;height:20px}
+#scene .my-invoice #my-error {color:#98273e}
+#scene .my-edit input[aria-invalid=true] {border-color:#98273e}
+#scene .my-invoice button:hover,#brief.mercury-notes button:hover {box-shadow:inset 0 0 0 2px #9cb4e8}
+#scene .my-invoice button:active,#brief.mercury-notes button:active {filter:brightness(.92)}
+#scene .my-invoice :is(button,input):focus-visible,#brief.mercury-notes button:focus-visible {outline:3px solid #4152c3;outline-offset:2px}
+#scene .my-invoice .brandbar button:focus-visible {outline-color:#9cb4e8}
+#brief.mercury-notes {background:#fbfbff;border:0;border-radius:16px;color:#28253b;font:400 16px/1.5 arcadia,Arial,sans-serif}
+@container (max-width:940px) {
+  #scene .my-paper,#scene .my-fields {padding:20px}
+  #scene .my-spread {gap:16px}
+  #scene .my-invoice button.my-primary {padding-inline:12px}
+}
+@container (max-width:780px) {
+  #scene .my-spread {grid-template-columns:1fr}
+  #scene .my-fields {grid-row:1}
+  #scene .my-body {max-width:560px}
+  #scene .my-body>.my-head {margin:28px 0 20px}
+  #scene .my-invoice .brandbar span {display:none}
+}
+@container (max-width:420px) {
+  #scene .my-invoice .brandbar {gap:8px}
+  #scene .my-invoice .brandbar strong {font-size:22px}
+  #scene .my-invoice button {padding-inline:14px}
+  #scene .my-invoice button[data-source],#scene .my-line {gap:8px}
+  #scene .my-invoice :is([data-source],.my-line) strong {font-size:17px}
+  #scene .my-edit {border:0;padding:0;flex-wrap:wrap;row-gap:12px}
+  #scene .my-edit button {width:100%}
+  #scene .my-paper,#scene .my-fields {padding:16px}
+}

@@ -64,17 +64,17 @@ demo(
   },
 )
 
-demo('mercury', 'Invoice review', 'Correct reference', 'Reference matched', (s) =>
-  cols(
-    box(label('Original · Scan 19'), heading('North Studio'), lead('Invoice #B102'), label('Total · $640')),
-    note(
-      label('Extracted fields'),
-      heading(s ? '#B102' : '#8102'),
-      'Total · $640',
-      flip(s, 'Correct reference', 'Undo correction'),
-      label(s ? 'Reference matched' : 'Check first character'),
-    ),
-  ),
+demo(
+  'mercury',
+  'Invoice review',
+  'Correct reference',
+  'Reference matched',
+  (step, ux) => {
+    if (ux) return ''
+    return invoiceEvidence(state,
+      null,
+    )
+  },
 )
 
 demo('nerdwallet', 'Compare plan costs', '12 months', '12-month totals', (s) =>

@@ -101,12 +101,12 @@ adapt(
   'Magnify first character',
   'Fit reference',
   'Scan · B',
-  (step, active, control, base) =>
-    stack(
-      row(control, active && tag(step ? 'Match' : 'Mismatch')),
-      active && cols(lead('Scan · B'), lead('Extracted · ' + (step ? 'B' : '8'))),
-      base,
-    ),
+  () => {
+    const labels = interactions.get('mercury')
+    return invoiceEvidence(state,
+      labels,
+    )
+  },
 )
 
 adapt(

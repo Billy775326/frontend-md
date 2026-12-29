@@ -4,6 +4,8 @@
 
 ### Added
 
+- Review a fictional Mercury invoice by field, magnify the first character and retry or undo a correction while preserving the original scan.
+
 - Compare Mastercard lounge access for a fixed card and visit date, see when a partner is excluded or an offer expires, and retry one region without changing the trip.
 
 - Test Kraken alert conditions on either side of a threshold, keep per-currency drafts and review changes before replacing a local rule.
