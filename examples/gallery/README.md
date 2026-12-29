@@ -456,6 +456,12 @@ Open `index.html#resend`. Preview the list and choose **Receive late delivery**.
 
 打开 `index.html#resend`。预览名单，选择 **Receive late delivery**，两人都应只有一次投递。重置后筛选 **a@example.org**，选 **Lose acknowledgment** 再重试。核查并追踪 **#88-b-2**，再重放送达事件，返回后核对原筛选。模拟过程不会发信。
 
+## SAP · Route a revised quote
+
+Open `index.html#sap`. Check the gap on PO-48, then select PO-49 and review the request. Choose **Receive revised quote**. Review the new amount and route the full $2,240 to Finance. Return to the queue and inspect the outcome. Reset and end the delegation during review.
+
+打开 `index.html#sap`。核对 PO-48 的差额，选择 PO-49 进入复核，点 **Receive revised quote**。重新核对金额，将整笔 2,240 美元转交财务。返回队列确认结果。重置后再模拟复核中授权到期。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -468,6 +474,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run sap:check` | Export `dist/sap_design.html` and `dist/sap_design_ux.html`. Check exact limits, changed quotes, revoked delegation and historical decisions. |
 | `npm run resend:check` | Export `dist/resend_design.html` and `dist/resend_design_ux.html`. Check late delivery, lost acknowledgments, trace filters and duplicate receipts. |
 | `npm run notion:check` | Export `dist/notion_design.html` and `dist/notion_design_ux.html`. Exercise nested disclosures, locked destinations, keyboard indentation and preservation of child edits. |
 | `npm run monday:check` | Export `dist/monday_design.html` and `dist/monday_design_ux.html`. Check every status option, keyboard dismissal, focus across simultaneous edits, rejection, retry and per-row undo. |

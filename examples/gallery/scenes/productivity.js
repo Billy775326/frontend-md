@@ -147,24 +147,24 @@ demo(
   },
 )
 
-demo('sap', 'Purchase approval', 'Review request', 'Outside your limit', (s, ux) =>
-  stack(
-    ux ? note('Delegated limit · $2,000', label('Finance approval needed above this amount.')) : '',
-    grid(
-      [
-        ['Reference', 'Requester', 'Total'],
-        ['PO-48', 'Studio team', '$3,620'],
-      ],
-      1,
-    ),
-    s
-      ? note(
-          heading('Outside your limit'),
-          'Your approval limit is $2,000. Finance review required.',
-          back('Return to queue'),
-        )
-      : button('Review request'),
-  ),
+demo(
+  'sap',
+  'Purchase approval',
+  'Review request',
+  'Outside your limit',
+  (step, ux) => {
+    // The queue and the review share one selected purchase.
+    // The amount is the current quote for that request.
+    // Opening a review never commits a decision.
+    if (ux) return ''
+
+    // Both views enforce the same delegated limit.
+    // The UX version adds its calculation in the interaction module.
+    return purchaseInbox(
+      state,
+      null,
+    )
+  },
 )
 
 demo('slack', 'Design conversations', 'Sprint notes', 'Thread 2', (s, ux) =>

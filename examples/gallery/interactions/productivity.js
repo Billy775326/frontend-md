@@ -183,12 +183,12 @@ adapt(
   'Check approval gap',
   'Close calculation',
   '$1,620 over limit',
-  (step, active, control, base) =>
-    stack(
-      row(control, active && tag('$1,620 over limit')),
-      active && quote('Studio team · PO-48', '$3,620 − $2,000 · Route to Finance'),
-      base,
-    ),
+  () => {
+    // Resolve the next reviewer from the selected quote and delegation.
+    // The calculation can open in the queue or during review.
+    const labels = interactions.get('sap')
+    return purchaseInbox(state, labels)
+  },
 )
 
 adapt(

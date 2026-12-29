@@ -4,6 +4,8 @@
 
 ### Added
 
+- Review SAP purchase requests offline with amount comparisons, delegation changes and separate Finance handoffs.
+
 - Trace Resend delivery attempts by recipient, reconcile missing acknowledgments and replay receipts in two offline pages.
 
 - Move a Notion handbook section with editable child notes, check its proposed hierarchy and undo indentation while preserving subsequent edits.

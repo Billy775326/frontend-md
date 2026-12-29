@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict'
+import { checkWorkspace } from './workspace.mjs'
+
+await checkWorkspace({
+  id:'sap',selector:'.sp-inbox',controls:'button,.sp-data,.sp-data div,.sp-queue,.sp-rail,.sp-math,.sp-buttons,.sp-tools',
+  guide:'Request details',back:'Back to approvals',entries:['Department','Approver','Exception'],
+},async ({page,root,get,act,hit,focused,fits,ux,width,gallery})=>{
+  const order = index=>get('[data-order="'+index+'"]')
+  const decision = get('[data-act]')
+  const gap = get('.sp-math strong')
+  async function review(label) {
+    await act(label)
+    assert(await focused('.sp-summary h4'))
+    await page.keyboard.press('Enter')
+    assert.equal(await decision.count(),1)
+    await fits()
+  }
+  if (ux) {
+    await act('Check approval gap')
+    assert.equal(await gap.innerText(),'$1,620 over limit')
+    await act('Close calculation')
+    await get('[data-alternate]').press('Enter')
+    await page.keyboard.press('Escape')
+    assert(await focused('[data-alternate]'))
+  }
+  if (width===390&&!gallery) for (const w of [781,780,521,520,390]) {
+    await page.setViewportSize({width:w,height:785})
+    await fits()
+  }
+  await review('Review request')
+  assert.equal(await decision.innerText(),'Route to Finance')
+  assert.equal(await root.getByRole('button',{name:'Approve purchase'}).count(),0)
+  await act('Return to queue')
+  assert(await focused('[data-order="0"]'))
+  await hit(order(1))
+  if (ux) {
+    await act('Check approval gap')
+    assert.equal(await gap.innerText(),'Exactly at limit')
+  }
+  await review('Review request')
+  assert.equal(await decision.innerText(),'Approve purchase')
+  await act('Receive revised quote')
+  assert(await decision.isDisabled())
+  assert(await focused('[data-refresh]'))
+  assert.match(await get('[role=alert]').innerText(),/from \$2,000 to \$2,240/)
+  if (ux) assert.equal(await gap.innerText(),'$240 over limit')
+  await act('Request details')
+  await page.keyboard.press('Escape')
+  assert(await decision.isDisabled())
+  await review('Review changes')
+  await act('Route to Finance')
+  assert.equal(await get('[role=status]').innerText(),'Routed to Finance · PO-49 · $2,240 · Approval pending')
+  assert.equal(await decision.count(),0)
+  await act('Return to queue')
+  assert(await focused('[data-order="1"]'))
+  assert.match(await order(1).innerText(),/Routed to Finance/)
+  assert.match(await order(0).innerText(),/Awaiting review/)
+  await hit(order(2))
+  if (ux) {
+    await act('Check approval gap')
+    assert.equal(await gap.innerText(),'$340 available after approval')
+    await act('Close calculation')
+  }
+  await review('Review request')
+  await act('Approve purchase')
+  assert.equal(await get('[role=status]').innerText(),'Approved · PO-50 · $1,660')
+  await page.keyboard.press('Escape')
+  await hit(order(0))
+  await review('Review request')
+  await act('End delegation')
+  assert(await decision.isDisabled())
+  await review('Review changes')
+  assert.equal(await get('h4').innerText(),'Delegation ended')
+  await act('Return to queue')
+  await hit(order(2))
+  assert.equal(await get('.sp-data b').last().innerText(),'$2,000')
+  assert.equal(await get('[role=status]').innerText(),'Approved · PO-50 · $1,660')
+  await act('Reset example')
+  await hit(order(1))
+  await review('Review request')
+  await act('End delegation')
+  assert(await decision.isDisabled())
+  await review('Review changes')
+  assert.equal(await decision.innerText(),'Route to Finance')
+  await act('Reset example')
+  await hit(order(1))
+  await review('Review request')
+  await act('Approve purchase')
+  assert.equal(await get('[role=status]').innerText(),'Approved · PO-49 · $2,000')
+})

@@ -114,7 +114,7 @@ route('sap', {
   exercise: '进入申请，计算超出额度的部分，返回队列前说明由谁处理。',
   steps: [['Review request'], ['Check approval gap', '$1,620'], ['Close calculation'], ['Return to queue']],
   first: true,
-  render: () => trail('PO-48', 'Limit exceeded', 'Finance review', 1),
+  render: () => '',
 })
 
 route('slack', {

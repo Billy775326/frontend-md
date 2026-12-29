@@ -583,7 +583,7 @@ page('sap', 'flow', 4,
   "Review an equipment request against your personal approval limit.",
   "Request details",
   "Department · Studio team, project equipment.",
-  "Approver · Your delegated limit is $2,000.",
+  "Approver · Your initial delegated limit is $2,000.",
   "Exception · Requests above the limit go to finance.",
 )
 page('slack', 'chat', 4,
