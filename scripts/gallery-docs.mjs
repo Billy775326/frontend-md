@@ -82,6 +82,7 @@ const renderers = new Map([
   ['snowflake', 'warehouseUsage'],
   ['supabase', 'memberTable'],
   ['arc', 'readerLetter'],
+  ['basecamp', 'weeklyCheckins'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

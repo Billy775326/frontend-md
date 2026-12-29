@@ -12,7 +12,7 @@ route('basecamp', {
   goal: 'A teammate answering an overdue check-in needs to keep this week’s response private.',
   exercise: '先写本期草稿，再补答五月一日，撤销旧回复，核对五月八日草稿。',
   steps: [['Draft May 8 reply'], ['Reply to May 1', 'May 8 draft'], ['Undo reply', 'May 8 draft']],
-  render: () => choice('Check-in history', 'May 1', 'Response recorded', 'May 8', 'Awaiting a reply'),
+  render: () => '',
 })
 
 route('cal', {

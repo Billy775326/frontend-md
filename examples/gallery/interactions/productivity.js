@@ -20,8 +20,8 @@ adapt(
   'Draft May 8 reply',
   'Hide May 8 draft',
   'May 8 draft',
-  (step, active, control, base) =>
-    stack(row(control, tag('Current check-in')), active && field('May 8 draft', ''), base),
+  () =>
+    weeklyCheckins(state, interactions.get('basecamp')),
 )
 
 adapt(

@@ -11,17 +11,17 @@ demo(
   },
 )
 
-demo('basecamp', 'Weekly check-ins', 'Reply to May 1', 'May 1 · Answered', (s) =>
-  stack(
-    note(row(tag('May 8 · Unanswered'), heading('What needs attention?'))),
-    box(
-      label(s ? 'May 1 · Answered' : 'May 1 · Previous question'),
-      lead('Which milestone did we finish?'),
-      s
-        ? quote('The onboarding walkthrough.', back('Undo reply'))
-        : row('The onboarding walkthrough.', button('Reply to May 1')),
-    ),
-  ),
+demo(
+  'basecamp',
+  'Weekly check-ins',
+  'Reply to May 1',
+  'May 1 · Answered',
+  (step, ux) => {
+    // Each occurrence keeps its own text even when both prompts
+    // use exactly the same wording.
+    if (ux) return ''
+    return weeklyCheckins(state, null)
+  },
 )
 
 demo('cal', 'Design review · 30 min', 'Tokyo', 'May 06', (s) =>

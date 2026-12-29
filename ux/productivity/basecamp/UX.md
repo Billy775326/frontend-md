@@ -20,11 +20,11 @@ After **Reply to May 1** look for `May 8 draft` · After **Undo reply** look for
 
 ## Transfer and evaluation · 迁移与验证
 
-For recurring attendance bind answers to an occurrence. Ask which week still awaits a response.
+Ask which weekly update a teammate could read before and after undoing a late reply. If a reader expects the May 8 draft to be shared, revise the date and audience cues. 请说明撤销补答前后同事能看到哪一期内容。若认为 5 月 8 日的草稿也被分享，需要调整日期和可见范围提示。
 
 ## Control choice and limits · 控件与适用边界
 
-[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Bind the yellow answer entry to a dated question. A recurring prompt with identical wording needs a fresh draft each period.
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Bind the yellow answer entry to a dated question. A recurring prompt with identical wording needs a fresh draft each period. See [check-in states](https://github.com/Billy775326/frontend-md/blob/main/ux/productivity/basecamp/DESIGN.md).
 
 回答绑定提问日期，同文案跨期各自保留草稿。
 
@@ -43,6 +43,22 @@ Keep one reply draft per check-in date. Answering the previous question must lea
 Name the week in the submit action. A failed reply stays attached to that question and cannot mark the current week answered. Restore focus to the dated draft on retry.
 
 **交互取舍**　按日期隔离每周问答，补答上期后本周仍是未答，草稿可以接着写。
+
+## Dates and audience · 日期与可见范围
+
+1. Key each draft to its own date even when the questions match. Closing the May 8 editor preserves its text. A blank answer cannot be submitted.
+2. A reply affects only the named date. A failed submission leaves the text private, names the retry date and restores focus to that field. Retry only that occurrence.
+3. The team view displays shared replies and omits draft bodies, failure messages and private controls. Return to personal view to continue editing. Escape exits the team view before closing the draft.
+4. Undo removes that dated response from the simulated team view and returns its exact text to the editor. All replies stay local. The view demonstrates visibility without contacting a real team.
+
+### 中文操作规则
+
+1. 即使问题相同也按日期保存草稿。收起 5 月 8 日编辑区时保留文字。空白回复不能提交。
+2. 回复只影响按钮指定的日期。提交失败时保留私密文本，写明重试日期，焦点回到该输入框。重试只作用于这一期。
+3. 团队视图仅展示已分享回复，隐藏草稿正文、失败信息和个人操作。返回个人视图后可继续编辑。Escape 先退出团队视图，再关闭草稿。
+4. 撤销后从模拟团队视图移除该期回复，原文回到对应编辑区。所有回复仅在本地演示可见范围，不会联系真实团队。
+
+[Example · 示例实现](../../../examples/gallery/basecamp.js) · [Browser checks · 浏览器验证](../../../tests/basecamp.mjs)
 
 ## Acceptance
 

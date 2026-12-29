@@ -390,6 +390,12 @@ Open `index.html#arc`. Jump to June and open the export steps. Select Field note
 
 打开 `index.html#arc`。跳到六月并展开导出步骤。选中 Field notes，模拟失败并回到四月重试。下载 JSON，打开核对两条模拟链接后再确认。
 
+## Basecamp · Catch up without sharing another draft
+
+Open `index.html#basecamp`. Start a May 8 draft, fail and retry the May 1 reply, then check the team view. Return, undo the old reply and verify both drafts are private.
+
+打开 `index.html#basecamp`。先写 5 月 8 日草稿，模拟 5 月 1 日补答失败再重试。检查团队视图，返回后撤销旧回复，确认两份草稿都没有共享。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -402,6 +408,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run basecamp:check` | Export `dist/basecamp_design.html` and `dist/basecamp_design_ux.html`. Check dated drafts, retry and undo, team visibility, keyboard focus and light and dark themes. |
 | `npm run arc:check` | Export `dist/arc_design.html` and `dist/arc_design_ux.html`. Verify date navigation, folder retention, retry, JSON file contents and confirmation. |
 | `npm run supabase:check` | Export `dist/supabase_design.html` and `dist/supabase_design_ux.html`. Verify draft ownership, sorting, filtering, conflict recovery and single-row saves. |
 | `npm run snowflake:check` | Export `dist/snowflake_design.html` and `dist/snowflake_design_ux.html`. Verify all job shares, daily totals, offset recovery and keyboard navigation. |

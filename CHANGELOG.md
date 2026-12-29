@@ -4,6 +4,8 @@
 
 ### Added
 
+- Basecamp now keeps identical weekly prompts separate by date, with local reply recovery and a team view that omits private drafts.
+
 - The Arc-inspired transition letter for a fictional library now exports two local sample collections. Its UX version keeps the selected folder and separates download requests from reader confirmation.
 
 - Supabase now keeps city drafts by member ID through sorting and filtering. Version conflicts preserve the input and require a new review before saving in the UX example.
