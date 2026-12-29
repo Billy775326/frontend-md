@@ -113,6 +113,7 @@ const renderers = new Map([
   ['nerdwallet', 'subscriptionCosts'],
   ['paypal', 'requestReview'],
   ['ramp', 'receiptQueue'],
+  ['revolut', 'accountWallet'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

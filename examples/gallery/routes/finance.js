@@ -91,8 +91,8 @@ route('revolut', {
   exercise: '隐藏金额，切换欧元旅行账户，回到英镑账户再显示金额。',
   steps: [['Hide amounts'], ['Travel · EUR', '••••'], ['Daily · GBP'], ['Reveal amounts']],
   first: true,
-  render: (state) =>
-    facts('Account', 'Travel', 'Currency', 'EUR', 'Amounts', state.alternate ? 'Hidden' : 'Visible'),
+  // The wallet owns both the masked balance and the ledger.
+  render: () => '',
 })
 
 route('squareup', {

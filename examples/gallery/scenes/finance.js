@@ -114,18 +114,18 @@ demo(
   },
 )
 
-demo('revolut', 'My accounts', 'Travel · EUR', '€820.00', (s) =>
-  stack(
-    tabs(s, 'Daily · GBP', 'Travel · EUR'),
-    cols(
-      art(s ? 'Travel' : 'Daily', s ? 3 : 1, 'wallet'),
-      box(
-        label(s ? 'Travel · EUR' : 'Daily · GBP'),
-        heading(s ? '€820.00' : '£310.00'),
-        s ? 'Rail ticket · −€42' : 'Books · −£28',
-      ),
-    ),
-  ),
+demo(
+  'revolut',
+  'My accounts',
+  'Travel · EUR',
+  '€820.00',
+  (step, ux) => {
+    if (ux) return ''
+    return accountWallet(
+      state,
+      null,
+    )
+  },
 )
 
 demo('squareup', 'Receipt preview', 'Add one coffee', '$11.00', (s) =>

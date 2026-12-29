@@ -4,6 +4,8 @@
 
 ### Added
 
+- Hide Revolut sample balances and transaction details across account switches and ignore delayed responses from an earlier request.
+
 - Retry a failed Ramp receipt, keep progress attached to its expense during list refresh and recover a lost reply without uploading the file again.
 
 - Check equal PayPal requests against a sample trip, cancel or undo a local review and discard previous matches when a request is withdrawn.

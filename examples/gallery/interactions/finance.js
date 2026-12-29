@@ -175,7 +175,7 @@ adapt(
   'Hide amounts',
   'Reveal amounts',
   '••••',
-  (step, active, control, base) => stack(control, active ? base.replace(/[£€][0-9.]+/g, '••••') : base),
+  () => accountWallet(state, interactions.get('revolut')),
 )
 
 adapt(

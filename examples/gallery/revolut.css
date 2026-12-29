@@ -1,0 +1,64 @@
+#scene .work.rv-wallet,#scene[data-kind][data-mode] .work.rv-wallet {
+  --rv-type:"Aeonik Pro",Arial,sans-serif;--rv-tone:#494fdf;--rv-deep:#242786;
+  min-height:100svh;width:100%;max-width:none;padding:0 0 40px;margin:0;background:black;color:white;display:block;
+  font:500 17px/1.4 var(--rv-type);text-align:left;overflow-wrap:anywhere
+}
+#scene .work.rv-wallet[data-wallet="1"] .rv-card {--rv-tone:#00a87e;--rv-deep:#003d43}
+#scene .rv-wallet * {box-sizing:border-box;min-width:0}
+#scene .rv-wallet :is(.brandbar,.rv-top,.rv-pick,.rv-sim,.rv-detail) {display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between}
+#scene .rv-wallet .brandbar,#scene .rv-wrap {width:90%;max-width:1200px;margin:auto}
+#scene .rv-wallet .brandbar {background:black;border:0;color:white;padding:20px 0}
+#scene .rv-wallet .brandbar:before {display:none}
+#scene .rv-wallet .brandbar strong {font:700 29px/1 var(--rv-type);letter-spacing:-.05em}
+#scene .rv-wallet button,#brief.revolut-notes button {min-height:48px;max-width:100%;border:0;padding:12px 24px;cursor:pointer;border-radius:50px;font:500 16px/1.35 "Aeonik Pro",Arial,sans-serif;margin:0;box-shadow:none;background:white;color:black}
+#scene .rv-wallet :is([data-view],.rv-sim button,[data-account]) {background:#191c1f;color:white}
+#scene .rv-wallet .rv-top {margin:36px 0 24px}
+#scene .rv-wallet h2,#scene .rv-wallet h3 {font:500 clamp(42px,7cqi,80px)/1 var(--rv-type);color:white;letter-spacing:-.025em;margin:0}
+#scene .rv-wallet h3 {font-size:32px;margin-bottom:12px}
+#scene .rv-wallet p {color:#c9c9cd;font:500 16px/1.5 var(--rv-type);margin:8px 0 0}
+#scene .rv-wallet .rv-pick,#scene .rv-wallet .rv-sim {justify-content:start;gap:12px}
+#scene .rv-wallet button[data-account] {display:flex;align-items:center;gap:12px;border:2px solid transparent}
+#scene .rv-wallet button[data-account]:before {content:"";display:block;border-radius:50%;width:16px;height:16px;background:#767afa}
+#scene .rv-wallet button[data-account="1"]:before {background:#00a87e}
+#scene .rv-wallet button[data-account][aria-pressed=true] {border-color:white}
+#scene .rv-wallet .rv-hero {display:grid;grid-template-columns:1fr 40%;align-items:center;gap:40px;margin:40px 0 56px}
+#scene .rv-wallet .decision-note {color:white;background:none;border:0;margin:0;padding:0;font:500 20px/1.35 var(--rv-type)}
+#scene .rv-wallet .decision-note strong {display:block;font:500 clamp(44px,7cqi,88px)/1.05 var(--rv-type);letter-spacing:-.025em;margin:10px 0}
+#scene .rv-wallet .decision-note button {margin-top:16px}
+#scene .rv-card {aspect-ratio:440/272;position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(120deg,var(--rv-deep),var(--rv-tone) 62%,var(--rv-deep));box-shadow:inset 0 1px 1px #ffffff66}
+#scene .rv-card svg {width:100%;display:block}
+#scene .rv-card strong,#scene .rv-card span {position:absolute;left:7.5%;top:10%;font:600 clamp(20px,2.5cqi,32px)/1 var(--rv-type);letter-spacing:-.04em}
+#scene .rv-card span {top:auto;bottom:8%;background:#000a;padding:6px 10px;border-radius:20px;font:500 16px/1 var(--rv-type);letter-spacing:0}
+#scene .rv-wallet .rv-book {background:#16181a;border-radius:20px;padding:32px}
+#scene .rv-line+.rv-line {border-top:1px solid #3a3d40}
+#scene .rv-wallet button[data-record] {width:100%;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:20px;font-size:19px;text-align:left;padding:16px 0;background:none;color:white;border-radius:4px}
+#scene .rv-wallet button[data-record] strong {font-weight:500}
+#scene .rv-detail {padding:16px;border-radius:12px;background:#000;color:#fff;margin:0 0 16px}
+#scene .rv-wallet .rv-sim {margin-top:28px;color:#c9c9cd}
+#scene .rv-sim span {margin-right:auto}
+#scene .rv-sim p {width:100%;margin:0}
+#scene .rv-wallet .rv-sim button[aria-pressed=true] {background:#494fdf}
+#scene .rv-wallet button:disabled {color:#a4a7aa;cursor:default}
+#scene .rv-wallet button:enabled:hover,#brief.revolut-notes button:hover {box-shadow:0 0 0 2px #c9c9cd}
+#scene .rv-wallet button:enabled:active,#brief.revolut-notes button:active {background:#c9c9cd;color:black}
+#scene .rv-wallet button:focus-visible,#brief.revolut-notes button:focus-visible {outline:3px solid #a7b6ff;outline-offset:4px}
+#brief.revolut-notes {border:1px solid #3a3d40;background:#16181a;color:white;font:500 16px/1.5 "Aeonik Pro",Arial,sans-serif;border-radius:20px}
+@container (max-width:820px) {
+  #scene .rv-wallet .rv-hero {gap:24px;grid-template-columns:1fr 38%}
+  #scene .rv-wallet .decision-note strong {font-size:6cqi}
+  #scene .rv-wallet button {padding-inline:16px}
+  #scene .rv-wallet .rv-book {padding:24px}
+}
+@container (max-width:660px) {
+  #scene .rv-wallet .rv-hero {grid-template-columns:1fr;margin:24px 0 32px}
+  #scene .rv-card {max-width:360px;width:100%}
+  #scene .rv-wallet .decision-note strong {font-size:clamp(38px,11cqi,54px)}
+  #scene .rv-wallet .rv-top {margin:16px 0 20px}
+  #scene .rv-wallet .rv-sim span {width:100%}
+  #scene .rv-wallet .rv-pick {gap:8px}
+  #scene .rv-wallet button[data-account] {gap:8px;font-size:15px;padding-inline:10px}
+  #scene .rv-wallet .rv-book {padding:20px 16px}
+  #scene .rv-wallet button[data-record] {font-size:16px;gap:10px}
+  #scene .rv-wallet h3 {font-size:24px}
+  #scene .rv-wallet .brandbar strong {font-size:24px}
+}
