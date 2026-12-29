@@ -54,8 +54,8 @@ adapt(
   'Locate Timeline',
   'Hide location',
   '02 / Launch / 02',
-  (step, active, control, base) =>
-    stack(row(control, active && tag((step ? '01' : '02') + ' / Launch / 02 · Timeline')), base),
+  // The locator follows the selected slide across chapter moves.
+  () => deckEditor(state, interactions.get('gamma')),
 )
 
 adapt(

@@ -84,6 +84,7 @@ const renderers = new Map([
   ['arc', 'readerLetter'],
   ['basecamp', 'weeklyCheckins'],
   ['cal', 'bookingReview'],
+  ['gamma', 'deckEditor'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

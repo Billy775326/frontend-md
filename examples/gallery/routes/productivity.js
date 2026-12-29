@@ -33,7 +33,7 @@ route('gamma', {
     ['Move section up', '01 / Launch / 02'],
     ['Move section down', '02 / Launch / 02'],
   ],
-  render: () => trail('Launch', 'Overview', 'Timeline', 2),
+  render: () => '',
 })
 
 route('gitbook', {

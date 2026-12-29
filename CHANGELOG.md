@@ -4,6 +4,8 @@
 
 ### Added
 
+- Reorder a nine-slide Gamma presentation by chapter, rehearse the new sequence and recover a failed move. The UX edition can locate Timeline and undo a move from another slide.
+
 - Reserve a Cal.com design review across London and Tokyo, recover from a taken slot and undo the local booking in both offline editions.
 
 - Basecamp now keeps identical weekly prompts separate by date, with local reply recovery and a team view that omits private drafts.

@@ -402,6 +402,12 @@ Open `index.html#cal`. Switch to Tokyo, compare both dates in the UX edition and
 
 打开 `index.html#cal`，切到东京，在体验版核对两地日期。预约前选择 **Simulate slot taken**，改选 07:00，重新复核并预约。切回伦敦，撤销本地预约。
 
+## Gamma · Move a launch chapter
+
+Open `index.html#gamma`. In the UX edition use **Locate Timeline**, **Fail next move** and **Move section up**. Retry, then page through all nine slides. Undo from the final slide and check that Timeline returns to slide 5.
+
+打开 `index.html#gamma`。体验版中依次选择 **Locate Timeline**、**Fail next move** 和 **Move section up**。重试后按顺序浏览九页。在末页撤销，确认 Timeline 回到整稿第 5 页。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -414,6 +420,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run gamma:check` | Export `dist/gamma_design.html` and `dist/gamma_design_ux.html`. Exercise all nine slides, chapter boundaries, focus, retry and undo after navigating away. |
 | `npm run cal:check` | Export `dist/cal_design.html` and `dist/cal_design_ux.html`. Check city switches, cross-midnight dates, lost slots, exhausted availability and undo. |
 | `npm run basecamp:check` | Export `dist/basecamp_design.html` and `dist/basecamp_design_ux.html`. Check dated drafts, retry and undo, team visibility, keyboard focus and light and dark themes. |
 | `npm run arc:check` | Export `dist/arc_design.html` and `dist/arc_design_ux.html`. Verify date navigation, folder retention, retry, JSON file contents and confirmation. |

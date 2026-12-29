@@ -36,16 +36,16 @@ demo(
   },
 )
 
-demo('gamma', 'Product story', 'Move section up', '02 · Market', (s) =>
-  cols(
-    box(
-      s ? heading('01 · Launch') : label('01 · Market'),
-      s ? label('02 · Market') : heading('02 · Launch'),
-      quote('Overview', tag('Timeline · selected'), 'Team'),
-      flip(s, 'Move section up', 'Move section down'),
-    ),
-    art('Timeline', s ? 3 : 1, 'poster'),
-  ),
+demo(
+  'gamma',
+  'Product story',
+  'Move section up',
+  '02 · Market',
+  (step, ux) => {
+    // Keep the slide, its section and the presentation order together.
+    if (ux) return ''
+    return deckEditor(state, null)
+  },
 )
 
 demo('gitbook', 'Developer guide', 'Version 1', 'Unavailable in v1', (s) =>

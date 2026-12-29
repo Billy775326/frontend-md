@@ -1,0 +1,73 @@
+#scene .work.ga-deck,#scene[data-mode][data-kind] .work.ga-deck {
+  --ga-font:"PP Mori",Arial,sans-serif;--ga-title:"ES Build","Trebuchet MS",Arial,sans-serif;
+  display:block;width:100%;max-width:none;margin:0;padding:0;background:linear-gradient(#002253,#125bd0 42%,#92c9ff 80%,#ebf3fe);
+  color:white;text-align:left;font:400 16px/1.45 var(--ga-font);overflow-wrap:anywhere
+}
+#scene .ga-deck * {box-sizing:border-box;min-width:0}
+#scene .ga-deck :is(.brandbar,.ga-title,.ga-controls,.ga-feedback,.ga-location,footer) {display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+#scene .ga-deck .brandbar {width:92%;max-width:1200px;background:transparent;color:white;border:0;margin:auto;padding:18px 0}
+#scene .ga-deck .brandbar:before {display:none}
+#scene .ga-deck .brandbar strong {font:700 30px/1 var(--ga-title);letter-spacing:-.06em}
+#scene .ga-editor {max-width:1200px;width:92%;margin:auto;padding:12px 0 24px}
+#scene .ga-title {margin:0 0 24px}
+#scene .ga-title h2 {font:700 clamp(32px,4cqi,54px)/1.08 var(--ga-title);letter-spacing:-.05em;margin:0;color:white}
+#scene .ga-title span {color:#e0f4ff}
+#scene .ga-body {display:grid;grid-template-columns:274px 1fr;align-items:start;gap:24px}
+#scene .ga-outline,#scene .ga-preview {background:#f3f8fef5;border-radius:28px;color:#002253;padding:22px}
+#scene .ga-outline h3 {font:700 21px/1.2 var(--ga-title);margin:0 0 14px;color:#002253}
+#scene .ga-outline p {font:600 15px/1.4 var(--ga-font);margin:20px 0 8px;color:#002253}
+#scene .ga-deck button,#brief.gamma-notes button {
+  min-height:44px;cursor:pointer;background:white;color:#0540ad;border:1px solid #a1c3fa;border-radius:99px;
+  font:600 15px/1.3 "PP Mori",Arial,sans-serif;letter-spacing:0;margin:0;padding:10px 18px;box-shadow:none;scroll-margin-block:96px 20px
+}
+#scene .ga-deck .ga-chapter {padding:4px;border-radius:18px;margin:4px 0}
+#scene .ga-chapter:has([aria-pressed=true]) {background:#dee7fc}
+#scene .ga-chapter button {text-align:left;width:100%;border-color:transparent;background:transparent;color:#002253;border-radius:14px}
+#scene .ga-chapter [data-heading] {font-weight:700;font-size:16px}
+#scene .ga-chapter [data-heading][aria-pressed=true] {background:linear-gradient(110deg,#002253,#0740df);color:white}
+#scene .ga-chapter small {display:inline;color:inherit;font-size:12px;margin-right:12px}
+#scene .ga-pages {padding:4px 0 0 8px}
+#scene .ga-pages button[aria-pressed=true] {background:white;color:#0540ad;box-shadow:inset 3px 0 #0858f7}
+#scene .ga-tools {display:grid;gap:8px}
+#scene .ga-tools button:enabled,#scene .ga-deck [data-alternate][aria-pressed=true] {background:#0540ad;color:white;border-color:transparent}
+#scene .ga-deck [data-fail][aria-pressed=true] {background:#ffe3ef;color:#801644;border-color:#a31c5a}
+#scene .ga-deck button:enabled:hover,#brief.gamma-notes button:hover {border-color:#0540ad;box-shadow:0 0 0 3px #8abaff99}
+#scene .ga-deck button:enabled:active,#brief.gamma-notes button:active {box-shadow:inset 0 0 0 3px #699efa}
+#scene .ga-deck button:disabled {color:#525f74;background:#dce4f0;border-color:transparent;cursor:default}
+#scene .ga-deck button:focus-visible,#brief.gamma-notes button:focus-visible {outline:3px solid #0740df;outline-offset:3px;box-shadow:0 0 0 3px white}
+#scene .ga-deck .ga-location {margin-bottom:10px}
+#scene .ga-deck .decision-note {font:600 15px/1.4 var(--ga-font);border:0;padding:0;margin:0;color:#002253;background:none}
+#scene .ga-poster {position:relative;isolation:isolate;overflow:hidden;border-radius:18px;padding:clamp(24px,4cqi,60px) 6% max(18%,80px);min-height:350px;background:linear-gradient(160deg,#d0e6fe,#fff 50%,#74beff)}
+#scene .ga-poster[data-sky=Market] {background:linear-gradient(#002253,#0740df 65%,#ea4bcd);color:white}
+#scene .ga-poster[data-sky=Team] {background:linear-gradient(#ffddef,#fff1df 62%,#ea4bcd)}
+#scene .ga-deck .ga-poster svg {position:absolute;width:100%;height:clamp(70px,11cqi,150px);bottom:0;left:0;z-index:-1}
+#scene .ga-copy small {font:600 15px/1.3 var(--ga-font);color:inherit}
+#scene .ga-copy h3 {font:700 clamp(32px,6.5cqi,88px)/1 var(--ga-title);color:inherit;letter-spacing:-.06em;margin:14px 0}
+#scene .ga-copy p {font:400 clamp(17px,1.65cqi,24px)/1.4 var(--ga-font);color:inherit;max-width:38ch;margin:0}
+#scene .ga-line {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:32px 0 0;padding:0;list-style:none}
+#scene .ga-line li {border-top:3px solid #0858f7;color:#0540ad;font-size:15px;padding-top:10px}
+#scene .ga-line b {display:block;color:#002253;font-size:17px}
+#scene .ga-controls {margin-top:18px}
+#scene .ga-feedback {margin-bottom:16px;font-size:15px}
+#scene .ga-feedback [role=alert] {color:#8e164a}
+#scene .ga-deck footer {margin:20px 0 0;color:#002253;font-size:14px}
+#brief.gamma-notes {background:#f3f8fe;border:0;border-radius:24px;color:#002253;font:400 16px/1.45 Arial,sans-serif}
+@container (max-width:850px) {
+  #scene .ga-body {grid-template-columns:1fr;gap:16px}
+  #scene .ga-deck .ga-preview,#scene .ga-deck .ga-outline {padding:16px;border-radius:20px}
+  #scene .ga-outline {display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  #scene .ga-outline h3,#scene .ga-outline p,#scene .ga-outline .ga-tools {grid-column:1/-1;margin:0}
+  #scene .ga-tools {grid-template-columns:1fr 1fr}
+  #scene .ga-chapter button {padding:8px}
+  #scene .ga-chapter small {display:none}
+  #scene .ga-pages {padding-left:0}
+}
+@container (max-width:580px) {
+  #scene .ga-outline {display:block}
+  #scene .ga-outline p {margin:12px 0 8px}
+  #scene .ga-tools button {padding:8px 12px}
+  #scene .ga-line {grid-template-columns:1fr;margin-top:20px}
+  #scene .ga-line b {display:inline;margin-left:12px}
+  #scene .ga-controls button {flex:1;padding-inline:10px}
+  #scene .ga-controls span {order:-1;width:100%;text-align:center}
+}
