@@ -408,6 +408,12 @@ Open `index.html#gamma`. In the UX edition use **Locate Timeline**, **Fail next 
 
 打开 `index.html#gamma`。体验版中依次选择 **Locate Timeline**、**Fail next move** 和 **Move section up**。重试后按顺序浏览九页。在末页撤销，确认 Timeline 回到整稿第 5 页。
 
+## GitBook · Recover a versioned example
+
+Open `index.html#gitbook`. Choose **Weekly** and switch to **Version 1**. Check that the schedule command disappears. In the UX edition open **Imports overview**, read **File source** and return to the v2 schedule. Verify the Monday example.
+
+打开 `index.html#gitbook`，选择 **Weekly** 后切到 **Version 1**，确认定时命令消失。体验版中打开导入概览，阅读 **File source**，再回到 v2 的每周配置，核对星期一的示例。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -420,6 +426,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run gitbook:check` | Export `dist/gitbook_design.html` and `dist/gitbook_design_ux.html`. Check version-scoped examples, topic filtering, empty results, Escape order and return to a weekly schedule. |
 | `npm run gamma:check` | Export `dist/gamma_design.html` and `dist/gamma_design_ux.html`. Exercise all nine slides, chapter boundaries, focus, retry and undo after navigating away. |
 | `npm run cal:check` | Export `dist/cal_design.html` and `dist/cal_design_ux.html`. Check city switches, cross-midnight dates, lost slots, exhausted availability and undo. |
 | `npm run basecamp:check` | Export `dist/basecamp_design.html` and `dist/basecamp_design_ux.html`. Check dated drafts, retry and undo, team visibility, keyboard focus and light and dark themes. |

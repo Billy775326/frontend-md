@@ -48,18 +48,18 @@ demo(
   },
 )
 
-demo('gitbook', 'Developer guide', 'Version 1', 'Unavailable in v1', (s) =>
-  stack(
-    tabs(s, 'Version 2', 'Version 1'),
-    label('Guide / Imports / Scheduled runs'),
-    s
-      ? note(heading('Unavailable in v1'), 'This topic was added in v2.', back('Return to v2'))
-      : stack(
-          heading('Scheduled runs'),
-          'Choose how often to check for new files.',
-          code('schedule = daily'),
-        ),
-  ),
+demo(
+  'gitbook',
+  'Developer guide',
+  'Version 1',
+  'Unavailable in v1',
+  (step, ux) => {
+    if (ux) return ''
+    return versionGuide(
+      state,
+      null,
+    )
+  },
 )
 
 demo('intercom', 'Case #418 · Delivery', 'Cancel transfer', 'Transfer canceled', (s) =>

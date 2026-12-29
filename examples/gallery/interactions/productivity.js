@@ -65,15 +65,15 @@ adapt(
   'Open Imports overview',
   'Return to topic',
   'Imports overview · v2',
-  (step, active, control, base) =>
-    active
-      ? inset(
-          tabs(step, 'Version 2', 'Version 1'),
-          heading('Imports overview · v' + (step ? 1 : 2)),
-          label(step ? 'Guide / Imports' : 'Guide / Imports / Scheduled runs'),
-          control,
-        )
-      : inset(base, control),
+  () => {
+    // The requested topic stays independent of the visible parent.
+    // Only the selected release supplies examples and search results.
+    const labels = interactions.get('gitbook')
+    return versionGuide(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

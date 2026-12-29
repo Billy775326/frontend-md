@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict'
+import { checkWorkspace } from './workspace.mjs'
+
+await checkWorkspace({
+  id:'gitbook',selector:'.gb-guide',controls:'button,.gb-index,.gb-list,.gb-route,.gb-code,.gb-page,pre,.gb-gap,.gb-title',
+  guide:'Related guides',back:'Back to guide',entries:['File source','Schedule','Records'],
+},async ({page,get,hit,act,focused,fits,ux,width,gallery})=>{
+  const input = get('input')
+  const results = get('.gb-results button:visible')
+  const topic = id=>hit(get('.gb-results [data-topic="'+id+'"]'))
+  const weekly = async ()=>{
+    assert.equal(await get('.gb-route').innerText(),'/v2/imports/schedule#weekly')
+    assert.match(await get('pre').innerText(),/schedule = weekly\nday = monday/)
+  }
+  await act('Weekly')
+  await weekly()
+  await act('Daily')
+  assert.doesNotMatch(await get('pre').innerText(),/monday/)
+  await act('Weekly')
+  await act('Version 1')
+  assert.equal(await get('pre').count(),0)
+  assert.match(await get('.gb-gap').innerText(),/Unavailable in v1/)
+  if (ux) {
+    await act('Open Imports overview')
+    assert.equal(await get('.gb-links button').count(),2)
+    assert.equal(await get('.gb-route').innerText(),'/v1/imports')
+    await act('Return to topic')
+    await act('Open Imports overview')
+  }
+  await act('Browse topics')
+  assert(await focused('input'))
+  assert(await get('[data-clear]').isDisabled())
+  assert.deepEqual(await results.allInnerTexts(),['File source','Run history'])
+  await input.fill('schedule')
+  assert.equal(await results.count(),0)
+  assert.match(await get('.gb-list p').innerText(),/No matching/)
+  await fits()
+  await page.keyboard.press('Escape')
+  assert(await focused('[data-browse]'))
+  assert.equal(await get('[data-browse]').getAttribute('aria-expanded'),'false')
+  if (ux) assert.equal(await get('.gb-route').innerText(),'/v1/imports')
+  await act('Browse topics')
+  assert.equal(await input.inputValue(),'schedule')
+  await act('Clear filter')
+  assert(await focused('input'))
+  await act('Close topics')
+  await act('Browse topics')
+  await act('Browse topics')
+  assert(await input.isHidden())
+  if (ux) {
+    await hit(get('.gb-links [data-topic=source]'))
+    assert.equal(await get('pre').innerText(),'folder = "incoming"')
+    await act('Return to Scheduled runs · v2')
+    await weekly()
+    await act('Version 1')
+  }
+  await act('Return to v2')
+  assert(await focused('.gb-title'))
+  await weekly()
+  await act('Browse topics')
+  await input.fill('  HISTory ')
+  assert.equal(await results.count(),1)
+  await topic('history')
+  assert(await input.isHidden())
+  assert.equal(await get('pre').innerText(),'history.limit = 10')
+  await act('Version 1')
+  assert.equal(await get('pre').innerText(),'log = "last-run"')
+  assert.equal(await get('[data-return]').count(),0)
+  await act('Browse topics')
+  await topic('source')
+  await act('Version 2')
+  assert.equal(await get('pre').innerText(),'source.path = "incoming"')
+  if (ux) {
+    await act('Open Imports overview')
+    assert.equal(await get('.gb-links button').count(),3)
+    await hit(get('.gb-links [data-topic=history]'))
+    await act('Open Imports overview')
+    await hit(get('.gb-links [data-topic=schedule]'))
+    await act('Open Imports overview')
+    await page.keyboard.press('Escape')
+    assert(await focused('[data-alternate]'))
+  }
+  await act('Browse topics')
+  if (width===390&&!gallery) for (const w of [641,640,390]) {
+    await page.setViewportSize({width:w,height:785})
+    await fits()
+  }
+  await hit(get('h2'))
+  assert(await input.isHidden())
+  await get('[data-browse]').press('Enter')
+  await topic('schedule')
+  await weekly()
+})

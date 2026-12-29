@@ -1,0 +1,62 @@
+#scene .work.gb-guide,#scene[data-mode][data-kind] .work.gb-guide {
+  --gb-font:"General Sans",Arial,sans-serif;display:block;width:100%;max-width:none;margin:0;padding:20px 0;
+  background:#fff;color:#1c1917;text-align:left;font:400 17px/1.6 var(--gb-font);overflow-wrap:anywhere
+}
+#scene .gb-guide * {box-sizing:border-box;min-width:0}
+#scene .gb-guide [hidden] {display:none}
+#scene .gb-guide :is(.brandbar,.gb-head,.gb-row,.gb-actions,.gb-links,.gb-index) {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#scene .gb-guide .brandbar {width:92%;max-width:1160px;justify-content:space-between;padding:8px 14px 8px 24px;border:1px solid #efeeed;background:white;color:#1c1917;border-radius:48px;margin:0 auto;box-shadow:0 4px 18px #1c19170a}
+#scene .gb-guide .brandbar:before {display:none}
+#scene .gb-guide .brandbar strong {display:flex;align-items:center;gap:8px;font:600 23px/1 var(--gb-font);letter-spacing:-.045em}
+#scene .gb-guide .brandbar svg {width:30px;height:30px}
+#scene .gb-paper {max-width:828px;width:88%;margin:54px auto}
+#scene .gb-head {justify-content:space-between;margin-bottom:24px}
+#scene .gb-guide h2 {font:500 clamp(32px,4.4cqi,48px)/1.1 var(--gb-font);margin:0;color:#1c1917;letter-spacing:-.045em}
+#scene .gb-guide h3 {font:600 21px/1.25 var(--gb-font);margin:22px 0 0;color:#1c1917;letter-spacing:-.025em}
+#scene .gb-guide .gb-title {font:500 clamp(28px,3.4cqi,40px)/1.15 var(--gb-font);margin:8px 0 16px;letter-spacing:-.04em}
+#scene .gb-guide p {font:400 17px/1.6 var(--gb-font);margin:12px 0;color:#57534d}
+#scene .gb-guide button,#brief.gitbook-notes button {
+  min-height:44px;padding:10px 17px;border:1px solid transparent;background:#efeeed;color:#1c1917;cursor:pointer;
+  border-radius:99px;font:600 14px/1.4 "General Sans",Arial,sans-serif;letter-spacing:0;margin:0;box-shadow:none;scroll-margin-block:96px 22px
+}
+#scene .gb-guide .gb-row {gap:4px;border-radius:40px;padding:4px;background:#f4f3f2;width:fit-content}
+#scene .gb-guide .gb-row button {background:transparent;color:#57534d}
+#scene .gb-guide .gb-row button[aria-pressed=true],#scene .gb-guide .gb-actions button:first-child {background:#1c1917;color:white}
+#scene .gb-guide [data-browse] {background:white;border-color:#d9d9d9}
+#scene .gb-guide [data-browse]:after {content:'⌄';display:inline-block;margin-left:10px}
+#scene .gb-guide [data-browse][aria-expanded=true] {background:#fff6f3;border-color:#fe551b}
+#scene .gb-guide [data-browse][aria-expanded=true]:after {transform:rotate(180deg)}
+#scene .gb-guide button:enabled:hover,#brief.gitbook-notes button:hover {border-color:#fe551b;box-shadow:0 2px 4px #1c191719}
+#scene .gb-guide button:enabled:active,#brief.gitbook-notes button:active {box-shadow:inset 0 0 0 2px #fe551b}
+#scene .gb-guide button:disabled {background:#f4f3f2;color:#716b66;cursor:default}
+#scene .gb-guide :is(button,input,.gb-title):focus-visible,#brief.gitbook-notes button:focus-visible {outline:2px solid #b43104;outline-offset:3px}
+#scene .gb-index {padding:16px 0;border-block:1px solid #efeeed;color:#57534d;font-size:15px}
+#scene .gb-index .gb-list {order:1;flex-basis:100%;padding:20px;background:#fafaf9;border:1px solid #d9d9d9;border-radius:18px;color:#1c1917}
+#scene .gb-list label {font-weight:600}
+#scene .gb-list input {display:block;width:100%;max-width:none;height:46px;background:white;color:#1c1917;border:1px solid #aaa6a1;border-radius:10px;font:400 16px/1.5 var(--gb-font);padding:10px 14px;margin:8px 0 12px}
+#scene .gb-list .gb-results {display:grid;gap:4px}
+#scene .gb-guide .gb-results button {text-align:left;background:white;border-radius:8px}
+#scene .gb-guide .gb-results [aria-current] {background:#fff6f3;box-shadow:inset 3px 0 #fe551b}
+#scene .gb-guide .gb-list p {font-size:14px}
+#scene .gb-guide .gb-list>button {margin:4px 0}
+#scene .gb-page {padding:32px 0}
+#scene .gb-route,#scene .gb-code span {font:500 14px/1.5 ui-monospace,monospace;color:#a5330b}
+#scene .gb-route:before {content:'';display:inline-block;width:8px;height:8px;background:#fe551b;margin-right:8px;border-radius:50%}
+#scene .gb-guide .gb-code {background:#fafaf9;border-radius:16px;border:1px solid #efeeed;margin-top:20px;padding:20px}
+#scene .gb-guide pre {background:transparent;white-space:pre-wrap;overflow-wrap:anywhere;color:#1c1917;border:0;font:400 16px/1.6 ui-monospace,monospace;margin:8px 0 0;padding:0;letter-spacing:0}
+#scene .gb-guide .gb-gap {background:linear-gradient(120deg,#fff8f6,white);padding:24px;border:1px solid #ffddd1;border-radius:16px}
+#scene .gb-guide .gb-gap .decision-note {border:0;border-left:3px solid #fe551b;padding:0 0 0 14px;background:transparent}
+#scene .gb-gap h3 {margin:0}
+#scene .gb-gap p:last-child {margin-bottom:0}
+#scene .gb-actions:not(:empty) {margin-top:24px}
+#scene .gb-foot {border-top:1px solid #efeeed;padding-top:20px;color:#57534d;font-size:14px}
+#brief.gitbook-notes {border:1px solid #d9d9d9;border-radius:20px;background:white;color:#1c1917;font:400 16px/1.5 Arial,sans-serif}
+@container (max-width:640px) {
+  #scene .gb-guide .brandbar {padding:6px 10px 6px 14px}
+  #scene .gb-guide .brandbar strong {font-size:19px;gap:4px}
+  #scene .gb-guide .brandbar svg {width:23px}
+  #scene .gb-guide button {padding-inline:14px}
+  #scene .gb-paper {margin:28px auto}
+  #scene .gb-page {padding:24px 0}
+  #scene .gb-guide .gb-gap,#scene .gb-guide .gb-code,#scene .gb-index .gb-list {padding:16px}
+}

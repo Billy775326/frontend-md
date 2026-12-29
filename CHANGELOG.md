@@ -4,6 +4,8 @@
 
 ### Added
 
+- Browse a GitBook import guide by version and filter its topics offline. The UX edition keeps a return path to the weekly example while reading an older release.
+
 - Reorder a nine-slide Gamma presentation by chapter, rehearse the new sequence and recover a failed move. The UX edition can locate Timeline and undo a move from another slide.
 
 - Reserve a Cal.com design review across London and Tokyo, recover from a taken slot and undo the local booking in both offline editions.

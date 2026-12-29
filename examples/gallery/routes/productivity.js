@@ -42,7 +42,7 @@ route('gitbook', {
   exercise: '切到旧版，打开导入概览，回到主题并恢复新版，核对原路径。',
   steps: [['Version 1'], ['Open Imports overview', 'overview · v1'], ['Return to topic'], ['Return to v2']],
   first: true,
-  render: (state) => (state.alternate ? '' : trail('Guide', 'Imports', 'Topic missing in v1', 1)),
+  render: () => '',
 })
 
 route('intercom', {
