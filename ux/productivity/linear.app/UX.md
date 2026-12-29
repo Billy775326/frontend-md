@@ -21,19 +21,21 @@ The queue owns selection by task ID. A plan owns its provider, model, sample que
 3. Mark the second plan reviewed. The review total counts both tasks, even under a filter. Running only excludes Atlas. Orion replaces every detail and action associated with Atlas.
 4. Restore All tasks, select the second task and undo its review. Back to tasks returns focus to the selected name. At 700 px and below the gallery stacks the plan and focuses its return control on explicit selection.
 
-When a live update removes the last match, leave a clear-filter action and no actionable stale plan. If a review write fails, retain its identity and allow retry only for that record. The demo covers local decisions and filtering. The separate [queue demo](../../../examples/queue/index.html) explores modal detail and persistence failures in memory.
+When a live update removes the last match, leave a clear-filter action and no actionable stale plan. If a review write fails, retain its identity and allow retry only for that record. The demo simulates local review failures, task completion and empty results. The separate [queue demo](../../../examples/queue/index.html) explores modal detail and persistence failures in memory.
 
 **试走路径**　切换到 Atlas，标记已审，再只看运行中。核对计划、问题与按钮同步切到 Orion。恢复全部后只撤销 Atlas 的审阅。
 
 ## Transfer and evaluation · 迁移与验证
 
-For support triage, replace plan content with the customer thread and bind drafts to case IDs. If the user needs to compare many counts at once, try the [IBM workflow](../../media/ibm/UX.md). Preserve the thin dividers, dark surface hierarchy and restrained active indicator.
+For support triage bind each reply to a case ID. For comparing several counts, try the [IBM workflow](../../media/ibm/UX.md). Ask the reviewer to identify the failed record after changing filters.
+
+用于客服分诊时按工单编号保存回复。跨行比较数据时可试用 IBM 方案。请审阅人切换筛选后指出保存失败的记录。
 
 Ask someone to review support, inspect active work, then correct the prior decision. Record wrong-record actions, unintentional focus transfers and whether they can name the remaining task without reopening the queue.
 
 ## Control choice and limits · 控件与适用边界
 
-[Selection and detail · 选中与详情](../../../patterns/layout/inspector.md)　Let the selected dark row own a single reading pane. At phone width open that plan in sequence and return to its row. For comparing totals, switch to a grid.
+[Selection and detail · 选中与详情](../../../patterns/layout/inspector.md)　Let the selected dark row own a single reading pane. At phone width open that plan in sequence and return to its row. For comparing totals, switch to a grid. See [queue and plan states](https://github.com/Billy775326/frontend-md/blob/main/ux/productivity/linear.app/DESIGN.md).
 
 详情归属选中行，窄屏逐条阅读并原位返回。跨行比总量改用表格。
 
@@ -62,6 +64,20 @@ When the queue narrows, announce the replacement task and its review state toget
 [Linear Inbox](https://linear.app/docs/inbox)　Inbox actions can target one selected notification. A monitoring plan adds a different decision. Finish a run in the background while the reviewer reads it. The human review marker must remain unchanged.
 
 后台执行结束时，人工审阅标记仍应保持原状。
+
+## Run completion and review writes · 运行结束与审阅保存
+
+1. Treat sample execution, human review and the current filter as independent. Finishing Orion updates 4 of 12 to 12 of 12. Restarting the sample restores the original progress. Neither operation changes a review.
+2. Bind a simulated failure, pending retry and undo to a task ID. When two titles match, expose the number and model in each accessible name. A failed undo keeps the reviewed marker until retry succeeds.
+3. If the last running task finishes, remove the plan and its controls and focus Clear filter. Clearing selects a visible task. Escape from a plan returns to its own task. Arrow keys in the UX edition stay within the filtered queue.
+
+### 中文操作规则
+
+1. 采样执行、人工审阅和筛选相互独立。结束 Orion 样本时进度从 4/12 变为 12/12，重启样本恢复原进度，两者均不改审阅状态。
+2. 模拟失败、重试和撤销绑定任务编号。同名时无障碍名称同时包含编号与模型。撤销失败时保留已审标记，直至重试成功。
+3. 最后一条运行中任务结束时移除计划和操作，焦点落在清除筛选。清除后选中一条可见任务。按 Escape 从计划返回对应行。体验版方向键仅在筛选后的队列中移动。
+
+[Example · 示例实现](../../../examples/gallery/journeys/linear.app.js) · [Browser checks · 浏览器验证](../../../tests/linear.app.mjs)
 
 ## Acceptance
 

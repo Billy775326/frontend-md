@@ -4,6 +4,8 @@
 
 ### Added
 
+- Review Linear monitoring plans in two offline pages, retry failed changes by task ID and recover an empty running queue without changing human review decisions.
+
 - Review an Intercom support transfer across two local shipping cases with separate private summaries and unsent replies. The UX edition isolates customer preview and rechecks recipients.
 
 - Browse a GitBook import guide by version and filter its topics offline. The UX edition keeps a return path to the weekly example while reading an older release.

@@ -420,6 +420,12 @@ Open `index.html#intercom`. Write different notes on #418 and #419. In the UX ed
 
 打开 `index.html#intercom`，分别给 #418 和 #419 写不同的摘要。在体验版取消第一张工单的转交并预览客户回复。返回复核，模拟失败，更换接收团队再确认。
 
+## Linear · Review matching task names
+
+Open `index.html#linear.app`. Choose **Match task names**, fail the next save on #3 and switch to #2. Return to retry #3. Choose **Running only** and **Finish sample run**. Clear the empty result and check the two review states.
+
+打开 `index.html#linear.app`，选择 **Match task names**，让 #3 下次保存失败并切到 #2。返回重试 #3。选择 **Running only** 与 **Finish sample run**。从空结果清除筛选，核对两条任务的审阅状态。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -432,6 +438,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run linear:check` | Export `dist/linear.app_design.html` and `dist/linear.app_design_ux.html`. Check same-name selection, failed reviews and undo, empty filters and keyboard return from the inspector. |
 | `npm run intercom:check` | Export `dist/intercom_design.html` and `dist/intercom_design_ux.html`. Check both cases, private and public drafts, preview isolation, recipient changes, retry and undo. |
 | `npm run gitbook:check` | Export `dist/gitbook_design.html` and `dist/gitbook_design_ux.html`. Check version-scoped examples, topic filtering, empty results, Escape order and return to a weekly schedule. |
 | `npm run gamma:check` | Export `dist/gamma_design.html` and `dist/gamma_design_ux.html`. Exercise all nine slides, chapter boundaries, focus, retry and undo after navigating away. |
