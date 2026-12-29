@@ -528,6 +528,12 @@ Open `index.html#webflow`. Start a caption and fix the title. Resume the draft, 
 
 打开 `index.html#webflow`。先输入图注，再修复标题。继续填写并保存图注，修复页脚链接。开启下一次失败，在本地模拟发布并重试。查看本地副本，按 Escape 返回检查区。
 
+## Binance · Market watch
+
+Open `index.html#binance`. Pause ALP, compare timestamps, advance twice and sort. Select BRK and resume. Both quotes now read 10:04 UTC. Select ALP and inspect its previous quote. It should jump to 10:01 across two missing minutes.
+
+打开 `index.html#binance`，暂停 ALP，展开时间对照，前进两次并排序。选中 BRK 后恢复更新，两行均应显示 10:04 UTC。回到 ALP 查看上一条报价，应跳过缺失的两分钟回到 10:01。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -540,6 +546,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run binance:check` | Export `dist/binance_design.html` and `dist/binance_design_ux.html`. Check paused rows, sort focus, skipped samples, history and end-of-replay recovery. |
 | `npm run webflow:check` | Export `dist/webflow_design.html` and `dist/webflow_design_ux.html`. Check issue IDs, draft recovery, link navigation, blocked publishing and local retries. |
 | `npm run sketch:check` | Export `dist/sketch_design.html` and `dist/sketch_design_ux.html`. Check measured spacing, independent resets, library previews and draft recovery. |
 | `npm run miro:check` | Export `dist/miro_design.html` and `dist/miro_design_ux.html`. Check moves, identical copies, exhausted credit, focus and stale ballot recovery. |

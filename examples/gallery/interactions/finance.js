@@ -5,8 +5,8 @@ adapt(
   'Compare timestamps',
   'Hide timing',
   'Quotes aligned',
-  (step, active, control, base) =>
-    stack(row(control, active && tag(step ? 'ALP trails BRK by 1 minute' : 'Quotes aligned · 10:01')), base),
+  // Compare the received timestamps independently of the selected symbol.
+  () => marketWatch(state, interactions.get('binance')),
 )
 
 adapt(

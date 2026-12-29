@@ -104,6 +104,7 @@ const renderers = new Map([
   ['miro', 'workshopBoard'],
   ['sketch', 'symbolStudio'],
   ['webflow', 'sitePreflight'],
+  ['binance', 'marketWatch'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

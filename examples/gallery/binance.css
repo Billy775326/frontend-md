@@ -1,0 +1,72 @@
+#scene .work.bn-market,#scene[data-mode][data-kind] .work.bn-market {
+  --bn-type:BinancePlex,Arial,sans-serif;--bn-title:BinanceNova,Arial,sans-serif;
+  display:block;width:100%;max-width:none;background:#0b0e11;color:#eaecef;font:400 16px/1.45 var(--bn-type);
+  font-variant-numeric:tabular-nums;margin:0;padding:0;text-align:left;overflow-wrap:anywhere
+}
+#scene .bn-market * {box-sizing:border-box;min-width:0}
+#scene .bn-market :is(.brandbar,.bn-flex,.bn-actions,.bn-history,.decision-note) {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#scene .bn-market .brandbar {font:500 16px/1.4 var(--bn-type);background:#0b0e11;border-bottom:1px solid #2b3139;padding:12px 4%;color:#eaecef}
+#scene .bn-market .brandbar:before {display:none}
+#scene .bn-market .brandbar strong {font:700 22px/1 var(--bn-title);color:#fcd535;letter-spacing:.04em}
+#scene .bn-market .brandbar span {margin-right:auto}
+#scene .bn-wrap {margin:auto;width:92%;max-width:1280px;padding:32px 0}
+#scene .bn-market h2 {font:500 clamp(38px,4.6cqi,60px)/1.05 var(--bn-title);letter-spacing:-.04em;color:white;margin:0}
+#scene .bn-market h3 {font:500 24px/1.2 var(--bn-title);color:white;margin:0;letter-spacing:-.02em}
+#scene .bn-market p {font:400 16px/1.45 var(--bn-type);margin:14px 0;color:#eaecef}
+#scene .bn-market span {color:#b7c0cf}
+#scene .bn-market .bn-split {display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin:28px 0}
+#scene .bn-chart,#scene .bn-feed,#scene .bn-market #bn-timing {background:#1e2329;border-radius:14px;padding:24px}
+#scene .bn-chart svg {display:block;width:100%;max-height:230px}
+#scene .bn-chart .bn-value {display:block;margin-top:8px;font:500 40px/1.25 var(--bn-title)}
+#scene .bn-value span {font-size:16px}
+#scene .bn-market .bn-history {border-top:1px solid #404856;padding-top:16px;margin-top:16px}
+#scene .bn-market .bn-gap {color:#fcd535;margin-bottom:0}
+#scene .bn-buttons {display:grid;gap:12px}
+#scene .bn-market button,#brief.binance-notes button {font:500 15px/1.3 Arial,sans-serif;margin:0;padding:10px 16px;border:none;min-height:44px;max-width:100%;background:#343b46;color:white;border-radius:6px;letter-spacing:0;cursor:pointer;box-shadow:none;scroll-margin-block:96px 24px}
+#scene .bn-market .bn-main,#brief.binance-notes button {background:#fcd535;color:#181a20}
+#scene .bn-market button:is([aria-pressed=true],[aria-expanded=true]) {background:#3a3419;color:#fcd535}
+#scene .bn-market button:enabled:hover,#brief.binance-notes button:hover {box-shadow:0 0 0 1px #fcd535}
+#scene .bn-market button:enabled:active,#brief.binance-notes button:active {color:#181a20;background:#f0b90b}
+#scene .bn-market button:focus-visible,#brief.binance-notes button:focus-visible {outline:3px solid #3b82f6;outline-offset:3px}
+#scene .bn-market button:disabled {color:#a6afbc;background:#262c34;cursor:default}
+#scene .bn-market .bn-main:disabled {background:#3a3a1f;color:#c9c4a2}
+#scene .bn-heading {margin-bottom:16px}
+#scene .bn-row {display:grid;grid-template-columns:1.25fr 1fr 1.2fr 1fr 1fr;align-items:center;text-align:right;gap:10px;border-bottom:1px solid #2b3139;padding:14px 16px}
+#scene .bn-row>div:first-child {text-align:left}
+#scene .bn-row:has([aria-pressed=true]) {background:#1e2329;box-shadow:inset 3px 0 #fcd535}
+#scene .bn-row button {background:transparent;padding:10px 12px}
+#scene .bn-columns {color:#b7c0cf;font-size:14px}
+#scene .bn-up {color:#0ecb81}
+#scene .bn-down {color:#ff7486}
+#scene .bn-late {color:#fcd535}
+#scene .bn-market .decision-note {border:0;color:#eaecef;padding:16px 0;background:none;font:400 16px/1.45 var(--bn-type);margin:0}
+#scene .bn-time {display:grid;grid-template-columns:44px 1fr 86px;align-items:center;gap:12px;margin:16px 0}
+#scene .bn-time div {display:flex;gap:3px}
+#scene .bn-time i {flex:1;border:1px solid #929aa5;height:18px}
+#scene .bn-time i[data-kind=seen] {background:#fcd535;border-color:#fcd535}
+#scene .bn-time i[data-kind=gap] {border-style:dashed}
+#brief.binance-notes {background:#1e2329;color:white;border:1px solid #343b46;border-radius:14px;font:400 16px/1.45 Arial,sans-serif}
+@container (max-width:840px) {
+  #scene .bn-market .bn-split {grid-template-columns:1fr;gap:16px}
+  #scene .bn-buttons {grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
+  #scene .bn-chart,#scene .bn-feed,#scene .bn-market #bn-timing {padding:16px}
+}
+@container (max-width:610px) {
+  #scene .bn-wrap {padding:22px 0}
+  #scene .bn-market .brandbar span {order:1;width:100%}
+  #scene .bn-market button {padding:10px 12px}
+  #scene .bn-market .bn-split {margin:18px 0}
+  #scene .bn-row {grid-template-columns:1fr 1fr;gap:6px 12px;padding:14px 10px}
+  #scene .bn-row div:first-child {grid-column:1/-1}
+  #scene .bn-row div:nth-child(even) {text-align:left}
+  #scene .bn-row div:nth-child(2):before {content:'USD '}
+  #scene .bn-row div:nth-child(3):before {content:'Δ '}
+  #scene .bn-row div:nth-child(4):after {content:' UTC'}
+  #scene .bn-columns {position:absolute;left:0;overflow:hidden;width:100%;height:1px;padding:0;clip-path:inset(50%)}
+  #scene .bn-time {grid-template-columns:1fr auto;gap:4px}
+  #scene .bn-time div {grid-row:2;grid-column:1/-1}
+}
+#scene .bn-legend {display:none}
+@container (max-width:610px) {
+  #scene .bn-legend {display:block;order:1;width:100%;font-size:14px}
+}

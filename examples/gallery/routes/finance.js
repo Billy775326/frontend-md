@@ -4,7 +4,7 @@ route('binance', {
   exercise: '暂停更新，对照两行时间，再恢复并核对延迟标志。',
   steps: [['Pause updates'], ['Compare timestamps', '1 minute'], ['Resume feed', 'Quotes aligned']],
   after: '[role=table]',
-  render: () => compareValues('BRK quote · ALP still at 10:01', '42.20', '42.36'),
+  render: () => '',
 })
 
 route('chase', {

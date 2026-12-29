@@ -1,16 +1,16 @@
-demo('binance', 'Market watch', 'Pause updates', 'Delayed', (s) =>
-  stack(
-    grid(
-      [
-        ['Pair', 'Last quote', 'As of'],
-        ['ALP / USD', '12.40', s ? '10:01 · Delayed' : '10:01'],
-        ['BRK / USD', s ? '42.36' : '42.20', s ? '10:02' : '10:01'],
-      ],
-      1,
-    ),
-    row(tag('ALP selected'), flip(s, 'Pause updates', 'Resume feed')),
-    label('Fictional instruments · Simulation'),
-  ),
+demo(
+  'binance',
+  'Market watch',
+  'Pause updates',
+  'Delayed',
+  (step, ux) => {
+    if (ux) return ''
+    // Both editions consume the same minute samples.
+    return marketWatch(
+      state,
+      null,
+    )
+  },
 )
 
 demo('chase', 'Choose an account', 'Everyday Plus', 'Plus selected', (s) =>
