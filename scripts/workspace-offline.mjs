@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['dribbble', {render:'shotCollection', bind:'bindShotCollection', title:'Studio shortlist · Dribbble', back:'Back to collection'}],
   ['clay', {render:'enrichmentDesk', bind:'bindEnrichmentDesk', title:'Company enrichment · Clay', back:'Back to review'}],
   ['airtable', {render:'storyBase', bind:'bindStoryBase', title:'Editorial calendar · Airtable', back:'Back to stories'}],
   ['zapier', {render:'leadAutomation', bind:'bindLeadAutomation', title:'New lead automation · Zapier', back:'Back to workflow'}],

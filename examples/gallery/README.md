@@ -492,6 +492,12 @@ Open `index.html#clay`, choose **Conflicts only** and keep Porto. Use **Update s
 
 打开 `index.html#clay`，选择 **Conflicts only** 并保留 Porto。点 **Update supplier**，确认仅需复核人数。选择 38，模拟合并失败后重试，在结果中核实两个字段的来源。
 
+## Dribbble · Restore a filtered shortlist
+
+Open `index.html#dribbble`, save Orbit and select **Saved only**. Visit Arun and remove Orbit. Return to results to find Sierra still saved. Search **Dara**, visit the second credit and resize before returning. The same credit should regain focus.
+
+打开 `index.html#dribbble`，收藏 Orbit 并选 **Saved only**。进入 Arun 的作品集并移除 Orbit。返回后 Sierra 仍在收藏里。搜索 **Dara**，从第二件作品进入作者页，调整宽度再返回，焦点应回到该署名。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -504,6 +510,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run dribbble:check` | Export `dist/dribbble_design.html` and `dist/dribbble_design_ux.html`. Check all eight credits, filtered returns, resize and save failures. |
 | `npm run clay:check` | Export `dist/clay_design.html` and `dist/clay_design_ux.html`. Check conflict filtering, changed supplier values and merge recovery. |
 | `npm run airtable:check` | Export `dist/airtable_design.html` and `dist/airtable_design_ux.html`. Check same-name stories, hidden selection, draft recovery and rejected approval. |
 | `npm run zapier:check` | Export `dist/zapier_design.html` and `dist/zapier_design_ux.html`. Check field and sample changes, failed mappings, focus and notification gates. |

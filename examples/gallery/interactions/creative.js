@@ -30,13 +30,13 @@ adapt(
   'View Arun',
   'Back to results',
   'Arun · Identity portfolio',
-  (step, active, control, base) =>
-    active
-      ? stack(
-          row(control, tag(step ? '2 saved' : '1 saved')),
-          cols(art('Afterglow', 1, 'poster'), heading('Arun · Identity portfolio')),
-        )
-      : stack(base, control),
+  () => {
+    // An artist can have several entries on the same screen.
+    // Save state belongs to the artwork, independent of the current filter.
+    // Return to the invoking shot, even after the grid reflows.
+    const labels = interactions.get('dribbble')
+    return shotCollection(state, labels)
+  },
 )
 
 adapt(

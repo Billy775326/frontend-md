@@ -33,15 +33,15 @@ demo(
   },
 )
 
-demo('dribbble', 'Studio shortlist', 'Save Orbit', '2 saved', (s) =>
-  stack(
-    row(tag('Motion design'), label(s ? '2 saved' : '1 saved')),
-    cols(
-      stack(art('Orbit', 3, 'rings'), flip(s, 'Save Orbit', 'Remove Orbit')),
-      stack(art('Sierra', 0), tag('Already saved')),
-      stack(art('Afterglow', 1, 'poster'), label('Arun · Identity')),
-    ),
-  ),
+demo(
+  'dribbble',
+  'Studio shortlist',
+  'Save Orbit',
+  '2 saved',
+  (step, ux) => {
+    if (ux) return ''
+    return shotCollection(state, null)
+  },
 )
 
 demo('figma', 'Landing page annotations', 'Zoom to pin 3', '200% · Heading', (s) =>

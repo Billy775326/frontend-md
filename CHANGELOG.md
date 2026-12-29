@@ -4,6 +4,8 @@
 
 ### Added
 
+- Explore eight original Dribbble posters and recover the correct shot after a creator visit, resize or removal.
+
 - Review Clay enrichment one field at a time and preserve independent decisions across supplier changes and failed merges.
 
 - Edit Airtable stories across grid and gallery layouts, recover filtered selections and retry rejected approvals by record ID.

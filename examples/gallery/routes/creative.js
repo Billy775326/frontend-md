@@ -22,7 +22,7 @@ route('dribbble', {
   exercise: '收藏 Orbit，查看 Arun 的作品集，再返回并取消这次收藏。',
   steps: [['Save Orbit'], ['View Arun', '2 saved'], ['Back to results'], ['Remove Orbit']],
   first: true,
-  render: () => measure('Saved designs', 2, 2, 'including Orbit'),
+  render: () => '',
 })
 
 route('figma', {
