@@ -44,20 +44,20 @@ demo(
   },
 )
 
-demo('figma', 'Landing page annotations', 'Zoom to pin 3', '200% · Heading', (s) =>
-  cols(
-    block('map')(
-      box(
-        label(s ? '200% · Heading' : '100% · Artboard'),
-        s ? lead('03 ● Weekend') : art('03 ● Weekend', 3, 'poster'),
-      ),
-    ),
-    stack(
-      tag('03 · Heading layer'),
-      quote('Mina · Can the title move up a little?'),
-      flip(s, 'Zoom to pin 3', 'Fit artboard'),
-    ),
-  ),
+demo(
+  'figma',
+  'Landing page annotations',
+  'Zoom to pin 3',
+  '200% · Heading',
+  (step, ux) => {
+    // A single board owns layer geometry at both zoom levels.
+    if (ux) return ''
+
+    return annotationBoard(
+      state,
+      null,
+    )
+  },
 )
 
 demo('framer', 'Canvas width', 'Set 624 px', '624 px · Custom', (s) =>

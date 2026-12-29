@@ -498,6 +498,12 @@ Open `index.html#dribbble`, save Orbit and select **Saved only**. Visit Arun and
 
 打开 `index.html#dribbble`，收藏 Orbit 并选 **Saved only**。进入 Arun 的作品集并移除 Orbit。返回后 Sierra 仍在收藏里。搜索 **Dara**，从第二件作品进入作者页，调整宽度再返回，焦点应回到该署名。
 
+## Figma · Recover a detached annotation
+
+Open `index.html#figma`. Zoom to pin 3, pan with the arrow keys and select the heading in Comments. Resolve it, fit the board and choose **Replace heading layer**. Reattach the discussion and reopen it. Check that the other two pins remain unchanged.
+
+打开 `index.html#figma`，放大到 03，用方向键平移并在批注列表选中标题。解决后恢复全景，选 **Replace heading layer**。绑定到新标题再重开讨论，确认另两条批注未变。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -510,6 +516,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run figma:check` | Export `dist/figma_design.html` and `dist/figma_design_ux.html`. Check pin alignment, pan, reflow, resolution and layer replacement. |
 | `npm run dribbble:check` | Export `dist/dribbble_design.html` and `dist/dribbble_design_ux.html`. Check all eight credits, filtered returns, resize and save failures. |
 | `npm run clay:check` | Export `dist/clay_design.html` and `dist/clay_design_ux.html`. Check conflict filtering, changed supplier values and merge recovery. |
 | `npm run airtable:check` | Export `dist/airtable_design.html` and `dist/airtable_design_ux.html`. Check same-name stories, hidden selection, draft recovery and rejected approval. |

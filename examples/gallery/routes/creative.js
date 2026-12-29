@@ -31,7 +31,7 @@ route('figma', {
   exercise: '放大到第三条批注，解决后缩回画板，再打开同一条。',
   steps: [['Zoom to pin 3'], ['Resolve pin 03', '03 ✓'], ['Fit artboard'], ['Reopen pin 03']],
   first: true,
-  render: () => facts('Anchor', 'Heading', 'Pin', '03', 'Magnification', '200%'),
+  render: () => '',
 })
 
 function widthRuler(width) {

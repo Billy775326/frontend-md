@@ -99,6 +99,7 @@ const renderers = new Map([
   ['airtable', 'storyBase'],
   ['clay', 'enrichmentDesk'],
   ['dribbble', 'shotCollection'],
+  ['figma', 'annotationBoard'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

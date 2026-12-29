@@ -4,6 +4,8 @@
 
 ### Added
 
+- Inspect Figma annotations at two zoom levels and explicitly reconnect a detached discussion after replacing its heading.
+
 - Explore eight original Dribbble posters and recover the correct shot after a creator visit, resize or removal.
 
 - Review Clay enrichment one field at a time and preserve independent decisions across supplier changes and failed merges.

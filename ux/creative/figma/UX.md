@@ -20,11 +20,11 @@ After **Resolve pin 03** look for `03 ✓`.
 
 ## Transfer and evaluation · 迁移与验证
 
-In a PDF review use page-relative coordinates. Check whether the resolved pin still points to the heading after scaling.
+Resolve Mina’s comment, pan, narrow the viewport and replace the heading. Ask the reviewer to locate the discussion and identify its target before reattaching it. If they assume a new layer automatically inherits the comment, revise the detached state. 解决 Mina 的批注，平移、缩窄视口并替换标题。请审阅者重新定位讨论，并在绑定前说明它指向哪个对象。若误以为新图层自动继承旧批注，应调整脱离提示。
 
 ## Control choice and limits · 控件与适用边界
 
-[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Attach comment pins to element coordinates within the color canvas. If the element is deleted, surface its thread in a detached list with the old name.
+[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Attach comment pins to element coordinates within the color canvas. If the element is deleted, surface its thread in a detached list with the old name. See [pin and layer states](https://github.com/Billy775326/frontend-md/blob/main/ux/creative/figma/DESIGN.md).
 
 批注跟随元素，元素被删后仍能按原名称查看讨论。
 
@@ -43,6 +43,22 @@ Bind resolution to pin 03 on the heading layer. Carry the state into close-up an
 Map the pin through canvas transforms. If the layer is deleted, retain the discussion as detached and offer explicit reassignment. Make each pin reachable from a keyboard list.
 
 **交互取舍**　把解决状态绑定到标题图层的 03 号批注，缩放后仍可重开该条讨论。
+
+## Keep the discussion attached · 保留批注归属
+
+1. Match each marker to one thread by ID. Select from the artboard or keyboard list. Keep discussion text and resolution independent of zoom, pan and viewport width.
+2. Zoom to pin 3 frames the heading and its marker. Pan within the artboard by scrolling or using arrow keys. Fit artboard or Escape restores the overview without changing the selected thread.
+3. Resolve and reopen only the active comment. Mirror the check in the list and on the canvas. Keep focus on the action after a decision.
+4. In the UX edition, replacing the heading removes its marker and disables targeted zoom. Keep the detached thread under its previous name. Explicit attachment moves the original comment to the new heading without resetting its status. Reset restores the initial board.
+
+### 中文操作规则
+
+1. 标记和讨论按编号配对。可从画板或键盘列表选中。讨论文字与解决状态独立于缩放、平移和视口宽度。
+2. 放大到 03 时同时显示标题和标记。滚动或使用方向键在画板内平移。适应画板或按 Escape 恢复全景，保留选中讨论。
+3. 仅解决或重开当前意见。列表和画板同步显示勾号，操作后焦点停在决定按钮。
+4. 体验版替换标题后移除旧标记并禁用定位缩放，原讨论保留在旧图层名下。明确重新绑定后将原批注移到新标题，保留解决状态。重置恢复初始画板。
+
+[Example · 示例实现](../../../examples/gallery/figma.js) · [Browser checks · 浏览器验证](../../../tests/figma.mjs)
 
 ## Acceptance
 

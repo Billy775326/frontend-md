@@ -46,11 +46,11 @@ adapt(
   'Resolve pin 03',
   'Reopen pin 03',
   '03 ✓',
-  (step, active, control, base) =>
-    stack(
-      active ? base.replace('03 ●', '03 ✓').replace('03 · Heading layer', '03 · Resolved on heading') : base,
-      row(control, label('Heading layer')),
-    ),
+  () => {
+    // Replacing the heading keeps its discussion in the thread list.
+    // Reassignment requires an explicit choice of the replacement.
+    return annotationBoard(state, interactions.get('figma'))
+  },
 )
 
 adapt(
