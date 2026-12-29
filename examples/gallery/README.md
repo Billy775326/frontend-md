@@ -438,6 +438,12 @@ Open `index.html#mintlify`. Set 17, run the example and switch to Python. Try 51
 
 打开 `index.html#mintlify`，输入 17，运行后切到 Python。尝试输入 51，观察代码和旧响应的标记，再修正参数。示例采用本地记录与虚构客户端。
 
+## monday.com · Retry a status update
+
+Open `index.html#monday`. Save Copy as Ready, then use **Mark ready** and **Simulate save failure** for Preview. Confirm that only Copy counts as ready. Retry editing and save Preview while navigating the Copy picker.
+
+打开 `index.html#monday`，先将 Copy 保存为 Ready，再对 Preview 选择 **Mark ready** 和 **Simulate save failure**。核对只有 Copy 计入就绪。重试并保存 Preview，同时操作 Copy 的状态菜单。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -450,6 +456,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run monday:check` | Export `dist/monday_design.html` and `dist/monday_design_ux.html`. Check every status option, keyboard dismissal, focus across simultaneous edits, rejection, retry and per-row undo. |
 | `npm run mintlify:check` | Export `dist/mintlify_design.html` and `dist/mintlify_design_ux.html`. Check both bindings, invalid limits, local response counts, stale clipboard replies and both themes. |
 | `npm run loom:check` | Export `dist/loom_design.html` and `dist/loom_design_ux.html`. Exercise playback, pointer and keyboard seeks, locking, retiming, failed posting and timestamp navigation. |
 | `npm run linear:check` | Export `dist/linear.app_design.html` and `dist/linear.app_design_ux.html`. Check same-name selection, failed reviews and undo, empty filters and keyboard return from the inspector. |

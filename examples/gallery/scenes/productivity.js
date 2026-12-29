@@ -103,18 +103,18 @@ demo(
   },
 )
 
-demo('monday', 'Release board', 'Mark ready', 'Preview · Ready', (s) =>
-  stack(
-    grid(
-      [
-        ['Task', 'Owner', 'Status'],
-        ['Preview', 'Anya', s ? tag('Ready ✓') : button('Mark ready')],
-        ['Copy', 'Sam', tag('In review')],
-      ],
-      1,
-    ),
-    s ? note(row('Preview · Ready', back('Undo update'))) : label('Changes apply to the selected row only.'),
-  ),
+demo(
+  'monday',
+  'Release board',
+  'Mark ready',
+  'Preview · Ready',
+  (step, ux) => {
+    if (ux) return ''
+    return releaseBoard(
+      state,
+      null,
+    )
+  },
 )
 
 demo('notion', 'Project handbook', 'Indent launch', 'Nested under planning', (s) =>

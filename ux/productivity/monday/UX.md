@@ -20,11 +20,13 @@ After **Simulate save failure** look for `Save failed` · After **Retry editing*
 
 ## Transfer and evaluation · 迁移与验证
 
-For production boards confirm each update by row ID. Ask which owner needs to retry and check unrelated rows.
+Ask a release lead to save Copy, then reject a change to Preview. Check which task they retry and whether they can identify the saved total. If changing status triggers external work, add a consequence review before saving.
+
+请发布负责人先保存文案任务，再让预览任务更新失败。记录重试目标和对已存数量的判断。若状态变更触发外部任务，保存前需复核后果。
 
 ## Control choice and limits · 控件与适用边界
 
-[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Keep the status picker on the colored cell. A transition that triggers external work needs a consequence preview before saving the row.
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Keep the status picker on the colored cell. A transition that triggers external work needs a consequence preview before saving the row. See [status picker states](https://github.com/Billy775326/frontend-md/blob/main/ux/productivity/monday/DESIGN.md).
 
 状态就地编辑，会触发外部任务时先预览后果。
 
@@ -43,6 +45,22 @@ Rehearse a failed status save only on Preview. Restore that cell and keep the ot
 Announce saving on the affected cell. On failure restore its previous value, keep retry attached to that row and leave other rows editable. Communicate status with words as well as color.
 
 **交互取舍**　模拟单行保存失败，恢复原状态并保留重试，另一行无需回滚。
+
+## Save one row at a time · 按行保存
+
+1. Open the colored cell at its current choice. Use Up, Down, Home or End to move focus. Choosing a value returns to the trigger. Escape, Close options or clicking outside dismisses the panel without choosing.
+2. Keep each proposed value separate from the saved status. Mark ready stages Preview. A save restricts only the affected row. Compute release progress from saved values, including while a change is pending.
+3. In the UX edition simulate a rejection on Preview. Restore the saved color and retain the rejected choice for Retry editing. Retrying restores a draft. Only Save Preview commits it. Without a pending change, the simulation leaves the saved record intact.
+4. A save finishing while the other picker is open preserves its focused option. Discard removes the draft. Undo restores only that task’s previous saved status. The exercise sends no notifications.
+
+### 中文操作规则
+
+1. 展开彩色状态格时聚焦当前项。上下方向键及 Home、End 移动焦点。选值后返回原按钮。Escape、关闭选项或点击外部均可关闭，不改变选值。
+2. 每行分别保存候选值和已存值。快捷标记就绪只修改预览草稿。保存期间只限制对应行，发布进度始终按已存值统计。
+3. 体验版可模拟预览行保存失败。恢复已存颜色并保留失败选择。重试编辑只恢复草稿，仍需保存才生效。无候选值时模拟失败不改已存记录。
+4. 另一行菜单展开时，保存完成保留该菜单的选项焦点。放弃只清除草稿，撤销只恢复当前任务的上次已存状态。演练不发送通知。
+
+[Example · 示例实现](../../../examples/gallery/monday.js) · [Browser checks · 浏览器验证](../../../tests/monday.mjs)
 
 ## Acceptance
 

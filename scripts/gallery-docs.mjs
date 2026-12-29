@@ -89,6 +89,7 @@ const renderers = new Map([
   ['intercom', 'supportDesk'],
   ['loom', 'walkthroughPlayer'],
   ['mintlify', 'apiManual'],
+  ['monday', 'releaseBoard'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

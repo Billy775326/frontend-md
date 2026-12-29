@@ -4,6 +4,8 @@
 
 ### Added
 
+- Edit monday.com release statuses in place. Track saved progress while another row is being edited and retry a rejected Preview change without reverting Copy.
+
 - Try Mintlify document limits in JavaScript and Python with locally generated responses, last-valid examples and a manual copy fallback.
 
 - Play a simulated Loom walkthrough offline and leave comments at their original time. The UX edition adds a timeline marker, a timestamp lock and explicit retiming.

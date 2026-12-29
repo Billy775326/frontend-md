@@ -82,12 +82,12 @@ route('monday', {
   goal: 'A project lead needs to distinguish a locally chosen status from a confirmed update.',
   exercise: '标记就绪，模拟保存失败，重回编辑，检查另一行状态未变化。',
   steps: [['Mark ready'], ['Simulate save failure', 'Save failed'], ['Retry editing', 'Ready']],
-  render: (state) =>
-    hint(
-      state.alternate
-        ? 'Anya · Retry the Preview change only.'
-        : 'Preview belongs to Anya. Copy remains with Sam.',
-    ),
+  // Each row owns its draft and last saved value.
+  // The full workspace renders the failure next to Preview.
+  // No second status surface is needed in the route.
+  render: () => {
+    return ''
+  },
 })
 
 route('notion', {

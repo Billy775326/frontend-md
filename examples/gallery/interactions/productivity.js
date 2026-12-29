@@ -123,23 +123,23 @@ adapt(
   'Simulate save failure',
   'Retry editing',
   'Preview unchanged',
-  (step, active, control, base) =>
-    stack(
-      control,
-      active
-        ? stack(
-            grid(
-              [
-                ['Task', 'Owner', 'Status'],
-                ['Preview', 'Anya', step ? 'Ready' : 'Pending'],
-                ['Copy', 'Sam', 'In review'],
-              ],
-              1,
-            ),
-            note('Save failed · Preview unchanged'),
-          )
-        : base,
-    ),
+  () => {
+    const {
+      action,
+      undo,
+    } = interactions.get('monday')
+    const labels = {
+      action,
+      undo,
+    }
+
+    // A rejected Preview edit restores its persisted status.
+    // Reopening restores the proposed value without submitting it.
+    return releaseBoard(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(
