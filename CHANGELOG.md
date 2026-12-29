@@ -4,6 +4,8 @@
 
 ### Added
 
+- Reserve a Cal.com design review across London and Tokyo, recover from a taken slot and undo the local booking in both offline editions.
+
 - Basecamp now keeps identical weekly prompts separate by date, with local reply recovery and a team view that omits private drafts.
 
 - The Arc-inspired transition letter for a fictional library now exports two local sample collections. Its UX version keeps the selected folder and separates download requests from reader confirmation.

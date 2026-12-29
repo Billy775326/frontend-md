@@ -31,20 +31,20 @@ adapt(
   'Check both dates',
   'Single timezone',
   'Next day · 07:30',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        grid(
-          [
-            ['City', 'Local start'],
-            ['London', 'May 05 · 23:30'],
-            ['Tokyo', 'Next day · 07:30'],
-          ],
-          step + 1,
-        ),
-    ),
+  () => {
+    const labels = interactions.get(
+      'cal',
+    )
+
+    // The two dates are projections of one selected start.
+    // A display change is separate from choosing a slot.
+    // The confirmation and the recovery path use the same selection.
+    // A replacement time requires a new review.
+    return bookingReview(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

@@ -396,6 +396,12 @@ Open `index.html#basecamp`. Start a May 8 draft, fail and retry the May 1 reply,
 
 打开 `index.html#basecamp`。先写 5 月 8 日草稿，模拟 5 月 1 日补答失败再重试。检查团队视图，返回后撤销旧回复，确认两份草稿都没有共享。
 
+## Cal.com · Check two calendar dates
+
+Open `index.html#cal`. Switch to Tokyo, compare both dates in the UX edition and try **Simulate slot taken** before reserving. Pick 07:00, check the dates again and reserve. Switch back to London and undo the local reservation.
+
+打开 `index.html#cal`，切到东京，在体验版核对两地日期。预约前选择 **Simulate slot taken**，改选 07:00，重新复核并预约。切回伦敦，撤销本地预约。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -408,6 +414,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run cal:check` | Export `dist/cal_design.html` and `dist/cal_design_ux.html`. Check city switches, cross-midnight dates, lost slots, exhausted availability and undo. |
 | `npm run basecamp:check` | Export `dist/basecamp_design.html` and `dist/basecamp_design_ux.html`. Check dated drafts, retry and undo, team visibility, keyboard focus and light and dark themes. |
 | `npm run arc:check` | Export `dist/arc_design.html` and `dist/arc_design_ux.html`. Verify date navigation, folder retention, retry, JSON file contents and confirmation. |
 | `npm run supabase:check` | Export `dist/supabase_design.html` and `dist/supabase_design_ux.html`. Verify draft ownership, sorting, filtering, conflict recovery and single-row saves. |

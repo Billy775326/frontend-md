@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict'
+import { checkWorkspace } from './workspace.mjs'
+
+await checkWorkspace({
+  id:'cal',selector:'.ca-plan',controls:'button,.ca-book,.ca-selection,.ca-pair,.ca-slots,pre,.ca-sample',
+  guide:'Invitation',back:'Back to slots',entries:['Organizer','Duration','Agenda'],
+},async ({page,get,act,hit,focused,fits,ux,width,gallery})=>{
+  const slot = i=>get('[data-slot="'+i+'"]')
+  const day = i=>hit(get('[data-day="'+i+'"]'))
+  const confirm = get('[data-confirm]')
+  const guest = get('input')
+  const name = 'Billy <Studio> '+ 'A'.repeat(45)
+  const review = async ()=>{if (ux) await act('Check both dates')}
+  assert.equal(await confirm.isDisabled(),ux)
+  await guest.fill('  ')
+  assert.equal(await guest.getAttribute('aria-invalid'),'true')
+  assert(await confirm.isDisabled())
+  await guest.fill(name)
+  await act('Tokyo')
+  assert.equal(await get('pre').innerText(),'07:30 Tokyo · May 05 22:30 UTC')
+  await review()
+  if (ux) {
+    assert.match(await get('.ca-pair').innerText(),/May 05, 2027.*23:30 BST.*May 06, 2027.*Next day · 07:30 JST/s)
+    await act('Single timezone')
+    await get('[data-alternate]').press('Enter')
+    await page.keyboard.press('Escape')
+    assert(await focused('[data-alternate]'))
+    assert(await confirm.isDisabled())
+    await review()
+  }
+  await act('London')
+  assert.equal(await get('pre').innerText(),'23:30 London · May 05 22:30 UTC')
+  assert(await confirm.isEnabled())
+  await day(1)
+  assert.equal(await confirm.isDisabled(),ux)
+  for (const i of [3,4,5]) {
+    await hit(slot(i))
+    assert.equal(await slot(i).getAttribute('aria-pressed'),'true')
+    assert.match(await get('pre').innerText(),/May 06 .* UTC/)
+  }
+  await day(0)
+  await act('Tokyo')
+  await act('Simulate slot taken')
+  await act('Keep slot available')
+  await review()
+  await act('Simulate slot taken')
+  await act('Reserve slot')
+  assert(await focused('[data-slot="0"]'))
+  assert(await slot(2).isDisabled())
+  assert(await confirm.isDisabled())
+  assert.match(await get('[role=alert]').innerText(),/taken/)
+  assert.equal(await guest.inputValue(),name)
+  await fits()
+  await hit(slot(1))
+  assert.equal(await confirm.isDisabled(),ux)
+  await review()
+  if (width===390&&!gallery) for (const w of [921,920,390]) {
+    await page.setViewportSize({width:w,height:785})
+    await fits()
+  }
+  await act('Reserve slot')
+  assert(await focused('[data-cancel]'))
+  assert.equal(await confirm.count(),0)
+  assert.equal(await guest.inputValue(),name)
+  assert.equal(await guest.isEditable(),false)
+  assert.match(await get('.ca-guest').innerText(),/May 06, 2027 · 07:00 Tokyo/)
+  await act('London')
+  assert.match(await get('.ca-guest').innerText(),/May 05, 2027 · 23:00 London/)
+  await act('Undo reservation')
+  assert(await focused('input'))
+  assert.equal(await guest.inputValue(),name)
+  assert(await slot(2).isDisabled())
+  for (const i of [1,0,3,4,5]) {
+    if (i===3) await day(1)
+    await hit(slot(i))
+    await review()
+    await act('Simulate slot taken')
+    await act('Reserve slot')
+    if (i===0) assert(await focused('[data-day="1"]'))
+  }
+  assert.match(await get('[role=alert]').innerText(),/All times are taken/)
+  assert(await focused('[data-restore]'))
+  await act('Restore availability')
+  assert.equal(await get('[data-slot]:disabled').count(),0)
+  assert.equal(await guest.inputValue(),name)
+  await day(0)
+  assert.equal(await get('[data-slot]:disabled').count(),0)
+})

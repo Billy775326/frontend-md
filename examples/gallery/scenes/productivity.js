@@ -24,16 +24,16 @@ demo(
   },
 )
 
-demo('cal', 'Design review · 30 min', 'Tokyo', 'May 06', (s) =>
-  inset(
-    tabs(s, 'London', 'Tokyo'),
-    box(
-      label('Local start time'),
-      heading(s ? 'May 06 · 07:30 JST' : 'May 05 · 23:30 BST'),
-      tag('May 05 · 22:30 UTC'),
-    ),
-    label('The reservation instant stays fixed.'),
-  ),
+demo(
+  'cal',
+  'Design review',
+  'Tokyo',
+  'May 06',
+  (step, ux) => {
+    // Both editions display a single reservation in the viewer’s city.
+    if (ux) return ''
+    return bookingReview(state, null)
+  },
 )
 
 demo('gamma', 'Product story', 'Move section up', '02 · Market', (s) =>

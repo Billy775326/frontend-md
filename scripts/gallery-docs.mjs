@@ -83,6 +83,7 @@ const renderers = new Map([
   ['supabase', 'memberTable'],
   ['arc', 'readerLetter'],
   ['basecamp', 'weeklyCheckins'],
+  ['cal', 'bookingReview'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

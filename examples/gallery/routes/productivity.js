@@ -21,7 +21,7 @@ route('cal', {
   exercise: '切换东京，核对两个日期，再回伦敦确认预约时刻没有改变。',
   steps: [['Tokyo'], ['Check both dates', 'Next day'], ['London']],
   first: true,
-  render: () => trail('May 05 UTC', '+9 hours', 'May 06 JST', 2),
+  render: () => '',
 })
 
 route('gamma', {

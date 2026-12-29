@@ -1,0 +1,61 @@
+#scene .work.ca-plan,#scene[data-mode][data-kind] .work.ca-plan {
+  --sans:Inter,Arial,sans-serif;--display:"Cal Sans",Inter,Arial,sans-serif;
+  display:block;width:100%;max-width:none;margin:0;padding:0;background:white;color:#374151;
+  font:400 16px/1.5 var(--sans);text-align:left;overflow-wrap:anywhere;font-variant-numeric:tabular-nums
+}
+#scene .ca-plan * {box-sizing:border-box;min-width:0}
+#scene .ca-plan .brandbar,#scene .ca-plan .ca-sample,#scene .ca-days,#scene .ca-switch {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#scene .ca-plan .brandbar {justify-content:space-between;margin:0;padding:10px max(4%,(100% - 1120px)/2);border:0;border-bottom:1px solid #e5e7eb;color:#111;background:white}
+#scene .ca-plan .brandbar:before {display:none}
+#scene .ca-plan .brandbar strong {font:800 27px/1 var(--display);letter-spacing:-.06em}
+#scene .ca-shell {max-width:1120px;width:92%;margin:auto;padding:64px 0}
+#scene .ca-book {display:grid;grid-template-columns:1fr 1.15fr 1fr;border:1px solid #d7dbe0;border-radius:16px;box-shadow:0 8px 24px #1111}
+#scene .ca-book section {padding:28px}
+#scene .ca-book section+section {border-left:1px solid #e5e7eb}
+#scene .ca-icon {display:grid;place-items:center;height:48px;width:48px;border-radius:50%;background:#111;color:white;font:700 23px/1 var(--display);margin-bottom:16px}
+#scene .ca-plan h2 {font:700 clamp(28px,3cqi,36px)/1.1 var(--display);margin:12px 0;color:#111;letter-spacing:-.045em}
+#scene .ca-plan p {font:400 15px/1.55 var(--sans);margin:16px 0;color:#374151}
+#scene .ca-host span {font-size:14px;color:#555f70}
+#scene .ca-plan button,#brief.cal-notes button {
+  border:1px solid #ccd1d7;border-radius:8px;background:white;color:#111;box-shadow:none;font:600 14px/1.4 Inter,Arial,sans-serif;
+  text-align:center;min-height:44px;margin:0;padding:10px 14px;cursor:pointer;letter-spacing:0;scroll-margin-block:96px 20px
+}
+#scene .ca-plan .ca-switch {width:fit-content;background:#f5f5f5;padding:5px;border-radius:99px;gap:0}
+#scene .ca-plan .ca-switch button {background:none;border-radius:99px;border-color:transparent;color:#555}
+#scene .ca-plan .ca-switch button[aria-pressed=true] {background:white;color:#111;box-shadow:0 1px 4px #0002}
+#scene .ca-plan h3 {font:600 17px/1.35 var(--display);letter-spacing:-.015em;margin:22px 0 12px;color:#111}
+#scene .ca-plan .ca-guest h3 {margin:0 0 20px;font-size:22px}
+#scene .ca-plan .ca-days button {min-width:68px;font-size:20px}
+#scene .ca-plan .ca-days small {display:block;font:500 13px/1.4 var(--sans);color:inherit}
+#scene .ca-plan .ca-slots {display:grid;gap:8px}
+#scene .ca-plan :is(.ca-days,.ca-slots) button[aria-pressed=true],#scene .ca-plan button[aria-expanded=true] {border-color:#111;box-shadow:inset 0 0 0 1px #111;background:#f5f5f5}
+#scene .ca-plan [data-race][aria-pressed=true] {background:#fff4db;border-color:#9c600c;color:#704100}
+#scene .ca-plan button:enabled:hover,#brief.cal-notes button:hover {background:#f3f4f6;border-color:#111;color:#111}
+#scene .ca-plan button:enabled:active,#brief.cal-notes button:active {background:#e5e7eb}
+#scene .ca-plan button:disabled {color:#545b65;background:#e5e7eb;cursor:default;border-color:#e5e7eb}
+#scene .ca-plan :is(button,input):focus-visible,#brief.cal-notes button:focus-visible {outline:2px solid #1860af;outline-offset:3px}
+#scene .ca-plan pre {font:500 14px/1.5 var(--sans);letter-spacing:0;color:#374151;border:0;padding:0;margin:16px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;background:none}
+#scene .ca-plan label {display:block;color:#111;font:500 15px/1.4 var(--sans)}
+#scene .ca-plan input {width:100%;display:block;height:46px;background:white;color:#111;border-radius:8px;border:1px solid #9ca3af;font:400 16px/1.5 var(--sans);padding:10px 12px;box-shadow:none;margin-top:8px}
+#scene .ca-plan input[aria-invalid=true] {border-color:#b22}
+#scene .ca-plan .ca-help {font-size:14px}
+#scene .ca-plan .ca-pair div {background:#f8f9fa;padding:12px;font-size:14px;margin-top:12px;border-radius:8px}
+#scene .ca-pair b {display:block;margin-top:4px;color:#111}
+#scene .ca-plan .ca-guest button {width:100%}
+#scene .ca-plan .ca-guest .ca-primary {margin-top:16px}
+#scene .ca-plan .ca-primary:enabled {color:white;background:#111;border-color:#111}
+#scene .ca-plan .ca-primary:enabled:hover {color:white;background:#333}
+#scene .ca-plan .ca-primary:enabled:active {color:white;background:#242424}
+#scene .ca-plan [role=alert] {background:#fff4db;color:#704100;border-radius:8px;padding:12px}
+#scene .ca-plan .ca-sample {margin-top:24px;color:#545b65;font-size:14px}
+#scene .ca-sample span {margin-right:auto}
+#brief.cal-notes {border-radius:12px;border:1px solid #e5e7eb;background:white;color:#111;font:400 16px/1.5 Arial,sans-serif}
+@container (max-width:920px) {
+  #scene .ca-shell {max-width:580px;padding:24px 0}
+  #scene .ca-book {grid-template-columns:1fr}
+  #scene .ca-book section {padding:20px}
+  #scene .ca-book section+section {border:0;border-top:1px solid #e5e7eb}
+  #scene .ca-icon {display:inline-grid;margin:0 10px 0 0;width:36px;height:36px;font-size:17px}
+  #scene .ca-plan .ca-slots {grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
+  #scene .ca-slots button {padding-inline:6px}
+}
