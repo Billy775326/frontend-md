@@ -480,6 +480,12 @@ Open `index.html#zapier` and trace the dependencies. Change the source and test 
 
 打开 `index.html#zapier`，展开依赖路径，切换来源并测试。样本 A 缺少工作邮箱，载入 B 后重测并预览通知。恢复原映射，确认旧预览关闭。全程不会对外发送。
 
+## Airtable · Find a story after approval
+
+Open `index.html#airtable`. Rename Valley to Orbit and select #31. Turn on **In review only** and approve #31. In Gallery use **Locate in grid**, undo approval and check that #32 remains a draft. Simulate a rejected stage change and retry.
+
+打开 `index.html#airtable`，把 Valley 改名为 Orbit，选中 #31。开启 **In review only** 并批准 #31。在画廊用 **Locate in grid** 回表格定位，撤销批准后确认 #32 仍为草稿。再模拟一次阶段变更被拒并重试。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -492,6 +498,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run airtable:check` | Export `dist/airtable_design.html` and `dist/airtable_design_ux.html`. Check same-name stories, hidden selection, draft recovery and rejected approval. |
 | `npm run zapier:check` | Export `dist/zapier_design.html` and `dist/zapier_design_ux.html`. Check field and sample changes, failed mappings, focus and notification gates. |
 | `npm run todoist:check` | Export `dist/todoist_design.html` and `dist/todoist_design_ux.html`. Check weekday choices, preserved titles, completion and draft-safe undo. |
 | `npm run slack:check` | Export `dist/slack_design.html` and `dist/slack_design_ux.html`. Check drafts, channel preview, keyboard shortcuts and failed posts. |

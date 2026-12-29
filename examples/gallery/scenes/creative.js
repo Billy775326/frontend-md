@@ -1,20 +1,20 @@
-demo('airtable', 'Editorial calendar', 'Gallery', 'Gallery view', (s) =>
-  stack(
-    tabs(s, 'Grid', 'Gallery'),
-    s
-      ? stack(
-          label('Gallery view · Record 31 selected'),
-          cols(note(art('Orbit', 3, 'rings'), '#31 · In review'), box(art('Valley', 2), '#32 · Draft')),
-        )
-      : grid(
-          [
-            ['Story', 'Stage', 'Owner'],
-            ['#31 · Orbit', 'In review', 'Casey'],
-            ['#32 · Valley', 'Draft', 'Jo'],
-          ],
-          1,
-        ),
-  ),
+demo(
+  'airtable',
+  'Editorial calendar',
+  'Gallery',
+  'Gallery view',
+  (step, ux) => {
+    // Rows and illustrated cards resolve to the same record.
+    // The layout choice is independent of the selected story.
+    if (ux) return ''
+
+    // Keep the editor mounted logically when a filter hides it.
+    // Each record retains its own draft until save or cancel.
+    return storyBase(
+      state,
+      null,
+    )
+  },
 )
 
 demo('clay', 'Enrich company records', 'Keep original city', 'City preserved', (s) =>

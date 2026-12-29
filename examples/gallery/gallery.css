@@ -491,6 +491,7 @@ small {
   color: #24459c;
 }
 #why {
+  overflow-wrap: anywhere;
   color: #495166;
   font-size: 14px;
   margin: 12px 0 16px;

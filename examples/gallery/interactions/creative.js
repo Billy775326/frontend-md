@@ -5,8 +5,8 @@ adapt(
   'Approve Orbit',
   'Undo approval',
   'Approved',
-  (step, active, control, base) =>
-    stack(row(tag('#31 · Orbit'), control), active ? base.replace('In review', 'Approved') : base),
+  // Keep the approval action scoped to the selected story ID.
+  () => storyBase(state, interactions.get('airtable')),
 )
 
 adapt(

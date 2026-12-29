@@ -4,7 +4,7 @@ route('airtable', {
   exercise: '批准 Orbit，切为画廊，撤回批准，再回表格核对记录编号。',
   steps: [['Approve Orbit'], ['Gallery', '#31 · Approved'], ['Undo approval'], ['Grid']],
   first: true,
-  render: () => facts('Selection', 'Orbit #31', 'View', 'Gallery', 'Record count', '2'),
+  render: () => '',
 })
 
 route('clay', {

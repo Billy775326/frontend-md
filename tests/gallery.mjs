@@ -157,6 +157,10 @@ try {
   await alternate.click()
   await act('Gallery')
   assert((await scene.innerText()).includes('#31 · Approved'))
+  await act('Undo approval')
+  await act('Grid')
+  assert((await scene.innerText()).includes('#31 · In review'))
+  assert((await scene.innerText()).includes('#32 · Draft'))
   for (const width of [1280, 375]) {
     await page.setViewportSize({ width, height: 1080 })
     for (const { id, action, outcome, name, extra, undo, expected, journey } of entries) {

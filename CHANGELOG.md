@@ -4,6 +4,8 @@
 
 ### Added
 
+- Edit Airtable stories across grid and gallery layouts, recover filtered selections and retry rejected approvals by record ID.
+
 - Trace Zapier field dependencies and retest a mapping with two form samples before previewing a local notification.
 
 - Capture Todoist tasks with removable weekday suggestions, reminder previews and undo that protects the current draft.
