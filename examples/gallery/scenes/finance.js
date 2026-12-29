@@ -13,15 +13,15 @@ demo(
   },
 )
 
-demo('chase', 'Choose an account', 'Everyday Plus', 'Plus selected', (s) =>
-  stack(
-    cols(
-      box(heading('Everyday'), 'No minimum balance'),
-      box(heading('Everyday Plus'), 'Minimum balance · $500'),
-    ),
-    tabs(s, 'Everyday', 'Everyday Plus'),
-    note(s ? 'Everyday Plus selected · Review $500 minimum' : 'Everyday selected · No minimum'),
-  ),
+demo(
+  'chase',
+  'Choose an account',
+  'Everyday Plus',
+  'Plus selected',
+  (step, ux) => {
+    if (ux) return ''
+    return accountComparison(state, null)
+  },
 )
 
 demo('coinbase', 'Asset activity', 'Complete transfer', 'Settled balance · 8', (s) =>

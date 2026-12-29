@@ -534,6 +534,12 @@ Open `index.html#binance`. Pause ALP, compare timestamps, advance twice and sort
 
 打开 `index.html#binance`，暂停 ALP，展开时间对照，前进两次并排序。选中 BRK 后恢复更新，两行均应显示 10:04 UTC。回到 ALP 查看上一条报价，应跳过缺失的两分钟回到 10:01。
 
+## Chase · Checking comparison
+
+Open `index.html#chase`. Compare $500 and review Everyday Plus. Check the acknowledgment, open Sample terms and choose Revised $750. The acknowledgment should clear and the comparison should show a $250 difference. Try Unavailable, then review Everyday.
+
+打开 `index.html#chase`，试算 500 美元并复核 Everyday Plus。勾选后打开示例条款，切换到 750 美元。确认应当失效，试算差额为 250 美元。切换至条款不可用后复核 Everyday。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -546,6 +552,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run chase:check` | Export `dist/chase_design.html` and `dist/chase_design_ux.html`. Check cent differences, missing terms, changed minimums and per-account acknowledgment. |
 | `npm run binance:check` | Export `dist/binance_design.html` and `dist/binance_design_ux.html`. Check paused rows, sort focus, skipped samples, history and end-of-replay recovery. |
 | `npm run webflow:check` | Export `dist/webflow_design.html` and `dist/webflow_design_ux.html`. Check issue IDs, draft recovery, link navigation, blocked publishing and local retries. |
 | `npm run sketch:check` | Export `dist/sketch_design.html` and `dist/sketch_design_ux.html`. Check measured spacing, independent resets, library previews and draft recovery. |

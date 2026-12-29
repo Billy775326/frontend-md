@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare fictional Chase account minimums and require a new review when the selected terms change.
+
 - Replay two fictional Binance quote streams, compare timestamps and inspect reconnect gaps without losing the watched pair.
 
 - Inspect Webflow preflight issues beside their elements, preserve unfinished captions and review the last successful local copy after a retry.

@@ -13,7 +13,7 @@ route('chase', {
   exercise: '查看基础账户门槛，切到 Plus，核对条件，再切回无需最低额的选项。',
   steps: [['Review account minimum'], ['Everyday Plus', '$500'], ['Everyday', 'No minimum']],
   first: true,
-  render: () => facts('Plan', 'Everyday Plus', 'Minimum balance', '$500'),
+  render: () => '',
 })
 
 route('coinbase', {

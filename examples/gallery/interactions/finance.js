@@ -16,20 +16,20 @@ adapt(
   'Review account minimum',
   'Close requirements',
   'Everyday · No minimum',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        grid(
-          [
-            ['Account', 'Requirement'],
-            ['Everyday · No minimum', 'None'],
-            ['Everyday Plus', '$500'],
-          ],
-          step + 1,
-        ),
-    ),
+  () => {
+    // Recalculate the comparison against the active sample terms.
+    // A missing minimum never counts as a zero-dollar minimum.
+    const { action, undo } = interactions.get('chase')
+    const labels = {
+      action,
+      undo,
+    }
+
+    return accountComparison(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(
