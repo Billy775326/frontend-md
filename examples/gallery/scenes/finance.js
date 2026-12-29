@@ -50,18 +50,18 @@ demo(
   },
 )
 
-demo('mastercard', 'Travel benefits', 'Region B', 'Unavailable in Region B', (s) =>
-  stack(
-    tabs(s, 'Region A', 'Region B'),
-    cols(
-      art('Studio Gold', 0, 'pass'),
-      stack(
-        heading('Lounge access'),
-        s ? note('Unavailable in Region B · Local partners excluded.') : tag('Eligible until June 30'),
-        label('Sample card · Studio Gold'),
-      ),
-    ),
-  ),
+demo(
+  'mastercard',
+  'Travel benefits',
+  'Region B',
+  'Unavailable in Region B',
+  (step, ux) => {
+    if (ux) return ''
+    return travelBenefits(
+      state,
+      null,
+    )
+  },
 )
 
 demo('mercury', 'Invoice review', 'Correct reference', 'Reference matched', (s) =>

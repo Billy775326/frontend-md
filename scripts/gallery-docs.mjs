@@ -108,6 +108,7 @@ const renderers = new Map([
   ['chase', 'accountComparison'],
   ['coinbase', 'walletActivity'],
   ['kraken', 'thresholdAlert'],
+  ['mastercard', 'travelBenefits'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

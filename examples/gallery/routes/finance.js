@@ -43,7 +43,7 @@ route('mastercard', {
   exercise: '切换到 B 区，查看地区差别，回到 A 区确认适用条件。',
   steps: [['Region B'], ['Compare regions', 'B · Excluded'], ['Region A']],
   first: true,
-  render: () => facts('Studio Gold', 'Region B', 'Lounge access', 'Excluded'),
+  render: () => '',
 })
 
 route('mercury', {

@@ -1,0 +1,60 @@
+#scene .work.mc-travel,#scene[data-kind][data-mode] .work.mc-travel {
+  --mc-font:MarkForMC,Arial,sans-serif;display:block;width:100%;max-width:none;margin:0;padding:20px 0 36px;
+  background:#f3f0ee;color:#141413;font:450 16px/1.45 var(--mc-font);text-align:left;overflow-wrap:anywhere
+}
+#scene .mc-travel * {box-sizing:border-box;min-width:0}
+#scene .mc-travel :is(.brandbar,.mc-title,.mc-options,.mc-bottom,.mc-choices) {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px}
+#scene .mc-travel .brandbar,#scene .mc-body {width:92%;max-width:1200px;margin:auto}
+#scene .mc-travel .brandbar {background:white;border:none;padding:10px 14px 10px 24px;border-radius:99px;color:#141413}
+#scene .mc-travel .brandbar:before {display:none}
+#scene .mc-travel .brandbar strong {font:600 22px/1 var(--mc-font);letter-spacing:-.04em}
+#scene .mc-title {margin:40px 0 32px}
+#scene .mc-travel h2 {font:500 clamp(40px,5.6cqi,78px)/1.04 var(--mc-font);letter-spacing:-.035em;color:#141413;margin:0}
+#scene .mc-travel h3 {font:500 clamp(30px,3.8cqi,56px)/1.05 var(--mc-font);letter-spacing:-.03em;color:#141413;margin:0 0 18px}
+#scene .mc-travel p {font:450 17px/1.5 var(--mc-font);color:#433e39;margin:4px 0 14px}
+#scene .mc-travel .mc-choices {justify-content:start;gap:24px 4%;margin-bottom:28px}
+#scene .mc-travel fieldset {margin:0;padding:0;border:0}
+#scene .mc-travel legend {padding:0;font-weight:600;margin:0 0 10px}
+#scene .mc-travel .mc-options {justify-content:start;gap:8px}
+#scene .mc-travel button,#brief.mastercard-notes button {color:#141413;background:white;border:1.5px solid #141413;font:500 16px/1.3 Arial,sans-serif;letter-spacing:-.02em;min-height:44px;max-width:100%;padding:10px 20px;border-radius:20px;margin:0;box-shadow:none;cursor:pointer;scroll-margin-block:96px 24px}
+#scene .mc-travel :is(button[aria-pressed=true],button[aria-expanded=true],.mc-main,[data-close]),#brief.mastercard-notes button {background:#141413;color:#f3f0ee}
+#scene .mc-travel button:enabled:hover,#brief.mastercard-notes button:hover {box-shadow:0 0 0 2px #f37338}
+#scene .mc-travel button:enabled:active,#brief.mastercard-notes button:active {scale:.97}
+#scene .mc-travel button:disabled {color:#655e59;border-color:#bdb4ac;background:#eae5df;cursor:default}
+#scene .mc-travel :is(button,[tabindex]):focus-visible,#brief.mastercard-notes button:focus-visible {outline:3px solid #9a3a0a;outline-offset:3px}
+#scene .mc-hero {background:#fcfbfa;border-radius:40px;display:grid;grid-template-columns:1fr 44%;gap:20px;align-items:center;padding:36px 5%}
+#scene .mc-kicker {font:700 13px/1.4 var(--mc-font);text-transform:uppercase;letter-spacing:.09em;margin-bottom:18px}
+#scene .mc-kicker:before {content:'';display:inline-block;background:#cf4500;width:9px;height:9px;border-radius:50%;margin-right:8px}
+#scene .mc-travel .decision-note {font:450 16px/1.45 var(--mc-font);border:0;padding:0;color:#141413;margin:0 0 20px;background:none}
+#scene .mc-travel .decision-note strong {display:block;font:500 26px/1.25 var(--mc-font);margin-top:24px;color:#9a3a0a}
+#scene .mc-copy button {margin:4px 4px 4px 0}
+#scene .mc-orbit {position:relative}
+#scene .mc-orbit svg {display:block;width:100%}
+#scene .mc-orbit button {position:absolute;bottom:12%;right:13%;width:54px;height:54px;border-radius:50%;font-size:26px;padding:0;background:white}
+#scene .mc-travel #mc-regions {margin-top:36px}
+#scene .mc-travel #mc-regions h3 {font-size:28px}
+#scene .mc-pair {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#scene .mc-region {border-radius:28px;padding:24px;background:#fcfbfa;border:2px solid transparent}
+#scene .mc-region strong {font-size:22px}
+#scene .mc-region[data-picked=true] {border-color:#cf4500}
+#scene .mc-region button {display:block;margin-top:14px}
+#scene .mc-bottom {margin-top:28px}
+#scene .mc-travel dialog,#brief.mastercard-notes {font:450 16px/1.45 MarkForMC,Arial,sans-serif;color:#141413;background:#fcfbfa;border:none;border-radius:32px;width:min(90vw,480px);padding:26px}
+#scene .mc-travel dialog::backdrop {background:#14141377}
+@container (max-width:860px) {
+  #scene .mc-travel .mc-choices {gap:16px 28px}
+  #scene .mc-hero {grid-template-columns:1fr 37%;padding:26px}
+  #scene .mc-travel button:not([data-guide]) {padding:10px 14px}
+}
+@container (max-width:640px) {
+  #scene .mc-travel .brandbar {padding:10px 14px}
+  #scene .mc-travel .brandbar strong {font-size:19px}
+  #scene .mc-title {margin:28px 0 20px}
+  #scene .mc-hero,#scene .mc-pair {grid-template-columns:1fr}
+  #scene .mc-orbit {width:100%;max-width:320px;margin:auto}
+  #scene .mc-hero {padding:26px 20px}
+  #scene .mc-travel .mc-options {gap:6px}
+  #scene .mc-travel button:not([data-guide]) {padding:10px 12px}
+}
+#scene .mc-travel time {display:inline-block}
+#scene .mc-orbit button span {position:absolute;top:calc(100% + 4px);right:0;width:max-content;background:#fcfbfa;border-radius:12px;color:#141413;font-size:14px;padding:2px 8px}

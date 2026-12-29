@@ -78,20 +78,20 @@ adapt(
   'Compare regions',
   'Hide regions',
   'B · Excluded',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        grid(
-          [
-            ['Studio Gold', 'Lounge'],
-            ['A · Eligible', 'Until June 30'],
-            ['B · Excluded', 'Local partners'],
-          ],
-          step + 1,
-        ),
-    ),
+  () => {
+    // The comparison uses one tier and travel date for both regions.
+    // Unknown results are scoped to the exact trip.
+    const { action, undo } = interactions.get('mastercard')
+    const labels = {
+      action,
+      undo,
+    }
+
+    return travelBenefits(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(
