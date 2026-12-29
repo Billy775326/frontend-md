@@ -1,0 +1,51 @@
+#scene .work.re-mail,#scene[data-mode][data-kind] .work.re-mail {
+  --re-body:"ABC Favorit",Inter,Arial,sans-serif;display:block;width:100%;max-width:none;margin:0;padding:0;
+  background:radial-gradient(ellipse at 80% 10%,#ffffff12,transparent 60%),#000;color:#fcfdff;
+  font:400 16px/1.55 var(--re-body);text-align:left;overflow-wrap:anywhere;font-variant-numeric:tabular-nums
+}
+#scene .re-mail * {box-sizing:border-box;min-width:0}
+#scene .re-mail :is(.brandbar,.re-actions,.re-sim) {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#scene .re-mail .brandbar {background:none;color:#fcfdff;padding:16px 0;width:92%;max-width:1160px;margin:auto;border:0;border-bottom:1px solid #ffffff24;justify-content:space-between}
+#scene .re-mail .brandbar:before {display:none}
+#scene .re-mail .brandbar strong {font:600 24px/1 var(--re-body);letter-spacing:-.04em}
+#scene .re-content {padding:48px 0;width:92%;max-width:1160px;margin:auto}
+#scene .re-mail h2 {font:400 clamp(44px,6.9cqi,90px)/1.02 "Domaine Display",Georgia,serif;letter-spacing:-.045em;margin:16px 0;color:#fcfdff}
+#scene .re-mail h3 {font:500 24px/1.2 var(--re-body);letter-spacing:-.03em;color:white;margin:0 0 22px}
+#scene .re-mail p {font:400 16px/1.55 var(--re-body);color:#c2c4c7;margin:14px 0}
+#scene .re-kicker,#scene .re-mail small,#scene .re-mail time {display:block;color:#b2b5b9;font:400 14px/1.55 ui-monospace,monospace}
+#scene .re-split {display:grid;grid-template-columns:1fr 1.12fr;gap:20px;margin:36px 0 20px;align-items:start}
+#scene .re-split>section {padding:30px;border-radius:12px;border:1px solid #ffffff24;background:#0a0a0c}
+#scene .re-mail button,#brief.resend-notes button {background:#101012;color:#fcfdff;border:1px solid #48484b;border-radius:9px;font:500 14px/1.4 Inter,Arial,sans-serif;min-height:44px;cursor:pointer;margin:0;padding:10px 14px;box-shadow:none;letter-spacing:0;scroll-margin-block:96px 20px}
+#scene .re-mail .re-primary {background:#fcfdff;color:#000;border-color:transparent}
+#scene .re-mail button[aria-pressed=true],#scene .re-mail button[aria-expanded=true] {background:#29292d;color:white;border-color:#b2b5b9}
+#scene .re-mail button:hover,#brief.resend-notes button:hover {box-shadow:0 0 0 2px #9b9ba2}
+#scene .re-mail button:active,#brief.resend-notes button:active {box-shadow:inset 0 0 0 2px #77777e}
+#scene .re-mail button:focus-visible,#brief.resend-notes button:focus-visible {outline:2px solid #ffc53d;outline-offset:3px}
+#scene .re-address {display:grid;grid-template-columns:1fr auto;gap:6px 12px;border-top:1px solid #ffffff24;padding:16px 0}
+#scene .re-address small {grid-column:1/-1}
+#scene .re-address b,#scene .re-trail b {font-weight:500}
+#scene .re-address [data-status] {font-size:14px;color:#ffc53d}
+#scene .re-address [data-status=Delivered] {color:#87e1bb}
+#scene .re-address [data-status=Bounced] {color:#ff994d}
+#scene .re-feedback {margin:12px 0 20px;font-weight:500}
+#scene .re-mail .re-envelope .decision-note {padding:0;border:0;background:none;color:#fcfdff;margin:0 0 16px;font:400 16px/1.55 var(--re-body)}
+#scene .re-mail .re-envelope .decision-note {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#scene .re-mail .re-envelope .decision-note>:is(.re-scope,p) {flex-basis:100%;margin-block:0}
+#scene .re-scope {background:#161619;border-radius:10px;padding:18px}
+#scene .re-scope p {margin:6px 0}
+#scene .re-trail ol {list-style:none;margin:24px 0 0;padding:0}
+#scene .re-trail li {border-top:1px solid #ffffff24;padding:14px 0;display:grid;grid-template-columns:80px 1fr;gap:16px}
+#scene .re-sim {color:#b2b5b9;font-size:14px}
+#scene .re-sim span {margin-right:auto}
+#brief.resend-notes {background:#0a0a0c;border-radius:12px;color:#fcfdff;border:1px solid #494949;font:400 16px/1.55 Inter,Arial,sans-serif}
+body:has(#brief.resend-notes) {background:black}
+@container (max-width:930px) {
+  #scene .re-split {grid-template-columns:1fr;margin-top:24px}
+  #scene .re-content {max-width:680px;padding:28px 0}
+  #scene .re-split>section {padding:20px}
+}
+@container (max-width:460px) {
+  #scene .re-trail li {grid-template-columns:1fr;gap:4px}
+  #scene .re-address {grid-template-columns:1fr;gap:4px}
+  #scene .re-sim span {width:100%}
+}

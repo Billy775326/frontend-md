@@ -91,6 +91,7 @@ const renderers = new Map([
   ['mintlify', 'apiManual'],
   ['monday', 'releaseBoard'],
   ['notion', 'handbookOutline'],
+  ['resend', 'deliveryTrace'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

@@ -130,21 +130,21 @@ demo(
   },
 )
 
-demo('resend', 'Delivery events', 'Retry failed recipient', 'Attempt 2 queued', (s) =>
-  stack(
-    row(tag('Message #88'), label('2 recipients')),
-    grid(
-      [
-        ['Recipient', 'Status', 'Attempts'],
-        ['a@example.org', 'Delivered', 1],
-        ['b@example.org', s ? 'Queued' : 'Bounced', s ? 2 : 1],
-      ],
-      2,
-    ),
-    s
-      ? note('Attempt 2 queued · b@example.org only', back('Replay delivery'))
-      : button('Retry failed recipient'),
-  ),
+demo(
+  'resend',
+  'Delivery events',
+  'Retry failed recipient',
+  'Attempt 2 queued',
+  (step, ux) => {
+    // A replay adds a receipt without creating another send.
+    // The attempt count belongs to each address.
+    // Filtering the timeline never changes eligibility.
+    if (ux) return ''
+    return deliveryTrace(
+      state,
+      null,
+    )
+  },
 )
 
 demo('sap', 'Purchase approval', 'Review request', 'Outside your limit', (s, ux) =>

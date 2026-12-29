@@ -450,6 +450,12 @@ Open `index.html#notion`. Preview the hierarchy, lock Planning and try to indent
 
 打开 `index.html#notion`。预览层级，锁定 Planning 后尝试缩进。解锁并移动 Launch，修改发布日期和勾选状态。折叠再展开 Planning，撤销缩进并核对两项修改。
 
+## Resend · Reconcile a retry
+
+Open `index.html#resend`. Preview the list and choose **Receive late delivery**. Both recipients should have one attempt. Reset, filter to **a@example.org**, choose **Lose acknowledgment** and retry. Check and trace **#88-b-2** before replaying delivery. Return to the same filter. The simulation sends no email.
+
+打开 `index.html#resend`。预览名单，选择 **Receive late delivery**，两人都应只有一次投递。重置后筛选 **a@example.org**，选 **Lose acknowledgment** 再重试。核查并追踪 **#88-b-2**，再重放送达事件，返回后核对原筛选。模拟过程不会发信。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -462,6 +468,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run resend:check` | Export `dist/resend_design.html` and `dist/resend_design_ux.html`. Check late delivery, lost acknowledgments, trace filters and duplicate receipts. |
 | `npm run notion:check` | Export `dist/notion_design.html` and `dist/notion_design_ux.html`. Exercise nested disclosures, locked destinations, keyboard indentation and preservation of child edits. |
 | `npm run monday:check` | Export `dist/monday_design.html` and `dist/monday_design_ux.html`. Check every status option, keyboard dismissal, focus across simultaneous edits, rejection, retry and per-row undo. |
 | `npm run mintlify:check` | Export `dist/mintlify_design.html` and `dist/mintlify_design_ux.html`. Check both bindings, invalid limits, local response counts, stale clipboard replies and both themes. |

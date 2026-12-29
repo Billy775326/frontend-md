@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['resend', {render:'deliveryTrace', bind:'bindDeliveryTrace', title:'Delivery events · Resend', back:'Back to events'}],
   ['notion', {render:'handbookOutline', bind:'bindHandbookOutline', title:'Project handbook · Notion', back:'Back to handbook'}],
   ['monday', {render:'releaseBoard', bind:'bindReleaseBoard', title:'Release board · monday.com', back:'Back to board'}],
   ['mintlify', {render:'apiManual', bind:'bindApiManual', title:'List documents · Mintlify', back:'Back to example'}],

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Trace Resend delivery attempts by recipient, reconcile missing acknowledgments and replay receipts in two offline pages.
+
 - Move a Notion handbook section with editable child notes, check its proposed hierarchy and undo indentation while preserving subsequent edits.
 
 - Edit monday.com release statuses in place. Track saved progress while another row is being edited and retry a rejected Preview change without reverting Copy.

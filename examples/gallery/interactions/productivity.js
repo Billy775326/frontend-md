@@ -164,16 +164,16 @@ adapt(
   'Preview retry list',
   'Close list',
   '1 eligible · b@example.org',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        quote(
-          'Message #88',
-          step ? 'Queued · b@example.org · No further retry' : '1 eligible · b@example.org',
-        ),
-    ),
+  () => {
+    // Resolve the list against the latest event for message #88.
+    // The event filter only changes which history is shown.
+    // Neither queued nor unconfirmed attempts are eligible.
+    const labels = interactions.get('resend')
+    return deliveryTrace(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

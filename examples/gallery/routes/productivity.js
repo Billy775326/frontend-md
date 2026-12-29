@@ -105,7 +105,7 @@ route('resend', {
   exercise: '先预览重试名单，再重试失败地址，重放后核对成功地址的次数。',
   steps: [['Preview retry list'], ['Retry failed recipient', 'Attempt 2 queued'], ['Replay delivery']],
   after: '[role=table]',
-  render: () => facts('Delivered', '1 recipient', 'Queued', '1 recipient', 'Message', '#88'),
+  render: () => '',
 })
 
 route('sap', {
