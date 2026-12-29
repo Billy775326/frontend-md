@@ -4,6 +4,8 @@
 
 ### Added
 
+- Inspect Webflow preflight issues beside their elements, preserve unfinished captions and review the last successful local copy after a retry.
+
 - Compare Sketch symbol properties at equal scale, preview library changes and restore individual overrides without disturbing the others.
 
 - Keep Miro votes with their original sticky notes through moves and duplication, locate personal votes and resolve stale ballot submissions.

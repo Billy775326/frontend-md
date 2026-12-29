@@ -103,6 +103,7 @@ const renderers = new Map([
   ['framer', 'journalCanvas'],
   ['miro', 'workshopBoard'],
   ['sketch', 'symbolStudio'],
+  ['webflow', 'sitePreflight'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

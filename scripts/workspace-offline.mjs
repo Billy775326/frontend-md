@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['webflow', {render:'sitePreflight', bind:'bindSitePreflight', title:'Site preflight · Webflow', back:'Back to review'}],
   ['sketch', {render:'symbolStudio', bind:'bindSymbolStudio', title:'Symbol overrides · Sketch', back:'Back to symbol'}],
   ['miro', {render:'workshopBoard', bind:'bindWorkshopBoard', title:'Workshop vote · Miro', back:'Back to workshop'}],
   ['framer', {render:'journalCanvas', bind:'bindJournalCanvas', title:'North journal · Framer', back:'Back to canvas'}],

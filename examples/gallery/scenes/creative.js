@@ -102,14 +102,10 @@ demo(
   },
 )
 
-demo('webflow', 'Preflight review', 'Fix missing title', '2 blockers left', (s) =>
-  cols(
-    art(s ? 'Open house' : 'Untitled', 2, 'listing'),
-    stack(
-      heading(s ? '2 blockers left' : '3 publication blockers'),
-      label('01 · Missing image caption'),
-      s ? tag('02 · Title fixed') : button('Fix missing title'),
-      label('03 · Broken footer link'),
-    ),
-  ),
+demo(
+  'webflow',
+  'Preflight review',
+  'Fix missing title',
+  '2 blockers left',
+  (step, ux) => ux?'':sitePreflight(state, null),
 )

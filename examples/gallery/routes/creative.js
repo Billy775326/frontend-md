@@ -89,5 +89,5 @@ route('webflow', {
   exercise: '先定位图注问题，修复标题，确认仍有两个阻塞项，再关掉图注编辑。',
   steps: [['Inspect image 01'], ['Fix missing title', '2 blockers left'], ['Close image field']],
   first: true,
-  render: () => measure('Checks resolved', 1, 3, 'two blockers remain'),
+  render: () => '',
 })

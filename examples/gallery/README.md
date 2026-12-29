@@ -522,6 +522,12 @@ Open `index.html#sketch`. Reset the instance label and preview library v2. Apply
 
 打开 `index.html#sketch`。重置实例标签，预览并应用组件库 v2，核对文字为 Next step、保留星形图标和 18 px 间距。重置间距使其继承 16 px，再单独恢复标签覆盖值。此时应显示 Save draft 与 16 px 间距。
 
+## Webflow · Form Studio preflight
+
+Open `index.html#webflow`. Start a caption and fix the title. Resume the draft, save it and repair the footer link. Choose Fail next attempt, publish locally and retry. View the local copy and press Escape to return to the checks.
+
+打开 `index.html#webflow`。先输入图注，再修复标题。继续填写并保存图注，修复页脚链接。开启下一次失败，在本地模拟发布并重试。查看本地副本，按 Escape 返回检查区。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -534,6 +540,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run webflow:check` | Export `dist/webflow_design.html` and `dist/webflow_design_ux.html`. Check issue IDs, draft recovery, link navigation, blocked publishing and local retries. |
 | `npm run sketch:check` | Export `dist/sketch_design.html` and `dist/sketch_design_ux.html`. Check measured spacing, independent resets, library previews and draft recovery. |
 | `npm run miro:check` | Export `dist/miro_design.html` and `dist/miro_design_ux.html`. Check moves, identical copies, exhausted credit, focus and stale ballot recovery. |
 | `npm run framer:check` | Export `dist/framer_design.html` and `dist/framer_design_ux.html`. Check layout geometry, display scaling, scroll, invalid input and breakpoint return. |

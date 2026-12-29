@@ -109,10 +109,5 @@ adapt(
   'Inspect image 01',
   'Close image field',
   'Caption for image 01',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active && note(field('Caption for image 01', ''), label('Draft · Caption still pending')),
-    ),
+  () => sitePreflight(state, interactions.get('webflow')),
 )
