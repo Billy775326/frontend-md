@@ -588,6 +588,12 @@ Open `index.html#revolut`. Hide amounts, delay the next switch and open Travel. 
 
 打开 `index.html#revolut`。隐藏金额，延迟下次切换并打开旅行账户。先切回日常账户，再释放欧元响应。核对当前流水并展开消费记录。模拟切换失败并重试，确认当前币种后再显示金额。
 
+## Square · Check the customer copy
+
+Open `index.html#squareup`. Add a coffee, check three items across two lines and simulate a paper jam. Reprint SC-018, close it, remove the extra coffee and inspect the digital copy. No physical printer or delivery service is used.
+
+打开 `index.html#squareup`。加一杯咖啡，核对三件商品和两行明细，模拟卡纸。重印 SC-018，关闭后减回额外的咖啡并核对电子副本。示例不调用实际打印机或发送服务。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -600,6 +606,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run squareup:check` | Export `dist/squareup_design.html` and `dist/squareup_design_ux.html`. Check item and line totals, aligned amounts, preview persistence, jam recovery and digital copies. |
 | `npm run revolut:check` | Export `dist/revolut_design.html` and `dist/revolut_design_ux.html`. Check account colors, masked markup and accessible names, detail focus, late responses and retry. |
 | `npm run ramp:check` | Export `dist/ramp_design.html` and `dist/ramp_design_ux.html`. Check receipt previews, queue reordering, cancellation, lost replies and the empty filtered result. |
 | `npm run paypal:check` | Export `dist/paypal_design.html` and `dist/paypal_design_ux.html`. Check same-amount requests, field matches, cancellation focus, withdrawal and undo by ID. |

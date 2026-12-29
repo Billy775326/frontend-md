@@ -39,7 +39,7 @@ Both views use the same fictional data. 两版使用相同的模拟数据。
 
 [UX.md · 08. Feedback and states](../../UX.md#08-feedback-and-states)
 
-[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L757) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/finance.js#L131) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L181) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L98)
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L757) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/squareup.js#L25) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/finance.js#L181) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/finance.js#L98)
 
 </details>
 

@@ -101,7 +101,7 @@ route('squareup', {
   exercise: '先预览小票，加一杯咖啡，核对数量与金额，再减回。',
   steps: [['Print preview'], ['Add one coffee', '3 items'], ['Remove extra coffee', '2 items']],
   first: true,
-  render: () => ledger(['2 coffees', '$8.00'], ['1 bun', '$3.00'], ['Total', '$11.00']),
+  render: () => '',
 })
 
 route('stripe', {

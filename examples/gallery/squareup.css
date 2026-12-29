@@ -1,0 +1,62 @@
+#scene .work.sq-register,#scene[data-kind][data-mode] .work.sq-register {
+  --sq-type:"Square Sans Text VF",Arial,sans-serif;--sq-serif:"Exact Block",Georgia,serif;
+  background:white;color:#1a1a1a;display:block;margin:0;padding:0 0 44px;max-width:none;width:100%;
+  font:500 18px/1.45 var(--sq-type);text-align:left;font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+}
+#scene .sq-register * {box-sizing:border-box;min-width:0}
+#scene .sq-register :is(.brandbar,.sq-heading,.sq-lines div,.sq-due,.sq-handoff,label) {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#scene .sq-register .brandbar,#scene .sq-body {width:90%;max-width:1180px;margin:auto}
+#scene .sq-register .brandbar {border:0;border-bottom:1px solid #ccc;padding:16px 0;background:white;color:black}
+#scene .sq-register .brandbar:before {display:none}
+#scene .sq-register .brandbar strong {font:600 26px/1 var(--sq-type);letter-spacing:-.04em}
+#scene .sq-register button,#brief.squareup-notes button {cursor:pointer;font:500 17px/1.3 "Square Sans Text VF",Arial,sans-serif;border-radius:50px;border:1px solid #1a1a1a;min-height:48px;margin:0;box-shadow:none;background:white;color:#1a1a1a;max-width:100%;padding:12px 22px}
+#scene .sq-register :is([data-alternate],.sq-primary),#brief.squareup-notes button {background:#006aff;color:white;border-color:#006aff}
+#scene .sq-register :is([data-view],[data-close],[aria-expanded=true]) {background:black;color:white;border-color:black}
+#scene .sq-register button:hover,#brief.squareup-notes button:hover {box-shadow:0 0 0 2px #4a95ff}
+#scene .sq-register button:active,#brief.squareup-notes button:active {background:#0055cc;color:white}
+#scene .sq-register :is(button,input):focus-visible,#brief.squareup-notes button:focus-visible {outline:3px solid #0055cc;outline-offset:4px}
+#scene .sq-heading {margin:40px 0 30px}
+#scene .sq-heading span {font-size:16px}
+#scene .sq-register h2 {margin:8px 0 0;font:400 clamp(52px,7cqi,81px)/1 var(--sq-serif);letter-spacing:-.045em;color:#000}
+#scene .sq-register h3,#scene .sq-register h4 {font:500 26px/1.15 var(--sq-type);letter-spacing:-.02em;color:#000;margin:0}
+#scene .sq-register p {font:400 16px/1.5 var(--sq-type);color:#555;margin:16px 0 0}
+#scene .sq-layout {display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:start}
+#scene .sq-display {border-radius:16px;overflow:hidden;background:#cae1ff}
+#scene .sq-display svg {display:block;width:100%}
+#scene .sq-register #sq-copy {padding:28px 12%;text-align:center}
+#scene .sq-paper {padding:28px;background:white;color:#000;text-align:center;margin-top:16px;border-bottom:3px dashed #ccc}
+#scene .sq-paper h3 {font:400 38px/1.05 var(--sq-serif);letter-spacing:-.035em}
+#scene .sq-paper p {margin:8px 0 0}
+#scene .sq-lines {margin:20px 0;font-size:18px}
+#scene .sq-lines div {padding:14px 0;border-top:1px solid #ccc}
+#scene .sq-register :is(.sq-lines,.sq-due) strong {margin-left:auto;white-space:nowrap;font-weight:600}
+#scene .sq-register .sq-due {font-size:24px;border-top:1px solid #1a1a1a;padding-top:18px;margin-top:24px}
+#scene .sq-paper .sq-lines,#scene .sq-paper .sq-due {font-size:16px}
+#scene .sq-register .decision-note {font:500 17px/1.4 var(--sq-type);color:#333;margin:12px 0 0;background:none;border:0;padding:0}
+#scene .sq-register .sq-handoff {justify-content:start;margin-top:20px}
+#scene .sq-register .sq-handoff label {width:100%;justify-content:start;min-height:44px;font-size:16px;cursor:pointer}
+#scene .sq-handoff input {appearance:auto;accent-color:#006aff;margin:0;width:20px;height:20px}
+#scene .sq-register p[role=alert] {color:#cc0023;width:100%;margin:0}
+#scene .sq-register p.sq-message {color:#00642e}
+#scene .sq-register dialog,#brief.squareup-notes {width:min(94vw,480px);background:white;color:#1a1a1a;border:0;border-radius:16px;font:500 16px/1.45 "Square Sans Text VF",Arial,sans-serif;padding:26px}
+#scene .sq-register dialog::backdrop {background:#1118}
+#scene .sq-register dialog .sq-paper {padding:20px 0;margin:16px 0;border-top:1px dashed #ccc}
+#scene .sq-register dialog h4 {font-size:20px}
+@container (max-width:960px) {
+  #scene .sq-layout {gap:24px;grid-template-columns:1fr 1fr}
+  #scene .sq-register #sq-copy {padding:20px}
+  #scene .sq-paper {padding:20px}
+  #scene .sq-register button {padding-inline:16px}
+}
+@container (max-width:740px) {
+  #scene .sq-layout {grid-template-columns:1fr}
+  #scene .sq-body {max-width:480px}
+  #scene .sq-heading {margin:24px 0}
+  #scene .sq-register .brandbar strong {font-size:22px}
+  #scene .sq-register #sq-copy {padding:16px 12px}
+  #scene .sq-paper {padding:18px 12px}
+  #scene .sq-register .sq-paper .sq-lines div {font-size:15px;gap:4px}
+  #scene .sq-register .sq-lines {margin:16px 0}
+  #scene .sq-register button {font-size:16px}
+  #scene .sq-register dialog {padding:20px}
+}

@@ -20,11 +20,11 @@ After **Add one coffee** look for `3 items` · After **Remove extra coffee** loo
 
 ## Transfer and evaluation · 迁移与验证
 
-For a kitchen ticket distinguish line count and unit count. Ask for the number of physical items to prepare.
+Ask how many products to hand over after adding one coffee. If the answer is two because the receipt has two lines, revise the item count placement. 请收银员指出加一杯咖啡后应交付多少件商品。若因小票只有两行而答成两件，应调整件数位置。
 
 ## Control choice and limits · 控件与适用边界
 
-[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Let the receipt preview own delivery options beneath the serif shop name. Changing quantity invalidates the previous delivery preview.
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Let the receipt preview own delivery options beneath the serif shop name. Changing quantity invalidates the previous delivery preview. See [register, receipt and paper jam states](https://github.com/Billy775326/frontend-md/blob/main/ux/finance/squareup/DESIGN.md).
 
 收据预览内选送达方式，改数量后更新待发内容。
 
@@ -43,6 +43,22 @@ Let the cashier check the print copy before handoff. Update line extensions, ite
 Recompute quantities and totals before offering delivery. If printing fails, keep the receipt ID and offer a reprint without creating another purchase. Keep amounts aligned at narrow widths.
 
 **交互取舍**　预览打印小票，修改咖啡数量后件数、小计和总额同步重算。
+
+## One order, two copies · 同一订单的两种副本
+
+1. Start SC-018 with one $4 coffee and one $3 bun. Adding a coffee produces three items across two lines and an $11 total. Removing it restores two items and $7. Calculate in cents.
+2. In the UX edition open the customer copy from Print preview or on the first adjustment. Update an open copy in place. After Back to register, keep the illustration visible through further edits until preview is requested again.
+3. Print and digital output use the current order. In the UX edition show those actions with the preview. Any edit clears an earlier delivery result or reprint prompt. Close the output with its button or Escape and restore focus to the selected channel.
+4. Jam next print interrupts one simulated print. Keep the order number and reviewed quantities. Reprint the same copy and verify that the order did not multiply. Both outputs are local simulations.
+
+### 中文操作规则
+
+1. SC-018 初始包含一杯 4 美元的咖啡和一个 3 美元的面包。加一杯后为三件、两行、合计 11 美元。减回后为两件、7 美元。以美分计算。
+2. 体验版点击预览或首次调整数量时显示顾客小票。已展开时原位更新。主动返回收银台后继续修改仍保留插画，直到再次要求预览。
+3. 打印和电子副本均使用当前订单。体验版在预览时提供这两个操作。修改后清除之前的交付结果或重印提示。关闭按钮或 Escape 退出成品弹窗，焦点回到对应操作。
+4. 模拟卡纸只中断下一次打印，保留订单号和已核对的数量。重印同一副本并检查没有重复生成订单。两种输出都在本地模拟。
+
+[Example · 示例实现](../../../examples/gallery/squareup.js) · [Browser checks · 浏览器验证](../../../tests/squareup.mjs)
 
 ## Acceptance
 

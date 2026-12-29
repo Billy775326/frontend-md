@@ -4,6 +4,8 @@
 
 ### Added
 
+- Preview the Square café receipt as quantities change, distinguish item and line counts and reprint the same sample order after a paper jam.
+
 - Hide Revolut sample balances and transaction details across account switches and ignore delayed responses from an earlier request.
 
 - Retry a failed Ramp receipt, keep progress attached to its expense during list refresh and recover a lost reply without uploading the file again.

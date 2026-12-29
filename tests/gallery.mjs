@@ -198,6 +198,11 @@ try {
             await alternate.press('Enter')
             assert.equal(await work.innerText(), initial, 'UX reversal failed')
           }
+          // Each comparison starts from a fresh order, independent of disclosure preferences.
+          if (id === 'squareup') {
+            await page.locator('#reset').dispatchEvent('click')
+            assert.equal(await work.innerText(), initial, 'Register reset failed')
+          }
           const control = work.getByRole('button', { name: action, exact: true })
           if (width === 1280) await control.click()
           else await control.press('Enter')

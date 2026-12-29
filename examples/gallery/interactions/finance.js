@@ -185,22 +185,22 @@ adapt(
   'Print preview',
   'Back to register',
   '2 items',
-  (step, active, control, base) =>
-    stack(
-      control,
-      active
-        ? inset(
-            heading('Studio Café'),
-            code(
-              'Coffee × ' +
-                (step ? '2   $8' : '1   $4') +
-                '\nBun × 1      $3\n───────────────\n' +
-                (step ? '3 items  $11.00' : '2 items   $7.00'),
-            ),
-            flip(step, 'Add one coffee', 'Remove extra coffee'),
-          )
-        : base,
-    ),
+  () => {
+    // Both previews use the register quantities.
+    // The local print and digital examples use the same receipt ID.
+    // A change to the order clears the previous handoff result.
+    const { action, undo } = interactions.get('squareup')
+
+    const labels = {
+      action,
+      undo,
+    }
+
+    return cafeRegister(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

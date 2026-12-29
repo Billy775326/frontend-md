@@ -128,19 +128,19 @@ demo(
   },
 )
 
-demo('squareup', 'Receipt preview', 'Add one coffee', '$11.00', (s) =>
-  inset(
-    box(
-      heading('Studio Café'),
-      grid([
-        ['Item', 'Qty', 'Total'],
-        ['Coffee', s ? 2 : 1, s ? '$8' : '$4'],
-        ['Bun', 1, '$3'],
-      ]),
-      lead(s ? 'Total · $11.00' : 'Total · $7.00'),
-      flip(s, 'Add one coffee', 'Remove one coffee'),
-    ),
-  ),
+demo(
+  'squareup',
+  'Receipt preview',
+  'Add one coffee',
+  '$11.00',
+  (step, ux) => {
+    if (ux) return ''
+
+    return cafeRegister(
+      state,
+      null,
+    )
+  },
 )
 
 demo('stripe', 'Webhook delivery', 'Retry /billing', 'Billing retry queued', (s) =>
