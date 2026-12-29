@@ -594,6 +594,12 @@ Open `index.html#squareup`. Add a coffee, check three items across two lines and
 
 打开 `index.html#squareup`。加一杯咖啡，核对三件商品和两行明细，模拟卡纸。重印 SC-018，关闭后减回额外的咖啡并核对电子副本。示例不调用实际打印机或发送服务。
 
+## Stripe · Trace one retry
+
+Open `index.html#stripe`. Review retry scope and queue /billing. Replay the previous response and inspect the current attempt. Receive 503, retry and simulate a timeout. Check the log for a reconciled third attempt and confirm that /orders still has one.
+
+打开 `index.html#stripe`。核对重试范围，让账单端点排队。重放旧响应，核对当前尝试。收到 503 后重试并模拟超时。检查第三次尝试的核查结果，确认订单端点仍为一次。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -606,6 +612,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run stripe:check` | Export `dist/stripe_design.html` and `dist/stripe_design_ux.html`. Check endpoint scope, HTTP attempt labels, late replies, timeout reconciliation and replay. |
 | `npm run squareup:check` | Export `dist/squareup_design.html` and `dist/squareup_design_ux.html`. Check item and line totals, aligned amounts, preview persistence, jam recovery and digital copies. |
 | `npm run revolut:check` | Export `dist/revolut_design.html` and `dist/revolut_design_ux.html`. Check account colors, masked markup and accessible names, detail focus, late responses and retry. |
 | `npm run ramp:check` | Export `dist/ramp_design.html` and `dist/ramp_design_ux.html`. Check receipt previews, queue reordering, cancellation, lost replies and the empty filtered result. |

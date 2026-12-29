@@ -115,6 +115,7 @@ const renderers = new Map([
   ['ramp', 'receiptQueue'],
   ['revolut', 'accountWallet'],
   ['squareup', 'cafeRegister'],
+  ['stripe', 'deliveryConsole'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

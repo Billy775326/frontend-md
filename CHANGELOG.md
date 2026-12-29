@@ -4,6 +4,8 @@
 
 ### Added
 
+- Inspect Stripe webhook attempts by destination, separate a queued retry from the last HTTP response and reconcile a timeout without resending the event.
+
 - Preview the Square café receipt as quantities change, distinguish item and line counts and reprint the same sample order after a paper jam.
 
 - Hide Revolut sample balances and transaction details across account switches and ignore delayed responses from an earlier request.

@@ -143,21 +143,21 @@ demo(
   },
 )
 
-demo('stripe', 'Webhook delivery', 'Retry /billing', 'Billing retry queued', (s) =>
-  stack(
-    row(tag('evt_demo_412'), label('invoice.created')),
-    grid(
-      [
-        ['Endpoint', 'Result', 'Attempts'],
-        ['/orders', '200 OK', 1],
-        ['/billing', s ? 'Queued' : '503', s ? 2 : 1],
-      ],
-      2,
-    ),
-    s
-      ? note('Billing retry queued · /orders remains at one attempt.', back('Replay failure'))
-      : button('Retry /billing'),
-  ),
+demo(
+  'stripe',
+  'Webhook delivery',
+  'Retry /billing',
+  'Billing retry queued',
+  (step, ux) => {
+    // The local fixture tracks each destination independently.
+    // Only billing starts in a failed state.
+    if (ux) return ''
+
+    return deliveryConsole(
+      state,
+      null,
+    )
+  },
 )
 
 demo('wise', 'Transfer quote', 'Refresh expired quote', '€115.20', (s) =>

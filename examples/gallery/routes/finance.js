@@ -109,8 +109,8 @@ route('stripe', {
   goal: 'An integrator needs to retry a single failed webhook without redelivering an accepted endpoint.',
   exercise: '核对重发范围，只重试账单端点，检查订单端点次数，再重放。',
   steps: [['Review retry scope'], ['Retry /billing', 'Billing retry queued'], ['Replay failure']],
-  after: '[role=table]',
-  render: () => trail('evt_demo_412', '/billing', 'Attempt 2 queued', 2),
+  first: true,
+  render: () => '',
 })
 
 route('wise', {

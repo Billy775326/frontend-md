@@ -1,0 +1,61 @@
+#scene .work.st-event,#scene[data-kind][data-mode] .work.st-event {
+  --st-font:sohne-var,"SF Pro Display",system-ui,sans-serif;display:block;width:100%;max-width:none;margin:0;padding:0 0 48px;
+  color:#0d253d;background:#f6f9fc;font:400 16px/1.5 var(--st-font);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:left
+}
+#scene .st-event * {box-sizing:border-box;min-width:0}
+#scene .st-event .brandbar,#scene .st-body {width:91%;max-width:1200px;margin:auto}
+#scene .st-sky {padding-bottom:56px;background:radial-gradient(ellipse 55% 140% at 105% 0%,#533afd,transparent 76%),radial-gradient(ellipse 57% 125% at 77% 103%,#f96bee,transparent 78%),linear-gradient(114deg,#eef6ff 20%,#c8e4ff 53%,#ffcb9b 92%)}
+#scene .st-event :is(.brandbar,.st-controls,.st-stats,.st-log p) {display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+#scene .st-event .brandbar {padding:20px 0 38px;background:none;color:#0d253d;border:0}
+#scene .st-event .brandbar:before {display:none}
+#scene .st-event .brandbar strong {font:800 34px/1 var(--st-font);letter-spacing:-.06em}
+#scene .st-event h2 {font:300 clamp(38px,5cqi,56px)/1.04 var(--st-font);color:#0d253d;letter-spacing:-.025em;margin:12px 0}
+#scene .st-event h3,#scene .st-event h4 {font:500 26px/1.25 var(--st-font);letter-spacing:-.015em;color:#0d253d;margin:0}
+#scene .st-event h4 {font-size:18px}
+#scene .st-event p {font:400 16px/1.45 var(--st-font);color:#273951;margin:6px 0 0}
+#scene .st-event .st-sky p {font:500 16px/1.5 monospace;color:#0d253d}
+#scene .st-event button,#brief.stripe-notes button {font:500 15px/1.3 sohne-var,system-ui,sans-serif;cursor:pointer;border-radius:99px;padding:10px 16px;min-height:44px;max-width:100%;background:white;border:1px solid #533afd;color:#4434d4;box-shadow:none;margin:0}
+#scene .st-event .st-primary,#brief.stripe-notes button {background:#533afd;color:white}
+#scene .st-event button[aria-expanded=true] {color:#2e2b8c;background:#ecebff;border-color:#b9b9f9}
+#scene .st-event button[data-view] {background:#1c1e54;border-color:#1c1e54;color:white}
+#scene .st-event button:hover,#brief.stripe-notes button:hover {box-shadow:0 0 0 3px #b9b9f9}
+#scene .st-event button:active,#brief.stripe-notes button:active {background:#2e2b8c;color:white}
+#scene .st-event :is(button,.decision-note):focus-visible,#brief.stripe-notes button:focus-visible {outline:3px solid #0d253d;outline-offset:3px}
+#scene .st-event .st-stats {padding:36px 0 24px}
+#scene .st-event .decision-note {background:none;border:0;color:inherit;font:inherit;margin:0;padding:0}
+#scene .st-list {background:white;border-radius:12px;box-shadow:0 4px 16px #0037700c;border:1px solid #e3e8ee}
+#scene .st-destination+.st-destination {border-top:1px solid #e3e8ee}
+#scene .st-row {display:grid;grid-template-columns:.85fr 1fr 1.35fr 2.1fr;gap:16px;align-items:center;padding:24px}
+#scene .st-row span {display:block;font-size:14px;color:#52657c}
+#scene .st-row strong {display:block;font-weight:500;margin-top:4px}
+#scene .st-row>div:first-child strong {font:600 18px/1.4 monospace}
+#scene .st-row [data-state=Delivered] {color:#006d53}
+#scene .st-row [data-state=Failed] {color:#b0144b}
+#scene .st-row :is([data-state=Queued],[data-state=Unconfirmed]) {color:#89541c}
+#scene .st-event div.st-controls {gap:10px;justify-content:end}
+#scene .st-log {padding:24px;background:#0d253d;color:white;border-radius:10px}
+#scene .st-log h4,#scene .st-log p {color:white}
+#scene .st-event .st-log p {font:400 15px/1.5 monospace;gap:8px;border-top:1px solid #ffffff30;padding-top:12px;margin-top:12px}
+#scene #st-scope {padding:24px;background:#1c1e54;color:white;border-radius:12px;margin-bottom:20px}
+#scene #st-scope h4 {color:white}
+#scene .st-pair {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px}
+#scene .st-pair strong {font-weight:500;color:#fff}
+#scene .st-pair p {color:#d6e4fe}
+#scene .st-simulation {margin-top:32px}
+#scene .st-event .st-simulation .st-controls {margin-top:18px;justify-content:start}
+#scene .st-simulation p[role=status] {color:#4434d4}
+#brief.stripe-notes {border:0;background:white;border-radius:12px;color:#0d253d;font:400 16px/1.5 sohne-var,system-ui,sans-serif}
+@container (max-width:1024px) {
+  #scene .st-row {grid-template-columns:1fr 1fr 1.4fr}
+  #scene .st-event .st-row .st-controls {grid-column:1/-1;justify-content:start}
+}
+@container (max-width:680px) {
+  #scene .st-row {grid-template-columns:1fr 1fr;padding:18px}
+  #scene .st-row>div:nth-child(3) {grid-column:1/-1}
+  #scene .st-pair {grid-template-columns:1fr}
+  #scene .st-event .st-log,#scene #st-scope {padding:18px}
+  #scene .st-event .st-sky {padding-bottom:32px;background:linear-gradient(110deg,#eef6ffcc,#eef6ff55),radial-gradient(ellipse at 105% 12%,#533afd,transparent 70%),linear-gradient(135deg,#c8e4ff,#f96bee)}
+  #scene .st-event .brandbar {padding:16px 0 24px}
+  #scene .st-event .st-stats {padding:24px 0}
+  #scene .st-event .st-sky p {font-size:14px}
+}

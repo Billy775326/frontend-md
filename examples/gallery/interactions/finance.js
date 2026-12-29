@@ -210,17 +210,17 @@ adapt(
   'Review retry scope',
   'Close scope',
   'Excluded · /orders',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        quote(
-          tag('Excluded · /orders'),
-          step ? '/billing · Awaiting response' : '/billing · Retry eligible',
-          label('evt_demo_412'),
-        ),
-    ),
+  () => {
+    const { action, undo } = interactions.get('stripe')
+    const labels = {
+      action,
+      undo,
+    }
+    return deliveryConsole(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(
