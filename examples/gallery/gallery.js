@@ -193,7 +193,6 @@ scene.onclick = (e) => {
     scene.querySelector('[data-expand]').focus({preventScroll: true})
     return
   } else if (to !== undefined) {
-    if (current.id === 'framer' && Number(to) === 0) delete state.flow.width
     state.step = Number(to)
   } else return
   draw(control.textContent)

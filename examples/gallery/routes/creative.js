@@ -34,31 +34,31 @@ route('figma', {
   render: () => '',
 })
 
-function widthRuler(width) {
-  const delta = width - 800
-  const percent = width / 8
-  const change = delta ? ' · ' + (delta < 0 ? '−' : '+') + Math.abs(delta) + ' px' : ''
-  return stat('Requested width', percent + '% of desktop' + change, Math.min(percent, 100))
-}
-
 route('framer', {
   format: 'stage',
+  // Measure against the journal's desktop layout at every host size.
   goal: 'A designer investigating an intermediate layout needs a reference width and the difference in pixels.',
   exercise: '打开桌面对照，选 624 像素，再恢复 800，核对比例。',
-  steps: [['Compare to desktop'], ['Set 624 px', '78%'], ['Use 800 px', '100%']],
+  steps: [
+    [
+      'Compare to desktop',
+      '100% of desktop',
+    ],
+    // Cross the cover breakpoint with the ruler open.
+    [
+      'Set 624 px',
+      '78% of desktop · −176 px',
+    ],
+    // Returning to the original width must also clear the delta.
+    [
+      'Use 800 px',
+      '100% of desktop',
+    ],
+  ],
   first: true,
-  render: (state) =>
-    '<form class="frame-size"><label>Width in pixels <input type="number" required min="240" max="1600" value="' +
-    (state.flow.width ?? 624) +
-    '"></label> <button>Apply width</button></form>',
-  mount(surface, state) {
-    surface.querySelector('form').onsubmit = (event) => {
-      event.preventDefault()
-      state.flow.width = event.target.querySelector('input').valueAsNumber
-      draw()
-      scene.querySelector('.frame-size input').focus()
-    }
-  },
+
+  // The live canvas owns the ruler and input, including their resize lifecycle.
+  render: () => '',
 })
 
 route('miro', {

@@ -100,6 +100,7 @@ const renderers = new Map([
   ['clay', 'enrichmentDesk'],
   ['dribbble', 'shotCollection'],
   ['figma', 'annotationBoard'],
+  ['framer', 'journalCanvas'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

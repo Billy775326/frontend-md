@@ -60,15 +60,15 @@ demo(
   },
 )
 
-demo('framer', 'Canvas width', 'Set 624 px', '624 px · Custom', (s) =>
-  stack(
-    row(flip(s, 'Set 624 px', 'Use 800 px'), tag(s ? (state.flow.width ?? 624) + ' px · Custom' : '800 px · Desktop')),
-    '<div style="width:' +
-      (s ? (state.flow.width ?? 624) : 800) +
-      'px;max-width:100%;margin:auto">' +
-      art('North journal', 4) +
-      '</div>',
-  ),
+demo(
+  'framer',
+  'Canvas width',
+  'Set 624 px',
+  '624 px · Custom',
+  (step, ux) => {
+    if (ux) return ''
+    return journalCanvas(state, null)
+  },
 )
 
 demo('miro', 'Workshop vote', 'Move idea B', 'now in slot 1', (s) =>

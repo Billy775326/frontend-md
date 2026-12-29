@@ -60,13 +60,13 @@ adapt(
   'Compare to desktop',
   'Hide ruler',
   '100% of desktop',
-  (step, active, control, base) =>
-    stack(
-      row(control, label('Desktop reference · 800 px')),
-      active &&
-        widthRuler(step ? state.flow.width ?? 624 : 800),
-      base,
-    ),
+  () => {
+    // The specimen keeps its layout width at any display scale.
+    return journalCanvas(
+      state,
+      interactions.get('framer'),
+    )
+  },
 )
 
 adapt(

@@ -504,6 +504,12 @@ Open `index.html#figma`. Zoom to pin 3, pan with the arrow keys and select the h
 
 打开 `index.html#figma`，放大到 03，用方向键平移并在批注列表选中标题。解决后恢复全景，选 **Replace heading layer**。绑定到新标题再重开讨论，确认另两条批注未变。
 
+## Framer · North journal
+
+Open `index.html#framer`. Enter 712 px on a narrow screen. Compare to desktop should report 89% and −88 px even when the cover is scaled. Inspect 639 px, then 640 px and return to 712 px. Try 1601 px and press Escape to restore the input.
+
+打开 `index.html#framer`，在窄屏输入 712 px。即使预览缩小，桌面对照仍应显示 89% 和 −88 px。依次查看 639 与 640 px，再一步返回 712 px。输入 1601 px 后按 Escape 恢复原值。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -516,6 +522,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run framer:check` | Export `dist/framer_design.html` and `dist/framer_design_ux.html`. Check layout geometry, display scaling, scroll, invalid input and breakpoint return. |
 | `npm run figma:check` | Export `dist/figma_design.html` and `dist/figma_design_ux.html`. Check pin alignment, pan, reflow, resolution and layer replacement. |
 | `npm run dribbble:check` | Export `dist/dribbble_design.html` and `dist/dribbble_design_ux.html`. Check all eight credits, filtered returns, resize and save failures. |
 | `npm run clay:check` | Export `dist/clay_design.html` and `dist/clay_design_ux.html`. Check conflict filtering, changed supplier values and merge recovery. |

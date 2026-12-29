@@ -4,6 +4,8 @@
 
 ### Added
 
+- Preview the Framer journal at a custom CSS width, compare it with the desktop cover and return after checking both sides of its breakpoint.
+
 - Inspect Figma annotations at two zoom levels and explicitly reconnect a detached discussion after replacing its heading.
 
 - Explore eight original Dribbble posters and recover the correct shot after a creator visit, resize or removal.
