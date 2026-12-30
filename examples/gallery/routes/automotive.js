@@ -13,7 +13,7 @@ route('bmw-m', {
   goal: 'A circuit analyst wants the second sector duration without confusing elapsed lap time with split time.',
   exercise: '定位第二段，显示分段计时，切回第一段核对边界。',
   steps: [['Sector 2'], ['Show splits', '28 seconds'], ['Sector 1', '34 seconds']],
-  render: () => rangeReview('Sector 2 · lap second', 34, 62, 's'),
+  render: () => '',
 })
 
 route('bugatti', {

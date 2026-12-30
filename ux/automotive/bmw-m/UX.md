@@ -20,13 +20,15 @@ After **Show splits** look for `28 seconds` · After **Sector 1** look for `34 s
 
 ## Transfer and evaluation · 迁移与验证
 
-For workout intervals distinguish clock position from segment duration. Ask for the duration of sector two in seconds.
+Ask the driver for the duration of sector two and the lap clock at its end. Test again with an unrecorded sector to see if timing remains discoverable independently of playback.
+
+请驾驶者分别读出第二段用时和结束时的整圈计时，再用缺少录像的赛段检查能否独立找到计时数据。
 
 ## Control choice and limits · 控件与适用边界
 
-[Playback and time · 播放与时间定位](../../../patterns/layout/playhead.md)　Let a sector on the dark track seek the replay. Without a matching lap timestamp, leave timing readable and disable that jump.
+[Playback and time · 播放与时间定位](../../../patterns/layout/playhead.md)　Choose a numbered sector to seek within the recorded lap. The timing feed can extend beyond recording coverage. Keep the unrecorded sector selectable for timing. [Visual states](https://github.com/Billy775326/frontend-md/blob/main/ux/automotive/bmw-m/DESIGN.md).
 
-赛段联动同圈视频，时间戳缺失时仅展示计时。
+选择编号赛段定位回放。计时范围可能超过录像覆盖，仍允许选中未录制赛段查看时间。
 
 ## Design preservation · 视觉保护
 
@@ -43,6 +45,22 @@ Scrub between sectors using the numbered controls. Put elapsed time beside the s
 Drive frame and interval from the same lap and sector. If footage is missing, keep timing accessible and identify the missing interval. Provide direct keyboard sector selection.
 
 **交互取舍**　在赛段时间轴上同时核对单段用时和起止时间，换段后更新定位。
+
+## Read lap and sector time · 核对整圈与分段时间
+
+1. Lap 04 uses boundaries at 0, 34, 62 and 91 seconds. Select a recorded sector to pause and seek to its start. Scrubbing and playback update the same sector indicator.
+2. The second sector starts at 00:34 and ends at 01:02. Its duration is 28 seconds. Keep that duration visible when the full split list is closed.
+3. The simulated track recording ends at 62 seconds. Replay starts from zero. Explicitly selecting sector three stops the video and shows its 29 seconds on the static track. Disable playback and scrubbing until a recorded sector is chosen.
+4. Ignore transient media resets during a load error. Preserve the selected time for retry and keep the split list usable. A missing recording has no retry action.
+
+### 中文操作规则
+
+1. 第四圈边界为 0、34、62、91 秒。选中已录制赛段时暂停并定位到起点。拖动与播放均更新同一赛段标记。
+2. 第二段从 00:34 至 01:02，实际用时 28 秒。收起全部分段列表后仍显示当前段用时。
+3. 模拟录像到 62 秒结束，重播从零开始。主动选择第三段后停止视频，显示静态路线和 29 秒用时。选择可回放赛段之前禁用播放和拖动。
+4. 加载失败时忽略媒体临时归零，保留重试位置，分段列表继续可用。未录制的赛段不提供重试。
+
+[Example · 示例实现](../../../examples/gallery/bmw-m.js) · [Browser checks · 浏览器验证](../../../tests/bmw-m.mjs)
 
 ## Acceptance
 

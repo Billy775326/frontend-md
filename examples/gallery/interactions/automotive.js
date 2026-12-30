@@ -19,16 +19,16 @@ adapt(
   'Show splits',
   'Hide splits',
   '34 seconds',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, tag('Lap 04')),
-      active &&
-        cols(
-          stat('Sector 1' + (!step ? ' · Current' : ''), '34 seconds', 100),
-          stat('Sector 2' + (step ? ' · Current' : ''), '28 seconds', 82),
-        ),
-    ),
+  () => {
+    // The video clock and sector boundaries share one timeline.
+    // Keep the split available even for the unrecorded final sector.
+    const labels = interactions.get('bmw-m')
+
+    return northSession(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

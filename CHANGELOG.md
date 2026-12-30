@@ -4,6 +4,8 @@
 
 ### Added
 
+- BMW M links a silent circuit replay to sector times and keeps unrecorded intervals readable when playback is unavailable.
+
 - BMW compares two electric trims with fixed column names, a shared powertrain, reversible wheel units and recovery from an empty equipment filter.
 
 - Palantir preserves scan evidence and the unresolved quantity when a case changes owner, including after a competing assignment.

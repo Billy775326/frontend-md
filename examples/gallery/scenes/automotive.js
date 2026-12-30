@@ -11,16 +11,16 @@ demo(
   },
 )
 
-demo('bmw-m', 'Circuit analysis', 'Sector 2', '00:34 — 01:02', (s) =>
-  cols(
-    art('Sector ' + (s + 1), 4, s ? 'sector2' : 'sector1'),
-    stack(
-      tabs(s, 'Sector 1', 'Sector 2'),
-      heading(s ? '00:34 — 01:02' : '00:00 — 00:34'),
-      meter(s ? 68 : 37),
-      label('Lap 04 · Recorded session'),
-    ),
-  ),
+demo(
+  'bmw-m',
+  'Circuit analysis',
+  'Sector 2',
+  '00:34 — 01:02',
+  (step, ux) => {
+    if (ux) return ''
+
+    return northSession(state, null)
+  },
 )
 
 demo('bugatti', 'Exterior details', 'Inspect wheel', 'Detail 01', (s) =>

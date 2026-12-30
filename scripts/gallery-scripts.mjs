@@ -9,7 +9,13 @@ function inlineAudio(source) {
   })
 }
 
+function inlineNorthSession(source) {
+  const asset = new URL('../examples/gallery/bmw-m-lap.webm', import.meta.url)
+  return source.replace('bmw-m-lap.webm', () => 'data:video/webm;base64,' + readFileSync(asset).toString('base64'))
+}
+
 const scriptAssets = new Map([
+  ['bmw-m.js', inlineNorthSession],
   ['midjourney.js', inlineLakeProofs],
   ['spacex.js', inlinePolarReplay],
   ['spotify.js', inlineAudio],

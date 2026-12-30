@@ -1,0 +1,48 @@
+#scene .work.north-lap,#scene[data-kind][data-mode] .work.north-lap {
+  --north:"BMWTypeNextLatin","Helvetica Neue",Arial,sans-serif;width:100%;max-width:none;display:block;margin:0;padding:0;
+  background:#000;color:white;font:400 16px/1.45 var(--north);text-align:left;overflow-wrap:anywhere
+}
+#scene .north-lap * {box-sizing:border-box;min-width:0}
+#scene .north-lap [hidden] {display:none!important}
+#scene .north-lap .brandbar,#scene .north-lap :is(.north-transport,.north-clock,.north-select) {display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
+#scene .north-lap .brandbar {background:black;color:white;border:0;margin:0;padding:10px 5%;font:400 16px/1 var(--north);letter-spacing:0;text-transform:none}
+#scene .north-lap .brandbar:before {display:none}
+#scene .north-lap .brandbar strong {font:700 24px/1 var(--north)}
+#scene .north-lap .brandbar i:before {content:"";display:inline-block;transform:skew(-23deg);margin:0 5px;width:24px;height:18px;background:linear-gradient(90deg,#38a6ed 33%,#1c69d4 33% 66%,#e22718 66%)}
+#scene .north-hero {background:#111 url("bmw-m-course.webp") center/cover;padding:6% 5%;min-height:30cqi;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#scene .north-hero span {font:500 14px/1.4 var(--north);text-transform:uppercase;letter-spacing:.09em}
+#scene .north-hero h2 {font:400 clamp(48px,7cqi,112px)/1 var(--north);letter-spacing:-.04em;text-transform:uppercase;color:white;margin:16px 0}
+#scene .north-lap button,#brief.bmw-m-notes button {min-height:48px;max-width:100%;padding:12px 22px;cursor:pointer;border:1px solid white;border-radius:0;background:black;color:white;font:600 14px/1.35 Arial,sans-serif;letter-spacing:.04em;text-transform:none;box-shadow:none;margin:0}
+#scene .north-lap button:is([aria-pressed=true],[data-play]:enabled),#brief.bmw-m-notes button {color:black;background:white}
+#scene .north-console {width:90%;max-width:1340px;margin:auto;padding:36px 0 48px;display:grid;grid-template-columns:1.25fr 1fr;gap:5%}
+#scene .north-display :is(video,svg) {display:block;width:100%;height:auto;aspect-ratio:720/340;background:#101114}
+#scene .north-clock {margin-top:16px;color:#bbb}
+#scene .north-clock output {font:500 22px/1.3 var(--north);font-variant-numeric:tabular-nums;color:white}
+#scene .north-display input {cursor:pointer;width:100%;height:44px;margin:0;accent-color:#62adff;border:0;display:block;padding:0;background:transparent}
+#scene .north-display input:disabled {cursor:default;opacity:.42}
+#scene .north-display [role=status] {color:#bbb;font-size:15px}
+#scene .north-lap .north-transport {justify-content:flex-start;gap:12px 18px}
+#scene .north-select button {flex:1;padding-inline:8px}
+#scene .north-window {display:grid;gap:8px;margin:28px 0;border-block:1px solid #3c3c3c;padding:24px 0;color:#bbb}
+#scene .north-window strong {font:400 clamp(30px,3.5cqi,56px)/1.2 var(--north);letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:white}
+#scene .north-lap .north-split-clock {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:20px;color:#bbb}
+#scene .north-split-clock strong {color:white;font:400 26px/1.2 var(--north);font-variant-numeric:tabular-nums}
+#scene .north-lap .decision-note {display:block;margin:20px 0 0;padding:0;border:0;border-radius:0;color:#bbb;background:transparent;font:400 16px/1.5 var(--north)}
+#scene .north-lap .decision-note div {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px;border-left:4px solid transparent}
+#scene .north-lap .decision-note [aria-current] {background:#1a1a1a;border-left-color:#3185ec;color:white}
+#scene .north-lap button:disabled {color:#bbb;background:#262626;border-color:#555;cursor:not-allowed}
+#scene .north-lap button:enabled:hover,#brief.bmw-m-notes button:hover {text-decoration:underline;text-underline-offset:4px}
+#scene .north-lap button:enabled:active,#brief.bmw-m-notes button:active {box-shadow:inset 0 0 0 3px #777}
+#scene .north-lap :focus-visible,#brief.bmw-m-notes button:focus-visible {outline:3px solid #62adff;outline-offset:3px}
+#brief.bmw-m-notes {background:#101114;border:1px solid white;color:white;border-radius:0;font:400 16px/1.45 Arial,sans-serif}
+#brief.bmw-m-notes::backdrop {background:#000a}
+@container (max-width:850px) {
+  #scene .north-console {grid-template-columns:1fr;gap:26px;padding-top:18px}
+  #scene .north-window {margin:16px 0;padding:16px 0}
+}
+@container (max-width:540px) {
+  #scene .north-hero {background-size:100% auto;background-position:bottom center;background-repeat:no-repeat;background-color:black;padding:16px 5% 32cqi}
+  #scene .north-hero h2 {margin:8px 0 0}
+  #scene .north-lap .north-select {gap:6px}
+  #scene .north-select button {padding-inline:2px;letter-spacing:0}
+}
