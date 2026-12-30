@@ -53,17 +53,17 @@ adapt(
   'Audit recipients',
   'Close audit',
   '0 of 1,208',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        grid([
-          ['Audience', 'Delivered'],
-          ['Editor', step ? '1 of 1' : '0 of 1'],
-          ['Subscribers', '0 of 1,208'],
-        ]),
-    ),
+  () => {
+    // The editor receipt and subscriber count have different scopes.
+    // The draft may change while the test awaits confirmation.
+    // Keep its submitted revision available to the audit.
+    const labels = interactions.get('ghost')
+
+    return weekendLetter(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

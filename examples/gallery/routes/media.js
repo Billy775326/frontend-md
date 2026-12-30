@@ -30,7 +30,7 @@ route('ghost', {
   goal: 'An editor testing a newsletter needs confirmation that subscribers have yet to receive it.',
   exercise: '发送测试邮件，核对正式受众计数，再重置测试。',
   steps: [['Send test'], ['Audit recipients', '0 of 1,208'], ['Close audit'], ['Reset test']],
-  render: () => measure('Subscribers reached', 0, 1208, 'editor test only'),
+  render: () => '',
 })
 
 route('hp', {

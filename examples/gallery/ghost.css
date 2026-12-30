@@ -1,0 +1,59 @@
+#scene .work.journal-letter,#scene[data-kind][data-mode] .work.journal-letter {
+  --letter-type:Inter,Arial,sans-serif;background:white;color:#15171a;display:block;text-align:left;
+  margin:0;padding:0;width:100%;max-width:none;font:400 16px/1.5 var(--letter-type);overflow-wrap:anywhere
+}
+#scene .journal-letter * {box-sizing:border-box;min-width:0}
+#scene .journal-letter :is(.brandbar,.letter-mast,.letter-actions,.letter-status,.letter-test) {display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;justify-content:space-between}
+#scene .journal-letter .brandbar {padding:14px 6%;margin:0;background:#fff;color:#15171a;letter-spacing:0;font:600 15px/1.3 var(--letter-type);border:0;border-bottom:1px solid #e2e8f0;justify-content:start}
+#scene .journal-letter .brandbar:before {display:none}
+#scene .journal-letter .brandbar strong {font:900 32px/1 var(--letter-type);letter-spacing:-2px}
+#scene .journal-letter .brandbar span {color:#526071}
+#scene .journal-letter .brandbar button {margin-left:auto}
+#scene .journal-letter .letter-mast {padding:32px 6%;background:#e2e8f0}
+#scene .letter-mast span,#scene .letter-copy strong {color:#465368;font-size:14px;font-weight:700}
+#scene .journal-letter h2 {color:#15171a;font:800 clamp(36px,5.4cqi,76px)/1.06 var(--letter-type);letter-spacing:-.058em;margin:8px 0 0}
+#scene .journal-letter .letter-paper {padding:42px 6%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+#scene .letter-paper svg {display:block;width:100%;height:auto}
+#scene .journal-letter h3 {font:800 clamp(28px,3.4cqi,48px)/1.09 var(--letter-type);color:#15171a;letter-spacing:-.042em;margin:12px 0 18px;text-transform:none}
+#scene .journal-letter p {font:400 17px/1.55 var(--letter-type);color:inherit;margin:12px 0}
+#scene .journal-letter .letter-copy p {font:400 clamp(19px,1.65cqi,24px)/1.5 Georgia,serif;max-width:48ch}
+#scene .journal-letter button,#brief.ghost-notes button {border:1px solid transparent;border-radius:6px;padding:10px 16px;min-height:44px;margin:0;max-width:100%;background:#15171a;color:white;cursor:pointer;font:600 15px/1.35 Inter,Arial,sans-serif;box-shadow:none}
+#scene .letter-delivery {padding:30px 6%;background:#0f172a;color:white}
+#scene .letter-test span {display:block;font-size:15px;color:#cbd5e1;margin-bottom:3px}
+#scene .letter-test strong {font-size:18px;line-height:1.3}
+#scene .journal-letter .letter-actions {gap:10px;justify-content:start}
+#scene .journal-letter .letter-delivery button {background:transparent;border-color:#94a3b8;color:white}
+#scene .journal-letter .letter-delivery :is([data-send],[data-confirm]) {background:#d1ff19;border-color:transparent;color:#15171a}
+#scene .journal-letter .letter-delivery button[aria-expanded=true] {background:#fff;color:#15171a}
+#scene .journal-letter .letter-delivery [data-options] {border:0;padding:6px 0;color:#d7deec;text-decoration:underline;text-underline-offset:4px}
+#scene .journal-letter .letter-status {justify-content:start;padding:18px 0 8px;margin-top:20px;border-top:1px solid #4c5668}
+#scene .letter-status strong {color:#d1ff19}
+#scene .journal-letter .letter-delivery :is([role=alert],.letter-changed) {color:#ffdaad}
+#scene .journal-letter .decision-note {display:block;background:transparent;border:0;border-radius:0;margin:0;padding:0;color:white;font:400 16px/1.4 var(--letter-type)}
+#scene .journal-letter .decision-note section {padding:20px;background:#fff;color:#15171a;border-radius:6px;margin:12px 0}
+#scene .journal-letter :is(.decision-note,dialog) h3 {font-size:24px;margin:0 0 16px}
+#scene .journal-letter .decision-note section div {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #e2e8f0}
+#scene .journal-letter fieldset {padding:8px 16px;margin:8px 0 18px;border:1px solid #62718d;border-radius:6px}
+#scene .journal-letter fieldset label {display:inline-flex;align-items:center;min-height:44px;gap:10px;margin-right:16px;cursor:pointer}
+#scene .journal-letter input[type=radio] {margin:0;padding:0;width:20px;height:20px;appearance:auto;accent-color:#d1ff19}
+#scene .journal-letter fieldset:disabled label {color:#b7bdcb;cursor:default}
+#scene .journal-letter .letter-delivery button:disabled {background:#485364;color:#e2e8f0;cursor:default}
+#scene .letter-delivery small {display:block;color:#bfc9db;font-size:14px;margin-top:10px}
+#scene .journal-letter dialog,#brief.ghost-notes {margin:auto;padding:26px;width:min(92%,500px);max-height:90dvh;border:0;border-radius:8px;color:#15171a;background:white;font:400 16px/1.45 Inter,Arial,sans-serif}
+#scene .journal-letter dialog::backdrop,#brief.ghost-notes::backdrop {background:#0f172aa6}
+#scene .journal-letter dialog input {display:block;width:100%;padding:12px 10px;border:1px solid #64748b;border-radius:6px;margin:8px 0 14px;font:400 17px/1.4 var(--letter-type);background:white;color:#15171a}
+#scene .journal-letter dialog input[aria-invalid=true] {border-color:#b42318}
+#scene .journal-letter dialog [role=alert] {color:#b42318;font-size:15px}
+#scene .journal-letter dialog [data-cancel] {background:#e2e8f0;color:#15171a}
+#scene .journal-letter button:enabled:hover,#brief.ghost-notes button:hover {text-decoration:underline;text-underline-offset:3px}
+#scene .journal-letter button:enabled:active,#brief.ghost-notes button:active {filter:brightness(.85)}
+#scene .journal-letter :is(input,button):focus-visible,#brief.ghost-notes button:focus-visible {outline:3px solid #1658c4;outline-offset:3px}
+#scene .journal-letter .letter-delivery :is(input,button):focus-visible {outline-color:white}
+@container (max-width:760px) {
+  #scene .journal-letter .letter-paper {grid-template-columns:1fr;gap:16px;padding:28px 6%}
+  #scene .journal-letter .letter-mast {padding:24px 6%;gap:16px}
+  #scene .journal-letter .letter-test {align-items:start;flex-direction:column;gap:18px}
+  #scene .journal-letter .brandbar span {display:none}
+  #scene .journal-letter .letter-delivery .letter-actions button {padding:10px 12px}
+  #scene .journal-letter dialog {padding:20px}
+}

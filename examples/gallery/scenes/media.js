@@ -31,15 +31,15 @@ demo(
   (step, ux) => ux ? '' : flightGallery(state, null),
 )
 
-demo('ghost', 'Weekend dispatch', 'Send test', 'Preview sent to editor', (s) =>
-  cols(
-    stack(heading('A new walking route'), lead('The river path is open again, just in time for spring.')),
-    box(
-      label('Audience · 1,208 subscribers'),
-      tag('Full delivery pending'),
-      s ? stack('Preview sent to editor · 1 recipient', back('Reset test')) : button('Send test'),
-    ),
-  ),
+demo(
+  'ghost',
+  'Weekend dispatch',
+  'Send test',
+  'Preview sent to editor',
+  (step, ux) => {
+    if (ux) return ''
+    return weekendLetter(state, null)
+  },
 )
 
 demo('hp', 'Device support', 'Studio 14', 'Driver 14B', (s) =>

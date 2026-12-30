@@ -4,6 +4,8 @@
 
 ### Added
 
+- Audit a Ghost newsletter test by recipient and draft revision. Keep edits made while the simulated test awaits a receipt.
+
 - Inspect DJI field samples at 2×, keep settings with the selected frame and recover a shared copy without capture data.
 
 - Compare Studio capacity with three sample libraries in the Apple example. Retry a local pickup check and return to the selected finish and storage.

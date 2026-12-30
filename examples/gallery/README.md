@@ -672,6 +672,12 @@ Open `index.html#dji`. Select Coast and compare the photographs. Enlarge Summit,
 
 打开 `index.html#dji`。选海岸并对比两张照片。两倍放大山顶查看山脊，关闭后核对下载目标仍是 CST-042。查看缺失参数的分享副本后恢复原件。
 
+## Ghost · Check the tested revision
+
+Open `index.html#ghost`. Audit recipients, choose Wait for receipt under Delivery simulation and send a test. Change the headline before checking the receipt. The earlier revision should reach the editor alone. Reset and try Fail once.
+
+打开 `index.html#ghost`。展开收件人审计，在投递模拟中选择等待回执，试发后修改标题再检查回执。只有编辑收到旧稿。重置后再试单次失败。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -684,6 +690,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run ghost:check` | Export `dist/ghost_design.html` and `dist/ghost_design_ux.html`. Check test counts, pending submissions, revision changes, keyboard editing and retry. |
 | `npm run dji:check` | Export `dist/dji_design.html` and `dist/dji_design_ux.html`. Check square frames, zoom, focus, per-shot metadata and downloaded settings. |
 | `npm run apple:check` | Export `dist/apple_design.html` and `dist/apple_design_ux.html`. Check sample size estimates, configuration return, pickup recovery and availability by capacity. |
 | `npm run aljazeera:check` | Export `dist/aljazeera_design.html` and `dist/aljazeera_design_ux.html`. Check reading position, marker return, corrections and cached updates during a gap. |
