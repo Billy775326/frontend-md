@@ -1,14 +1,14 @@
-demo('bmw', 'Compare trims', 'Differences only', '1 difference', (s) =>
-  stack(
-    row(tag('Touring / Electric'), flip(s, 'Differences only', 'Show all equipment')),
-    grid([
-      ['Equipment', 'Core', 'Sport'],
-      ...(s ? [] : [['Drive', 'Electric', 'Electric']]),
-      ['Wheels', '18 in', '20 in'],
-      ...(s ? [] : [['Seats', '5', '5']]),
-    ]),
-    label(s ? '1 difference · Both electric trims selected' : '3 items · Two electric trims'),
-  ),
+demo(
+  'bmw',
+  'Compare trims',
+  'Differences only',
+  '1 difference',
+  (step, ux) => {
+    if (ux) return ''
+
+    // Use the catalogue's original dimensions in inches.
+    return touringTrims(state, null)
+  },
 )
 
 demo('bmw-m', 'Circuit analysis', 'Sector 2', '00:34 — 01:02', (s) =>

@@ -4,6 +4,8 @@
 
 ### Added
 
+- BMW compares two electric trims with fixed column names, a shared powertrain, reversible wheel units and recovery from an empty equipment filter.
+
 - Palantir preserves scan evidence and the unresolved quantity when a case changes owner, including after a competing assignment.
 
 - McKinsey keeps survey shares, observed counts and CSV downloads tied to the selected quarter and suppresses counts when a sample is unpublished.

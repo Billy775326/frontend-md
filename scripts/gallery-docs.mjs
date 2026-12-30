@@ -144,6 +144,7 @@ const renderers = new Map([
   ['deloitte', 'practiceFinder'],
   ['mckinsey', 'hybridSurvey'],
   ['palantir', 'varianceCase'],
+  ['bmw', 'touringTrims'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

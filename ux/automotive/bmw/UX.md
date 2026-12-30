@@ -20,13 +20,15 @@ After **Differences only** look for `457.2 mm` · After **Show all equipment** l
 
 ## Transfer and evaluation · 迁移与验证
 
-For equipment catalogs normalize units before detecting differences. Ask which feature changed between trims.
+Ask which rim is larger and by how much, then switch to cabin equipment. Check whether an empty result is mistaken for lost trim choices. The illustrated Core and Sport values are fictional.
+
+请用户比较轮辋直径并说明差多少，再切到座舱配置，观察会不会将空结果理解为车型选择丢失。Core 与 Sport 数值为虚构示例。
 
 ## Control choice and limits · 控件与适用边界
 
-[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Keep both model names above the pale specification grid as differences are filtered. A third vehicle needs a fresh check of column legibility.
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Use a locally scrollable comparison with pinned headers for this pair. Check the available column width again before adding a third trim. [Visual states](https://github.com/Billy775326/frontend-md/blob/main/ux/automotive/bmw/DESIGN.md).
 
-差异筛选保留双车表头，新增车型先验证列宽。
+两款配置使用局部滚动表格和固定列名。增加第三款之前需重新验证列宽。
 
 ## Design preservation · 视觉保护
 
@@ -43,6 +45,22 @@ Give wheel sizes a shared unit switch above the comparison. Preserve the powertr
 Keep the two trim names aligned while scrolling. If no differences remain, offer Show all without clearing the selections. Preserve original measurement precision across unit changes.
 
 **交互取舍**　两列同步换算轮径，只看差异时保留单位和两款电动车型。
+
+## Compare equipment within a powertrain · 在同一动力选择下比较
+
+1. Select single or dual motor for both trims. Keep that choice when filtering rows, changing display units or inspecting the wheels.
+2. Compare the source measurements before formatting. Convert from inches using 25.4 mm per inch each time. The 18 and 20 inch rims differ by 50.8 mm. Exclude the tyre from the diameter.
+3. Cabin has no differing items. Keep the two headers and offer Show all equipment within Cabin. Restore the selected unit when returning to Driving or All.
+4. Scrolling within the table keeps the names visible. Close the wheel view with its button or Escape and return focus to Inspect wheels.
+
+### 中文操作规则
+
+1. 同时为两款车选择单电机或双电机。筛选、换算和查看车轮时均保留这一选择。
+2. 使用原始尺寸判断差异。每次按 1 英寸等于 25.4 毫米从原值换算。18 与 20 英寸的轮辋相差 50.8 毫米，直径不含轮胎。
+3. 座舱没有差异时保留两个列名，可在当前组中恢复全部配置。回到驾驶或全部分类后恢复已选单位。
+4. 局部滚动表格时保持列名可见。通过关闭按钮或 Escape 退出轮辋视图，焦点返回检查入口。
+
+[Example · 示例实现](../../../examples/gallery/bmw.js) · [Browser checks · 浏览器验证](../../../tests/bmw.mjs)
 
 ## Acceptance
 

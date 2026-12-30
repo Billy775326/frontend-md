@@ -4,8 +4,8 @@ route('bmw', {
   exercise: '切换毫米，筛到差异项，回到全表后核对动力选择。',
   steps: [['Use millimetres'], ['Differences only', '457.2 mm'], ['Show all equipment', '508 mm']],
   first: true,
-  render: (state) =>
-    facts('Core', state.alternate ? '457.2 mm' : '18 in', 'Sport', state.alternate ? '508 mm' : '20 in'),
+  // The comparison owns its filters, dimensions and recovery action.
+  render: () => '',
 })
 
 route('bmw-m', {

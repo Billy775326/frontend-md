@@ -780,6 +780,12 @@ At `index.html#palantir`, trace both records for case 402. In UX prepare the han
 
 在 `index.html#palantir` 核对案例 402 的两条记录。体验版准备交接，模拟其他人分派后尝试提交旧版本。刷新责任人再转交，确认数量差异仍未解决。
 
+## BMW · Electric touring
+
+At `index.html#bmw`, select Dual motor and filter to differences. In UX switch to millimetres, inspect the wheels and try Cabin. Restore shared equipment, then return to Driving and verify both the powertrain and units.
+
+在 `index.html#bmw` 选择双电机并只看差异。体验版切换毫米、查看轮辋、打开座舱分类。恢复共同配置后回到驾驶组，核对动力和单位。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -796,6 +802,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run bmw:check` | Export `dist/bmw_design.html` and `dist/bmw_design_ux.html`. Check fixed headers, precision, wheel inspection and empty groups. |
 | `npm run palantir:check` | Export `dist/palantir_design.html` and `dist/palantir_design_ux.html`. Check both scans, competing assignments, refresh and return. |
 | `npm run mckinsey:check` | Export `dist/mckinsey_design.html` and `dist/mckinsey_design_ux.html`. Check all three quarterly samples, downloaded CSV values and exhibit focus. |
 | `npm run deloitte:check` | Export `dist/deloitte_design.html` and `dist/deloitte_design_ux.html`. Check the three selectors, unavailable practices and draft recovery. |

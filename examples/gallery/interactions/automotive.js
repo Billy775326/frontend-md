@@ -5,11 +5,11 @@ adapt(
   'Use millimetres',
   'Use inches',
   '457.2 mm',
-  (step, active, control, base) =>
-    stack(
-      row(control, label('Wheel diameter · Core / Sport')),
-      active ? base.replace('18 in', '457.2 mm').replace('20 in', '508 mm') : base,
-    ),
+  () => {
+    // Change both display units together.
+    const labels = interactions.get('bmw')
+    return touringTrims(state, labels)
+  },
 )
 
 adapt(

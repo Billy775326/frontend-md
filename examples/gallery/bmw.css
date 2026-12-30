@@ -1,0 +1,56 @@
+#scene .work.touring-trims,#scene[data-kind][data-mode] .work.touring-trims {
+  --tour:"BMW Type Next Latin","Helvetica Neue",Arial,sans-serif;width:100%;max-width:none;display:block;margin:0;padding:0;background:#fafafa;
+  color:#262626;font:300 16px/1.5 var(--tour);text-align:left;overflow-wrap:anywhere
+}
+#scene .touring-trims * {box-sizing:border-box;min-width:0}
+#scene .touring-trims [hidden] {display:none!important}
+#scene .touring-trims .brandbar,#scene .touring-trims :is(.touring-tools,.touring-filters,[role=group]) {display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#scene .touring-trims .brandbar {margin:0;padding:8px 5%;border:0;background:white;color:#262626;font:400 16px/1 var(--tour);letter-spacing:0;text-transform:none}
+#scene .touring-trims .brandbar:before {display:none}
+#scene .touring-trims .brandbar strong {font:700 24px/1 var(--tour);letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+#scene .touring-trims .brandbar strong:before {content:"";display:block;width:25px;height:25px;border:5px solid #262626;background:conic-gradient(white 25%,#1c69d4 25% 50%,white 50% 75%,#1c69d4 75%);border-radius:50%}
+#scene .touring-trims button,#brief.bmw-notes button {min-height:48px;max-width:100%;padding:12px 20px;border:1px solid #ccc;background:white;color:#262626;box-shadow:none;border-radius:0;cursor:pointer;letter-spacing:.02em;text-transform:none;font:700 14px/1.4 Arial,sans-serif;margin:0}
+#scene .touring-trims :is([data-diff],[data-close]),#brief.bmw-notes button {background:#1c69d4;color:white;border-color:#1c69d4}
+#scene .touring-cover {display:grid;grid-template-columns:32% 68%;align-items:center;background:#111c30;color:white}
+#scene .touring-cover>div:first-child {padding:24px 0 24px 15.625%}
+#scene .touring-cover span {font:700 13px/1.5 var(--tour);text-transform:uppercase;letter-spacing:.12em}
+#scene .touring-cover h2 {font:700 clamp(34px,4.75cqi,78px)/1.02 var(--tour);color:white;letter-spacing:-.025em;margin:16px 0 0;text-transform:none}
+#scene .touring-photo {aspect-ratio:2.4;background:linear-gradient(90deg,#111c30,transparent 5%),url("bmw-tourers.webp") center/cover}
+#scene .touring-sheet {width:90%;max-width:1140px;margin:0 auto;padding:32px 0 56px}
+#scene .touring-sheet [role=group] {gap:0;justify-content:flex-start}
+#scene .touring-sheet [role=group] strong {margin-right:14px}
+#scene .touring-sheet [role=group] button+button {margin-left:-1px}
+#scene .touring-sheet [role=group] [aria-pressed=true] {background:#1a2129;border-color:#1a2129;color:white}
+#scene .touring-sheet .touring-tools {justify-content:flex-start;padding-block:20px}
+#scene .touring-tools [role=status] {margin-left:auto;font-weight:600}
+#scene .touring-scroll {max-height:316px;overflow:auto;overscroll-behavior:contain;background:white}
+#scene .touring-scroll table {width:100%;display:table;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:0;font:400 16px/1.45 var(--tour);background:white;color:#262626}
+#scene .touring-scroll :is(th,td) {padding:14px 18px;text-align:left;font-size:inherit;background:white;color:inherit;border:0;border-bottom:1px solid #e6e6e6}
+#scene .touring-scroll thead th {position:sticky;top:0;background:#ebebeb;color:#262626;border-bottom:2px solid #ccc;z-index:1}
+#scene .touring-scroll thead th:not(:first-child) {border-color:#1c69d4}
+#scene .touring-trims .decision-note {display:block;background:#eef4fe;color:#262626;border:none;border-left:3px solid #1c69d4;border-radius:0;margin:20px 0 0;padding:14px 20px;font:400 16px/1.5 var(--tour)}
+#scene .touring-trims [data-rims] {margin-top:20px}
+#scene .touring-trims dialog,#brief.bmw-notes {width:min(94vw,640px);background:white;color:#262626;margin:auto;border:0;padding:clamp(18px,4vw,36px);border-radius:0;font:400 16px/1.5 Arial,sans-serif}
+#scene .touring-trims dialog h3 {font:700 26px/1.2 var(--tour);margin:0 0 24px;color:#262626;letter-spacing:0;text-transform:none}
+#scene .touring-trims dialog p {font:400 16px/1.5 var(--tour);margin:16px 0;color:#3c3c3c}
+#scene .touring-trims dialog::backdrop,#brief.bmw-notes::backdrop {background:#1a2129b0}
+#scene .touring-rims {display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:center}
+#scene .touring-rims svg {display:block;width:100%;height:auto;margin:8px 0}
+#scene .touring-trims button:hover,#brief.bmw-notes button:hover {text-decoration:underline;text-underline-offset:4px}
+#scene .touring-trims button:active,#brief.bmw-notes button:active {background:#0653b6;color:white}
+#scene .touring-trims :focus-visible,#brief.bmw-notes button:focus-visible {outline:3px solid #1c69d4;outline-offset:2px;position:relative;z-index:2}
+@container (max-width:850px) {
+  #scene .touring-cover {grid-template-columns:1fr}
+  #scene .touring-cover>div:first-child {padding:24px 5% 0}
+  #scene .touring-cover h2 {margin-top:8px}
+  #scene .touring-sheet {padding-top:20px}
+  #scene .touring-sheet [role=group] {width:100%}
+  #scene .touring-sheet [role=group] strong {width:100%;margin:0 0 8px}
+  #scene .touring-sheet [role=group] button {flex:1;padding-inline:8px}
+}
+@container (max-width:510px) {
+  #scene .touring-scroll :is(th,td) {padding:12px 6px;font-size:14px}
+  #scene .touring-tools button {padding-inline:8px;flex:1}
+  #scene .touring-tools [role=status] {width:100%}
+  #scene .touring-trims .brandbar button {padding-inline:12px}
+}
