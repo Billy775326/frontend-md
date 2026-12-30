@@ -1,14 +1,14 @@
-demo('dell-1996', 'Computer directory', 'Text index', 'Model D-440', (s) =>
-  stack(
-    row(flip(s, 'Text index', 'Picture catalogue'), tag('1996 collection')),
-    s
-      ? grid([
-          ['Model', 'Family', 'Reference'],
-          ['Model D-440', 'Desktop', 'A04'],
-          ['Model N-220', 'Notebook', 'B16'],
-        ])
-      : cols(art('Desktop / D-440', 2, 'desktop'), art('Notebook / N-220', 0, 'notebook')),
-  ),
+demo(
+  'dell-1996',
+  'Computer directory',
+  'Text index',
+  'Model D-440',
+  (step, ux) => {
+    if (ux) return ''
+
+    // The two catalogues share the printed references.
+    return computerDirectory(state, null)
+  },
 )
 
 demo('nintendo-2001', 'Media library', 'Manuals', 'Guide 07', (s) =>

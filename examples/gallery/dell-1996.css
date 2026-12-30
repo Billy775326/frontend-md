@@ -1,0 +1,50 @@
+body:has(#brief.dell-1996-notes) {background:black}
+#scene .work.pc-directory,#scene[data-kind][data-mode] .work.pc-directory {
+  background:white;color:black;text-align:left;font:18px/1.3 "Times New Roman",serif;width:100%;max-width:980px;margin:0 auto;display:block;padding:0;border:8px solid black
+}
+#scene .pc-directory * {box-sizing:border-box;min-width:0}
+#scene .pc-directory .brandbar,#scene .pc-directory :is(.pc-banner,.pc-nav,.pc-search) {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:black;color:white;margin:0;padding:6px 16px;border:0;text-transform:none;letter-spacing:0}
+#scene .pc-directory .brandbar:before {display:none}
+#scene .pc-directory .brandbar strong {font:900 italic 36px/1 "Arial Black",Arial,sans-serif;letter-spacing:-2px}
+#scene .pc-directory .pc-banner {padding:8px 16px 20px;flex-wrap:nowrap}
+#scene .pc-directory .pc-banner strong {font:900 italic 23px/1 Arial,sans-serif;background:#fcc20f;color:black;padding:12px;transform:rotate(-6deg);flex:none}
+#scene .pc-directory h2,#scene .pc-directory h3 {font:900 36px/1 "Arial Black",Arial,sans-serif;text-transform:uppercase;letter-spacing:-1px;margin:0;color:white;max-width:none}
+#scene .pc-directory h3 {font-size:22px;color:black;padding:10px 16px;letter-spacing:0;border-block:2px solid black}
+#scene .pc-directory .pc-nav {background:#6a26a4;justify-content:flex-start;gap:24px}
+#scene .pc-directory button,#brief.dell-1996-notes button {font:bold 16px/1.25 Arial,sans-serif;background:white;color:#0000b3;text-decoration:underline;border:2px outset #eee;border-radius:0;margin:0;padding:8px 12px;min-height:44px;max-width:100%;cursor:pointer;text-transform:none}
+#scene .pc-directory button:is([data-mode-switch],[data-alternate],[data-view],[data-book]) {background:none;color:inherit;padding:6px 0;border:0}
+#scene .pc-directory button[data-book] {color:#00005c}
+#scene .pc-directory button:hover,#brief.dell-1996-notes button:hover {text-decoration-thickness:3px}
+#scene .pc-directory button:active,#brief.dell-1996-notes button:active {background:#fcc20f;color:black}
+#scene .pc-directory :is(button,input,.pc-file):focus-visible,#brief.dell-1996-notes button:focus-visible {outline:3px solid black;outline-offset:1px;box-shadow:0 0 0 6px #fcc20f}
+#scene .pc-directory .pc-search {justify-content:flex-start;background:#9ab6c8;color:black;padding:14px 16px;font:bold 16px Arial,sans-serif}
+#scene .pc-directory .pc-search input {font:18px monospace;color:black;background:white;border:2px inset #999;border-radius:0;padding:6px;flex:1 1 150px;min-height:44px;max-width:100%}
+#scene .pc-search input[aria-invalid] {outline:3px double #850000}
+#scene .pc-search span:not(:empty) {flex-basis:100%;background:white;color:#850000;padding:8px}
+#scene .pc-band {display:grid;grid-template-columns:1fr 28%;background:#d77a7a;align-items:center;padding:10px 16px;gap:12px}
+#scene .pc-ribbon + .pc-ribbon .pc-band {background:#b3bd95}
+#scene .pc-directory .pc-band img {width:100%;max-width:220px;justify-self:center;margin:-16px 0}
+#scene .pc-directory p {font:18px/1.35 "Times New Roman",serif;color:black;margin:8px 0}
+#scene .pc-directory table {width:100%;color:black;border-collapse:collapse;table-layout:fixed;font:18px/1.3 "Times New Roman",serif}
+#scene .pc-directory :is(td,th) {padding:14px;text-align:left;border:1px solid black;background:#d77a7a;color:black}
+#scene .pc-directory tr:nth-child(2) :is(td,th) {background:#b3bd95}
+#scene .pc-directory thead th {background:white;font:bold 16px Arial,sans-serif}
+#scene .pc-directory th:first-child {width:45%}
+#scene .pc-directory th:last-child {width:22%}
+#scene .pc-file {padding:20px;background:#c0d4a7}
+#scene .pc-file h3 {background:white;margin:12px 0}
+#scene .pc-file [role=status] {display:inline-block;background:#fcc20f;color:black;padding:4px 10px;font:bold 18px Arial,sans-serif}
+#scene .pc-directory .decision-note,#scene .pc-footer {text-align:center;color:black;padding:14px;background:#9ab6c8;border:0;border-top:2px solid black;margin:0;font:bold 16px/1.4 Arial,sans-serif}
+#scene .pc-footer {background:white;font:16px/1.4 "Times New Roman",serif}
+#brief.dell-1996-notes {border:7px solid black;background:#c0d4a7;color:black;font:18px "Times New Roman",serif}
+@container (max-width:560px) {
+  #scene .work.pc-directory,#scene[data-kind][data-mode] .work.pc-directory {border-width:4px}
+  #scene .pc-directory h2 {font-size:23px}
+  #scene .pc-directory .pc-banner strong {font-size:16px;padding:8px}
+  #scene .pc-directory .pc-nav {gap:14px}
+  #scene .pc-directory .pc-search label {width:100%}
+  #scene .pc-directory .pc-search input {flex-basis:100%}
+  #scene .pc-directory :is(td,th) {padding:8px 4px;font-size:16px}
+  #scene .pc-directory .pc-band img {margin:0}
+  #scene .pc-directory h3 {font-size:18px}
+}

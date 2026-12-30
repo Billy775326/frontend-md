@@ -16,6 +16,7 @@
     "linear:check": "node scripts/check-pages.mjs --pair linear.app",
     "apple:check": "node scripts/check-pages.mjs --pair apple",
     "ibm:check": "node scripts/check-pages.mjs --pair ibm",
+    "dell-1996:check": "node scripts/check-pages.mjs --pair dell-1996",
     "tesla:check": "node scripts/check-pages.mjs --pair tesla",
     "renault:check": "node scripts/check-pages.mjs --pair renault",
     "lamborghini:check": "node scripts/check-pages.mjs --pair lamborghini",

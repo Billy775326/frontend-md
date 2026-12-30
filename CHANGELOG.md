@@ -4,6 +4,8 @@
 
 ### Added
 
+- Find a Dell 1996 notebook using its printed reference or text link even when the catalogue illustrations fail.
+
 - Revisit paint, range and seating from the Tesla build receipt without losing compatible choices.
 
 - Review Renault wheel package conflicts in place, cancel a change and reconfirm a revised sample quote.

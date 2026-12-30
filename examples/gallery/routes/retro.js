@@ -4,10 +4,10 @@ route('dell-1996', {
   exercise: '进入文字索引，查找笔记本，返回目录后切回图片版。',
   steps: [['Text index'], ['Find notebook', 'N-220'], ['Back to directory'], ['Picture catalogue']],
   first: true,
-  render: (state) =>
-    state.alternate
-      ? ''
-      : hint('Text catalogue · D-440 is a desktop. Use the notebook index for portable systems.'),
+  render: () => {
+    // The directory displays the matching model in place.
+    return ''
+  },
 })
 
 route('nintendo-2001', {

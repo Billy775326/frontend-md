@@ -5,11 +5,11 @@ adapt(
   'Find notebook',
   'Back to directory',
   'Notebook matched',
-  (step, active, control, base) =>
-    stack(
-      row(control, active && tag('Notebook matched · N-220')),
-      active ? quote(heading('Notebook / N-220'), label('Portable systems · 1996 collection')) : base,
-    ),
+  () => {
+    // Retain the catalogue format on return from a lookup.
+    const labels = interactions.get('dell-1996')
+    return computerDirectory(state, labels)
+  },
 )
 
 adapt(
