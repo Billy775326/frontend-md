@@ -51,6 +51,10 @@ Give participants the mobile question without naming the link. Record the answer
 
 短引证随句展开。长附录单独阅读，返回时定位原论点。
 
+Run `npm run anthropic:check` at the repository root to export both editions into `dist/` and test the saved citation offline.
+
+在仓库根目录运行 `npm run anthropic:check`，可将两版页面导出到 `dist/` 并离线验证保存的引文。
+
 ## Design preservation · 视觉保护
 
 On ivory pages, a bold sans lead flows into serif prose. Small oat tabs keep navigation subordinate to reading.
@@ -92,4 +96,4 @@ Open the [gallery](../../../examples/gallery/README.md) at `index.html#anthropic
 
 [Full pages · 整页对照](https://github.com/Billy775326/frontend-md/wiki/Example-anthropic) · [Profile](../../../profiles/ai/anthropic.md) · [All UX specs](../../README.md#ai)
 
-[Browser checks](../../../tests/journeys.mjs) · [How to evaluate](../../../FRONTEND.md) · [如何验证](../../../docs/FRONTEND.zh-CN.md)
+[Browser checks](../../../tests/journeys.mjs) · [Offline checks](../../../tests/anthropic.mjs) · [How to evaluate](../../../FRONTEND.md) · [如何验证](../../../docs/FRONTEND.zh-CN.md)

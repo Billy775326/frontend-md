@@ -981,6 +981,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 | `npm run elevenlabs:check` | Export `dist/elevenlabs_design.html` and `dist/elevenlabs_design_ux.html`. Check cue playback, voice switching, recovery and downloaded audio. |
 | `npm run deepseek:check` | Export `dist/deepseek_design.html` and `dist/deepseek_design_ux.html`. Check input composition, queued edits, cancellation, one delivery and the downloaded exchange. |
 | `npm run cohere:check` | Export `dist/cohere_design.html` and `dist/cohere_design_ux.html`. Check pairing, query ranks, focus and CSV contents. |
+| `npm run anthropic:check` | Export `dist/anthropic_design.html` and `dist/anthropic_design_ux.html`. Check the study notes, citation return, missing appendix recovery, audience scope and downloaded brief. |
 | `npm run claude:check` | Export `dist/claude_design.html` and `dist/claude_design_ux.html`. Check preview, rewrite recovery, individual undo and downloaded text. |
 | `npm run character:check` | Export `dist/character_design.html` and `dist/character_design_ux.html`. Check both files and the gallery, including draft recovery and downloaded text. |
 | `npm run gallery:offline` | Bundle CSS, scripts and the project license into `dist/frontend-md.html` for offline use. |

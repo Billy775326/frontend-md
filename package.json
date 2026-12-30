@@ -10,6 +10,7 @@
     "test": "npm run check && node tests/page-scope.mjs && node scripts/check-pages.mjs --integration",
     "test:pages": "node scripts/check-pages.mjs",
     "check:sources": "node tests/profiles.mjs",
+    "anthropic:check": "node scripts/check-pages.mjs --pair anthropic",
     "character:check": "node scripts/check-pages.mjs --pair character",
     "claude:check": "node scripts/check-pages.mjs --pair claude",
     "cohere:check": "node scripts/check-pages.mjs --pair cohere",

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Export and check both standalone Anthropic research briefs with `npm run anthropic:check`. The scoped page runner also verifies their downloaded citations.
+
 - Browse the Nintendo 2001 sample library with a keyboard and retain reading position while hiding artwork or changing categories.
 
 - Find a Dell 1996 notebook using its printed reference or text link even when the catalogue illustrations fail.
