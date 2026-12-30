@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict'
+import { checkWorkspace } from './workspace.mjs'
+
+await checkWorkspace({
+  id:'tesla',selector:'.touring-build',guide:'Configuration',back:'Back to build',entries:['Range','Cabin','Paint'],
+  controls:'button,.touring-steps,.touring-summary,.touring-edit,.touring-actions,#touring-receipt',
+},async ({page,get,act,fits,focused,ux})=>{
+  const summary = async text=>assert.equal(await get('.touring-summary').innerText(),text)
+  await act('Edit cabin')
+  await act('Use seven seats')
+  await act('Edit finish')
+  assert(await focused('h3'))
+  if (ux) await act('Review selections')
+  await act('Use red')
+  await summary('Long range · Seven seats · Red')
+  assert.equal(await get('[role=img]').evaluate(el=>getComputedStyle(el).filter),'none')
+  assert(await focused('[data-edit=finish]'))
+  if (ux) {
+    assert.deepEqual(await get('[data-revisit]').allTextContents(),['Paint · Red','Range · Long range','Cabin · Seven seats'])
+    await act('Paint · Red')
+    await act('Keep red')
+    assert(await focused('[data-revisit=finish]'))
+    await act('Range · Long range')
+  } else await act('Edit range')
+  assert(await get('[data-apply]').isDisabled())
+  assert.match(await get('[role=alert]').innerText(),/requires Five seats/)
+  await fits()
+  await act('Review cabin')
+  await summary('Long range · Seven seats · Red')
+  await act('Use five seats')
+  await act('Edit range')
+  await act('Use standard range')
+  await act(ux?'Cabin · Five seats':'Edit cabin')
+  assert(await get('[data-apply]').isDisabled())
+  await act('Review range')
+  await page.keyboard.press('Escape')
+  await summary('Standard range · Five seats · Red')
+  await act('Edit finish')
+  await act('Use graphite')
+  await summary('Standard range · Five seats · Graphite')
+  assert.match(await get('[role=img]').evaluate(el=>getComputedStyle(el).filter),/grayscale/)
+  if (ux) {
+    await act('Paint · Graphite')
+    await act('Close receipt')
+    await act('Keep graphite')
+    assert(await focused('[data-edit=finish]'))
+    await get('[data-alternate]').press('Enter')
+    await page.keyboard.press('Escape')
+    assert(await focused('[data-alternate]'))
+    assert(!await get('#touring-receipt').isVisible())
+  }
+  await act('Edit range')
+  await act('Use long range')
+  await act('Edit cabin')
+  await act('Keep five seats')
+  await summary('Long range · Five seats · Graphite')
+})

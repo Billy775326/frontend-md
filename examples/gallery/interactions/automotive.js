@@ -119,15 +119,8 @@ adapt(
   'Review selections',
   'Close receipt',
   'Cabin · Five seats',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        quote(
-          heading('Touring · Long range'),
-          'Cabin · Five seats',
-          tag('Paint · ' + (step === 2 ? 'Red' : 'Graphite')),
-        ),
-    ),
+  () => {
+    const labels = interactions.get('tesla')
+    return touringBuild(state, labels)
+  },
 )

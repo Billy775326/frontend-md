@@ -4,6 +4,8 @@
 
 ### Added
 
+- Revisit paint, range and seating from the Tesla build receipt without losing compatible choices.
+
 - Review Renault wheel package conflicts in place, cancel a change and reconfirm a revised sample quote.
 
 - Compare two illustrative Lamborghini finishes in the same frame, with synchronized zoom and individual preview recovery.

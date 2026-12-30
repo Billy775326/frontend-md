@@ -150,6 +150,7 @@ const renderers = new Map([
   ['ferrari', 'monzaArchive'],
   ['lamborghini', 'paintStudio'],
   ['renault', 'cityPacks'],
+  ['tesla', 'touringBuild'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

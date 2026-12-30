@@ -58,5 +58,5 @@ route('tesla', {
   exercise: '回到外观步骤，查看配置单，选红色，再核对座位和续航版本。',
   steps: [['Edit finish'], ['Review selections', 'Cabin · Five seats'], ['Use red', 'Five seats']],
   first: true,
-  render: () => facts('Range', 'Long range', 'Cabin', 'Five seats', 'Editing', 'Finish'),
+  render: () => '',
 })

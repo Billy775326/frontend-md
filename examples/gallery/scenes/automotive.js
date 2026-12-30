@@ -66,12 +66,10 @@ demo(
   },
 )
 
-demo('tesla', 'Review your build', 'Edit finish', 'Finish options', (s) =>
-  stack(
-    art('Touring', s === 2 ? 0 : 4, 'touring'),
-    row(tag('Long range'), tag('Five seats'), label(s === 2 ? 'Red' : 'Graphite')),
-    s === 1
-      ? stack(heading('Finish options'), row(button('Use red', 2), back('Keep graphite')))
-      : button('Edit finish'),
-  ),
+demo('tesla', 'Review your build', 'Edit finish', 'Finish options',
+  (step, ux) => {
+    if (ux) return ''
+
+    return touringBuild(state, null)
+  },
 )

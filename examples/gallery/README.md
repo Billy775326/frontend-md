@@ -816,6 +816,12 @@ Open `index.html#renault`. Try Touring, compare the wheels, then cancel. Sport s
 
 在 `index.html#renault` 试选旅行套件，对比后取消，检查运动轮组仍在。再次试选并刷新模拟报价，复核 265 欧元后还需单独确认替换。生成的车型图仅供示意。
 
+## Tesla · Revisit a build
+
+At `index.html#tesla` try seven seats before changing graphite to red. Open the receipt and verify the non-default cabin, then try standard range. The fictional dependency should block the change until you explicitly choose five seats. This local exercise uses a generated illustration.
+
+在 `index.html#tesla` 先改为七座，再从石墨色改为红色。从配置单核对座位，试选标准续航。按示例规则，主动改为五座后才能切换。页面使用生成的示意图。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -832,6 +838,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run tesla:check` | Export `dist/tesla_design.html` and `dist/tesla_design_ux.html`. Check receipt navigation, retained choices and both directions of the sample dependency. |
 | `npm run renault:check` | Export `dist/renault_design.html` and `dist/renault_design_ux.html`. Check cancellation, changed quotes and swapping the installed wheels back. |
 | `npm run lamborghini:check` | Export `dist/lamborghini_design.html` and `dist/lamborghini_design_ux.html`. Check shared crops, paint selection and isolated preview retry. |
 | `npm run ferrari:check` | Export `dist/ferrari_design.html` and `dist/ferrari_design_ux.html`. Check the still, year index, source sheet and missing pit record. |
