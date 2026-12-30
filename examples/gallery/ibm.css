@@ -1,0 +1,55 @@
+#scene .operations {
+  --accent:#0f62fe;--line:#c6c6c6;--ibm-type:"IBM Plex Sans",Arial,sans-serif;
+  text-align:left;overflow-wrap:anywhere;font:400 16px/1.45 var(--ibm-type)
+}
+#scene .operations * {min-width:0;box-sizing:border-box}
+#scene .operations h2 {font:300 clamp(34px,4.2cqi,58px)/1.12 var(--ibm-type);letter-spacing:-.026em;color:#161616;margin:16px 0 32px}
+#scene .operations .imprint {justify-content:flex-start;gap:24px}
+#scene .operations .imprint strong {letter-spacing:.03em}
+#scene .operations :is(button,input) {font-family:var(--ibm-type);min-height:44px;max-width:100%;border-radius:0;box-shadow:none;overflow-wrap:anywhere;letter-spacing:normal}
+#scene .operations button {cursor:pointer}
+#scene .operations .snapshot {display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border-top:1px solid #8d8d8d;padding:12px 0;font-size:14px}
+#scene .operations .snapshot div {margin-right:auto}
+#scene .operations .snapshot [role=alert] {border-left:3px solid #da1e28;padding-left:12px}
+#scene .operations .snapshot span {display:block;margin-top:4px}
+#scene .operations .refresh,#brief.ibm-notes button {background:#0f62fe;color:#fff;padding:12px 24px}
+#scene .operations .simulation {display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:28px;padding-top:16px;border-top:1px solid #c6c6c6;color:#525252;font-size:14px}
+#scene .operations .simulate {border:1px solid #8d8d8d}
+#scene .operations .simulate[aria-pressed=true] {background:#393939;color:#fff}
+#scene .operations .simulate[aria-pressed=true]::before {content:"✓ " / ""}
+#scene .operations .run-row .rails {margin:6px 0 2px;gap:2px}
+#scene .operations .run-row .rails i {height:4px}
+#scene .operations .run-row button {text-align:left;line-height:1.35}
+#scene .operations [data-alternate][aria-pressed=true] {box-shadow:inset 0 -2px #0f62fe}
+#scene .operations .batch-body h3 {font:400 26px/1.25 var(--ibm-type);color:#161616}
+#scene .operations .batch-body :is(small,label) {font:400 14px/1.4 var(--ibm-type);color:#525252}
+#scene .operations .batch-body p {font:400 16px/1.45 var(--ibm-type);color:#161616}
+#scene .operations input {font-size:16px;color:#161616}
+#scene .operations input::placeholder {color:#525252}
+#scene .operations input::-webkit-search-cancel-button {display:none}
+#scene .operations .batch input {display:block;width:100%;background:#f4f4f4;padding:10px 14px;border:0;border-bottom:1px solid #161616;margin:5px 0}
+#scene .operations input[aria-invalid=true] {box-shadow:inset 0 0 0 2px #da1e28}
+#scene .operations .batch [role=alert] {font-size:14px}
+#scene .operations .run-row button.task-link:disabled,#scene .operations button:disabled,#scene .operations input:disabled {cursor:default;background:#e0e0e0;color:#525252;opacity:1;text-decoration:none}
+#scene .operations .run-row button.task-link:disabled {background:transparent}
+#scene .operations button:enabled:active,#brief.ibm-notes button:active {background:#002d9c;color:white}
+#scene .operations :is(input,button):focus-visible,#brief.ibm-notes button:focus-visible {outline:2px solid #0f62fe;outline-offset:2px}
+#scene .operations .imprint button:focus-visible {outline-color:white}
+#brief.ibm-notes {font:400 16px/1.5 "IBM Plex Sans",Arial,sans-serif;color:#161616;background:white;border:0;padding:28px;width:min(92%,480px)}
+#brief.ibm-notes::backdrop {background:#16161699}
+#brief.ibm-notes h2 {font-weight:400;margin:0}
+#brief.ibm-notes button {cursor:pointer;font:inherit;border:0}
+#brief.ibm-notes button:hover {text-decoration:underline}
+@container (max-width:700px) {
+  #scene .operations .run-row.run-labels {width:90%;min-height:0;padding:0;gap:0}
+  #scene .operations .snapshot div {width:100%}
+  #scene .operations .snapshot {gap:8px}
+  #scene .operations .snapshot button {flex:1;padding:10px 4px}
+  #scene .operations .bar {gap:4px 12px}
+  #scene .operations .bar [data-alternate] {text-align:left}
+  #scene .operations .tools {padding:0 8px;gap:8px}
+  #scene .operations .run-row {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding:12px 10px;gap:8px 12px}
+  #scene .operations .run-row [role=cell]:nth-child(3)::before {content:none}
+  #scene .operations .run-row [role=cell]:nth-child(4)::before {content:"Last run";display:block;color:#525252;font-size:13px}
+  #scene .operations .batch-body {gap:24px}
+}

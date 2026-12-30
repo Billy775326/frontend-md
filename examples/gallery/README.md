@@ -684,6 +684,12 @@ Open `index.html#hp`. On Desktop OS 4, switch from Studio 13 to Studio 14. In UX
 
 在 `index.html#hp` 选择 Desktop OS 4，从 Studio 13 切到 Studio 14。在 UX 版先输入未知编号，再查 ST-140。核对实际系统后改查 Desktop OS 5，保存模拟驱动清单文本。
 
+## IBM · Compare monitoring snapshots
+
+Open `index.html#ibm`. Filter to Atlas in UX, start renaming Support answers and choose **Fail next refresh** under Local simulation. Refresh, inspect the timestamp and retry. Verify the saved name stays with task #3 and the search batch advances to 7 of 12.
+
+在 `index.html#ibm` 的 UX 版筛选 Atlas，开始修改 Support answers 的名称。在 Local simulation 选择 **Fail next refresh**，刷新后核对时间，重试并保存。确认名称仍属于任务 #3，搜索批次进度变为 7/12。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -696,6 +702,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run ibm:check` | Export `dist/ibm_design.html` and `dist/ibm_design_ux.html`. Check count switching, stale snapshots and rename recovery. |
 | `npm run hp:check` | Export `dist/hp_design.html` and `dist/hp_design_ux.html`. Check model lookup, unsupported systems and the contents of exported lists. |
 | `npm run ghost:check` | Export `dist/ghost_design.html` and `dist/ghost_design_ux.html`. Check test counts, pending submissions, revision changes, keyboard editing and retry. |
 | `npm run dji:check` | Export `dist/dji_design.html` and `dist/dji_design_ux.html`. Check square frames, zoom, focus, per-shot metadata and downloaded settings. |

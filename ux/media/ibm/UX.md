@@ -33,7 +33,7 @@ Ask an operator which run needs attention, then ask them to check a proposed nam
 
 ## Control choice and limits · 控件与适用边界
 
-[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Keep batch progress in aligned cells and filters above the grid. Only add a workspace toggle when operators switch modules. It belongs to navigation, outside the action column.
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Keep batch progress in aligned cells and filters above the grid. Only add a workspace toggle when operators switch modules. It belongs to navigation, outside the action column. [Visual states](https://github.com/Billy775326/frontend-md/blob/main/ux/media/ibm/DESIGN.md).
 
 批次进度留在对齐列。只有跨模块工作台才需要侧栏开关，开关归导航标题行。
 
@@ -62,6 +62,22 @@ During rename keep a single editable row identity. Test a long title and a dupli
 [Carbon left panel](https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-left-panel/guidelines)　Carbon distinguishes product navigation from a global header. Our comparison page has no module switch. For a larger product, try the [separate navigation exercise](https://github.com/Billy775326/frontend-md/wiki/Workspace-navigation) with a filter and note intact.
 
 表格里无需放工作区开关。跨模块时另验收导航，切换前后核对筛选和备注。
+
+## Working with a stale snapshot · 快照过期时的操作
+
+1. Start at 09:36 UTC. In UX the count switch changes both rows and their segments together. Keep the plan in detail on a completed basis. A filter for Atlas scopes the table to task #3 while the refresh time describes the full snapshot.
+2. Edit only the completed task. Lock the filter and both task links until save or cancel. Escape drops the draft first, then closes detail and returns focus to its task name. An invalid name keeps focus in the field.
+3. In Local simulation, arm **Fail next refresh**. A failed refresh consumes the switch and preserves counts, query, task ID and draft. Refuse saves through both Enter and the button until a successful refresh. Cancel remains available.
+4. Retry to load the second fixture at 09:42 UTC. Search advances to 7 of 12 with five left. Support stays at 8 of 8. Further refreshes read the same snapshot. Verify the draft, save and check task #3 in the filtered list.
+
+### 中文操作规则
+
+1. 初始快照为 09:36 UTC。UX 版切换计数时，两行数值与分段同步更换口径，详情仍按已完成量展示。筛选 Atlas 后表中只剩任务 #3，刷新时间仍对应整个快照。
+2. 只允许修改已完成的任务。编辑期间锁定筛选和任务入口。第一次按 Escape 放弃草稿，再按一次关闭详情并聚焦原任务名。名称不合法时焦点留在输入框。
+3. 在 Local simulation 开启 **Fail next refresh**，下一次刷新失败后自动解除。保留计数、筛选、任务编号和草稿。重试成功前用回车或按钮均无法保存，仍可取消。
+4. 重试载入 09:42 UTC 的第二份模拟快照。搜索任务变为已完成 7/12，剩余 5 题。支持任务保持 8/8。再次刷新仍读取这份快照。核对草稿，保存后在筛选结果中确认任务 #3。
+
+[Example · 示例实现](../../../examples/gallery/journeys/ibm.js) · [Browser checks · 浏览器验证](../../../tests/ibm.mjs)
 
 ## Acceptance
 

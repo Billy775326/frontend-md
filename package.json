@@ -15,6 +15,7 @@
     "cohere:check": "node scripts/check-pages.mjs --pair cohere",
     "linear:check": "node scripts/check-pages.mjs --pair linear.app",
     "apple:check": "node scripts/check-pages.mjs --pair apple",
+    "ibm:check": "node scripts/check-pages.mjs --pair ibm",
     "hp:check": "node scripts/check-pages.mjs --pair hp",
     "ghost:check": "node scripts/check-pages.mjs --pair ghost",
     "dji:check": "node scripts/check-pages.mjs --pair dji",

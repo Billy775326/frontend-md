@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare IBM monitoring runs offline, simulate a failed refresh and recover the same filtered task and rename draft.
+
 - Compare HP notebook drivers by product number and operating system, recover from an unsupported combination and export a matching text list.
 
 - Audit a Ghost newsletter test by recipient and draft revision. Keep edits made while the simulated test awaits a receipt.
