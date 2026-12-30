@@ -120,6 +120,7 @@ const renderers = new Map([
   ['airbnb', 'stayShortlist'],
   ['meta', 'studioDock'],
   ['mydealz', 'marketOffer'],
+  ['nike', 'tempoRunner'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

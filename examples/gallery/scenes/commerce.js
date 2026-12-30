@@ -34,16 +34,16 @@ demo('mydealz',
   },
 )
 
-demo('nike', 'Track runner', 'Sunset', 'Size 42 unavailable', (s) =>
-  cols(
-    art('Tempo 03', s ? 0 : 4, 'shoe'),
-    stack(
-      heading('Road edition'),
-      tabs(s, 'Slate', 'Sunset'),
-      row(tag('EU 42'), label('26.5 cm')),
-      s ? note('Size 42 unavailable · Choose Slate to keep this size.') : label('In stock · Slate / 42'),
-    ),
-  ),
+demo(
+  'nike',
+  'Track runner',
+  'Sunset',
+  'Size 42 unavailable',
+  (step, ux) => {
+    if (ux) return ''
+
+    return tempoRunner(state, null)
+  },
 )
 
 demo('ysl', 'Atelier / Look 08', 'Inspect weave', 'Linen detail', (s) =>

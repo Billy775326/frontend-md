@@ -624,6 +624,12 @@ Open `index.html#mydealz`. Vote, expand replies and check eligibility. Sell out 
 
 打开 `index.html#mydealz`。投票、展开回复并核对资格。依次模拟缺货、过期和补货，确认历史投票与回复仍在，领码入口已移除。回放有效状态，在确认领码时模拟过期。
 
+## Nike · Keep a running shoe size
+
+Open `index.html#nike`. Compare EU 42 colors and try Sunset. Use the matching Slate option, inspect the toe and heel, then simulate a sellout at confirmation. Check that the size is unchanged and the bag is empty. Use EU 43 to try a successful addition.
+
+打开 `index.html#nike`。对比 42 码两色库存并切到日落色，保留尺码换回石板色，查看鞋头和鞋跟。在确认时模拟售罄，核对尺码不变和购物袋为空。改用 43 码尝试正常加购。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -636,6 +642,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run nike:check` | Export `dist/nike_design.html` and `dist/nike_design_ux.html`. Check size and finish pairs, detail crops, guide selection, sellout recovery and bag removal. |
 | `npm run mydealz:check` | Export `dist/mydealz_design.html` and `dist/mydealz_design_ux.html`. Check vote changes, membership errors, independent stock and expiry updates and late confirmation. |
 | `npm run meta:check` | Export `dist/meta_design.html` and `dist/meta_design_ux.html`. Check both connector directions, unreadable labels, stock alternatives and dialog focus. |
 | `npm run airbnb:check` | Export `dist/airbnb_design.html` and `dist/airbnb_design_ux.html`. Check map return, saved homes, price arithmetic and guest limits. |

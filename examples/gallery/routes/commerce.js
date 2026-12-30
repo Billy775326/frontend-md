@@ -29,7 +29,7 @@ route('nike', {
   goal: 'A runner committed to EU 42 wants a color change without silently changing shoe size.',
   exercise: '查 42 码库存，换到日落色，找到有货配色并切回。',
   steps: [['Find EU 42 colors'], ['Sunset', 'Size 42 unavailable'], ['Slate', 'Slate · Available']],
-  render: () => facts('Size held', 'EU 42', 'Length', '26.5 cm', 'Alternative', 'Slate'),
+  render: () => '',
 })
 
 route('ysl', {

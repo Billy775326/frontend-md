@@ -20,11 +20,11 @@ After **Sunset** look for `Size 42 unavailable` · After **Slate** look for `Sla
 
 ## Transfer and evaluation · 迁移与验证
 
-For apparel hold the chosen fit across colors. Verify that nobody interprets an unavailable combination as an unavailable size.
+Ask a runner to keep EU 42 while trying Sunset, then identify exactly which pair could enter the bag. If they change size unnecessarily or infer that all colors are gone, revise the same-size alternative. 请参与者保持 42 码试选日落色，再说出能加购的具体组合。若误换尺码或认为所有配色都缺货，应调整同尺码替代入口。
 
 ## Control choice and limits · 控件与适用边界
 
-[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Bind add-to-bag to the size and color pair under the product image. If stock changes on submit, retain the combination for correction.
+[Scoped input · 输入归属](../../../patterns/forms/draft.md)　Bind add-to-bag to the size and color pair under the product image. If stock changes on submit, retain the combination for correction. See [shoe, size, stock and bag states](https://github.com/Billy775326/frontend-md/blob/main/ux/commerce/nike/DESIGN.md).
 
 按尺码配色组合加购，提交时缺货保留原组合。
 
@@ -43,6 +43,24 @@ Let shoppers pin their size before exploring colors. Show the exact in-stock com
 Recheck availability for the exact size and finish. When stock disappears keep the original size and expose compatible colors without auto-selecting them. Close image zoom back to the trigger.
 
 **交互取舍**　先锁定尺码，再对比两种配色的库存。选到缺货组合时可直接回到同尺码有货款。
+
+## When a finish sells out · 配色售罄时
+
+1. Start with Slate in EU 42. A color change keeps the size even if unavailable. A size change keeps the color. Selecting a measurement in the size guide applies that size and focuses its button. Closing the guide without a choice preserves the pair.
+2. In the UX version list both colors for the chosen size. Offer an explicit same-size switch only when the other color is available. EU 45 has neither color. Explain this state and keep the size selected.
+3. Use the active finish for the main photo, thumbnails and detail preview. Toe and heel inspections change the crop only. Escape dismisses the dialog before collapsing an open comparison. Restore focus to the image.
+4. Review the exact finish, EU size and price before adding. Cancel drops the draft sellout simulation. Check inventory again on confirmation. A lost pair remains selected and unavailable, with an unchanged bag and an explanation. Other combinations retain their stock.
+5. Keep one local bag entry per combination. Disable duplicate additions and let the shopper remove individual pairs. The subtotal reflects the remaining entries. All photos, measurements, prices and inventory are illustrative. There is no checkout.
+
+### 中文操作规则
+
+1. 初始为石板色 42 码。换色保留尺码，缺货时也不改码。换码保留配色。通过尺码表选择长度后应用对应尺码并回焦尺码按钮，直接关闭则保留原组合。
+2. 体验版按所选尺码列出两色库存。只有另一色有货时才提供明确的同码换色操作。45 码两色均缺货，说明情况并保留所选尺码。
+3. 主图、缩略图选中态和大图预览对应当前配色。查看鞋头或鞋跟只改变取景。Escape 优先关闭弹窗并回焦图片，再按一次才收起已展开的对比。
+4. 加购前核对配色、欧码与价格。取消会丢弃售罄模拟草稿。确认时复查库存，若已售罄则保留缺货组合并解释原因，购物袋和其他组合库存不变。
+5. 本地购物袋每种组合保留一项，阻止重复添加，支持逐项移除并更新小计。照片、长度、价格和库存均为示例，不涉及结算。
+
+[Example · 示例实现](../../../examples/gallery/nike.js) · [Browser checks · 浏览器验证](../../../tests/nike.mjs)
 
 ## Acceptance
 

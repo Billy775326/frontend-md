@@ -4,6 +4,8 @@
 
 ### Added
 
+- Keep the selected shoe size across Nike color changes, inspect the matching photo and recheck stock before adding a pair to the local bag.
+
 - Separate community votes from current stock and code validity in the mydealz example. Replay a late expiry without losing saved status or discussion.
 
 - Check the Meta example against two fictional dock revisions, compare both generations and preview a compatible dock while retaining the owned model.

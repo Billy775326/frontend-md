@@ -61,12 +61,12 @@ adapt(
   'Find EU 42 colors',
   'Hide stock by color',
   'Slate · Available',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, label('EU 42 · 26.5 cm')),
-      active && row(button('Slate · Available', 0, step ? 'primary' : ''), tag('Sunset · Sold out')),
-    ),
+  () => {
+    // Availability belongs to a size and finish together.
+    const labels = interactions.get('nike')
+
+    return tempoRunner(state, labels)
+  },
 )
 
 adapt(
