@@ -226,10 +226,10 @@ try {
             await alternate.press('Enter')
             assert.equal(await work.innerText(), initial, 'UX reversal failed')
           }
-          // Each comparison starts from a fresh order, independent of disclosure preferences.
-          if (id === 'squareup') {
+          // Begin each comparison without the previous disclosure preference.
+          if (id === 'squareup' || id === 'mckinsey') {
             await page.locator('#reset').dispatchEvent('click')
-            assert.equal(await work.innerText(), initial, 'Register reset failed')
+            assert.equal(await work.innerText(), initial, id + ' comparison reset failed')
           }
           const control = work.getByRole('button', { name: action, exact: true })
           if (width === 1280) await control.click()

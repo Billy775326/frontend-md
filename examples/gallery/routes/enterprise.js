@@ -13,7 +13,7 @@ route('mckinsey', {
   exercise: '显示团队数，打开图表数据，回到图表检查报告季度。',
   steps: [['Show team counts'], ['View exhibit data', '48 hybrid teams'], ['Return to chart', '48 hybrid']],
   first: true,
-  render: () => measure('Hybrid teams', 48, 100, 'Q2 survey'),
+  render: () => '',
 })
 
 route('palantir', {

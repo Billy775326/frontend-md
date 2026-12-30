@@ -20,13 +20,15 @@ After **View exhibit data** look for `48 hybrid teams` · After **Return to char
 
 ## Transfer and evaluation · 迁移与验证
 
-For survey summaries expose weighted bases separately. Ask how many hybrid teams were actually represented.
+Ask the reader for the number of hybrid teams in Q1, then ask the same question for Q3. A correct response distinguishes 34 out of 80 from a percentage whose denominator is unknown. Weighted surveys need separate observed counts and weighted estimates.
+
+让读者分别回答第一、三季度的混合办公团队数。应能区别第一季度 80 个团队中的 34 个与第三季度缺少分母的占比。加权调查需分列实际观察数和加权估计。
 
 ## Control choice and limits · 控件与适用边界
 
-[Reading in context · 连续阅读](../../../patterns/layout/reading.md)　Anchor methodology to the numbered exhibit below the headline. After a period switch, keep the old source only if its coverage still matches.
+[Reading in context · 连续阅读](../../../patterns/layout/reading.md)　Keep the quarter, sample and source together in both views. Show counts only when the underlying observations are available. Never infer exact teams from rounded percentages. [Visual states](https://github.com/Billy775326/frontend-md/blob/main/ux/enterprise/mckinsey/DESIGN.md).
 
-图表编号关联口径，切时期后核对来源范围。
+两种视图均保留季度、样本和来源。有原始观察数时才显示团队数，不从舍入后的百分比反推。
 
 ## Design preservation · 视觉保护
 
@@ -43,6 +45,22 @@ Pair the numbered exhibit with its sample base. Convert shares to counts without
 Keep quarter, unit and denominator with the chart and table. If the sample base is unknown suppress counts. Return focus to the exhibit number after inspecting data.
 
 **交互取舍**　在第 03 号图表旁按同一季度换算团队数，保留分母与调查口径。
+
+## Verify the sample behind a share · 核对占比样本
+
+1. Q1 and Q2 use one response per team. Compute shares from the observed counts and the total for that quarter. Switching quarter updates the claim’s evidence, source and denominator together.
+2. In UX, show verified counts when opening the table for the first time unless the reader already set a preference. Keep the preference when returning to the chart or changing quarter.
+3. Q3 has percentages only. Hide the counts, disable the toggle and explain which quarters contain the original sample. Restore the requested view on a supported quarter.
+4. Download the current table with its quarter, base, percentages and any visible count column. Return to chart or Escape puts focus back on Exhibit 03 without resetting the period.
+
+### 中文操作规则
+
+1. 第一、二季度每个团队提供一份答卷。按当季实际观察数和总数计算占比。换季度时同步更新论据、来源和分母。
+2. 体验版首次打开表格时显示可核实的团队数，已有显隐偏好则沿用。返回图表或切换季度后保持偏好。
+3. 第三季度只有百分比。隐藏团队数、禁用切换并指出哪些季度有原始样本。切回支持的季度后恢复原选择。
+4. 下载当前表格，包含季度、样本量、百分比和可见的团队数列。返回图表或按 Escape 后聚焦图表 03，保留所选时期。
+
+[Example · 示例实现](../../../examples/gallery/mckinsey.js) · [Browser checks · 浏览器验证](../../../tests/mckinsey.mjs)
 
 ## Acceptance
 

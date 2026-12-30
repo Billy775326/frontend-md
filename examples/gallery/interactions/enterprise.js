@@ -15,12 +15,12 @@ adapt(
   'Show team counts',
   'Hide counts',
   '48 hybrid teams',
-  (step, active, control, base) =>
-    inset(
-      row(control, label('Q2 · 100 teams')),
-      active && row(tag('48 hybrid teams'), tag('32 on-site'), tag('20 remote')),
-      base,
-    ),
+  () => {
+    // Suppress counts for a share-only extract.
+    const labels = interactions.get('mckinsey')
+
+    return hybridSurvey(state, labels)
+  },
 )
 
 adapt(

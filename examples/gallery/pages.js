@@ -998,7 +998,7 @@ page('mckinsey', 'read', 6,
   "Insights / Workforce",
   "Examine how a sample workforce divides time between home and the office.",
   "Methodology",
-  "Window · Second quarter of the sample year.",
+  "Window · Each quarter has a separate sample. Q3 publishes shares only.",
   "Groups · Hybrid, on-site and remote arrangements.",
   "Source · Fictional responses for chart review.",
 )

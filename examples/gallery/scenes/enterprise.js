@@ -14,20 +14,20 @@ demo(
   },
 )
 
-demo('mckinsey', 'Changing patterns of work', 'View exhibit data', 'Survey responses', (s) =>
-  stack(
-    label('REPORT   /   EXHIBIT 03   /   Q2'),
-    lead('Hybrid teams accounted for the largest group.'),
-    s
-      ? grid([
-          ['Survey responses', 'Teams'],
-          ['Hybrid', 48],
-          ['On-site', 32],
-          ['Remote', 20],
-        ])
-      : cols(stat('Hybrid', '48%', 48), stat('On-site', '32%', 32), stat('Remote', '20%', 20)),
-    row(flip(s, 'View exhibit data', 'Return to chart'), label('Illustrative sample · 100 teams')),
-  ),
+demo(
+  'mckinsey',
+  'Changing patterns of work',
+  'View exhibit data',
+  'Survey responses',
+  (step, ux) => {
+    if (ux) return ''
+
+    // Both editions read the same quarterly samples.
+    return hybridSurvey(
+      state,
+      null,
+    )
+  },
 )
 
 demo('palantir', 'Inventory variance', 'Assign to operations', 'Owner · Operations', (s) =>

@@ -4,6 +4,8 @@
 
 ### Added
 
+- McKinsey keeps survey shares, observed counts and CSV downloads tied to the selected quarter and suppresses counts when a sample is unpublished.
+
 - Deloitte matches specialists by industry, office and service, preserves inquiry text and flags a changed recipient for review.
 
 - WIRED lets readers verify weekly train counts at either citation and resume after resizing or dismissing the exhibit.

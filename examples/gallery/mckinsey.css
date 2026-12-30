@@ -1,0 +1,56 @@
+#scene .work.workforce-study,#scene[data-kind][data-mode] .work.workforce-study {
+  --study:"McKinsey Sans","Helvetica Neue",Arial,sans-serif;display:block;width:100%;max-width:none;margin:0;padding:0;
+  background:white;color:#051c2c;font:400 16px/1.5 var(--study);text-align:left;overflow-wrap:anywhere
+}
+#scene .workforce-study * {box-sizing:border-box;min-width:0}
+#scene .workforce-study [hidden] {display:none!important}
+#scene .workforce-study .brandbar,#scene .workforce-study :is(.study-controls,.study-actions,[role=group]) {display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#scene .workforce-study .brandbar {padding:16px 6%;background:white;margin:0;border:0;border-bottom:1px solid #e6e6e6;color:#051c2c;font:400 16px/1 var(--study);letter-spacing:0;text-transform:none}
+#scene .workforce-study .brandbar strong {font:600 24px/.92 Georgia,serif;letter-spacing:-.05em}
+#scene .workforce-study .brandbar:before {display:none}
+#scene .workforce-study :is(button,a),#brief.mckinsey-notes button {display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:44px;margin:0;box-shadow:none;cursor:pointer;font:600 16px/1.3 Arial,sans-serif;letter-spacing:0;text-transform:none;border:1px solid #2251ff;border-radius:0;background:white;color:#1e32e6;padding:10px 22px;text-decoration:none}
+#scene .study-hero {display:grid;grid-template-columns:1.15fr 1fr;background:#051c2c;color:white}
+#scene .study-hero>div:first-child {padding:clamp(40px,5cqi,88px) 11%}
+#scene .study-hero h2 {font:300 clamp(44px,5.2cqi,80px)/1.06 var(--study);letter-spacing:-.048em;text-transform:none;margin:24px 0;color:white}
+#scene .study-hero p {font:400 19px/1.45 var(--study);color:#fff;margin:0}
+#scene .study-photo {background:#eceae4 url("mckinsey-office.webp") center/cover}
+#scene .study-main {max-width:960px;width:88%;margin:40px auto 0;padding:0 0 56px}
+#scene .study-main h3 {font:600 17px/1.35 var(--study);color:#1e32e6;letter-spacing:0;text-transform:none;margin:0}
+#scene .study-main h4 {font:400 clamp(26px,2.6cqi,38px)/1.16 var(--study);letter-spacing:-.025em;color:#051c2c;margin:18px 0 8px}
+#scene .study-main .study-controls {border-top:3px solid #051c2c;padding-top:16px}
+#scene .study-main [role=group] {gap:4px}
+#scene .study-main [data-quarter] {padding:8px 14px;border-color:#d0d0d0}
+#scene .study-main :is([aria-pressed=true],[data-view-data]),#brief.mckinsey-notes button {background:#2251ff;color:white;border-color:#2251ff}
+#scene .study-result {margin:24px 0}
+#scene .study-row {display:grid;grid-template-columns:92px 1fr 72px;gap:12px;margin-bottom:14px;align-items:center;font-variant-numeric:tabular-nums}
+#scene .study-row div {background:#f1f3fd}
+#scene .study-row i {display:block;background:#2251ff;height:24px}
+#scene .study-row b {text-align:right}
+#scene .study-main table {display:table;border-collapse:collapse;width:100%;color:#051c2c;font:400 16px/1.5 var(--study);font-variant-numeric:tabular-nums}
+#scene .study-main :is(td,th) {color:inherit;font-size:inherit;padding:10px 12px;text-align:right;border:0;border-bottom:1px solid #d0d0d0;background:white}
+#scene .study-main th:first-child {text-align:left}
+#scene .study-main thead th {background:#f1f3fd}
+#scene .study-main caption {text-align:left;font-weight:600;padding-bottom:10px}
+#scene .study-main .decision-note {display:block;background:#d9e8fc;color:#051c2c;font:600 16px/1.5 var(--study);border:0;border-radius:0;margin:18px 0;padding:16px}
+#scene .study-main .study-actions {justify-content:flex-start}
+#scene .study-main a {border:0;text-decoration:underline;text-underline-offset:3px}
+#scene .study-source {border-top:1px solid #d0d0d0;margin-top:24px;padding-top:16px;font-size:15px;color:#555}
+#scene .workforce-study :is(button:enabled,a):hover,#brief.mckinsey-notes button:hover {text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+#scene .workforce-study :is(button:enabled,a):active,#brief.mckinsey-notes button:active {color:white;background:#1c44dc}
+#scene .workforce-study :focus-visible,#brief.mckinsey-notes button:focus-visible {outline:3px solid #051c2c;outline-offset:3px}
+#scene .workforce-study button:disabled {background:#e6e6e6;color:#535353;border-color:#e6e6e6;cursor:not-allowed}
+#brief.mckinsey-notes {background:white;color:#051c2c;border:0;border-top:4px solid #2251ff;font:400 16px/1.5 Arial,sans-serif}
+#brief.mckinsey-notes::backdrop {background:#051c2cb0}
+@container (max-width:768px) {
+  #scene .study-hero {grid-template-columns:1fr}
+  #scene .study-hero>div:first-child {padding:32px 6%}
+  #scene .study-photo {aspect-ratio:2.3}
+  #scene .study-main {margin-top:24px}
+}
+@container (max-width:475px) {
+  #scene .workforce-study .brandbar button {padding:8px 10px;font-size:14px}
+  #scene .workforce-study .brandbar strong {font-size:20px}
+  #scene .study-main .study-actions>* {width:100%}
+  #scene .study-main :is(td,th) {padding:10px 4px;font-size:14px}
+  #scene .study-row {grid-template-columns:68px 1fr 65px;gap:6px;font-size:15px}
+}
