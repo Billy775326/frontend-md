@@ -4,13 +4,13 @@ function riversideThread(state,labels) {
   const post = (name,age,text,count,first=false)=>`<div class="river-post" data-author="${name}">
     <span class="river-avatar" aria-hidden="true">${name[0]}</span>
     <div><div class="river-name"><strong>${name}${first?'':' replied'}</strong> ${age}</div>
-      ${labels && name==='Robin'?`<button data-original><strong>↖ Eli</strong> ${question}</button>`:''}
+      ${state.ux && name==='Robin'?`<button data-original><strong>↖ Eli</strong> ${question}</button>`:''}
       <div class="river-body">${text}</div>
       ${first?`<button data-photo aria-label="View footbridge photo" aria-haspopup="dialog"></button>`:''}
       <div class="river-actions">
         <button data-like="${name}" aria-label="Like ${name}’s post" data-count="${count}">${heart}<span></span></button>
-        ${labels && first?'<button data-return>Go to Robin’s reply</button>':''}
-        ${labels && name==='Robin'?`<button data-alternate data-open="${labels.action}" data-hide="${labels.undo}" aria-controls="river-draft"></button>`:''}
+        ${state.ux && first?'<button data-return>Go to Robin’s reply</button>':''}
+        ${state.ux && name==='Robin'?`<button data-alternate data-open="${labels.action}" data-hide="${labels.undo}" aria-controls="river-draft"></button>`:''}
       </div>
     </div>
   </div>`
@@ -25,7 +25,7 @@ function riversideThread(state,labels) {
       </div>
       <button data-earlier aria-controls="river-history"></button>
       ${post('Robin','12m','The bridge was finally open. You can cross all the way to the west bank now.',9)}
-      ${labels?`<div class="decision-note">
+      ${state.ux?`<div class="decision-note">
         <div id="river-sent" role="status"></div>
         <div id="river-draft">
           <label for="river-text">Draft for Robin</label>

@@ -49,14 +49,14 @@ function marketPickup(state,labels) {
     <div class="market-trip">
       <div class="market-intro"><h2>Confirm your pickup</h2><div class="market-station">Central Station<br><span>44 Market Street</span></div></div>
       <div class="market-map" role="group" aria-label="Station entrance map">${marketMap()}${pins}</div>
-      ${labels?'<div class="decision-note" id="market-note" aria-live="polite"><strong>Pickup note</strong><span></span></div>':''}
+      ${state.ux?'<div class="decision-note" id="market-note" aria-live="polite"><strong>Pickup note</strong><span></span></div>':''}
       <div class="market-options">
-        ${labels?`<label for="market-search">Find an entrance</label>
+        ${state.ux?`<label for="market-search">Find an entrance</label>
           <div class="market-search"><input id="market-search" type="search" placeholder="Gate, street or landmark" autocomplete="off"><button data-clear>Clear</button></div>`:''}
         <div class="market-gates" role="group" aria-label="Station entrance">${choices}</div>
         <div role="status" data-result></div>
         <div class="market-choice" aria-live="polite"></div>
-        ${labels?`<button data-alternate data-open="${labels.action}" data-back="${labels.undo}" aria-controls="market-note"></button>`:''}
+        ${state.ux?`<button data-alternate data-open="${labels.action}" data-back="${labels.undo}" aria-controls="market-note"></button>`:''}
         <button data-review aria-haspopup="dialog">Review pickup</button>
         <div role="status" data-confirmed></div>
       </div>

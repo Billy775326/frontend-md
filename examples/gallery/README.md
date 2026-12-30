@@ -776,6 +776,10 @@ The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography
 
 ## Maintain the gallery
 
+Use `state.ux` to decide which controls to render. The offline exporter supplies action labels to both editions. Before interaction, the workspace check expects the UX action exactly once in DESIGN + UX and absent from DESIGN in both the gallery and exported files.
+
+用 `state.ux` 判断显示哪些控件。离线导出器给两版都提供操作文案。测试在交互前检查图库和独立文件，确保体验版的附加操作只出现一次，基础版不出现该操作。
+
 After [browser setup](../../README.md#verification), run from the repository root.
 
 | Command | Effect |

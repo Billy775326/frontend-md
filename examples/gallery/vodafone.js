@@ -14,17 +14,17 @@ function planBalance(state,labels) {
         <div role="group" aria-label="Billing cycle">
           ${mobilePeriods.map((p,i)=>`<button data-cycle="${i}">${p.month} cycle</button>`).join('')}
         </div>
-        ${labels?`<button data-alternate data-open="${labels.action}" data-back="${labels.undo}" aria-controls="mobile-readings"></button>`:''}
+        ${state.ux?`<button data-alternate data-open="${labels.action}" data-back="${labels.undo}" aria-controls="mobile-readings"></button>`:''}
       </div>
       <div class="mobile-period" role="status"></div>
       <div id="mobile-readings">${mobilePlan.map(m=>`<section data-service="${m.id}">
         <h3>${m.title}</h3>
         <div class="mobile-value"></div>
-        ${labels?'<div class="decision-note"></div>':''}
+        ${state.ux?'<div class="decision-note"></div>':''}
         <button data-breakdown="${m.id}" aria-controls="mobile-${m.id}"></button>
         <div id="mobile-${m.id}" class="mobile-log"></div>
       </section>`).join('')}</div>
-      ${labels?`<div class="mobile-signal"><span role="status"></span><button data-lag></button></div>`:''}
+      ${state.ux?`<div class="mobile-signal"><span role="status"></span><button data-lag></button></div>`:''}
     </div>
   </section>`
 }

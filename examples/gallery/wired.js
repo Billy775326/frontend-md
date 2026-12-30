@@ -47,7 +47,7 @@ function sleeperFeature(state,labels) {
         <button data-cite="0">Open exhibit 3</button>
       </div>
       <div class="rail-evidence">
-        ${labels?`<button data-alternate data-open="${labels.action}" data-back="${labels.undo}" aria-controls="rail-delta"></button>
+        ${state.ux?`<button data-alternate data-open="${labels.action}" data-back="${labels.undo}" aria-controls="rail-delta"></button>
           <div id="rail-delta" class="decision-note" role="status"></div>`:''}
         <div class="rail-figure" id="rail-figure">
           <h4 tabindex="-1">Exhibit 3 · Source values</h4>

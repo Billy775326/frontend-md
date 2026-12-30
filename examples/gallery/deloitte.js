@@ -22,7 +22,7 @@ function practiceFinder(state,labels) {
     <div class="practice-hero"><span>Consulting services</span><h2>Find a specialist</h2></div>
     <div class="practice-main">
       <div class="practice-filters">${filters}</div>
-      ${labels?`<button data-alternate data-open="${labels.action}" data-back="${labels.undo}" aria-controls="practice-route"></button>
+      ${state.ux?`<button data-alternate data-open="${labels.action}" data-back="${labels.undo}" aria-controls="practice-route"></button>
         <div class="decision-note" id="practice-route" role="status"></div>`:''}
       <div class="practice-recipient" role="status">
         <span class="practice-avatar" aria-hidden="true"></span><div><h3></h3><p></p></div>

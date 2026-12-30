@@ -29,6 +29,9 @@ export async function checkWorkspace(config,exercise) {
           await page.click('#reset')
           await page.click(ux?'#after':'#before')
         }
+        // Both entry points must expose the same edition before the first action.
+        assert.equal(await get('[data-alternate]').count(),ux?1:0,
+          id+' '+(gallery?'gallery':'file')+' edition mismatch')
         await fits()
         await act(guide)
         if (gallery) {

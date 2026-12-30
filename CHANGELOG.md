@@ -294,6 +294,8 @@
 
 ### Fixed
 
+- Standalone DESIGN pages for Threads, Uber, Vodafone, WIRED and Deloitte now omit the controls reserved for DESIGN + UX. Re-export these pairs if you downloaded an earlier copy.
+
 - Keep the focused sidebar label visible when resizing a compact desktop window. A resize after Escape leaves it dismissed.
 
 - ElevenLabs now shows tenths of a second after seeking or pausing. The slider's accessible value and the return label match the clock. Seeking to the end stops playback until Play is pressed.
