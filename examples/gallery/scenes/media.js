@@ -147,18 +147,18 @@ demo(
   },
 )
 
-demo('theverge', 'The signal', 'Refresh lead', 'New lead', (s) =>
-  stack(
-    cols(
-      art(s ? 'New lead' : 'Orbit', s ? 3 : 2, 'cover'),
-      box(
-        label('LATE EDITION'),
-        heading(s ? 'A tiny studio in the clouds' : 'A different view from orbit'),
-        flip(s, 'Refresh lead', 'Older lead'),
-      ),
-    ),
-    note(row(tag('Reading · 09:18'), 'A pocket computer returns')),
-  ),
+demo(
+  'theverge',
+  'The signal',
+  'Refresh lead',
+  'New lead',
+  (step, ux) => {
+    if (ux) return ''
+    return signalEdition(
+      state,
+      null,
+    )
+  },
 )
 
 demo('threads', 'Conversation', 'Show earlier replies', 'Nora replied', (s) =>

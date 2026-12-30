@@ -18,7 +18,7 @@ A reader saving a morning story wants to find it after the lead changes.
 | --- | --- |
 | [![The Verge · DESIGN.md](../../docs/gallery/theverge-design.png)](../../docs/gallery/theverge-design.png) | [![The Verge · DESIGN.md + UX.md](../../docs/gallery/theverge-design-ux.png)](../../docs/gallery/theverge-design-ux.png) |
 
-Pin a story by its publication time in the reading list. Keep it reachable even as the large cover headline changes. 把时间流中正在看的文章加入稍后阅读，头条更新时保留原标题与时间。
+Save by story ID and show the original time. Follow the story between the stream and the cover when the lead changes. 按文章 ID 收藏并显示原发布时间，切换头条后跟随文章在时间流和封面之间的位置变化。
 
 ### Try it · 试一试
 
@@ -39,7 +39,7 @@ Both views use the same fictional data. 两版使用相同的模拟数据。
 
 [UX.md · 15. Cognitive load](../../UX.md#15-cognitive-load)
 
-[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L949) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/scenes/media.js#L150) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L190) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L110)
+[Page data · 页面数据](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/pages.js#L949) · [Interaction · 交互](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/theverge.js#L31) · [UX code · 交互实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/interactions/media.js#L190) · [Journey · 流程实现](https://github.com/Billy775326/frontend-md/blob/main/examples/gallery/routes/media.js#L110)
 
 </details>
 

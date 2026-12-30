@@ -4,6 +4,8 @@
 
 ### Added
 
+- The Verge pairs an illustrated StoryStream with a reading list that follows a promoted story and retains unavailable titles for removal.
+
 - Compare two Suno edits with playable local audio, a waveform for each recording and a restorable listening position.
 
 - Reorder the Spotify example while an offline audio preview plays, move duplicate entries independently and undo without restarting playback.

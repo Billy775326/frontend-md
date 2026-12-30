@@ -189,13 +189,13 @@ adapt(
 
 adapt(
   'theverge',
-  'Pin a story by its publication time in the reading list. Keep it reachable even as the large cover headline changes.',
-  '把时间流中正在看的文章加入稍后阅读，头条更新时保留原标题与时间。',
+  'Save by story ID and show the original time. Follow the story between the stream and the cover when the lead changes.',
+  '按文章 ID 收藏并显示原发布时间，切换头条后跟随文章在时间流和封面之间的位置变化。',
   'Save 09:18 story',
   'Remove saved story',
   'Saved · 09:18',
-  (step, active, control, base) =>
-    stack(active ? base.replace('Reading · 09:18', 'Saved · 09:18') : base, control),
+  () =>
+    signalEdition(state, interactions.get('theverge')),
 )
 
 adapt(

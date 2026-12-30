@@ -1,0 +1,50 @@
+#scene .work.signal-feed,#scene[data-kind][data-mode] .work.signal-feed {
+  --display:"Arial Black",Arial,sans-serif;--mint:#3cffd0;--ink:#131313;
+  width:100%;max-width:none;display:block;margin:0;padding:0 4% 48px;text-align:left;overflow-wrap:anywhere;
+  background:var(--ink);color:white;font:400 16px/1.45 Arial,sans-serif
+}
+#scene .signal-feed * {min-width:0;box-sizing:border-box}
+#scene .signal-feed :is(.brandbar,.signal-tools,.decision-note) {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0;padding:16px 0;background:transparent;border:0;border-bottom:1px solid white;border-radius:0;color:white;font:700 15px/1.35 Arial,sans-serif;letter-spacing:0;text-transform:none}
+#scene .signal-feed .brandbar:before {display:none}
+#scene .signal-feed .brandbar strong {font:1000 clamp(45px,10cqi,128px)/1 var(--display);letter-spacing:-.057em;-webkit-text-stroke:.015em;transform:skewX(-8deg)}
+#scene .signal-feed .signal-tools {border:0}
+#scene .signal-feed .signal-tools span,#scene .signal-feed .signal-meta {font:700 14px/1.4 "Courier New",monospace}
+#scene .signal-feed .signal-meta {text-transform:uppercase}
+#scene .signal-feed .signal-tools span {color:var(--mint)}
+#scene .signal-feed .decision-note {justify-content:flex-start;border-block:1px dashed #309875;margin:0 0 24px;padding:12px 0;color:var(--mint)}
+#scene .signal-feed button,#brief.theverge-notes button {cursor:pointer;min-height:44px;max-width:100%;margin:0;padding:10px 20px;border-radius:24px;border:1px solid currentColor;letter-spacing:0;text-transform:none;font:700 15px/1.25 Arial,sans-serif;box-shadow:none;background:transparent;color:inherit;text-align:left}
+#scene .signal-feed :is([data-refresh],[data-close]),#brief.theverge-notes button {color:black;background:#3cffd0;border-color:#3cffd0}
+#scene .signal-feed .signal-grid {display:grid;grid-template-columns:1.45fr 1fr;gap:4%}
+#scene .signal-feed .signal-label {display:block;font:900 32px/1.1 var(--display);letter-spacing:-.06em;margin-bottom:16px}
+#scene .signal-feed ol {list-style:none;margin:0 0 0 6px;padding:0 0 0 18px;border-left:1px dashed var(--mint)}
+#scene .signal-feed li {position:relative;display:block;margin:0 0 14px;padding:0;border-radius:24px;color:#131313;background:#ffde2c}
+#scene .signal-feed li:before {content:"";position:absolute;left:-24px;top:26px;border-radius:50%;background:var(--mint);width:11px;height:11px}
+#scene .signal-feed .signal-pocket {background:#ff9be3}
+#scene .signal-feed .signal-film {background:#ff8246}
+#scene .signal-feed .signal-orbit {background:var(--mint)}
+#scene .signal-feed .signal-copy {padding:20px 24px}
+#scene .signal-feed .signal-lead .signal-copy {padding:22px 0 0}
+#scene .signal-feed .signal-lead svg {display:block;width:100%;height:auto;border-radius:32px;border:1px solid #ad91fa}
+#scene .signal-feed :is(h2,h3) {margin:8px 0 0;color:inherit;letter-spacing:-.045em;text-transform:none;font:900 clamp(25px,2.7cqi,38px)/1.04 var(--display)}
+#scene .signal-feed h2 {font-size:clamp(40px,6cqi,90px);letter-spacing:-.063em;line-height:1}
+#scene .signal-feed button[data-story] {display:block;padding:0;border:0;font:inherit;letter-spacing:inherit;border-radius:0}
+#scene .signal-feed [data-pin] {margin-top:16px}
+#scene .signal-feed [aria-pressed=true] {color:white;background:#5200ff;border-color:#5200ff}
+#scene .signal-feed button:hover,#brief.theverge-notes button:hover {text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#scene .signal-feed button:active,#brief.theverge-notes button:active {background:#2d2d2d;color:white}
+#scene .signal-feed button:is(:focus-visible,[data-story]:focus),#brief.theverge-notes button:focus-visible {outline:3px solid #1eaedb;outline-offset:2px;box-shadow:0 0 0 6px #131313}
+#scene .signal-feed dialog,#brief.theverge-notes {background:#131313;color:white;margin:auto;border:1px solid #3cffd0;border-radius:24px;padding:clamp(20px,4vw,40px);width:min(92vw,550px);font:400 17px/1.55 Arial,sans-serif}
+#scene .signal-feed dialog::backdrop,#brief.theverge-notes::backdrop {background:#000b}
+#scene .signal-feed dialog p {color:white;font:400 18px/1.5 Arial,sans-serif;margin:18px 0}
+#scene .signal-feed dialog [role=status] {color:var(--mint)}
+#scene .signal-feed dialog button {margin:12px 6px 0 0}
+@container (max-width:800px) {
+  #scene .signal-feed .signal-grid {grid-template-columns:1fr;gap:32px}
+  #scene .signal-feed .signal-lead svg {border-radius:20px}
+  #scene .signal-feed .signal-copy {padding:16px}
+}
+@container (max-width:470px) {
+  #scene .signal-feed .brandbar strong {font-size:16cqi}
+  #scene .signal-feed .signal-tools span {font-size:13px}
+  #scene .signal-feed button {padding-inline:14px}
+}

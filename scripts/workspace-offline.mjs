@@ -6,6 +6,7 @@ import { acquireBrowser, releaseBrowser } from './browser.mjs'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['theverge', {render:'signalEdition', bind:'bindSignalEdition', title:'The Signal · The Verge', back:'Back to edition'}],
   ['suno', {render:'nightTakes', bind:'bindNightTakes', title:'Night train · Suno', back:'Back to drafts'}],
   ['spotify', {render:'eveningMix', bind:'bindEveningMix', title:'Evening walk · Spotify', back:'Back to queue'}],
   ['spacex', {render:'polarWindow', bind:'bindPolarWindow', title:'Mission 08 · SpaceX', back:'Back to timeline'}],

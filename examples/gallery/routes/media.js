@@ -113,7 +113,7 @@ route('theverge', {
   exercise: '收藏九点十八分文章，刷新头条，找回收藏并还原旧版头条。',
   steps: [['Save 09:18 story'], ['Refresh lead', 'Saved · 09:18'], ['Older lead']],
   first: true,
-  render: () => hint('Late edition · Only the lead changed. Earlier stories retain their publication times.'),
+  render: () => '',
 })
 
 route('threads', {
