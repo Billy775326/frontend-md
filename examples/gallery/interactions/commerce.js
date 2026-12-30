@@ -113,5 +113,5 @@ adapt(
   'Remember this look',
   'Forget look',
   'Look 08 saved',
-  (step, active, control, base) => stack(base, row(control, active && tag('Look 08 saved · Espresso / 40'))),
+  () => atelierLook(state, interactions.get('ysl')),
 )

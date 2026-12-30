@@ -814,7 +814,7 @@ page('ysl', 'market', 11,
   "Collection / Tailoring",
   "Inspect the fabric and cut of a linen jacket.",
   "Garment details",
-  "Color · Dark espresso.",
+  "Color · Espresso and ivory linen.",
   "Material · Woven linen with a soft interior lining.",
   "Silhouette · A relaxed shoulder and straight hem.",
 )

@@ -43,7 +43,7 @@ route('ysl', {
     ['Forget look'],
   ],
   first: true,
-  render: () => facts('Look 08', 'Espresso', 'Size', '40', 'Detail', 'Linen'),
+  render: () => '',
 })
 
 route('shopify', {

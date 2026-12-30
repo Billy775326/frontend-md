@@ -1,0 +1,54 @@
+#scene .work.yl-look,#scene[data-kind][data-mode] .work.yl-look {
+  --yl-font:"Helvetica_Reg",Helvetica,Arial,sans-serif;display:block;margin:0;padding:0;width:100%;
+  max-width:none;color:#000;background:white;font:400 12px/16px var(--yl-font);text-align:left;overflow-wrap:anywhere
+}
+#scene .yl-look * {box-sizing:border-box;min-width:0}
+#scene .yl-look :is(.brandbar,.yl-line,.yl-row,figcaption) {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#scene .yl-look .brandbar {border:0;color:black;background:white;margin:0;padding:16px 4%;min-height:80px}
+#scene .yl-look .brandbar:before {display:none}
+#scene .yl-look .brandbar strong {font:700 28px/1 Helvetica,Arial,sans-serif;letter-spacing:-.075em;margin:0}
+#scene .yl-page {display:grid;width:92%;max-width:1160px;grid-template-columns:minmax(0,653px) minmax(285px,1fr);gap:68px;margin:auto;padding:32px 0 64px;align-items:center}
+#scene .yl-look figure {margin:0;padding:0}
+#scene .yl-look .yl-photo {width:100%;aspect-ratio:1;background:#f8f7f5 url("ysl-linen.webp") left top/201% auto no-repeat}
+#scene .yl-photo[data-shade="Ivory"] {background-position-x:right}
+#scene .yl-photo[data-detail="1"] {background-position-y:bottom}
+#scene .yl-photo:is([data-part="2"],[data-part="3"]) {background-size:340% auto;background-position-y:86%}
+#scene .yl-photo[data-shade="Espresso"][data-part="3"] {background-position-x:29%}
+#scene .yl-photo[data-shade="Ivory"][data-part="2"] {background-position-x:71%}
+#scene .yl-look figcaption,#scene .yl-look .decision-note {font:400 14px/18px var(--yl-font);font-variant:small-caps;color:black;background:white;border:0;margin:0;padding:6px 0}
+#scene .yl-look .decision-note {display:block;border-top:1px solid #000}
+#scene .yl-look button,#brief.ysl-notes button {display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:0;box-shadow:none;cursor:pointer;max-width:100%;min-height:44px;padding:10px 0;margin:0;background:white;color:black;font:400 14px/16px Helvetica,Arial,sans-serif;font-variant:small-caps;text-decoration:underline;text-underline-offset:4px}
+#scene .yl-look :is(h2,h3,p,.yl-field,.yl-current) {font:400 12px/16px var(--yl-font);text-transform:uppercase;letter-spacing:0;color:black;margin:0}
+#scene .yl-look h2 {font-weight:700;margin:16px 0 8px}
+#scene .yl-look .yl-select {max-width:360px;width:100%;margin:auto}
+#scene .yl-look .yl-field {margin-top:32px;border-bottom:1px solid #000;padding-bottom:8px}
+#scene .yl-look .yl-row {justify-content:flex-start;margin-top:8px}
+#scene .yl-look .yl-row button {border:1px solid transparent;min-width:44px;padding:8px;font-size:12px;text-transform:uppercase;text-decoration:none;gap:8px}
+#scene .yl-look [data-finish] i {width:22px;height:22px;border:1px solid #999;background:#3a251b}
+#scene .yl-look [data-finish="Ivory"] i {background:#f0e8d7}
+#scene .yl-look button[aria-pressed=true] {background:white;border-color:black;color:black}
+#scene .yl-look .yl-current {margin:24px 0 12px}
+#scene .yl-look .yl-black,#brief.ysl-notes button {width:100%;min-height:48px;padding:10px 20px;background:black;color:white;text-decoration:none}
+#scene .yl-look dialog,#brief.ysl-notes {padding:16px 24px;margin:auto;border:0;border-radius:0;width:min(94vw,480px);max-height:96dvh;color:black;background:white;font:400 13px/1.45 Helvetica,Arial,sans-serif}
+#scene .yl-look dialog {width:min(96vw,calc(96dvh - 104px),940px);min-width:min(94vw,320px)}
+#scene .yl-look dialog::backdrop,#brief.ysl-notes::backdrop {background:#0009}
+#scene .yl-look dialog .yl-row {justify-content:center;gap:2px}
+#scene .yl-look dialog .yl-row button {padding:6px;flex:1}
+#scene .yl-look button:enabled:hover {text-decoration:underline;text-underline-offset:4px}
+#scene .yl-look button:active,#brief.ysl-notes button:active {opacity:.65}
+#scene .yl-look button:focus-visible,#brief.ysl-notes button:focus-visible {outline:2px solid black;outline-offset:3px}
+#scene .yl-look button[aria-busy] {color:#595959;cursor:progress}
+#scene .yl-look .yl-message:not(:empty) {border-left:2px solid black;padding:8px;margin-bottom:12px}
+@container (max-width:950px) {
+  #scene .yl-page {gap:32px}
+}
+@container (max-width:740px) {
+  #scene .yl-page {grid-template-columns:1fr;max-width:540px;gap:24px;padding:8px 0 40px}
+  #scene .yl-look .yl-select {max-width:none}
+  #scene .yl-look .brandbar strong {font-size:21px}
+  #scene .yl-look .brandbar {min-height:64px;padding-block:8px}
+  #scene .yl-look .yl-field {margin-top:16px}
+  #scene .yl-look dialog {padding:8px 12px}
+  #scene .yl-look .yl-row {gap:4px}
+  #scene .yl-look dialog .yl-row button {padding:4px;font-size:11px}
+}

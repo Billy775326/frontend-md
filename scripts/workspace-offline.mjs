@@ -4,6 +4,7 @@ import { chromium } from 'playwright'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['ysl', {render:'atelierLook', bind:'bindAtelierLook', title:'Look 08 · Saint Laurent', back:'Back to collection'}],
   ['nike', {render:'tempoRunner', bind:'bindTempoRunner', title:'Tempo 03 · Nike', back:'Back to shoes'}],
   ['mydealz', {render:'marketOffer', bind:'bindMarketOffer', title:'Studio Mini deal · mydealz', back:'Back to offer'}],
   ['meta', {render:'studioDock', bind:'bindStudioDock', title:'Studio charging dock · Meta', back:'Back to dock'}],

@@ -46,20 +46,20 @@ demo(
   },
 )
 
-demo('ysl', 'Atelier / Look 08', 'Inspect weave', 'Linen detail', (s) =>
-  cols(
-    '<div style="min-height:215px;background:repeating-linear-gradient(' +
-      (s ? 45 : 80) +
-      'deg,#32302f 0 4px,#76695f 5px ' +
-      (s ? 14 : 6) +
-      'px)"></div>',
-    inset(
-      label('COLLECTION 08'),
-      heading(s ? 'Linen detail' : 'Tailored jacket'),
-      row(tag('Espresso'), tag('Size 40')),
-      flip(s, 'Inspect weave', 'Back to jacket'),
-    ),
-  ),
+demo(
+  'ysl',
+  'Atelier / Look 08',
+  'Inspect weave',
+  'Linen detail',
+  (step, ux) => {
+    if (ux) return ''
+    // Keep both editions on the same garment and fabric photographs.
+
+    return atelierLook(
+      state,
+      null,
+    )
+  },
 )
 
 demo('shopify', 'Storefront themes', 'Try Studio', 'Unpublished draft', (s) =>

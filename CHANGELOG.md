@@ -4,6 +4,8 @@
 
 ### Added
 
+- Save the Saint Laurent fitting choice independently of the current swatch and size. Inspect the weave, seam and button without obscuring the garment.
+
 - Keep the selected shoe size across Nike color changes, inspect the matching photo and recheck stock before adding a pair to the local bag.
 
 - Separate community votes from current stock and code validity in the mydealz example. Replay a late expiry without losing saved status or discussion.
