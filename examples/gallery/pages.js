@@ -928,7 +928,7 @@ page('spacex', 'read', 8,
   "Flight plan",
   "Destination · A polar orbit for an observation payload.",
   "Window · All launch times use UTC.",
-  "Coverage · Recorded video remains paused in this example.",
+  "Coverage · The June 12 rehearsal is independent of the launch schedule.",
 )
 page('spotify', 'studio', 11,
   "Library / Queue",

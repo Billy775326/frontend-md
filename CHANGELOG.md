@@ -4,6 +4,8 @@
 
 ### Added
 
+- Track a fictional SpaceX mission across UTC and Beijing dates and keep reminders independent of a silent offline replay.
+
 - Compare fictional PlayStation editions by playable content, block incompatible choices and restore the previous console and edition.
 
 - Save coastal Pinterest pins to independent boards, recover a failed save and return from an image preview after the columns reflow.

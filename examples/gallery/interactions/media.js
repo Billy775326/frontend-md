@@ -144,8 +144,8 @@ adapt(
   'Add Beijing time',
   'UTC only',
   '22:00',
-  (step, active, control, base) =>
-    stack(base, row(control, active && tag('June 14 · ' + (step ? '22:30' : '22:00') + ' Beijing · UTC+08'))),
+  () =>
+    polarWindow(state, interactions.get('spacex')),
 )
 
 adapt(

@@ -1,0 +1,54 @@
+#scene .work.polar-mission,#scene[data-kind][data-mode] .work.polar-mission {
+  --polar-type:"D-DIN","Arial Narrow",Arial,Verdana,sans-serif;
+  background:black;color:white;display:block;text-align:left;margin:0;padding:0;width:100%;max-width:none;
+  font:400 16px/1.45 var(--polar-type);overflow-wrap:anywhere
+}
+#scene .polar-mission * {min-width:0;box-sizing:border-box}
+#scene .polar-mission :is(.brandbar,.polar-heading,.polar-current,.polar-history,.polar-events,.decision-note) {display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;justify-content:space-between}
+#scene .polar-hero {display:flex;flex-direction:column;justify-content:space-between;background:#000 url("spacex-polar.webp") center 60%/cover;min-height:39cqi}
+#scene .polar-mission .brandbar {margin:0;padding:18px 6%;justify-content:start;background:transparent;border:0;color:white;font:700 14px/1.15 var(--polar-type);letter-spacing:.06em;text-transform:uppercase}
+#scene .polar-mission .brandbar:before {display:none}
+#scene .polar-mission .brandbar strong {font:italic 700 25px/1.1 var(--polar-type);letter-spacing:.04em}
+#scene .polar-mission .brandbar button {margin-left:auto;background:#0006}
+#scene .polar-title {margin:8% 6%}
+#scene .polar-title span,#scene .polar-events>span {font:600 14px/1.3 var(--polar-type);letter-spacing:.06em;text-transform:uppercase}
+#scene .polar-mission h2 {font:700 clamp(40px,6.3cqi,88px)/.95 var(--polar-type);letter-spacing:.02em;color:white;text-transform:uppercase;margin:12px 0 0}
+#scene .polar-mission h3 {font:700 clamp(26px,3cqi,44px)/1.05 var(--polar-type);letter-spacing:.02em;color:white;text-transform:uppercase;margin:0}
+#scene .polar-mission p {font:400 16px/1.45 var(--polar-type);color:#d7d7da;margin:8px 0 0}
+#scene .polar-mission button,#brief.spacex-notes button {font:700 13px/1.35 "D-DIN",Arial,sans-serif;letter-spacing:.05em;padding:12px 20px;min-height:46px;max-width:100%;border:1px solid #fff;border-radius:99px;cursor:pointer;box-shadow:none;margin:0;background:transparent;color:white;-webkit-tap-highlight-color:transparent}
+#scene .polar-mission .polar-window {padding:36px 6%}
+#scene .polar-current {padding:24px 0;border-bottom:1px solid #3a3a3f}
+#scene .polar-current strong {text-transform:uppercase;font-size:18px}
+#scene .polar-current :is(time,span) {font-size:clamp(19px,2cqi,32px);font-variant-numeric:tabular-nums}
+#scene .polar-mission .decision-note {color:#fff;font:400 16px/1.4 var(--polar-type);border:0;border-bottom:1px solid #3a3a3f;padding:20px 0;border-radius:0;background:none;margin:0;justify-content:start;gap:12px 16px}
+#scene .polar-mission .decision-note div {margin-right:auto}
+#scene .polar-mission .decision-note time {display:block;font-variant-numeric:tabular-nums}
+#scene .polar-mission .decision-note p {flex-basis:100%;font-size:14px;color:#ccc;margin:0}
+#scene .polar-mission .polar-events {padding-top:20px;gap:10px 16px}
+#scene .polar-events>span {margin-right:auto}
+#scene .polar-mission .polar-history {margin-top:20px;color:#ccc;padding:18px;background:#141414}
+#scene .polar-mission .polar-media {display:grid;grid-template-columns:2fr 3fr;gap:24px;align-items:center;padding:36px 6%;border-top:1px solid #3a3a3f}
+#scene .polar-media video {display:block;width:100%;aspect-ratio:640/224}
+#scene .polar-media button {margin:16px 12px 0 0}
+#scene .polar-media [data-playback] {font-size:15px}
+#scene .polar-mission button[aria-pressed=true],#scene .polar-mission button:enabled:hover,#brief.spacex-notes button:hover {background:white;color:black}
+#scene .polar-mission button:enabled:active,#brief.spacex-notes button:active {background:#ccc;color:#000}
+#scene .polar-mission button:disabled {color:#aaa;border-color:#666;cursor:default}
+#scene .polar-mission button:focus-visible,#brief.spacex-notes button:focus-visible {outline:2px solid #fff;outline-offset:4px}
+#brief.spacex-notes {background:#0a0a0a;border:1px solid #666;color:#fff;width:min(92%,480px);padding:24px;font:400 16px/1.5 Arial,sans-serif}
+#brief.spacex-notes h2 {text-transform:uppercase;margin:0}
+#brief.spacex-notes::backdrop {background:#000b}
+@container (max-width:800px) {
+  #scene .polar-mission .polar-media {grid-template-columns:1fr}
+  #scene .polar-mission .polar-current {align-items:start;flex-direction:column;gap:8px}
+  #scene .polar-mission .polar-events {justify-content:start}
+  #scene .polar-events>span {width:100%}
+}
+@container (max-width:560px) {
+  #scene .polar-mission .brandbar {gap:6px}
+  #scene .polar-mission .brandbar span {display:none}
+  #scene .polar-hero {min-height:340px;background-position:75% 50%}
+  #scene .polar-title {background:#000b;margin:0;padding:16px 6%}
+  #scene .polar-mission :is(.polar-heading,.polar-history,.decision-note,.polar-events) {flex-direction:column;align-items:stretch;gap:12px}
+  #scene .polar-mission .polar-window {padding:26px 6%}
+}

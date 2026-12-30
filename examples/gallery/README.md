@@ -714,6 +714,12 @@ Open `index.html#playstation`. Save Deluxe on the current console. Switch to the
 
 打开 `index.html#playstation`。在当前代主机保存 Deluxe，切到旧主机后比较新增航线。改选 Core，取消核对，再恢复原选择。游戏、主视觉及价格均为本例虚构。
 
+## SpaceX · Mission 08
+
+Open `index.html#spacex`. Pause the silent orbital rehearsal. In UX add Beijing time, save a reminder and delay the fictional launch. Put it on hold and set the new window. Check both dates before updating the local reminder.
+
+打开 `index.html#spacex`。暂停无声轨道预演。UX 版加上北京时间，保存提醒并模拟延期。将发射改为待定，再设置新窗口。核对两个日期后更新本地提醒。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -726,6 +732,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run spacex:check` | Export `dist/spacex_design.html` and `dist/spacex_design_ux.html`. Check delayed and unknown times, midnight rollover, reminder changes and playback isolation. |
 | `npm run playstation:check` | Export `dist/playstation_design.html` and `dist/playstation_design_ux.html`. Check content differences, hardware restrictions, review, replacement and restore. |
 | `npm run pinterest:check` | Export `dist/pinterest_design.html` and `dist/pinterest_design_ux.html`. Check six image previews, board selection, scoped undo, retry and focus after reflow. |
 | `npm run oura:check` | Export `dist/oura_design.html` and `dist/oura_design_ux.html`. Check date selection, missing samples, recorded zeros and weekly averages. |

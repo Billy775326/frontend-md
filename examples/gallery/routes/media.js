@@ -88,7 +88,7 @@ route('spacex', {
   exercise: '显示北京时间，模拟延后半小时，再查看原时间并核对两个时区。',
   steps: [['Add Beijing time'], ['Delay 30 min', '22:30'], ['View original time', '22:00']],
   first: true,
-  render: () => trail('14:00 UTC', '+30 min', '14:30 UTC', 2),
+  render: () => '',
 })
 
 route('spotify', {

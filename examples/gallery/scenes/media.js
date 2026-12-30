@@ -113,15 +113,15 @@ demo(
   },
 )
 
-demo('spacex', 'Mission 08', 'Delay 30 min', '14:30 UTC', (s) =>
-  stack(
-    art('Polar orbit', 4, 'satellite'),
-    row(tag('Video paused'), label('June 14')),
-    row(
-      heading(s ? '14:30 UTC · Delayed' : '14:00 UTC · Scheduled'),
-      flip(s, 'Delay 30 min', 'View original time'),
-    ),
-  ),
+demo(
+  'spacex',
+  'Mission 08',
+  'Delay 30 min',
+  '14:30 UTC',
+  (step, ux) => {
+    if (ux) return ''
+    return polarWindow(state, null)
+  },
 )
 
 demo('spotify', 'Up next', 'Move Echo to next', 'Next · Echo', (s) =>

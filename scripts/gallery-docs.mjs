@@ -133,6 +133,7 @@ const renderers = new Map([
   ['oura', 'activityWeek'],
   ['pinterest', 'coastBoard'],
   ['playstation', 'gliderEditions'],
+  ['spacex', 'polarWindow'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'
