@@ -252,6 +252,6 @@ adapt(
   'Compare growth',
   'Hide growth',
   'North +13',
-  (step, active, control, base) =>
-    inset(base, row(control, active && tag('North +13 · West +4 weekly services'))),
+  () =>
+    sleeperFeature(state, interactions.get('wired')),
 )

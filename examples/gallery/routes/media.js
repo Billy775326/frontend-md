@@ -152,5 +152,5 @@ route('wired', {
   exercise: '打开图三，核对北区增长，再回到引文段落。',
   steps: [['Open exhibit 3'], ['Compare growth', 'North +13'], ['Hide growth'], ['Return to paragraph']],
   first: true,
-  render: () => trail('Feature', 'Section 03', 'Exhibit 3', 2),
+  render: () => '',
 })

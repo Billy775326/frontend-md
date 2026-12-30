@@ -20,13 +20,15 @@ After **Compare growth** look for `North +13`.
 
 ## Transfer and evaluation · 迁移与验证
 
-For a data story keep source units next to the prose. Ask the reader to justify the headline with a value from the exhibit.
+Ask readers to verify which corridor added more trains and continue the sentence after their chosen citation. Count wrong returns separately from errors in the subtraction. A static appendix is enough if the figure is cited only once at the end.
+
+请读者验证哪条线路增加的班次更多，并从所选引文后继续阅读。把返回位置错误和计算错误分别记录。若仅在文末引用一次，静态附录即可。
 
 ## Control choice and limits · 控件与适用边界
 
-[Reading in context · 连续阅读](../../../patterns/layout/reading.md)　Open a figure from its magazine paragraph and return to that reference. When the same plate is cited twice, track the invoking link separately.
+[Reading in context · 连续阅读](../../../patterns/layout/reading.md)　Tie the figure to the invoking citation, including a second mention of the same table. Retain a separate focus target for the enlargement. [Visual states](https://github.com/Billy775326/frontend-md/blob/main/ux/media/wired/DESIGN.md).
 
-放大插图后回到引用段，同图多引时按触发链接返回。
+将图表绑定到实际触发它的引文，同一张表的第二处引用单独定位。放大层保留独立的返回焦点。
 
 ## Design preservation · 视觉保护
 
@@ -43,6 +45,22 @@ Bring the weekly increase into the paragraph. Keep the exhibit reachable for rea
 Place an exhibit link beside the supporting sentence. Provide a data table for keyboard and screen-reader access. Return to the paragraph on dismissal even after text resizing.
 
 **交互取舍**　在原段落核对每周班次增量，展开图表后可对照两条线路的原始年份数据。
+
+## Verify a claim and resume · 核实数字并续读
+
+1. Section controls focus the corresponding heading. Back to sections returns to the first control. Text size applies to the body, the exhibit and its enlargement together.
+2. Either citation opens the same inline exhibit after its own paragraph. Switching citations relocates that single figure. Keep 2024 and 2025 weekly departures available in a table with row and column headers.
+3. Compare growth shows the difference in weekly departures at the citation. Derive it from the same records as the chart. North adds 13 and West adds 4. The figures describe departure frequency, not capacity.
+4. Close the enlargement or press Escape once to return to Enlarge exhibit. Return to paragraph, a second Escape or the active citation closes the inline exhibit and focuses that citation even after reflow.
+
+### 中文操作规则
+
+1. 章节控件聚焦对应标题。返回章节时聚焦首个控件。正文、行内图表和放大层共用字号设置。
+2. 两处引用均在各自段落后打开同一张图。切换引用时移动现有图表。表格用行列标题标出 2024、2025 两年的每周班次。
+3. 在引文旁用绘图的同一组数据计算每周增量。北线增加 13 班，西线增加 4 班。此处衡量发车频次，不能据此推算载客量。
+4. 关闭放大层或按一次 Escape 后聚焦放大入口。返回段落、再按 Escape 或再次点击当前引文均收起行内图。即使字号或宽度改变也回到该引文。
+
+[Example · 示例实现](../../../examples/gallery/wired.js) · [Browser checks · 浏览器验证](../../../tests/wired.mjs)
 
 ## Acceptance
 

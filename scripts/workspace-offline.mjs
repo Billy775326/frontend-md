@@ -6,6 +6,7 @@ import { acquireBrowser, releaseBrowser } from './browser.mjs'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['wired', {render:'sleeperFeature', bind:'bindSleeperFeature', title:'Inside the night train · WIRED', back:'Back to feature'}],
   ['vodafone', {render:'planBalance', bind:'bindPlanBalance', title:'Mobile allowances · Vodafone', back:'Back to allowances'}],
   ['uber', {render:'marketPickup', bind:'bindMarketPickup', title:'Central Station pickup · Uber', back:'Back to pickup'}],
   ['threads', {render:'riversideThread', bind:'bindRiversideThread', title:'Riverside walk · Threads', back:'Back to conversation'}],

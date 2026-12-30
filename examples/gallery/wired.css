@@ -1,0 +1,55 @@
+#scene .work.sleeper-report,#scene[data-kind][data-mode] .work.sleeper-report {
+  --rail:Georgia,"Times New Roman",serif;--rail-text:20px;--rail-data:16px;
+  width:100%;max-width:none;display:block;padding:0 5% 56px;margin:0;background:white;color:black;
+  font:400 16px/1.45 Arial,sans-serif;text-align:left;overflow-wrap:anywhere
+}
+#scene .sleeper-report.magnified {--rail-text:25px!important;--rail-data:20px!important}
+#scene .sleeper-report * {box-sizing:border-box;min-width:0}
+#scene .sleeper-report [hidden] {display:none!important}
+#scene .sleeper-report .brandbar {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0;padding:14px 0;border:0;border-bottom:4px solid black;background:white;color:black;text-transform:none;letter-spacing:0;font:400 16px/1 Arial,sans-serif}
+#scene .sleeper-report .brandbar:before {display:none}
+#scene .sleeper-report .brandbar strong {display:flex;font:700 clamp(18px,3.3cqi,46px)/1 var(--rail)}
+#scene .sleeper-report .brandbar span {display:grid;place-items:center;width:1.04em;height:1.04em}
+#scene .sleeper-report .brandbar span:nth-child(odd) {background:black;color:white}
+#scene .sleeper-report button,#brief.wired-notes button {min-height:44px;max-width:100%;margin:0;cursor:pointer;padding:12px 16px;letter-spacing:.01em;text-transform:none;border:1px solid black;border-radius:0;box-shadow:none;background:white;color:black;font:700 15px/1.3 Arial,sans-serif}
+#scene .sleeper-report :is([data-cite],[data-close],[data-view],[aria-expanded=true],[aria-pressed=true]),#brief.wired-notes button {color:white;background:black}
+#scene .sleeper-report button:hover,#brief.wired-notes button:hover {text-decoration:underline;text-underline-offset:3px}
+#scene .sleeper-report button:active,#brief.wired-notes button:active {background:#125d85;color:white}
+#scene .sleeper-report :focus-visible,#brief.wired-notes button:focus-visible {outline:3px solid #057dbc;outline-offset:3px}
+#scene .rail-cover {max-width:1120px;margin:36px auto 0}
+#scene .rail-meta {font:700 14px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em}
+#scene .rail-cover h2 {font:400 clamp(48px,7.4cqi,108px)/.96 WiredDisplay,"Times New Roman",serif;letter-spacing:-.046em;text-transform:none;color:black;margin:14px 0 18px}
+#scene .rail-cover p {font:400 clamp(19px,2cqi,28px)/1.32 var(--rail);max-width:62ch;color:#1a1a1a;margin:0 0 24px}
+#scene .rail-image {width:100%;aspect-ratio:2.4;background:#061117 url("wired-sleeper.webp") center/cover}
+#scene .rail-story {max-width:670px;margin:26px auto 0}
+#scene .rail-tools {display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-block:1px solid black;padding:12px 0}
+#scene .rail-tools [data-part] {padding-inline:8px;border-color:transparent}
+#scene .rail-tools [data-font] {margin-left:auto}
+#scene .sleeper-report :is(h3,h4) {font:400 34px/1.12 var(--rail);color:black;letter-spacing:-.025em;text-transform:none;margin:40px 0 20px}
+#scene .rail-story p {font:400 var(--rail-text)/1.6 var(--rail);margin:16px 0;color:#1a1a1a}
+#scene .sleeper-report .rail-citation,#scene .sleeper-report .rail-evidence {margin:12px 0}
+#scene .rail-story .decision-note {display:block;background:#f5f5f5;margin:18px 0 0;padding:16px;color:black;border:0;border-left:4px solid black;border-radius:0;font:400 var(--rail-data)/1.6 Arial,sans-serif}
+#scene .rail-figure {border-block:3px solid black;margin:22px 0;padding:24px 0}
+#scene .sleeper-report h4 {margin:0 0 18px}
+#scene .sleeper-report .rail-bars {font:500 var(--rail-data)/1.4 Arial,sans-serif;margin:12px 0 16px}
+#scene .rail-bars div {display:grid;grid-template-columns:4ch 1fr 2ch;align-items:center;gap:8px;margin-top:5px}
+#scene .rail-bars i {display:block;height:14px;background:repeating-linear-gradient(135deg,#555 0 2px,white 2px 4px);border:1px solid black}
+#scene .rail-bars div:last-of-type i {background:black}
+#scene .sleeper-report table {display:table;width:100%;border-collapse:collapse;table-layout:fixed;margin:24px 0 12px;font:400 var(--rail-data)/1.4 Arial,sans-serif;color:black}
+#scene .sleeper-report caption {font-weight:bold;text-align:left;margin-bottom:10px}
+#scene .sleeper-report :is(td,th) {color:black;background:white;font-size:inherit;padding:8px 4px;text-align:right;border:0;border-bottom:1px solid #ccc}
+#scene .sleeper-report th:first-child {text-align:left}
+#scene .sleeper-report small {display:block;color:#424242;font:400 15px/1.4 Arial,sans-serif;margin-bottom:14px}
+#scene .sleeper-report :is(.rail-figure,dialog) button {margin:6px 4px 0 0}
+#scene .sleeper-report dialog,#brief.wired-notes {width:min(94vw,960px);max-height:94dvh;padding:clamp(16px,4vw,48px);border:1px solid black;background:white;color:black;margin:auto;border-radius:0;font:400 16px/1.4 Arial,sans-serif;overscroll-behavior:contain}
+#scene .sleeper-report dialog .rail-bars i {height:24px}
+#brief.wired-notes {width:min(92%,480px)}
+#scene .sleeper-report dialog::backdrop,#brief.wired-notes::backdrop {background:#000b}
+@container (max-width:540px) {
+  #scene .rail-cover {margin-top:24px}
+  #scene .rail-image {aspect-ratio:1.45;background-position:70% center}
+  #scene .sleeper-report button {font-size:14px;padding:10px}
+  #scene .rail-tools {display:grid;grid-template-columns:1fr 1fr}
+  #scene .rail-tools [data-font] {margin:0}
+  #scene .sleeper-report :is(h3,h4) {font-size:28px}
+}

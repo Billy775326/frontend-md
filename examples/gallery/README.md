@@ -756,6 +756,12 @@ At `index.html#vodafone`, open roaming usage for May. Zero usage leaves 5 GB ava
 
 在 `index.html#vodafone` 展开五月漫游明细，零用量对应剩余 5 GB。体验版开启对比，模拟漫游延迟，切至四月再重试五月读数，核对仅受影响的差值暂缺。
 
+## WIRED · Inside the Night Train
+
+At `index.html#wired`, go to **03 Timetable**. Compare weekly departures, then open the exhibit from the western route paragraph. Enlarge it, change the type size and press Escape twice to resume at the second citation.
+
+在 `index.html#wired` 前往 **03 Timetable**，核对每周班次变化，再从西线段落打开图表。放大、调字号后按两次 Escape，检查是否回到第二处引用。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -768,6 +774,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run wired:check` | Export `dist/wired_design.html` and `dist/wired_design_ux.html`. Check both citations, the data table, enlarged reading and focus return. |
 | `npm run vodafone:check` | Export `dist/vodafone_design.html` and `dist/vodafone_design_ux.html`. Check balances, reversed comparisons and missing roaming readings. |
 | `npm run uber:check` | Export `dist/uber_design.html` and `dist/uber_design_ux.html`. Check map pins, text lookup and review cancellation. |
 | `npm run threads:check` | Export `dist/threads_design.html` and `dist/threads_design_ux.html`. Check reply position, draft selection, photo dismissal and unavailable posts. |

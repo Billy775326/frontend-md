@@ -196,20 +196,13 @@ demo(
   },
 )
 
-demo('wired', 'Inside the night train', 'Open exhibit 3', 'Exhibit 3 · Source values', (s) =>
-  inset(
-    label('FEATURE   /   SECTION 03'),
-    lead('Night services grew fastest on the northern corridor.'),
-    flip(s, 'Open exhibit 3', 'Return to paragraph'),
-    s
-      ? note(
-          heading('Exhibit 3 · Source values'),
-          grid([
-            ['Route', '2024', '2025'],
-            ['North', 18, 31],
-            ['West', 22, 26],
-          ]),
-        )
-      : label('Exhibit 3 · Weekly services · 2024–25'),
-  ),
+demo(
+  'wired',
+  'Inside the night train',
+  'Open exhibit 3',
+  'Exhibit 3 · Source values',
+  (step, ux) => {
+    if (ux) return ''
+    return sleeperFeature(state, null)
+  },
 )
