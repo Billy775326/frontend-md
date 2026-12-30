@@ -20,13 +20,15 @@ After **Check coverage** look for `6 of 7` · After **Restore reading** look for
 
 ## Transfer and evaluation · 迁移与验证
 
-For sensor uptime preserve gaps on the time axis. Ask whether Wednesday had a measured value or no sample.
+Ask someone to compare the two Wednesdays. Record whether they call June 3 a low value and whether they exclude May 27 from the denominator. For sensor uptime, retain each expected interval even when the device sends nothing.
+
+请参与者比较两个周三。观察是否把 6 月 3 日说成低值，或把 5 月 27 日排除在分母之外。迁移至传感器在线率时，没有上报的时段也要保留位置。
 
 ## Control choice and limits · 控件与适用边界
 
-[Live updates · 实时变化](../../../patterns/feedback/live.md)　Let the selected date identify the earthy summary and chart point. Missing measurements need a gap and reason even when neighboring days have values.
+[Live updates · 实时变化](../../../patterns/feedback/live.md)　Keep the selected date on the chart while updating its summary. At a weekly scale every day can be a target. For a full year, group by month and provide a separate precise date selector. [Visual states](https://github.com/Billy775326/frontend-md/blob/main/ux/media/oura/DESIGN.md).
 
-日期联动摘要与图点，缺测处断开并说明。
+摘要随图表中的选中日期更新。周视图可逐日点击，全年视图应按月份分组并另设精确选日入口。
 
 ## Design preservation · 视觉保护
 
@@ -43,6 +45,22 @@ Pair the visual week with a count of recorded days. Retain the missing day in th
 Give days full accessible names and announce missing readings in text. Never interpolate missing values into the recorded series. Recompute coverage after sync and retain the selected week.
 
 **交互取舍**　用覆盖天数解释缺测，周三仍占原位置，缺失值不会按零计算。
+
+## Weekly activity · 每周活动
+
+1. Select any day by its column. Announce the full date and minutes or the absence of a reading. Left and Right step through the week. Home and End select Monday and Sunday.
+2. Remove June 3 in the local sync simulation. Keep the selected day and all seven slots. June 3 now has no value. In UX, opening coverage shows 479 minutes across six days, or 79.8 minutes per recorded day.
+3. Switch to the previous week without shifting the selected weekday. The zero on May 27 is recorded. Its week has 441 minutes across seven days, averaging 63.0 minutes. Returning to June preserves the gap.
+4. Restore June 3. Its 84 minutes bring the total to 563 across seven days, averaging 80.4 minutes. An open coverage panel updates without a second request. Closing the panel retains the date.
+
+### 中文操作规则
+
+1. 选择日期柱，播报完整日期及分钟数或缺测状态。左右键逐日切换，Home 和 End 分别选择周一和周日。
+2. 在本地同步模拟中移除 6 月 3 日，保留选中日期和七个位置。当天不再有数值。UX 版展开统计后，479 分钟按六天计算，日均 79.8 分钟。
+3. 回看前一周时保留所选星期。5 月 27 日的零值属于有效记录，全周 441 分钟按七天计算，日均 63.0 分钟。返回六月仍保留缺测。
+4. 恢复 6 月 3 日的 84 分钟，全周为 563 分钟，按七天计算，日均 80.4 分钟。已展开的统计直接更新，关闭后保留日期。
+
+[Example · 示例实现](../../../examples/gallery/oura.js) · [Browser checks · 浏览器验证](../../../tests/oura.mjs)
 
 ## Acceptance
 

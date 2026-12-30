@@ -1,0 +1,58 @@
+#scene .work.oura-week,#scene[data-kind][data-mode] .work.oura-week {
+  --oura-type:"Editorial New",Georgia,serif;--oura-copy:"Neue Haas Grotesk",Arial,sans-serif;
+  background:#f7f1e8;color:#39221e;display:block;max-width:none;width:100%;margin:0;padding:0;
+  font:400 16px/1.45 var(--oura-copy);overflow-wrap:anywhere;text-align:left
+}
+#scene .oura-week * {box-sizing:border-box;min-width:0}
+#scene .oura-week :is(.brandbar,.oura-top,.oura-actions,.oura-sync) {display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;justify-content:space-between}
+#scene .oura-week .brandbar {padding:14px 7%;background:#f7f1e8;border:0;color:#39221e;justify-content:start;font:400 15px/1.25 var(--oura-copy);letter-spacing:0;margin:0}
+#scene .oura-week .brandbar:before {display:none}
+#scene .oura-week .brandbar strong {font:500 24px/1 var(--oura-copy);letter-spacing:.16em}
+#scene .oura-week .brandbar button {margin-left:auto}
+#scene .oura-week .oura-story {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:24px 7% 44px}
+#scene .oura-story span,#scene .oura-top span {font-size:16px;color:#6b443d}
+#scene .oura-week .oura-photo {aspect-ratio:1.65;background:#ced4b8 url("oura-gold.webp") center/cover;border-radius:24px}
+#scene .oura-week h2 {font:400 clamp(50px,7.6cqi,108px)/1.04 var(--oura-type);letter-spacing:-.055em;margin:10px 0 28px;color:#39221e;text-transform:none}
+#scene .oura-week h3 {font:400 clamp(32px,3.2cqi,48px)/1.12 var(--oura-type);letter-spacing:-.035em;margin:0 0 6px;color:#39221e;text-transform:none}
+#scene .oura-week .oura-day h3 {color:#224228;margin-top:4px}
+#scene .oura-week p {font:400 16px/1.45 var(--oura-copy);color:inherit;margin:5px 0 0}
+#scene .oura-week button,#brief.oura-notes button {border:1px solid #6b443d;border-radius:999px;background:transparent;color:#39221e;cursor:pointer;font:500 16px/1.25 Arial,sans-serif;text-transform:none;letter-spacing:0;min-height:44px;max-width:100%;margin:0;padding:11px 20px;box-shadow:none}
+#scene .oura-week .oura-data {background:#fff;padding:38px 7% 28px}
+#scene .oura-week .oura-chart {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:28px 0 20px}
+#scene .oura-week .oura-chart button {border-radius:14px;border:0;display:grid;grid-template-rows:auto 124px auto;gap:9px;padding:12px 0;color:#39221e;font-size:15px;font-variant-numeric:tabular-nums;justify-items:center}
+#scene .oura-week .oura-chart button[aria-pressed=true] {background:#f7f1e8;color:#39221e;font-weight:700;box-shadow:inset 0 0 0 1px #6b443d}
+#scene .oura-track {width:min(42%,48px);display:flex;align-items:flex-end;background:#f7f1e8;border-radius:40px}
+#scene .oura-chart [aria-pressed=true] .oura-track {background:white}
+#scene .oura-track i {width:100%;display:block;border-radius:40px}
+#scene .oura-track .oura-fill {background:#5c6f5d;min-height:3px}
+#scene .oura-chart [aria-pressed=true] .oura-fill {background:#6b443d}
+#scene .oura-track .oura-gap {height:100%;border:1px dashed #6b443d;background:transparent}
+#scene .oura-week .oura-actions {border-top:1px solid #e1dcd3;padding:22px 0}
+#scene .oura-week .oura-actions div {flex:1 1 280px}
+#scene .oura-week [data-alternate],#brief.oura-notes button {background:#2a72de;border-color:transparent;color:#fff;font-weight:700}
+#scene .oura-week [data-alternate][aria-expanded=true] {background:#224228}
+#scene .oura-week .decision-note {display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:22px 5%;background:#ced4b8;color:#224228;border:0;border-radius:20px;margin:0 0 20px;font:400 16px/1.4 var(--oura-copy)}
+#scene .oura-week .decision-note[hidden],#scene .oura-selection {display:none}
+#scene .oura-week .decision-note strong {display:block;font:400 clamp(28px,3.3cqi,44px)/1.25 var(--oura-type)}
+#scene .oura-week .decision-note p {grid-column:1/-1;margin:0}
+#scene .oura-week .oura-sync {border-top:1px solid #e1dcd3;padding-top:18px;color:#6b443d;font-size:15px}
+#scene .oura-week button:hover,#brief.oura-notes button:hover {text-decoration:underline;text-underline-offset:4px}
+#scene .oura-week button:enabled:active,#brief.oura-notes button:active {background:#39221e;color:white}
+#scene .oura-week button:focus-visible,#brief.oura-notes button:focus-visible {outline:3px solid #224228;outline-offset:2px}
+#brief.oura-notes {width:min(92%,480px);padding:28px;background:#f7f1e8;border:0;border-radius:24px;color:#39221e;font:400 16px/1.4 Arial,sans-serif}
+#brief.oura-notes h2 {font:400 36px/1.1 Georgia,serif;margin:0}
+#brief.oura-notes::backdrop {background:#39221e88}
+@container (max-width:760px) {
+  #scene .oura-week .oura-story {grid-template-columns:1fr;gap:22px;padding:18px 6% 24px}
+  #scene .oura-week .oura-photo {width:100%;aspect-ratio:2.1;max-width:440px;justify-self:center}
+  #scene .oura-week .oura-data {padding:28px 5%}
+  #scene .oura-week h2 {margin:8px 0 20px}
+  #scene .oura-week .oura-selection {display:block;font-weight:600;margin:0 0 16px}
+}
+@container (max-width:500px) {
+  #scene .oura-week .brandbar span {display:none}
+  #scene .oura-week .oura-chart {gap:1px;margin:22px -2% 16px}
+  #scene .oura-week .oura-chart button {font-size:13px;grid-template-rows:auto 90px auto}
+  #scene .oura-week .decision-note {grid-template-columns:1fr;gap:12px}
+  #scene .oura-week :is(.oura-actions,.oura-sync) button {width:100%}
+}

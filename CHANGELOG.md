@@ -4,6 +4,8 @@
 
 ### Added
 
+- Review two Oura activity weeks offline and distinguish missing data from recorded zeros in the chart and average.
+
 - Compare NVIDIA workstation examples at either resolution and pause the frame-rate gap when presets differ or a run is missing.
 
 - Compare IBM monitoring runs offline, simulate a failed refresh and recover the same filtered task and rename draft.

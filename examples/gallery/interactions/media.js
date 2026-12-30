@@ -99,17 +99,17 @@ adapt(
   'Check coverage',
   'Close coverage',
   '7 of 7 days',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        stat(
-          'Coverage · Recorded days',
-          step ? '6 of 7 days · Wednesday excluded' : '7 of 7 days',
-          step ? 86 : 100,
-        ),
-    ),
+  (step, alternate, control, visit) => {
+    const { action, undo } = interactions.get('oura')
+    // The coverage panel describes the same dates as the day selector.
+    return activityWeek(
+      {
+        ...visit,
+        alternate,
+      },
+      { action, undo },
+    )
+  },
 )
 
 adapt(

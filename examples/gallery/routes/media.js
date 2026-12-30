@@ -56,7 +56,7 @@ route('oura', {
   goal: 'A wearer reviewing a week wants to tell a missing recording from a measured low point.',
   exercise: '移除周三记录，查覆盖天数，恢复后检查空缺已填。',
   steps: [['Remove Wednesday'], ['Check coverage', '6 of 7'], ['Restore reading', '7 of 7']],
-  render: () => measure('Recorded days', 6, 7, 'Wednesday has no sample'),
+  render: () => '',
 })
 
 route('pinterest', {

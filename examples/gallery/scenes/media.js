@@ -67,26 +67,26 @@ demo(
   },
 )
 
-demo('oura', 'Your week', 'Remove Wednesday', 'Wednesday missing', (s) =>
-  stack(
-    lead(s ? 'Six readings recorded' : 'Seven readings recorded'),
-    '<div style="display:flex;align-items:end;gap:4%;height:150px">' +
-      [70, 98, 84, 66, 92, 81, 72]
-        .map(
-          (n, i) =>
-            '<div style="flex:1;text-align:center"><div style="background:var(--accent);height:' +
-            (s && i === 2 ? 0 : n) +
-            'px;border-radius:9px"></div>' +
-            ['M', 'T', 'W', 'T', 'F', 'S', 'S'][i] +
-            '</div>',
-        )
-        .join('') +
-      '</div>',
-    row(
-      flip(s, 'Remove Wednesday', 'Restore reading'),
-      label(s ? 'Wednesday missing · No reading' : 'Daily readings'),
-    ),
-  ),
+demo(
+  'oura',
+  'Your week',
+  'Remove Wednesday',
+  'Wednesday missing',
+  (step, ux) => {
+    // Keep the selected week and day independent of the gallery step.
+    // A missing Wednesday belongs to its week even after navigation.
+    const visit = {
+      step,
+      ux,
+      flow: state.flow,
+    }
+    if (ux) return visit
+
+    return activityWeek(
+      visit,
+      null,
+    )
+  },
 )
 
 demo('pinterest', 'Weekend inspiration', 'Save to Travel', 'Saved to Travel', (s) =>

@@ -696,6 +696,12 @@ Open `index.html#nvidia`. In UX calculate the gap, choose **Compare 4K**, then *
 
 打开 `index.html#nvidia`。在 UX 版计算差值，依次选择 **Compare 4K** 和 **Use 4K for both**。尝试 Ultra 画质，检查缺少记录时如何处理差值。
 
+## Oura · Review a missing day
+
+Open `index.html#oura`. Remove Wednesday and check coverage. Compare June 3 with May 27, then return and restore the sample. The ring image was generated for this example. Activity minutes are fictional.
+
+打开 `index.html#oura`。移除周三并核对覆盖天数。比较 6 月 3 日与 5 月 27 日，再返回恢复记录。戒指图片为本例生成，活动分钟数为模拟数据。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -708,6 +714,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run oura:check` | Export `dist/oura_design.html` and `dist/oura_design_ux.html`. Check date selection, missing samples, recorded zeros and weekly averages. |
 | `npm run nvidia:check` | Export `dist/nvidia_design.html` and `dist/nvidia_design_ux.html`. Check the shared scale, mismatched conditions, missing samples and gap recovery. |
 | `npm run ibm:check` | Export `dist/ibm_design.html` and `dist/ibm_design_ux.html`. Check count switching, stale snapshots and rename recovery. |
 | `npm run hp:check` | Export `dist/hp_design.html` and `dist/hp_design_ux.html`. Check model lookup, unsupported systems and the contents of exported lists. |

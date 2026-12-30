@@ -16,6 +16,7 @@
     "linear:check": "node scripts/check-pages.mjs --pair linear.app",
     "apple:check": "node scripts/check-pages.mjs --pair apple",
     "ibm:check": "node scripts/check-pages.mjs --pair ibm",
+    "oura:check": "node scripts/check-pages.mjs --pair oura",
     "nvidia:check": "node scripts/check-pages.mjs --pair nvidia",
     "hp:check": "node scripts/check-pages.mjs --pair hp",
     "ghost:check": "node scripts/check-pages.mjs --pair ghost",
