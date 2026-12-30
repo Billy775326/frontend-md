@@ -726,6 +726,12 @@ Open `index.html#spotify`. Play Orbit, move Echo to next and undo. In UX add the
 
 打开 `index.html#spotify`。播放 Orbit，将 Echo 提到下一首并撤销。在 UX 版追加副本，模拟一次移动失败后再切歌。三个试听片段来自用 Sound 生成的一段原创器乐音频。曲名和起播位置为模拟数据。
 
+## Suno · Night train
+
+Open `index.html#suno`. Switch at 00:38 to the 24-second cut. Compare the opening in UX and restore the previous cue. The full instrumental was generated with Sound and edited locally. The example makes no generation requests.
+
+打开 `index.html#suno`。从 00:38 切到 24 秒短版，在 UX 版从头试听再恢复原位置。器乐原稿由 Sound 生成，短版在本地剪辑。示例不会发起生成请求。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -738,6 +744,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run suno:check` | Export `dist/suno_design.html` and `dist/suno_design_ux.html`. Check one shared player, seeking, shorter edits, temporary auditions and load recovery. |
 | `npm run spotify:check` | Export `dist/spotify_design.html` and `dist/spotify_design_ux.html`. Check actual playback, duplicate entries, failed reorders and automatic advance. |
 | `npm run spacex:check` | Export `dist/spacex_design.html` and `dist/spacex_design_ux.html`. Check delayed and unknown times, midnight rollover, reminder changes and playback isolation. |
 | `npm run playstation:check` | Export `dist/playstation_design.html` and `dist/playstation_design_ux.html`. Check content differences, hardware restrictions, review, replacement and restore. |

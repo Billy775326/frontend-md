@@ -944,7 +944,7 @@ page('suno', 'studio', 3,
   "Recording notes",
   "Take A · Full-length draft with a long outro.",
   "Take B · A shorter edit of the same arrangement.",
-  "Playback · The example simulates the position of the playhead.",
+  "Playback · One audio player switches between the two offline takes.",
 )
 page('theverge', 'read', 15,
   "Magazine / Technology",

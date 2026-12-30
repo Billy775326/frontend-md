@@ -104,7 +104,7 @@ route('suno', {
   goal: 'A songwriter switching takes needs a valid time inside the shorter recording.',
   exercise: '切到短版本，核对播放头截断位置，从头试听，再恢复进度。',
   steps: [['Take B'], ['Audition from start', '00:00 / 00:24'], ['Restore playhead', 'Clamped']],
-  render: (state) => measure('Take B', state.alternate ? 0 : 24, 24, 'seconds'),
+  render: () => '',
 })
 
 route('theverge', {

@@ -173,18 +173,18 @@ adapt(
   'Audition from start',
   'Restore playhead',
   '00:00 / 01:00',
-  (step, active, control, base) =>
-    stack(
-      control,
-      active
-        ? stack(
-            tabs(step, 'Take A', 'Take B'),
-            heading('Night train · Instrumental'),
-            wave(step + 3, 0),
-            label(step ? '00:00 / 00:24' : '00:00 / 01:00'),
-          )
-        : base,
-    ),
+  () => {
+    // Both takes share a transport and a listening position.
+    // The temporary audition keeps its own return point.
+    // A shorter take may clamp the displayed time without
+    // changing the original position saved for the long take.
+    const labels = interactions.get('suno')
+
+    return nightTakes(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

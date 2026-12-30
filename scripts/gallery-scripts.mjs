@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs'
 import { inlinePolarReplay } from './spacex-assets.mjs'
 import { inlineLakeProofs } from './midjourney-assets.mjs'
 
-function inlineEveningMix(source) {
-  return source.replace(/spotify-(orbit|iris|echo)\.mp3/g, file => {
+function inlineAudio(source) {
+  return source.replace(/(?:spotify-(?:orbit|iris|echo)|suno-(?:full|short))\.mp3/g, file => {
     const asset = new URL('../examples/gallery/' + file, import.meta.url)
     return 'data:audio/mpeg;base64,' + readFileSync(asset).toString('base64')
   })
@@ -12,7 +12,8 @@ function inlineEveningMix(source) {
 const scriptAssets = new Map([
   ['midjourney.js', inlineLakeProofs],
   ['spacex.js', inlinePolarReplay],
-  ['spotify.js', inlineEveningMix],
+  ['spotify.js', inlineAudio],
+  ['suno.js', inlineAudio],
 ])
 
 export function inlineGalleryScript(path, source) {

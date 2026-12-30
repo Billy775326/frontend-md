@@ -135,6 +135,7 @@ const renderers = new Map([
   ['playstation', 'gliderEditions'],
   ['spacex', 'polarWindow'],
   ['spotify', 'eveningMix'],
+  ['suno', 'nightTakes'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

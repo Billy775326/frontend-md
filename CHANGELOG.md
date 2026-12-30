@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare two Suno edits with playable local audio, a waveform for each recording and a restorable listening position.
+
 - Reorder the Spotify example while an offline audio preview plays, move duplicate entries independently and undo without restarting playback.
 
 - Track a fictional SpaceX mission across UTC and Beijing dates and keep reminders independent of a silent offline replay.

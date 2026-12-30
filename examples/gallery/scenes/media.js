@@ -136,15 +136,15 @@ demo(
   },
 )
 
-demo('suno', 'Alternate takes', 'Take B', 'Clamped to 00:24', (s) =>
-  stack(
-    row(tabs(s, 'Take A', 'Take B'), label('Night train · Instrumental')),
-    box(
-      wave(s + 3, s ? 100 : 63),
-      heading(s ? 'Clamped to 00:24' : '00:38 / 01:00'),
-      s ? 'Take A stopped · Take B ended' : 'Take A playing · Simulated audio',
-    ),
-  ),
+demo(
+  'suno',
+  'Alternate takes',
+  'Take B',
+  'Clamped to 00:24',
+  (step, ux) => {
+    if (ux) return ''
+    return nightTakes(state, null)
+  },
 )
 
 demo('theverge', 'The signal', 'Refresh lead', 'New lead', (s) =>
