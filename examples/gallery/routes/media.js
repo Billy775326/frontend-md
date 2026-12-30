@@ -13,7 +13,7 @@ route('aljazeera', {
   exercise: '标记十点半消息，载入三条更新，找回标记并收起新增内容。',
   steps: [['Mark 10:30'], ['Show 3 updates', 'Marked · 10:30'], ['Hide new entries', 'Marked']],
   first: true,
-  render: () => trail('10:33', '10:38', '10:45', 2),
+  render: () => '',
 })
 
 route('dji', {

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Read the Al Jazeera rail coverage example without losing the earlier dispatch when live updates arrive. Reopen received entries during a simulated interruption.
+
 - Follow a 1win exhibition fixture through a score reorder, delayed report and simulated feed interruption.
 
 - Customize a Starbucks iced latte, keep size and ice across pickup changes, and compare replacement totals before confirming a milk change.

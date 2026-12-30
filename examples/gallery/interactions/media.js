@@ -22,8 +22,8 @@ adapt(
   'Mark 10:30',
   'Remove marker',
   'Marked · 10:30',
-  (step, active, control, base) =>
-    inset(control, active ? base.replace('Reading · 10:30', 'Marked · 10:30') : base),
+  () =>
+    railCoverage(state, interactions.get('aljazeera')),
 )
 
 adapt(

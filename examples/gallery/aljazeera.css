@@ -1,0 +1,67 @@
+#scene .work.dispatch-blog,#scene[data-kind][data-mode] .work.dispatch-blog {
+  --dispatch-type:Roboto,Arial,sans-serif;background:white;color:#000;display:block;
+  width:100%;max-width:none;margin:0;padding:0;text-align:left;font:400 17px/1.55 var(--dispatch-type);overflow-anchor:none;overflow-wrap:anywhere
+}
+#scene .dispatch-blog * {box-sizing:border-box;min-width:0}
+#scene .dispatch-blog :is(.brandbar,.dispatch-meta,.dispatch-feed,.dispatch-tools,.dispatch-correction,.dispatch-kicker) {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#scene .dispatch-blog .brandbar {margin:0;padding:0 6%;justify-content:start;gap:24px;background:#fff;color:black;border:0;border-bottom:1px solid #d8d8d8;font:700 16px/1.3 var(--dispatch-type);letter-spacing:0}
+#scene .dispatch-blog .brandbar:before {display:none}
+#scene .dispatch-blog .brandbar strong {color:#131313;background:#fa9000;display:grid;align-items:center;align-self:stretch;min-height:70px;font:700 26px/1 Georgia,serif;letter-spacing:-1.5px;padding:12px 16px;margin:0}
+#scene .dispatch-blog .brandbar button {margin:8px 0 8px auto}
+#scene .dispatch-page {width:88%;max-width:1100px;margin:auto;padding:34px 0 56px}
+#scene .dispatch-kicker {font:700 15px/1.25 var(--dispatch-type);text-transform:uppercase;letter-spacing:.5px}
+#scene .dispatch-kicker b {color:#c31833}
+#scene .dispatch-kicker b:before {content:"";display:inline-block;background:#c31833;width:10px;height:10px;margin-right:7px;border-radius:50%}
+#scene .dispatch-blog h2 {font:700 clamp(32px,3.5cqi,44px)/1.12 var(--dispatch-type);letter-spacing:-.9px;color:black;margin:14px 0;max-width:34ch}
+#scene .dispatch-blog h3 {font:700 25px/1.22 var(--dispatch-type);letter-spacing:-.45px;color:black;text-transform:none;margin:8px 0}
+#scene .dispatch-blog p {font:400 18px/1.55 var(--dispatch-type);color:#272727;margin:8px 0 16px}
+#scene .dispatch-lead p {font-size:21px;line-height:1.35}
+#scene .dispatch-lead small,#scene .dispatch-feed span {font:500 15px/1.4 var(--dispatch-type);color:#595959}
+#scene .dispatch-content {display:grid;grid-template-columns:1.85fr 1fr;gap:5%;margin-top:26px}
+#scene .dispatch-blog .dispatch-feed {padding:12px 0;margin-bottom:10px;gap:8px 14px;border-top:5px solid #fa9000;border-bottom:1px solid #d8d8d8}
+#scene .dispatch-feed strong {font:700 19px/1.3 var(--dispatch-type)}
+#scene .dispatch-blog button,#brief.aljazeera-notes button {background:#000;color:#fff;font:700 15px/1.3 Roboto,Arial,sans-serif;padding:10px 17px;min-height:44px;border-radius:30px;margin:0;border:1px solid black;max-width:100%;cursor:pointer;box-shadow:none}
+#scene .dispatch-blog :is([data-alternate],[data-latest],[data-return]) {background:white;color:black}
+#scene .dispatch-blog [data-alternate][aria-pressed=true] {background:#fff0da;border-color:#995000}
+#scene .dispatch-blog :is([data-feed],[data-correction]) {padding:6px 2px;background:transparent;color:#333;border:0;border-radius:0;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+#scene .dispatch-blog .dispatch-feed button {margin-left:auto}
+#scene .dispatch-blog button:enabled:hover,#brief.aljazeera-notes button:hover {text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#scene .dispatch-blog button:enabled:active,#brief.aljazeera-notes button:active {background:#fa9000;color:black}
+#scene .dispatch-blog button:disabled {background:#ddd;color:#595959;border-color:transparent;cursor:default}
+#scene .dispatch-blog :is(button,h3):focus-visible,#brief.aljazeera-notes button:focus-visible {outline:3px solid #075d9a;outline-offset:3px}
+#scene .dispatch-entry {position:relative;padding:14px 0 18px 24px;margin-left:6px;border-left:1px solid #bebebe}
+#scene .dispatch-entry:last-child {padding-bottom:0}
+#scene .dispatch-meta {position:relative;justify-content:space-between;gap:6px;min-height:32px}
+#scene .dispatch-meta:before {content:"";position:absolute;left:-31px;width:12px;height:12px;border-radius:50%;background:#c31833;box-shadow:0 0 0 3px white}
+#scene .dispatch-meta time {font:700 16px/1.2 var(--dispatch-type);color:#b41330;font-variant-numeric:tabular-nums}
+#scene .dispatch-blog .dispatch-tools.decision-note {margin:0 0 18px;padding:12px;gap:10px;background:#f0f0f0;color:#333;border:0;border-radius:0;font:500 15px/1.35 var(--dispatch-type)}
+#scene .dispatch-blog .dispatch-correction {justify-content:space-between;gap:4px 8px;padding:8px 14px;background:#fff6e9;border-left:4px solid #fa9000;font-size:15px}
+#scene .dispatch-blog .dispatch-correction p {font-size:16px;margin:0 0 8px}
+#scene .dispatch-context figure {margin:0}
+#scene .dispatch-photo {width:100%;aspect-ratio:1.5;background:#ddd url("aljazeera-station.webp") center/cover}
+#scene .dispatch-context figcaption {font:400 14px/1.4 var(--dispatch-type);color:#595959;margin:8px 0 26px}
+#scene .dispatch-context figcaption span {font-style:italic}
+#scene .dispatch-context h3 {border-top:2px solid black;padding-top:16px}
+#scene .dispatch-context ul {padding-left:20px;margin:14px 0}
+#scene .dispatch-context li {font:400 17px/1.45 var(--dispatch-type);margin:0 0 16px}
+#brief.aljazeera-notes {border:0;border-top:6px solid #fa9000;font:400 17px/1.5 Roboto,Arial,sans-serif;color:black;background:white}
+#brief.aljazeera-notes::backdrop {background:#0009}
+@container (max-width:800px) {
+  #scene .dispatch-page {width:91%;padding:24px 0}
+  #scene .dispatch-content {grid-template-columns:1fr;gap:24px}
+  #scene .dispatch-blog .brandbar {padding:0 4.5%;gap:12px}
+  #scene .dispatch-blog .brandbar>span {display:none}
+  #scene .dispatch-blog .brandbar strong {font-size:22px;padding:8px 12px;min-height:62px}
+  #scene .dispatch-blog h3 {font-size:22px}
+  #scene .dispatch-blog h2 {font-size:clamp(28px,6.6cqi,38px)}
+  #scene .dispatch-lead p {font-size:19px}
+  #scene .dispatch-entry {padding-left:18px}
+  #scene .dispatch-meta:before {left:-25px}
+  #scene .dispatch-blog .dispatch-feed button {margin:0}
+}
+@container (max-width:420px) {
+  #scene .dispatch-blog button {padding:10px 12px;font-size:14px}
+  #scene .dispatch-blog .dispatch-tools.decision-note {padding:10px;gap:8px}
+  #scene .dispatch-blog .dispatch-meta {gap:6px}
+  #scene .dispatch-meta time {font-size:14px}
+}

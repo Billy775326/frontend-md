@@ -654,6 +654,12 @@ Open `index.html#1win`. Follow pitch 02 and refresh. Check that Park’s equaliz
 
 打开 `index.html#1win`。关注二号场并刷新。旧消息迟到时，Park 的扳平进球仍然有效。模拟断线、重连再返回所有赛程，最后进球的是 Union，选中的仍是 City 所在场次。
 
+## Al Jazeera · Return to a marked dispatch
+
+Open `index.html#aljazeera`. Mark the 10:30 report, expand the platform correction and show three updates. Read the latest arrival and return to the earlier report. Collapse the updates, simulate an interruption and reopen the saved reports.
+
+打开 `index.html#aljazeera`。标记 10:30 报道，展开站台勘误并加载三条更新。跳至最新到站消息，再返回原文。收起新增报道后模拟断线，重新展开已接收的报道。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -666,6 +672,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run aljazeera:check` | Export `dist/aljazeera_design.html` and `dist/aljazeera_design_ux.html`. Check reading position, marker return, corrections and cached updates during a gap. |
 | `npm run 1win:check` | Export `dist/1win_design.html` and `dist/1win_design_ux.html`. Check fixture order, late reports, focus, replay and reconnection. |
 | `npm run starbucks:check` | Export `dist/starbucks_design.html` and `dist/starbucks_design_ux.html`. Check pickup availability, substitution consent, totals, keyboard return and bag removal. |
 | `npm run shopify:check` | Export `dist/shopify_design.html` and `dist/shopify_design_ux.html`. Check measured widths, title wrapping, draft isolation and installation recovery. |

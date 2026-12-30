@@ -20,13 +20,13 @@ After **Show 3 updates** look for `Marked · 10:30` · After **Hide new entries*
 
 ## Transfer and evaluation · 迁移与验证
 
-For live incident notes hold the reader’s anchor until they request fresh items. Count lost positions after insertion.
+Ask readers to name the platform in the correction, read the latest arrival and return to their place. If they need to search the page after loading updates, check the original heading position and the return link. 请读者说出勘误中的站台号，查看最新到站消息后回到原文。若加载后仍需在页面中搜索，应复查原文标题位置和返回入口。
 
 ## Control choice and limits · 控件与适用边界
 
-[Live updates · 实时变化](../../../patterns/feedback/live.md)　Collect arrivals in the orange live strip while the reader is deep in an update. Corrections to that update should appear beside it immediately.
+[Live updates · 实时变化](../../../patterns/feedback/live.md)　Count waiting dispatches beside the earlier entry. Show corrections to that entry immediately. [Visual states](https://github.com/Billy775326/frontend-md/blob/main/ux/media/aljazeera/DESIGN.md).
 
-新增消息在直播条排队，当前消息的勘误就地显示。
+新报道在原文附近显示待加载条数，当前消息的勘误直接在原文下方显示。
 
 ## Design preservation · 视觉保护
 
@@ -43,6 +43,22 @@ Let a reader mark the current bulletin before loading updates. Keep the earlier 
 Queue updates above the active bulletin. When loading them preserve the previous reading anchor. On a connection gap show the last update time and a retry without removing earlier entries.
 
 **交互取舍**　先记住 10:30 的报道，再加载积压消息，仍可在原文旁找到阅读标记。
+
+## Reading through an interruption · 中断后续读
+
+1. Open the local report at 10:30. Show the corrected platform beside the dispatch before the reader requests more news. Expanding the correction reveals which platform was originally reported. Preserve this disclosure while inserting entries.
+2. Load the 10:45, 10:38 and 10:33 entries only on request. In the enhanced edition measure the 10:30 heading before insertion or collapse, restore its viewport position and keep focus on the same control. The reader can load news without adding a marker.
+3. Mark 10:30 adds a return action to the latest dispatch. Read latest focuses its headline. Back to 10:30 returns focus to the original headline. Removing the marker removes the return action but leaves the reports intact.
+4. Before the first load, a simulated interruption blocks retrieval. Preserve the article, marker and last receipt time while retrying. Once received, the three reports remain available during a gap even when collapsed. Do not roll the last receipt time back or duplicate reports on retry. The railway, reports and interruptions are fictional.
+
+### 中文操作规则
+
+1. 初始显示 10:30 报道。站台勘误直接放在对应消息旁，展开可见此前误报的站台。插入新消息时保留勘误展开状态。
+2. 只有主动加载才按倒序插入 10:45、10:38、10:33 三条报道。体验版在插入或收起前测量 10:30 标题的位置，操作后恢复其视口位置和按钮焦点。无需先标记就能加载。
+3. 标记 10:30 后，最新报道出现返回入口。跳到最新时焦点移至最新标题，返回时聚焦原文标题。移除标记只撤去返回入口，保留消息。
+4. 首次接收前模拟中断，暂停加载。重试保留正文、标记和最后接收时间。已接收的三条报道在断线期间仍可重新展开。收起不回拨接收时间，重试不重复插入。线路、报道和中断均为模拟。
+
+[Example · 示例实现](../../../examples/gallery/aljazeera.js) · [Browser checks · 浏览器验证](../../../tests/aljazeera.mjs)
 
 ## Acceptance
 

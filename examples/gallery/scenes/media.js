@@ -13,14 +13,14 @@ demo(
   },
 )
 
-demo('aljazeera', 'New rail line opens', 'Show 3 updates', '10:45', (s) =>
-  stack(
-    row(tag('LIVE'), flip(s, 'Show 3 updates', 'Hide new entries')),
-    s
-      ? quote('10:45 · First passengers arrive', '10:38 · Service begins', '10:33 · Doors open')
-      : label('3 updates waiting'),
-    note(label('Reading · 10:30'), heading('Platform opens to visitors')),
-  ),
+demo('aljazeera',
+  'New rail line opens',
+  'Show 3 updates',
+  '10:45',
+  (step, ux) => {
+    if (ux) return ''
+    return railCoverage(state, null)
+  },
 )
 
 demo('dji', 'Through the lens', 'Coast', '24 mm', (s) =>
