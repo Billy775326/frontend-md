@@ -143,7 +143,7 @@ route('vodafone', {
   goal: 'A subscriber comparing cycles wants to distinguish remaining roaming data from domestic allowance.',
   exercise: '切到五月，查看两期差异，再回四月核对变化方向和单位。',
   steps: [['May cycle'], ['Compare cycles', '+14 GB'], ['April cycle', '−14 GB']],
-  render: () => choice('Allowance after switch', 'Domestic data', '18 GB', 'Roaming', '5 GB'),
+  render: () => '',
 })
 
 route('wired', {

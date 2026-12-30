@@ -750,6 +750,12 @@ At `index.html#uber`, confirm the west gate. In UX, search for **taxi**, select 
 
 在 `index.html#uber` 确认西门。体验版搜索 **taxi**，选择东门并预览说明。取消变更后查看原确认，再次复核并在本地确认替换。
 
+## Vodafone · Mobile usage
+
+At `index.html#vodafone`, open roaming usage for May. Zero usage leaves 5 GB available. In UX, compare months, simulate a roaming delay and switch to April before retrying May. Only the unavailable comparison should be withheld.
+
+在 `index.html#vodafone` 展开五月漫游明细，零用量对应剩余 5 GB。体验版开启对比，模拟漫游延迟，切至四月再重试五月读数，核对仅受影响的差值暂缺。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -762,6 +768,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run vodafone:check` | Export `dist/vodafone_design.html` and `dist/vodafone_design_ux.html`. Check balances, reversed comparisons and missing roaming readings. |
 | `npm run uber:check` | Export `dist/uber_design.html` and `dist/uber_design_ux.html`. Check map pins, text lookup and review cancellation. |
 | `npm run threads:check` | Export `dist/threads_design.html` and `dist/threads_design_ux.html`. Check reply position, draft selection, photo dismissal and unavailable posts. |
 | `npm run theverge:check` | Export `dist/theverge_design.html` and `dist/theverge_design_ux.html`. Check edition changes, independent saves and reader focus. |

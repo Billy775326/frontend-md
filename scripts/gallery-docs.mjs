@@ -139,6 +139,7 @@ const renderers = new Map([
   ['theverge', 'signalEdition'],
   ['threads', 'riversideThread'],
   ['uber', 'marketPickup'],
+  ['vodafone', 'planBalance'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

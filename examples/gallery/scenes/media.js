@@ -184,16 +184,16 @@ demo(
   },
 )
 
-demo('vodafone', 'Plan allowances', 'May cycle', 'Resets June 1', (s) =>
-  stack(
-    tabs(s, 'April cycle', 'May cycle'),
-    cols(
-      box(stat('Data', s ? '18 GB' : '4 GB', s ? 90 : 20)),
-      box(stat('Calls', s ? '88 min' : '40 min', s ? 88 : 40)),
-      box(stat('Roaming', s ? '5 GB' : '1 GB', s ? 100 : 20)),
-    ),
-    label(s ? 'Resets June 1 · All allowances' : 'Resets May 1 · All allowances'),
-  ),
+demo(
+  'vodafone',
+  'Plan allowances',
+  'May cycle',
+  'Resets June 1',
+  (step, ux) => {
+    if (ux) return ''
+
+    return planBalance(state, null)
+  },
 )
 
 demo('wired', 'Inside the night train', 'Open exhibit 3', 'Exhibit 3 · Source values', (s) =>

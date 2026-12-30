@@ -20,13 +20,15 @@ After **Compare cycles** look for `+14 GB` · After **April cycle** look for `�
 
 ## Transfer and evaluation · 迁移与验证
 
-For cloud quotas keep units and renewal dates with each meter. Ask for roaming only and listen for the domestic value.
+For storage and compute plans, ask which metric improved on the same day of each period. Check whether readers mistake a balance increase for extra usage or a delayed report for zero use.
+
+在存储和算力套餐中比较两个周期同一天的指标，观察读者是否把余量增加当成用量增加，或把报告延迟当成零用量。
 
 ## Control choice and limits · 控件与适用边界
 
-[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Keep each allowance beside its own unit and renewal date. Shared family limits need a separate group before individual totals can be read.
+[Aligned comparison · 对齐比较](../../../patterns/tables/comparison.md)　Align each balance with its own baseline and reset date. Compare at the same point in each cycle. Split family pools from individual balances before subtracting. [Visual states](https://github.com/Billy775326/frontend-md/blob/main/ux/media/vodafone/DESIGN.md).
 
-各额度独立标明单位和重置日期，家庭共享额度另列。
+各项余量对应自己的基准和重置日期。按相同周期进度比较，家庭共享池与个人额度分开计算。
 
 ## Design preservation · 视觉保护
 
@@ -43,6 +45,22 @@ Compare cycles as signed changes in each allowance’s own unit. Reverse the sig
 Keep domestic and roaming data separate. On cycle changes replace every allowance and reset date together. A missing reading must show unavailable without decrementing any balance.
 
 **交互取舍**　按各自单位计算与另一周期的差值，切换月份后同步翻转差值方向。
+
+## Read a billing snapshot · 核对账期快照
+
+1. Both snapshots cover days 1–15. Switching month updates remaining amounts, included totals, breakdowns and reset dates together. Retain each open breakdown and focus on the selected month.
+2. Subtract the other month’s remaining balance from the selected month’s balance. Reverse all signs when switching. Keep GB and minutes separate and never add domestic and roaming data.
+3. Zero reported usage leaves the whole allowance available. Simulating a partner delay removes only the affected roaming meter, breakdown numbers and difference. The other month can still show its own verified reading.
+4. Name the delayed month on retry. Recompute the affected values in place without changing the selected month, expanded details or comparison direction. The delay and recovery use local records.
+
+### 中文操作规则
+
+1. 两期快照均覆盖 1 至 15 日。切换月份时一起更新余量、总量、用量明细和重置日，保留展开项，焦点停在选中月份。
+2. 当前月余量减去另一个月余量，切换月份后反转符号。GB 与分钟分别核算，本地和漫游流量不相加。
+3. 已知用量为零时保留全部额度。模拟运营商延迟时只撤下受影响的漫游进度条、明细数字和差值。另一月份仍显示自己的已核实读数。
+4. 重试入口指明延迟月份。原位重算受影响数值，不改变已选月份、明细展开状态和比较方向。延迟与恢复使用本地数据。
+
+[Example · 示例实现](../../../examples/gallery/vodafone.js) · [Browser checks · 浏览器验证](../../../tests/vodafone.mjs)
 
 ## Acceptance
 

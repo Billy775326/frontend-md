@@ -4,6 +4,8 @@
 
 ### Added
 
+- Vodafone compares day-15 balances in their original units and distinguishes a delayed roaming report from zero usage.
+
 - Uber connects a station map to searchable entrances and regenerates the pickup note while keeping the previous confirmation until approval.
 
 - Threads keeps a draft attached to Robin when readers reveal earlier replies, revisit the parent or simulate a removed post.

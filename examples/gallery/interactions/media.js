@@ -233,16 +233,16 @@ adapt(
   'Compare cycles',
   'Single cycle',
   '−14 GB',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        row(
-          tag(step ? 'May minus April' : 'April minus May'),
-          ...['14 GB data', '48 min calls', '4 GB roaming'].map((v) => tag((step ? '+' : '−') + v)),
-        ),
-    ),
+  () => {
+    // Each reading has its own unit, total and refresh state.
+    // Reversing the comparison changes both sides of every row.
+    const labels = interactions.get('vodafone')
+
+    return planBalance(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(
