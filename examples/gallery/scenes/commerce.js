@@ -76,15 +76,6 @@ demo(
   },
 )
 
-demo('starbucks', 'Pickup order', 'Central station', 'Oat drink unavailable', (s) =>
-  stack(
-    tabs(s, 'West end', 'Central station'),
-    cols(
-      box(heading('Iced latte'), row(tag('Grande'), tag('Light ice'), tag('Oat drink'))),
-      note(
-        heading(s ? 'Oat drink unavailable' : 'All choices available'),
-        s ? 'Size and ice retained · Change milk or store.' : 'Ready for pickup review',
-      ),
-    ),
-  ),
+demo('starbucks', 'Pickup order', 'Central station', 'Oat drink unavailable',
+  (step, ux) => ux ? '' : lattePickup(state, null),
 )

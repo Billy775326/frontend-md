@@ -4,6 +4,8 @@
 
 ### Added
 
+- Customize a Starbucks iced latte, keep size and ice across pickup changes, and compare replacement totals before confirming a milk change.
+
 - Run `npm run test:pages -- shopify` or list affected page IDs together. The checks share one Chromium session and can refresh only the selected screenshots with `--capture`.
 
 - Preview Shopify Studio beside a persistent live theme label. Measure title wrapping and recover a saved draft after a simulated install failure.

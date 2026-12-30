@@ -61,6 +61,5 @@ route('starbucks', {
   exercise: '打开饮品摘要，更换到车站门店，核对规格与冰量，返回原店。',
   steps: [['Review drink'], ['Central station', 'Oat drink unavailable'], ['West end', 'West end · Grande']],
   first: true,
-  render: () =>
-    checklist('Before choosing a substitute', 'Keep Grande', 'Keep light ice', 'Confirm milk with customer'),
+  render: () => '',
 })

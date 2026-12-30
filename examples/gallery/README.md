@@ -642,6 +642,12 @@ Open `index.html#shopify`. Try Studio, edit the sample title and switch to phone
 
 打开 `index.html#shopify`。试装 Studio，编辑示例标题并切换到手机预览。同宽对照线上 Canvas，离开预览后模拟安装失败并重试，核对 Studio 保留草稿、Canvas 保留原名。
 
+## Starbucks · Keep the drink when changing stores
+
+Open `index.html#starbucks`. Change to Venti with extra ice. Choose Central station, compare the two milk totals and cancel. Keep oat at West end or confirm soy at Central station. Check the $5.95 soy total before adding the drink to the local bag.
+
+打开 `index.html#starbucks`。改为超大杯加冰，切到车站店，比较两种替代奶的总价后取消。可回原店保留燕麦奶，也可在车站店确认豆奶，核对 5.95 美元后加入本地购物袋。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -654,6 +660,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run starbucks:check` | Export `dist/starbucks_design.html` and `dist/starbucks_design_ux.html`. Check pickup availability, substitution consent, totals, keyboard return and bag removal. |
 | `npm run shopify:check` | Export `dist/shopify_design.html` and `dist/shopify_design_ux.html`. Check measured widths, title wrapping, draft isolation and installation recovery. |
 | `npm run ysl:check` | Export `dist/ysl_design.html` and `dist/ysl_design_ux.html`. Check saved and current choices, four image views, focus, scroll return and preview failure recovery. |
 | `npm run nike:check` | Export `dist/nike_design.html` and `dist/nike_design_ux.html`. Check size and finish pairs, detail crops, guide selection, sellout recovery and bag removal. |

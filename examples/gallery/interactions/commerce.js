@@ -94,16 +94,16 @@ adapt(
   'Review drink',
   'Edit drink',
   'West end · Grande',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active &&
-        note(
-          heading((step ? 'Central station' : 'West end') + ' · Grande'),
-          row(tag('Light ice'), step ? 'Choose another store for oat drink' : 'Oat drink · Available'),
-        ),
-    ),
+  () => {
+    // Keep the original milk choice while the customer compares
+    // alternatives. Only an explicit choice updates the ticket.
+    // Store changes never replace the selected cup or ice.
+    const labels = interactions.get('starbucks')
+    return lattePickup(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(
