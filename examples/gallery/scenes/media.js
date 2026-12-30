@@ -161,15 +161,15 @@ demo(
   },
 )
 
-demo('threads', 'Conversation', 'Show earlier replies', 'Nora replied', (s) =>
-  inset(
-    heading('Eli · How did the walk go?'),
-    flip(s, 'Show earlier replies', 'Hide earlier replies'),
-    s
-      ? quote('Nora replied · Took the east path.', 'Lee replied · Perfect weather.')
-      : label('2 replies hidden'),
-    note(label('Selected · Robin replying to Eli'), 'The bridge was finally open.'),
-  ),
+demo(
+  'threads',
+  'Conversation',
+  'Show earlier replies',
+  'Nora replied',
+  (step, ux) => {
+    if (ux) return ''
+    return riversideThread(state, null)
+  },
 )
 
 demo('uber', 'Confirm pickup', 'East entrance', 'Gate E', (s) =>

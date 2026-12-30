@@ -738,6 +738,12 @@ At `index.html#theverge`, open the 09:18 story, choose **Refresh lead** and retu
 
 在 `index.html#theverge` 打开 09:18 的文章，选择 **Refresh lead** 后返回，验证该文已升为头条。体验版先收藏 09:18 和 08:35 两篇，分别定位头条和移除已不可用的文章。
 
+## Threads · Riverside walk
+
+At `index.html#threads`, start a reply to Robin, select a few words and expand the earlier replies. Follow the quote to Eli and return. Simulate removal while drafting, restore the post and submit locally.
+
+在 `index.html#threads` 给 Robin 起草回复，选中几个字并展开前文。通过引用回看 Eli 再返回。模拟移除帖子，恢复后在本地提交。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -750,6 +756,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run threads:check` | Export `dist/threads_design.html` and `dist/threads_design_ux.html`. Check reply position, draft selection, photo dismissal and unavailable posts. |
 | `npm run theverge:check` | Export `dist/theverge_design.html` and `dist/theverge_design_ux.html`. Check edition changes, independent saves and reader focus. |
 | `npm run suno:check` | Export `dist/suno_design.html` and `dist/suno_design_ux.html`. Check one shared player, seeking, shorter edits, temporary auditions and load recovery. |
 | `npm run spotify:check` | Export `dist/spotify_design.html` and `dist/spotify_design_ux.html`. Check actual playback, duplicate entries, failed reorders and automatic advance. |

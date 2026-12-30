@@ -205,7 +205,7 @@ adapt(
   'Reply to Robin',
   'Hide reply',
   'Draft for Robin',
-  (step, active, control, base) => stack(base, control, active && field('Draft for Robin', '')),
+  () => riversideThread(state, interactions.get('threads')),
 )
 
 adapt(

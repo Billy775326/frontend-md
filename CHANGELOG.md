@@ -4,6 +4,8 @@
 
 ### Added
 
+- Threads keeps a draft attached to Robin when readers reveal earlier replies, revisit the parent or simulate a removed post.
+
 - The Verge pairs an illustrated StoryStream with a reading list that follows a promoted story and retains unavailable titles for removal.
 
 - Compare two Suno edits with playable local audio, a waveform for each recording and a restorable listening position.

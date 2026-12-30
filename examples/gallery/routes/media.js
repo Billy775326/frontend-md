@@ -126,7 +126,7 @@ route('threads', {
     ['Hide earlier replies', 'Draft for Robin'],
   ],
   first: true,
-  render: () => trail('Eli', 'Earlier replies', 'Robin selected', 2),
+  render: () => '',
 })
 
 route('uber', {

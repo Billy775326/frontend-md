@@ -1,0 +1,67 @@
+#scene .work.river-thread,#scene[data-kind][data-mode] .work.river-thread {
+  display:block;width:100%;max-width:none;margin:0;padding:0 16px 54px;background:#fafafa;color:#000;
+  font:400 16px/1.42 system-ui,sans-serif;overflow-wrap:anywhere;text-align:left;overflow-anchor:none
+}
+#scene .river-thread * {box-sizing:border-box;min-width:0}
+#scene .river-thread [hidden] {display:none!important}
+#scene .river-thread .brandbar,#scene .river-thread .river-title,#scene .river-thread .river-actions {
+  display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;justify-content:space-between
+}
+#scene .river-thread .brandbar {margin:auto;padding:12px 0;border:0;background:transparent;max-width:640px;color:black;letter-spacing:0;font:700 16px/1.3 system-ui;text-transform:none}
+#scene .river-thread .brandbar:before {display:none}
+#scene .river-thread .brandbar strong {font:800 25px/1.2 system-ui;letter-spacing:-.065em}
+#scene .river-thread button,#brief.threads-notes button {cursor:pointer;min-height:44px;max-width:100%;padding:10px 12px;font:600 15px/1.3 system-ui;text-transform:none;letter-spacing:0;color:black;background:white;border:1px solid #d5d5d5;border-radius:12px;margin:0;box-shadow:none}
+#scene .river-thread .river-column {max-width:640px;margin:auto;background:white;border:1px solid #d5d5d5;border-radius:0 0 24px 24px;box-shadow:0 4px 12px #00000006}
+#scene .river-thread .river-title {padding:14px 24px;border-bottom:1px solid #d9d9d9}
+#scene .river-thread h2 {font:700 18px/1.4 system-ui;letter-spacing:0;margin:0;text-transform:none;color:black}
+#scene .river-thread .river-title span {font:650 14px/1.4 system-ui;color:#002a06;background:linear-gradient(176deg,transparent 20%,#faea4e 20% 87%,transparent 87%);padding:0 5px}
+#scene .river-thread .river-post {position:relative;display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 24px 10px;border-bottom:1px solid #d9d9d9}
+#scene .river-thread .river-post:not([data-author=Robin]):after {content:"";position:absolute;top:64px;left:43px;bottom:8px;width:2px;background:#d9d9d9}
+#scene .river-thread [data-author=Robin] {border:0}
+#scene .river-thread .river-name {font-size:14px;color:#606060;margin-bottom:4px}
+#scene .river-thread .river-name strong {color:black;font-size:16px;letter-spacing:-.015em}
+#scene .river-thread .river-avatar {display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:white;font:700 18px/1 system-ui;background:#325043}
+#scene .river-thread [data-author=Nora] .river-avatar {background:#593d81}
+#scene .river-thread [data-author=Lee] .river-avatar {background:#3c4c72}
+#scene .river-thread [data-author=Robin] .river-avatar {background:#844931}
+#scene .river-thread .river-actions {justify-content:flex-start;margin-top:6px}
+#scene .river-thread :is([data-like],[data-alternate],[data-earlier]) {border:0;background:transparent;display:flex;align-items:center;gap:6px}
+#scene .river-thread [data-original] {display:block;text-align:left;color:#535353;border:0;border-radius:0;background:transparent;border-left:2px solid #d5d5d5;padding:5px 12px;margin:8px 0;font:400 14px/1.45 system-ui}
+#scene .river-thread [data-original] strong {color:black;margin-right:4px}
+#scene .river-thread [data-return] {border:0;background:transparent}
+#scene .river-thread [data-like] {padding:8px;font-weight:400;margin-left:-8px}
+#scene .river-thread [data-like] svg {width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none}
+#scene .river-thread [data-like][aria-pressed=true] {color:#c30032}
+#scene .river-thread [aria-pressed=true] svg {fill:currentColor}
+#scene .river-thread [data-earlier] {color:#535353;margin:4px 10px 4px 64px}
+#scene .river-thread [data-earlier]:before {content:"+";font-size:20px}
+#scene .river-thread [data-earlier][aria-expanded=true]:before {content:"−"}
+#scene .river-thread [data-photo],#scene .river-thread dialog div {display:block;margin:12px 0 0;width:100%;aspect-ratio:2/1;background:#eaeaea url("threads-bridge.webp") center/cover;border:0;border-radius:14px}
+#scene .river-thread [data-photo] {cursor:zoom-in}
+#scene .river-thread dialog,#brief.threads-notes {border:1px solid #d5d5d5;padding:18px;border-radius:24px;background:white;color:black;margin:auto;width:min(92vw,1060px);font:400 16px/1.45 system-ui}
+#brief.threads-notes {width:min(92vw,460px);padding:24px}
+#scene .river-thread dialog div {margin:0 0 12px}
+#scene .river-thread dialog::backdrop,#brief.threads-notes::backdrop {background:#000b}
+#scene .river-thread .decision-note {display:block;color:black;border:0;background:transparent;padding:0 24px 0 76px;border-radius:0;margin:0;font:400 16px/1.42 system-ui}
+#scene .river-thread #river-draft,#scene .river-thread #river-sent div {border-top:1px solid #d9d9d9;padding:16px 0;white-space:pre-wrap}
+#scene .river-thread #river-draft {white-space:normal}
+#scene .river-thread :is(label,#river-sent strong) {display:block;font:650 15px/1.4 system-ui;margin-bottom:6px}
+#scene .river-thread textarea {display:block;font:400 16px/1.45 system-ui;border:1px solid #9c9c9c;background:#fafafa;padding:12px;border-radius:12px;color:black;width:100%;resize:vertical;min-height:86px}
+#scene .river-thread #river-hint {font-size:14px;color:#424242;margin:8px 0}
+#scene .river-thread #river-draft .river-actions {justify-content:space-between}
+#scene .river-thread button:not(:disabled):hover,#brief.threads-notes button:hover {background-color:#f0f0f0}
+#scene .river-thread [data-photo]:hover {filter:brightness(.92)}
+#scene .river-thread :is([data-post],[data-close]),#brief.threads-notes button {background:black;color:white;border-color:black}
+#scene .river-thread :is([data-post],[data-close]):not(:disabled):hover,#brief.threads-notes button:hover {background:#343434}
+#scene .river-thread button:not(:disabled):active,#brief.threads-notes button:active {box-shadow:inset 0 0 0 2px #909090}
+#scene .river-thread button:disabled {color:#555;background:#eaeaea;border-color:#eaeaea;cursor:not-allowed}
+#scene .river-thread :focus-visible,#brief.threads-notes button:focus-visible {outline:2px solid #1877f2;outline-offset:2px}
+@container (max-width:680px) {
+  #scene .work.river-thread,#scene[data-kind][data-mode] .work.river-thread {padding:0 0 28px}
+  #scene .river-thread .brandbar,#scene .river-thread .river-title {padding:12px}
+  #scene .river-thread .river-post {padding-inline:12px;gap:8px}
+  #scene .river-thread .river-post:not([data-author=Robin]):after {left:31px}
+  #scene .river-thread [data-earlier] {margin-left:48px}
+  #scene .river-thread .decision-note {padding:0 12px}
+  #scene .river-thread .river-column {border-inline:0}
+}
