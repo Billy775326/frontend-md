@@ -43,17 +43,13 @@ Keep the finding, the study population and the wording saved to the brief distin
 
 A compliance manual can keep this reading pattern and substitute effective dates and clauses. For two long standards that need parallel reading, test a separate comparison view. The journal rhythm, mixed type lead and quiet links should survive either choice.
 
-Give participants the mobile question without naming the link. Record the answer, whether they identify the desktop restriction, and which sentence receives focus after returning. An incorrect confident generalization is a failure even when navigation succeeds.
+Give participants the mobile question without naming the link. Record the answer, whether they identify the desktop restriction, and which sentence receives focus after returning. An incorrect confident generalization is a failure even when navigation succeeds. For the local trial, run `npm run anthropic:check` and open either exported brief in `dist/`. 本地试读可打开该命令在 `dist/` 中导出的任一版本。
 
 ## Control choice and limits · 控件与适用边界
 
 [Reading in context · 连续阅读](../../../patterns/layout/reading.md)　Open a short source under its numbered sentence in the ivory column. For a methods appendix spanning several pages, offer a separate reading route with a return link to that finding. See [research brief states](https://github.com/Billy775326/frontend-md/blob/main/ux/ai/anthropic/DESIGN.md).
 
 短引证随句展开。长附录单独阅读，返回时定位原论点。
-
-Run `npm run anthropic:check` at the repository root to export both editions into `dist/` and test the saved citation offline.
-
-在仓库根目录运行 `npm run anthropic:check`，可将两版页面导出到 `dist/` 并离线验证保存的引文。
 
 ## Design preservation · 视觉保护
 
