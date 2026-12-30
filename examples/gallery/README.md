@@ -666,6 +666,12 @@ Open `index.html#apple`. Compare the video and archive samples at both capacitie
 
 打开 `index.html#apple`。比较两档容量能否装下视频或归档样本。查看银色背面，复核 512 GB 并重试取货查询。回到同一视角，确认改选 256 GB 后不再显示旧库存结果。
 
+## DJI · Keep camera settings with the shot
+
+Open `index.html#dji`. Select Coast and compare the photographs. Enlarge Summit, inspect the ridge at 2× and close the preview. Check that the download still names CST-042. View a shared copy without settings and restore the original.
+
+打开 `index.html#dji`。选海岸并对比两张照片。两倍放大山顶查看山脊，关闭后核对下载目标仍是 CST-042。查看缺失参数的分享副本后恢复原件。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -678,6 +684,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run dji:check` | Export `dist/dji_design.html` and `dist/dji_design_ux.html`. Check square frames, zoom, focus, per-shot metadata and downloaded settings. |
 | `npm run apple:check` | Export `dist/apple_design.html` and `dist/apple_design_ux.html`. Check sample size estimates, configuration return, pickup recovery and availability by capacity. |
 | `npm run aljazeera:check` | Export `dist/aljazeera_design.html` and `dist/aljazeera_design_ux.html`. Check reading position, marker return, corrections and cached updates during a gap. |
 | `npm run 1win:check` | Export `dist/1win_design.html` and `dist/1win_design_ux.html`. Check fixture order, late reports, focus, replay and reconnection. |

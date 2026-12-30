@@ -23,12 +23,12 @@ demo('aljazeera',
   },
 )
 
-demo('dji', 'Through the lens', 'Coast', '24 mm', (s) =>
-  stack(
-    tabs(s, 'Summit', 'Coast'),
-    art(s ? 'Atlantic coast' : 'Summit trail', s ? 2 : 0, s ? 'coast' : 'ridge'),
-    row(tag(s ? 'Air 2' : 'Studio 3'), label(s ? '24 mm · f/4 · ISO 100' : '70 mm · f/2.8 · ISO 400')),
-  ),
+demo(
+  'dji',
+  'Through the lens',
+  'Coast',
+  '24 mm',
+  (step, ux) => ux ? '' : flightGallery(state, null),
 )
 
 demo('ghost', 'Weekend dispatch', 'Send test', 'Preview sent to editor', (s) =>

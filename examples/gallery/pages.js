@@ -860,7 +860,7 @@ page('apple', 'market', 11,
 )
 page('dji', 'studio', 6,
   "Camera / Field tests",
-  "Review sample compositions from the same camera in two locations.",
+  "Review sample compositions from two cameras in two locations.",
   "Shoot notes",
   "Summit · A compressed frame of the mountain trail.",
   "Coast · A wide view across the shoreline.",

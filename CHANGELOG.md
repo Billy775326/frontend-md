@@ -4,6 +4,8 @@
 
 ### Added
 
+- Inspect DJI field samples at 2×, keep settings with the selected frame and recover a shared copy without capture data.
+
 - Compare Studio capacity with three sample libraries in the Apple example. Retry a local pickup check and return to the selected finish and storage.
 
 - Read the Al Jazeera rail coverage example without losing the earlier dispatch when live updates arrive. Reopen received entries during a simulated interruption.

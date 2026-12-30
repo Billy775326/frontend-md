@@ -22,7 +22,7 @@ route('dji', {
   exercise: '切到海岸画面，对照两台设备，回到山顶检查镜头和曝光值。',
   steps: [['Coast'], ['Compare shots', 'Coast · Air 2'], ['Summit']],
   first: true,
-  render: () => facts('Air 2', 'Coast', 'Lens', '24 mm', 'Exposure', 'f/4 · ISO 100'),
+  render: () => '',
 })
 
 route('ghost', {
