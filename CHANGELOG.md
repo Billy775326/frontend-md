@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare Studio capacity with three sample libraries in the Apple example. Retry a local pickup check and return to the selected finish and storage.
+
 - Read the Al Jazeera rail coverage example without losing the earlier dispatch when live updates arrive. Reopen received entries during a simulated interruption.
 
 - Follow a 1win exhibition fixture through a score reorder, delayed report and simulated feed interruption.

@@ -1,0 +1,59 @@
+#scene .studio-shop {--studio-font:"SF Pro Display",system-ui,-apple-system,sans-serif;font:400 17px/1.47 var(--studio-font);letter-spacing:-.022em}
+#scene .studio-shop * {min-width:0;box-sizing:border-box}
+#scene .studio-shop .imprint {padding:0 7%;border:0;font:400 14px/1.3 var(--studio-font)}
+#scene .studio-shop .local-bar {padding:6px 7%;background:#f5f5f7ed;backdrop-filter:blur(16px);border-bottom:1px solid #e0e0e0;gap:8px 16px}
+#scene .studio-shop .local-bar strong {font-weight:600}
+#scene .studio-shop .local-bar span {font-size:15px;font-weight:500}
+#scene .studio-shop .showroom {background:#000;padding:32px 0 16px}
+#scene .studio-shop .showroom h2 {font:600 clamp(36px,5cqi,56px)/1.07 var(--studio-font);color:white;letter-spacing:-.035em;margin:12px 0}
+#scene .studio-shop .showroom p {font:400 21px/1.3 var(--studio-font);color:#ccc;margin:0 0 16px}
+#scene .studio-shop .showroom .device {width:min(100%,640px);height:auto}
+#scene .studio-shop button,#brief.apple-notes button {font:500 15px/1.35 "SF Pro Text",system-ui,sans-serif;border-radius:40px;min-height:44px;cursor:pointer;max-width:100%;letter-spacing:-.016em}
+#scene .studio-shop .angle {color:#58adff}
+#scene .studio-shop .configuration {padding:28px 5% 44px}
+#scene .studio-shop .configuration .capacities {align-items:stretch;gap:16px}
+#scene .studio-tier {display:grid;gap:6px;width:min(42%,202px)}
+#scene .studio-tier span {color:#505055;font-size:15px}
+#scene .studio-shop .capacities button {width:100%;font-weight:600;font-size:18px;background:white;border-radius:14px}
+#scene .studio-shop button[aria-pressed=true] {border:2px solid #0066cc;background:#fff}
+#scene .studio-shop .configuration p {margin:10px 0;font:500 17px/1.45 var(--studio-font);color:#1d1d1f}
+#scene .studio-shop .configuration small {display:block;color:#54545b}
+#scene .studio-shop .configuration .studio-budget {font-size:16px;font-weight:400}
+#scene .studio-shop .configuration h3 {font:600 30px/1.16 var(--studio-font);letter-spacing:-.04em;color:#1d1d1f;text-transform:none;margin:0 0 14px}
+#scene .studio-shop .configuration [data-alternate],#scene .studio-pickup button {border:1px solid #0066cc;color:#0066cc;padding:10px 18px}
+#scene .studio-shop .configuration [data-alternate][aria-expanded=true] {background:white}
+#scene .studio-shop .studio-compare,#scene .studio-pickup {background:#fff;width:min(100%,760px);margin:24px auto 0;border-radius:24px;padding:32px}
+#scene .studio-shop .studio-compare p {font-weight:400;color:#515154;font-size:16px}
+#scene .studio-presets {display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px 0}
+#scene .studio-presets button {background:#f5f5f7;border:2px solid transparent;color:#1d1d1f}
+#scene .studio-deltas {display:grid;grid-template-columns:1fr 1fr;gap:24px;text-align:left;margin:28px 0}
+#scene .studio-delta {display:grid;grid-template-rows:auto 1fr auto auto;gap:8px;font-size:16px}
+#scene .studio-delta b {font-size:20px}
+#scene .studio-delta[data-selected=true] b {color:#0066cc}
+#scene .studio-track {height:8px;overflow:hidden;border-radius:8px;background:#e5e5ea}
+#scene .studio-track i {display:block;background:#818187;height:100%}
+#scene .studio-delta[data-selected=true] .studio-track i {background:#0066cc}
+#scene .studio-pickup strong {display:block;font-size:20px;margin-bottom:14px}
+#scene .studio-shop .studio-pickup p[role=alert] {color:#a12414}
+#scene .studio-shop button:hover,#brief.apple-notes button:hover {text-decoration:underline;text-underline-offset:3px}
+#scene .studio-shop button:active,#brief.apple-notes button:active {filter:brightness(.9)}
+@media (prefers-reduced-motion:no-preference) {
+  #scene .studio-shop button:active,#brief.apple-notes button:active {transform:scale(.95)}
+}
+#scene .studio-shop :is(button,[tabindex]):focus-visible,#brief.apple-notes button:focus-visible {outline:2px solid #0071e3;outline-offset:3px}
+#scene .studio-shop .showroom button:focus-visible,#scene .studio-shop .ref:focus-visible {outline-color:#2997ff}
+#brief.apple-notes {border:0;border-radius:24px;color:#1d1d1f;background:white;padding:26px;max-height:90dvh;width:min(92%,480px);font:400 17px/1.45 system-ui,sans-serif}
+#brief.apple-notes h2 {margin-top:0}
+#brief.apple-notes::backdrop {background:#0008}
+#brief.apple-notes button {background:#0066cc;color:white;border:0;padding:10px 22px}
+@container (max-width:700px) {
+  #scene .studio-shop .local-bar {padding:8px 12px;justify-content:space-between;gap:6px}
+  #scene .studio-shop .local-bar span {order:3;flex-basis:100%;text-align:left}
+  #scene .studio-shop .local-bar button {padding:8px 12px;font-size:14px}
+  #scene .studio-shop .showroom p {font-size:17px}
+  #scene .studio-shop .configuration {padding:24px 4% 32px}
+  #scene .studio-shop .studio-compare,#scene .studio-shop .studio-pickup {padding:20px 14px;border-radius:18px}
+  #scene .studio-shop .configuration h3 {font-size:25px}
+  #scene .studio-presets {display:grid}
+  #scene .studio-deltas {gap:16px;grid-template-columns:1fr}
+}

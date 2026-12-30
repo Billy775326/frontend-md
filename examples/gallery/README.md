@@ -660,6 +660,12 @@ Open `index.html#aljazeera`. Mark the 10:30 report, expand the platform correcti
 
 打开 `index.html#aljazeera`。标记 10:30 报道，展开站台勘误并加载三条更新。跳至最新到站消息，再返回原文。收起新增报道后模拟断线，重新展开已接收的报道。
 
+## Apple · Compare storage against a sample library
+
+Open `index.html#apple`. Compare the video and archive samples at both capacities. Inspect the silver back, review 512 GB and retry the interrupted pickup check. Return to the same view and verify that choosing 256 GB clears the previous stock result.
+
+打开 `index.html#apple`。比较两档容量能否装下视频或归档样本。查看银色背面，复核 512 GB 并重试取货查询。回到同一视角，确认改选 256 GB 后不再显示旧库存结果。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -672,6 +678,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run apple:check` | Export `dist/apple_design.html` and `dist/apple_design_ux.html`. Check sample size estimates, configuration return, pickup recovery and availability by capacity. |
 | `npm run aljazeera:check` | Export `dist/aljazeera_design.html` and `dist/aljazeera_design_ux.html`. Check reading position, marker return, corrections and cached updates during a gap. |
 | `npm run 1win:check` | Export `dist/1win_design.html` and `dist/1win_design_ux.html`. Check fixture order, late reports, focus, replay and reconnection. |
 | `npm run starbucks:check` | Export `dist/starbucks_design.html` and `dist/starbucks_design_ux.html`. Check pickup availability, substitution consent, totals, keyboard return and bag removal. |
