@@ -1,16 +1,16 @@
-demo('1win', 'Live fixtures', 'Refresh scores', 'Orchard 2', (s) =>
-  stack(
-    row(tag('Live · 3 fixtures'), flip(s, 'Refresh scores', 'Replay opening scores')),
-    grid(
-      [
-        ['Pitch', 'Home', 'Away', 'Time'],
-        ['01', s ? 'Orchard 2' : 'Orchard 1', 'West 0', '71′'],
-        ['02 · Pinned', 'City 2', s ? 'Park 2' : 'Park 1', '63′'],
-        ['03', 'Vale 0', s ? 'Union 1' : 'Union 0', '12′'],
-      ],
-      2,
-    ),
-  ),
+demo(
+  '1win',
+  'Live fixtures',
+  'Refresh scores',
+  'Orchard 2',
+  (step, ux) => {
+    // The enhanced board receives follow labels from the interaction module.
+    if (ux) return ''
+    return fixtureBoard(
+      state,
+      null,
+    )
+  },
 )
 
 demo('aljazeera', 'New rail line opens', 'Show 3 updates', '10:45', (s) =>

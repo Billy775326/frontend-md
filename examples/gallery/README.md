@@ -648,6 +648,12 @@ Open `index.html#starbucks`. Change to Venti with extra ice. Choose Central stat
 
 打开 `index.html#starbucks`。改为超大杯加冰，切到车站店，比较两种替代奶的总价后取消。可回原店保留燕麦奶，也可在车站店确认豆奶，核对 5.95 美元后加入本地购物袋。
 
+## 1win · Follow an exhibition match
+
+Open `index.html#1win`. Follow pitch 02 and refresh. Check that Park’s equalizer holds when an older report arrives. Simulate feed loss, reconnect and return to all fixtures. City stays selected even when Union has the latest goal.
+
+打开 `index.html#1win`。关注二号场并刷新。旧消息迟到时，Park 的扳平进球仍然有效。模拟断线、重连再返回所有赛程，最后进球的是 Union，选中的仍是 City 所在场次。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -660,6 +666,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run 1win:check` | Export `dist/1win_design.html` and `dist/1win_design_ux.html`. Check fixture order, late reports, focus, replay and reconnection. |
 | `npm run starbucks:check` | Export `dist/starbucks_design.html` and `dist/starbucks_design_ux.html`. Check pickup availability, substitution consent, totals, keyboard return and bag removal. |
 | `npm run shopify:check` | Export `dist/shopify_design.html` and `dist/shopify_design_ux.html`. Check measured widths, title wrapping, draft isolation and installation recovery. |
 | `npm run ysl:check` | Export `dist/ysl_design.html` and `dist/ysl_design_ux.html`. Check saved and current choices, four image views, focus, scroll return and preview failure recovery. |

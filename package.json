@@ -14,6 +14,7 @@
     "claude:check": "node scripts/check-pages.mjs --pair claude",
     "cohere:check": "node scripts/check-pages.mjs --pair cohere",
     "linear:check": "node scripts/check-pages.mjs --pair linear.app",
+    "1win:check": "node scripts/check-pages.mjs --pair 1win",
     "starbucks:check": "node scripts/check-pages.mjs --pair starbucks",
     "shopify:check": "node scripts/check-pages.mjs --pair shopify",
     "ysl:check": "node scripts/check-pages.mjs --pair ysl",

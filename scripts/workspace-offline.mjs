@@ -5,6 +5,7 @@ import { acquireBrowser, releaseBrowser } from './browser.mjs'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['1win', {render:'fixtureBoard', bind:'bindFixtureBoard', title:'Live fixtures · 1win', back:'Back to fixtures'}],
   ['starbucks', {render:'lattePickup', bind:'bindLattePickup', title:'Iced Caffè Latte · Starbucks', back:'Back to drink'}],
   ['shopify', {render:'stonewareShop', bind:'bindStonewareShop', title:'Storefront themes · Shopify', back:'Back to themes'}],
   ['ysl', {render:'atelierLook', bind:'bindAtelierLook', title:'Look 08 · Saint Laurent', back:'Back to collection'}],

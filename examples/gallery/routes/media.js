@@ -4,7 +4,7 @@ route('1win', {
   exercise: '刷新比分，锁定二号场地，重放开场数据，确认关注对象没有跟随名次移动。',
   steps: [['Refresh scores'], ['Follow pitch 02', 'Pitch 02'], ['Replay scores']],
   first: true,
-  render: (state) => (state.alternate ? '' : hint('Score refresh · Match selection follows the pitch number')),
+  render: () => '',
 })
 
 route('aljazeera', {

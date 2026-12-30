@@ -5,14 +5,14 @@ adapt(
   'Follow pitch 02',
   'All fixtures',
   'Pitch 02 · 63′',
-  (step, active, control, base) =>
-    active
-      ? stack(
-          row(control, tag('Pitch 02 · 63′')),
-          lead('City 2 – Park ' + (step ? '2' : '1')),
-          flip(step, 'Refresh scores', 'Replay scores'),
-        )
-      : stack(control, base),
+  () => {
+    // The selected match and its clock survive updates and replay.
+    const labels = interactions.get('1win')
+    return fixtureBoard(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

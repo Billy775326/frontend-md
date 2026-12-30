@@ -4,6 +4,8 @@
 
 ### Added
 
+- Follow a 1win exhibition fixture through a score reorder, delayed report and simulated feed interruption.
+
 - Customize a Starbucks iced latte, keep size and ice across pickup changes, and compare replacement totals before confirming a milk change.
 
 - Run `npm run test:pages -- shopify` or list affected page IDs together. The checks share one Chromium session and can refresh only the selected screenshots with `--capture`.

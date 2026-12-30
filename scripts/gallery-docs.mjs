@@ -124,6 +124,7 @@ const renderers = new Map([
   ['ysl', 'atelierLook'],
   ['shopify', 'stonewareShop'],
   ['starbucks', 'lattePickup'],
+  ['1win', 'fixtureBoard'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'
