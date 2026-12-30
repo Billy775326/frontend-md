@@ -1,4 +1,4 @@
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
@@ -7,7 +7,7 @@ const takes = new Map(Array.from(audio.matchAll(/(rowan|june): 'data:audio\/mpeg
   ([, name, data]) => [name, Buffer.from(data, 'base64')]))
 assert.equal(takes.size, 2)
 assert(!takes.get('rowan').equals(takes.get('june')))
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 const errors = []
 try {
   const page = await browser.newPage({ offline: true, locale: 'zh-CN' })
@@ -151,5 +151,5 @@ try {
   assert.deepEqual(errors, [])
   console.log(browser.version(), 'Offline audition, two passes, cue recovery, downloads and gallery cleanup passed')
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

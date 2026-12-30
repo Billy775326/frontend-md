@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 const url = new URL('../examples/navigation/index.html', import.meta.url).href
 const errors = []
 const page = await browser.newPage({ reducedMotion: 'reduce' })
@@ -159,5 +159,5 @@ try {
   assert.deepEqual(errors, [])
   console.log('Navigation passed at 1056, 1055 and 320 pixels with keyboard, short height and storage fallback')
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

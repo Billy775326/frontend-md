@@ -4,6 +4,8 @@
 
 ### Added
 
+- Run `npm run test:pages -- shopify` or list affected page IDs together. The checks share one Chromium session and can refresh only the selected screenshots with `--capture`.
+
 - Preview Shopify Studio beside a persistent live theme label. Measure title wrapping and recover a saved draft after a simulated install failure.
 
 - Save the Saint Laurent fitting choice independently of the current swatch and size. Inspect the weave, seam and button without obscuring the garment.

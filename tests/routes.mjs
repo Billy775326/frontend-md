@@ -1,7 +1,8 @@
-import { chromium } from 'playwright'
+import { includesPage, selectedIds } from '../scripts/page-scope.mjs'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 import assert from 'node:assert/strict'
 
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 try {
   const page = await browser.newPage({ offline: true })
   const errors = []
@@ -13,7 +14,7 @@ try {
   await page.click('#result')
   for (const width of [1280, 901, 899, 320]) {
     await page.setViewportSize({ width, height: 900 })
-    const result = await page.evaluate(() => {
+    const result = await page.evaluate(ids => {
       const issues = []
       const seen = new Set()
       let actions = 0
@@ -21,7 +22,8 @@ try {
       const expect = (condition, message) => {
         if (!condition) throw Error(message)
       }
-      for (const item of catalog) {
+      const entries = catalog.filter(item => !ids || ids.includes(item.id))
+      for (const item of entries) {
         if (journeys.has(item.id)) continue
         const scenario = routes.get(item.id)
         try {
@@ -70,8 +72,8 @@ try {
           issues.push(item.id + ' ' + error.message)
         }
       }
-      return { issues, paths, actions, expected: catalog.length - journeys.size }
-    })
+      return { issues, paths, actions, expected: ids ? entries.filter(item => !journeys.has(item.id)).length : catalog.length - journeys.size }
+    }, selectedIds)
     assert.deepEqual(result.issues, [], String(width) + ' px ' + JSON.stringify(result.issues))
     assert.equal(result.paths, result.expected)
     console.log(width, 'px', result.paths, 'routes', result.actions, 'actions')
@@ -84,36 +86,46 @@ try {
     await scene.getByRole('button', { name: action, exact: true }).press('Enter')
     return scene
   }
-  const grid = await open('supabase', 'Reverse sort')
-  await grid.getByLabel('City · draft').fill('Trondheim')
-  assert.equal(await grid.locator('ins').innerText(), 'Trondheim')
-  await grid.getByRole('button', { name: 'Review row #7' }).press('Enter')
-  assert((await grid.innerText()).includes('Oslo → Trondheim'))
-  const frame = await open('framer', 'Set 624 px')
-  await frame.getByRole('spinbutton').fill('712')
-  await frame.getByRole('spinbutton').press('Enter')
-  await frame.getByRole('button', { name: 'Compare to desktop' }).press('Enter')
-  assert((await frame.innerText()).includes('89% of desktop · −88 px'))
-  await frame.getByRole('button', { name: 'Use 800 px' }).press('Enter')
-  assert((await frame.innerText()).includes('100% of desktop'))
-  const voice = await open('runwayml', 'Trim to selection')
-  const playhead = voice.getByRole('slider', { name: 'Scrub selection' })
-  await playhead.press('End')
-  assert.equal(await playhead.inputValue(), '10')
-  await playhead.press('ArrowLeft')
-  assert.equal(await playhead.inputValue(), '9')
-  await page.click('#before')
-  await page.click('#after')
-  assert.equal(await playhead.inputValue(), '9')
-  const threshold = await open('kraken', 'Below')
-  await threshold.getByRole('radio').last().press('Space')
-  assert((await threshold.innerText()).includes('Equal · no alert'))
-  const hosting = await open('mistral.ai', 'Self-managed')
-  await hosting.getByRole('checkbox').first().press('Space')
-  await hosting.getByRole('button', { name: 'Hosted', exact: true }).press('Enter')
-  await hosting.getByRole('button', { name: 'Self-managed', exact: true }).press('Enter')
-  assert(await hosting.getByRole('checkbox').first().isChecked())
+  if (includesPage('supabase')) {
+    const grid = await open('supabase', 'Reverse sort')
+    await grid.getByLabel('City · draft').fill('Trondheim')
+    assert.equal(await grid.locator('ins').innerText(), 'Trondheim')
+    await grid.getByRole('button', { name: 'Review row #7' }).press('Enter')
+    assert((await grid.innerText()).includes('Oslo → Trondheim'))
+  }
+  if (includesPage('framer')) {
+    const frame = await open('framer', 'Set 624 px')
+    await frame.getByRole('spinbutton').fill('712')
+    await frame.getByRole('spinbutton').press('Enter')
+    await frame.getByRole('button', { name: 'Compare to desktop' }).press('Enter')
+    assert((await frame.innerText()).includes('89% of desktop · −88 px'))
+    await frame.getByRole('button', { name: 'Use 800 px' }).press('Enter')
+    assert((await frame.innerText()).includes('100% of desktop'))
+  }
+  if (includesPage('runwayml')) {
+    const voice = await open('runwayml', 'Trim to selection')
+    const playhead = voice.getByRole('slider', { name: 'Scrub selection' })
+    await playhead.press('End')
+    assert.equal(await playhead.inputValue(), '10')
+    await playhead.press('ArrowLeft')
+    assert.equal(await playhead.inputValue(), '9')
+    await page.click('#before')
+    await page.click('#after')
+    assert.equal(await playhead.inputValue(), '9')
+  }
+  if (includesPage('kraken')) {
+    const threshold = await open('kraken', 'Below')
+    await threshold.getByRole('radio').last().press('Space')
+    assert((await threshold.innerText()).includes('Equal · no alert'))
+  }
+  if (includesPage('mistral.ai')) {
+    const hosting = await open('mistral.ai', 'Self-managed')
+    await hosting.getByRole('checkbox').first().press('Space')
+    await hosting.getByRole('button', { name: 'Hosted', exact: true }).press('Enter')
+    await hosting.getByRole('button', { name: 'Self-managed', exact: true }).press('Enter')
+    assert(await hosting.getByRole('checkbox').first().isChecked())
+  }
   assert.deepEqual(errors, [])
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

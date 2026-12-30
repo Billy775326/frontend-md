@@ -1,9 +1,10 @@
+import { includesPage, selectedIds, saveCapture } from '../scripts/page-scope.mjs'
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 import { pathToFileURL } from 'node:url'
 import { cases, categories } from '../scripts/enterprise-data.mjs'
 
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 const capture = process.argv.includes('--capture')
 const page = await browser.newPage({ offline: true, locale: 'en-US' })
 page.setDefaultTimeout(4000)
@@ -84,16 +85,19 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'), 'en')
     assert.doesNotMatch(await page.locator('body').innerText(), /\p{Script=Han}/u)
     await layout()
-    assert.equal(await page.locator('.grid a').count(), cases.size)
-    await page.selectOption('#project', 'ERPNext')
-    await page.selectOption('#role', 'Picker')
-    await page.selectOption('#pattern', 'Scan station')
-    await page.fill('input[type=search]', '扫码')
-    assert(await page.locator('.grid a[href="#scan"]').isVisible())
-    await page.fill('input[type=search]', 'XYZ!XYZ')
-    assert.equal(await page.locator('.grid a').count(), 0)
-    await click('.filters button')
+    if (!selectedIds) {
+      assert.equal(await page.locator('.grid a').count(), cases.size)
+      await page.selectOption('#project', 'ERPNext')
+      await page.selectOption('#role', 'Picker')
+      await page.selectOption('#pattern', 'Scan station')
+      await page.fill('input[type=search]', '扫码')
+      assert(await page.locator('.grid a[href="#scan"]').isVisible())
+      await page.fill('input[type=search]', 'XYZ!XYZ')
+      assert.equal(await page.locator('.grid a').count(), 0)
+      await click('.filters button')
+    }
     for (const [id, item] of cases) {
+      if (!includesPage(id)) continue
       await page.selectOption('#workflow', id)
       await page.waitForFunction((key) => location.hash === '#' + key && drafts.has(key), id)
       await mode(false)
@@ -114,10 +118,8 @@ try {
         const save = async (suffix) => {
           if (!capture || width !== 1240) return
           await page.evaluate(() => document.activeElement.blur())
-          await page.screenshot({
-            path: `enterprise/${id}/design${enhanced ? '-ux' : ''}${suffix}.png`,
-            fullPage: true,
-          })
+          saveCapture(`enterprise/${id}/design${enhanced ? '-ux' : ''}${suffix}.png`,
+            await page.screenshot({ fullPage: true }))
         }
         await save('-en')
         await page.locator('#language').press('Enter')
@@ -148,5 +150,5 @@ try {
   }
   assert.deepEqual(errors, [])
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

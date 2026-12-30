@@ -758,8 +758,10 @@ After [browser setup](../../README.md#verification), run from the repository roo
 | `npm run gallery:offline` | Bundle CSS, scripts and the project license into `dist/frontend-md.html` for offline use. |
 | `node tests/routes.mjs` | Exercise 129 paths at 1280, 901, 899 and 320 px. Add `--offline` to test the single file. |
 | `node tests/journeys.mjs` | Test the five journeys at 1280, 701, 700 and 320 px. Add `--offline` after bundling to check the single HTML file. |
+| `npm run test:pages -- shopify` | Check the selected route or journey, both gallery modes and the dedicated offline and control tests where available. Use catalog IDs such as `linear.app` or enterprise folder names such as `scan`. |
+| `npm run test:pages -- nike shopify --capture` | Share one browser for affected pages. Write just their screenshots in this checkout once all checks pass. Omit `--capture` to leave screenshots alone. |
 | `npm run gallery:check` | Check profile text, check PNG signatures and end markers, verify both Wiki sections and exercise all examples with pointer and keyboard at two viewport widths. |
-| `npm run gallery:refresh` | Replace the two PNGs per profile, refresh the marked blocks in profile Markdown and stage Wiki Markdown in `wiki-preview/`. Review changes before publishing. |
+| `npm run gallery:refresh` | For a full gallery rebuild, replace the two PNGs per profile, refresh the marked blocks in profile Markdown and stage Wiki Markdown in `wiki-preview/`. Review changes before publishing. |
 
 The refresh command only writes local files. It leaves the remote Wiki untouched. The [gallery styles](gallery.css), [shared renderers](components.js), [catalog](catalog.js) and [category scenarios](scenes) are plain browser files. The markup helpers accept only repository-authored text. User drafts are restored as input values.
 

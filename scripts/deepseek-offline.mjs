@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from './browser.mjs'
 
 const dir = new URL('../examples/gallery/', import.meta.url)
 const read = (file) => readFileSync(new URL(file, dir), 'utf8')
@@ -8,7 +8,7 @@ const css = read('deepseek.css').replace(
   'url("deepseek-sky.webp")',
   'url("data:image/webp;base64,' + sky + '")',
 )
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 try {
   const page = await browser.newPage({ offline: true })
   await page.goto(new URL('index.html#deepseek', dir).href)
@@ -67,5 +67,5 @@ draw()
     writeFileSync('dist/deepseek_design' + (ux ? '_ux' : '') + '.html', html)
   }
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

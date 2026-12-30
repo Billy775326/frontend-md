@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 const errors = []
 const original = 'We made the crossing at the time of sunrise. We saw the last light on the pier.'
 const current = 'We crossed at dawn. We saw the last light on the pier.'
@@ -144,5 +144,5 @@ try {
   }
   assert.deepEqual(errors, [])
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

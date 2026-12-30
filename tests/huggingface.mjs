@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 const errors = []
 const hashes = {
   a19: 'a19c58be1228f5794d0aba09af0130c39c4cbb2f',
@@ -161,5 +161,5 @@ try {
   }
   assert.deepEqual(errors,[])
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

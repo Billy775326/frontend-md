@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 const errors = []
 async function inspect(width,ux) {
   const touch = width < 768
@@ -169,5 +169,5 @@ try {
   for (const width of [1280,390,320]) for (const ux of [false,true]) await inspect(width,ux)
   assert.deepEqual(errors,[])
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

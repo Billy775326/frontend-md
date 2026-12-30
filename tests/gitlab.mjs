@@ -1,7 +1,7 @@
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 import assert from 'node:assert/strict'
 
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 const errors = []
 try {
   for(const width of [1280,390,320]) {
@@ -116,5 +116,5 @@ try {
   }
   assert.deepEqual(errors,[])
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

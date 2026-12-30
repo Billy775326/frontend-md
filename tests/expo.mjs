@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 import decode from 'jsqr'
 
 // Decode the actual browser screenshot, including its quiet zone.
@@ -20,7 +20,7 @@ async function scan(code) {
   return decode(new Uint8ClampedArray(data),width,height)?.data
 }
 
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 const errors = []
 try {
   for (const width of [1280,390,320]) {
@@ -153,5 +153,5 @@ try {
   }
   assert.deepEqual(errors,[])
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

@@ -1,6 +1,6 @@
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 import assert from 'node:assert/strict'
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 const url = new URL('../examples/queue/index.html', import.meta.url).href
 const errors = []
 const page = await browser.newPage({ locale: 'en-US' })
@@ -116,5 +116,5 @@ try {
   assert.deepEqual(errors, [])
   console.log('Browser checks passed on Chromium ' + browser.version())
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

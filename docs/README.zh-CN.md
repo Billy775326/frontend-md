@@ -108,8 +108,10 @@
 npm ci
 npm run check
 npx playwright install chromium --only-shell
-npm test
+npm run test:pages -- shopify
 ```
+
+单页修改只检查该页。公共组件变动时，一次传入所有受影响的 ID，例如 `npm run test:pages -- shopify nike`。同一命令复用 Chromium，各项检查隔离浏览器上下文。追加 `--capture` 后，所选检查全部通过才在当前工作区写入对应截图。完整回归 `npm test` 留到集成或发布阶段。
 
 `npm run check` 检查交互模式链接、案例取舍重复情况、本地文档、双语目录和自动生成的企业文档。`npm test` 还覆盖[工作区导航](../tests/navigation.mjs)、[监测流程](../tests/queue.mjs)、[五套完整流程](../tests/journeys.mjs)、[任务路径](../tests/routes.mjs)、[图库](../tests/gallery.mjs)和[企业案例](../tests/enterprise.mjs)。
 

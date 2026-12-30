@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 const errors = []
 const excerpt = ['080 Form validation suite','081 Loading fixture','082 missing sample.csv',
   '083 Unit tests stopped','084 Exit code 1']
@@ -152,5 +152,5 @@ try {
   }
   assert.deepEqual(errors,[])
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

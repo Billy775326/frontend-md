@@ -1,8 +1,8 @@
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 try {
   const page = await browser.newPage({ offline: true, locale: 'zh-CN' })
   const errors = []
@@ -185,5 +185,5 @@ try {
   assert.deepEqual(errors,[])
   console.log(browser.version(), 'Gemini passed offline. Checked recovery, cancelled uploads, sources, downloads, rail and draft isolation.')
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

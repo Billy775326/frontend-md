@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {chromium} from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 const errors = []
 const calls = [
   {id:'span_a1',name:'Search 01',ms:122,hits:6},
@@ -142,5 +142,5 @@ try {
   }
   assert.deepEqual(errors,[])
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

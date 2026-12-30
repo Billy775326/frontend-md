@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 const errors = []
 async function exercise(width,ux) {
   const touch = width<600
@@ -142,4 +142,4 @@ try {
   for(const width of [1280,390,320]) await pasteInBrowser(width)
   for(const width of [1280,390,320]) for(const ux of [false,true]) await exercise(width,ux)
   assert.deepEqual(errors,[])
-} finally { await browser.close() }
+} finally { await releaseBrowser(browser) }

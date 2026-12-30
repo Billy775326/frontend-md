@@ -1,8 +1,8 @@
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 const errors = []
 async function trial(width, ux) {
   const mobile = width < 600
@@ -155,4 +155,4 @@ try {
     await gallery(width)
   }
   assert.deepEqual(errors,[])
-} finally {await browser.close()}
+} finally {await releaseBrowser(browser)}

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 
 // Exercise the shared reference reader and both offline editions before each workflow.
 export async function checkWorkspace(config,exercise) {
   const {id,selector,controls,guide,back,entries} = config
-  const browser = await chromium.launch()
+  const browser = await acquireBrowser()
   const errors = []
   try {
     for (const width of [1280,390,320]) {
@@ -56,6 +56,6 @@ export async function checkWorkspace(config,exercise) {
       await page.close()
     }
   } finally {
-    await browser.close()
+    await releaseBrowser(browser)
   }
 }

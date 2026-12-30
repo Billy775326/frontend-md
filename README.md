@@ -108,8 +108,10 @@ For contributors, run these commands at the repository root with Node.js 22 or n
 npm ci
 npm run check
 npx playwright install chromium --only-shell
-npm test
+npm run test:pages -- shopify
 ```
+
+Run only the changed page. For shared components, list all affected IDs in one command, such as `npm run test:pages -- shopify nike`. Checks share Chromium and isolate browser contexts. Append `--capture` to write just the selected screenshots in the current checkout after all selected checks pass. Reserve `npm test` for integration and release.
 
 `npm run check` validates pattern links and unique case decisions, local documents, bilingual catalogs and generated enterprise files. `npm test` also exercises [navigation](tests/navigation.mjs), the [monitoring flow](tests/queue.mjs), [five journeys](tests/journeys.mjs), [task paths](tests/routes.mjs), [gallery](tests/gallery.mjs) and [enterprise cases](tests/enterprise.mjs).
 

@@ -1,12 +1,13 @@
+import { includesPage, selectedIds, saveCapture } from '../scripts/page-scope.mjs'
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from '../scripts/browser.mjs'
 import { readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const root = new URL('../', import.meta.url)
 const gallery = new URL('examples/gallery/index.html', root)
 const capture = process.argv.includes('--capture')
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 const errors = []
 const report = []
 const page = await browser.newPage({ locale: 'en-US', viewport: { width: 1230, height: 980 }, offline: true })
@@ -30,20 +31,20 @@ async function shoot(id, name) {
     const path = fileURLToPath(new URL('docs/gallery/' + id + '-' + name + '.png', root))
     await page.mouse.move(1, 1)
     if (id === 'midjourney') await scene.locator('.mj-frame img').evaluateAll(images => Promise.all(images.map(img => img.decode())))
-    await scene.screenshot({ path })
+    saveCapture(path, await scene.screenshot())
   }
 }
 try {
   await page.goto(gallery.href)
-  const entries = await page.evaluate(() =>
-    catalog.map((item) => {
+  const entries = await page.evaluate(ids =>
+    catalog.filter(item => !ids || ids.includes(item.id)).map((item) => {
       const sample = demos.get(item.id)
       const { action: extra, undo, expected, why, zh: change } = interactions.get(item.id)
       return { ...item, journey: journeys.has(item.id), action: sample.action, outcome: sample.outcome, extra, undo, expected, why, change }
-    }),
+    }), selectedIds,
   )
   assert.deepEqual(errors, [])
-  {
+  if (!selectedIds) {
     assert.equal(entries.length, 134)
     assert.equal(await page.evaluate(() => interactions.size), entries.length)
     for (const prop of ['why','change','extra']) assert.equal(new Set(entries.map(e => e[prop])).size, entries.length, prop)
@@ -55,112 +56,139 @@ try {
       .sort()
     assert.deepEqual(entries.map((item) => item.group + '/' + item.id + '.md').sort(), expected)
   }
-  await page.fill('header input', '讨论串')
-  assert.equal(await page.locator('nav a').count(), 1)
-  await page.locator('nav a').first().click()
-  await scene.getByRole('textbox').fill('Thread A draft')
-  await scene.getByText('Sprint notes', { exact: true }).click()
-  assert.equal(await scene.getByRole('textbox').inputValue(), 'Prototype reviewed')
-  await scene.getByText('Launch plan', { exact: true }).click()
-  assert.equal(await scene.getByRole('textbox').inputValue(), 'Thread A draft')
-  await page.click('#before')
-  assert.equal(await scene.getByRole('textbox').inputValue(), 'Thread A draft')
-  await page.click('#after')
-  await page.click('#reset')
-  await page.fill('header input', '')
-  await page.selectOption('header select', 'automotive')
-  assert.equal(await page.locator('nav a').count(), 7)
-  await page.selectOption('header select', '')
+  if (includesPage('slack')) {
+    await page.fill('header input', '讨论串')
+    assert.equal(await page.locator('nav a').count(), 1)
+    await page.locator('nav a').first().click()
+    await scene.getByRole('textbox').fill('Thread A draft')
+    await scene.getByText('Sprint notes', { exact: true }).click()
+    assert.equal(await scene.getByRole('textbox').inputValue(), 'Prototype reviewed')
+    await scene.getByText('Launch plan', { exact: true }).click()
+    assert.equal(await scene.getByRole('textbox').inputValue(), 'Thread A draft')
+    await page.click('#before')
+    assert.equal(await scene.getByRole('textbox').inputValue(), 'Thread A draft')
+    await page.click('#after')
+    await page.click('#reset')
+    await page.fill('header input', '')
+  }
+  if (!selectedIds) {
+    await page.selectOption('header select', 'automotive')
+    assert.equal(await page.locator('nav a').count(), 7)
+    await page.selectOption('header select', '')
+  }
   await page.click('#result')
   async function choose(id) {
     await page.evaluate((id) => (location.hash = id), id)
     await page.waitForSelector('#scene[data-profile="' + id + '"]')
   }
-  await choose('ibm')
-  const search = scene.getByRole('searchbox', { name: 'Filter rows' })
-  await search.fill('unmatched')
-  assert.equal(await scene.getByRole('row').count(), 1)
-  await scene.getByRole('button', { name: 'Clear filter' }).click()
-  await search.fill('Orion')
-  await scene.getByRole('button', { name: 'Search visibility' }).click()
-  assert.equal(await search.inputValue(), 'Orion')
-  await page.click('#before')
-  assert.equal(await search.count(), 0)
-  await page.click('#after')
-  assert.equal(await search.inputValue(), 'Orion')
-  await choose('nike')
-  const art = scene.getByRole('button', { name: /Enlarge/ }).first()
-  await art.press('Enter')
-  assert(await page.getByRole('dialog').isVisible())
-  await page.keyboard.press('Escape')
-  await page.waitForSelector('dialog', { state: 'detached' })
-  assert(await art.evaluate(n => document.activeElement === n))
-  await choose('character')
-  await scene.locator('[data-entry="1"]').click()
-  assert((await scene.innerText()).includes('stop for tea'))
-  await scene.getByRole('button', {name:'Keep conversation'}).click()
-  await scene.getByRole('button', {name:'Keep exploring'}).click()
-  assert((await scene.innerText()).includes('stop for tea'))
-  await scene.locator('[data-alternate]').click()
-  await scene.locator('[data-entry="0"]').click()
-  assert(!(await scene.innerText()).includes('Mika suggests'))
-  await scene.locator('[data-entry="1"]').click()
-  assert((await scene.innerText()).includes('Mika suggests'))
-  await choose('wired')
-  await scene.getByRole('button', { name: 'Large text' }).click()
-  assert(await scene.locator('.magnified').count())
   const alternate = scene.locator('[data-alternate]')
   const act = name => scene.getByRole('button', {name, exact:true}).click()
-  await choose('cohere')
-  await alternate.click()
-  await act('Support tickets')
-  assert((await scene.innerText()).includes('No paired score'))
-  assert(!(await scene.innerText()).includes('3 percentage points'))
-  await choose('deepseek')
-  const question = scene.getByRole('textbox')
-  await question.fill('为什么有潮汐？')
-  await question.dispatchEvent('keydown', {key:'Enter', isComposing:true})
-  assert(!(await scene.innerText()).includes('Offline'))
-  await question.press('Enter')
-  await act('Retry')
-  assert.equal(await question.inputValue(), '为什么有潮汐？')
-  await choose('gemini')
-  await scene.getByRole('textbox').fill('保留问题')
-  await alternate.click()
-  assert((await scene.innerText()).includes('report.pdf · Ready'))
-  assert.equal(await scene.getByRole('textbox').inputValue(), '保留问题')
-  await choose('midjourney')
-  await alternate.click()
-  await act('Candidate B')
-  assert.deepEqual(await scene.locator('.mj-plane img').evaluateAll(images => Promise.all(images.map(async img => {
-    await img.decode()
-    return new DOMMatrix(getComputedStyle(img.parentElement).transform).a
-  }))), [1.7, 1.7])
-  assert((await scene.innerText()).includes('Seed 78'))
-  await choose('miro')
-  await alternate.click()
-  await act('Move idea B')
-  assert((await scene.innerText()).includes('B · 5 votes now in slot 1'))
-  await alternate.click()
-  assert((await scene.innerText()).includes('B · 4 votes now in slot 1'))
-  await choose('slack')
-  await alternate.click()
-  await page.click('#before')
-  await scene.getByRole('textbox').fill('Revised')
-  await page.click('#after')
-  assert.equal(await scene.locator('[data-preview]').count(), 0)
-  await alternate.click()
-  assert((await scene.locator('[data-preview]').innerText()).includes('Revised'))
-  await act('Sprint notes')
-  assert.equal(await scene.locator('[data-preview]').count(), 0)
-  await choose('airtable')
-  await alternate.click()
-  await act('Gallery')
-  assert((await scene.innerText()).includes('#31 · Approved'))
-  await act('Undo approval')
-  await act('Grid')
-  assert((await scene.innerText()).includes('#31 · In review'))
-  assert((await scene.innerText()).includes('#32 · Draft'))
+  if (includesPage('ibm')) {
+    await choose('ibm')
+    const search = scene.getByRole('searchbox', { name: 'Filter rows' })
+    await search.fill('unmatched')
+    assert.equal(await scene.getByRole('row').count(), 1)
+    await scene.getByRole('button', { name: 'Clear filter' }).click()
+    await search.fill('Orion')
+    await scene.getByRole('button', { name: 'Search visibility' }).click()
+    assert.equal(await search.inputValue(), 'Orion')
+    await page.click('#before')
+    assert.equal(await search.count(), 0)
+    await page.click('#after')
+    assert.equal(await search.inputValue(), 'Orion')
+  }
+  if (includesPage('nike')) {
+    await choose('nike')
+    const art = scene.getByRole('button', { name: /Enlarge/ }).first()
+    await art.press('Enter')
+    assert(await page.getByRole('dialog').isVisible())
+    await page.keyboard.press('Escape')
+    await page.waitForSelector('dialog', { state: 'detached' })
+    assert(await art.evaluate(n => document.activeElement === n))
+  }
+  if (includesPage('character')) {
+    await choose('character')
+    await scene.locator('[data-entry="1"]').click()
+    assert((await scene.innerText()).includes('stop for tea'))
+    await scene.getByRole('button', {name:'Keep conversation'}).click()
+    await scene.getByRole('button', {name:'Keep exploring'}).click()
+    assert((await scene.innerText()).includes('stop for tea'))
+    await scene.locator('[data-alternate]').click()
+    await scene.locator('[data-entry="0"]').click()
+    assert(!(await scene.innerText()).includes('Mika suggests'))
+    await scene.locator('[data-entry="1"]').click()
+    assert((await scene.innerText()).includes('Mika suggests'))
+  }
+  if (includesPage('wired')) {
+    await choose('wired')
+    await scene.getByRole('button', { name: 'Large text' }).click()
+    assert(await scene.locator('.magnified').count())
+  }
+  if (includesPage('cohere')) {
+    await choose('cohere')
+    await alternate.click()
+    await act('Support tickets')
+    assert((await scene.innerText()).includes('No paired score'))
+    assert(!(await scene.innerText()).includes('3 percentage points'))
+  }
+  if (includesPage('deepseek')) {
+    await choose('deepseek')
+    const question = scene.getByRole('textbox')
+    await question.fill('为什么有潮汐？')
+    await question.dispatchEvent('keydown', {key:'Enter', isComposing:true})
+    assert(!(await scene.innerText()).includes('Offline'))
+    await question.press('Enter')
+    await act('Retry')
+    assert.equal(await question.inputValue(), '为什么有潮汐？')
+  }
+  if (includesPage('gemini')) {
+    await choose('gemini')
+    await scene.getByRole('textbox').fill('保留问题')
+    await alternate.click()
+    assert((await scene.innerText()).includes('report.pdf · Ready'))
+    assert.equal(await scene.getByRole('textbox').inputValue(), '保留问题')
+  }
+  if (includesPage('midjourney')) {
+    await choose('midjourney')
+    await alternate.click()
+    await act('Candidate B')
+    assert.deepEqual(await scene.locator('.mj-plane img').evaluateAll(images => Promise.all(images.map(async img => {
+      await img.decode()
+      return new DOMMatrix(getComputedStyle(img.parentElement).transform).a
+    }))), [1.7, 1.7])
+    assert((await scene.innerText()).includes('Seed 78'))
+  }
+  if (includesPage('miro')) {
+    await choose('miro')
+    await alternate.click()
+    await act('Move idea B')
+    assert((await scene.innerText()).includes('B · 5 votes now in slot 1'))
+    await alternate.click()
+    assert((await scene.innerText()).includes('B · 4 votes now in slot 1'))
+  }
+  if (includesPage('slack')) {
+    await choose('slack')
+    await alternate.click()
+    await page.click('#before')
+    await scene.getByRole('textbox').fill('Revised')
+    await page.click('#after')
+    assert.equal(await scene.locator('[data-preview]').count(), 0)
+    await alternate.click()
+    assert((await scene.locator('[data-preview]').innerText()).includes('Revised'))
+    await act('Sprint notes')
+    assert.equal(await scene.locator('[data-preview]').count(), 0)
+  }
+  if (includesPage('airtable')) {
+    await choose('airtable')
+    await alternate.click()
+    await act('Gallery')
+    assert((await scene.innerText()).includes('#31 · Approved'))
+    await act('Undo approval')
+    await act('Grid')
+    assert((await scene.innerText()).includes('#31 · In review'))
+    assert((await scene.innerText()).includes('#32 · Draft'))
+  }
+  await page.locator('#reset').dispatchEvent('click')
   for (const width of [1280, 375]) {
     await page.setViewportSize({ width, height: 1080 })
     for (const { id, action, outcome, name, extra, undo, expected, journey } of entries) {
@@ -237,5 +265,5 @@ try {
   assert.deepEqual(errors, [])
   console.log(browser.version(), report.length, 'pages passed in both modes')
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }

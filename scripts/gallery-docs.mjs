@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
+import { acquireBrowser, releaseBrowser } from './browser.mjs'
 import { cases } from './enterprise-data.mjs'
 import { home } from './wiki-home.mjs'
 import {
@@ -131,7 +131,7 @@ function workspaceSource(id) {
   assert(line >= 0, 'Missing renderer for ' + id)
   return repo + '/blob/main/' + file + '#L' + (line + 1)
 }
-const browser = await chromium.launch()
+const browser = await acquireBrowser()
 let examples
 try {
   const page = await browser.newPage({ offline: true })
@@ -190,7 +190,7 @@ try {
     })
   })
 } finally {
-  await browser.close()
+  await releaseBrowser(browser)
 }
 const headings = read('UX.md').match(/^## \d\d\. .+$/gm)
 function ruleAnchor(heading) {
