@@ -172,16 +172,16 @@ demo(
   },
 )
 
-demo('uber', 'Confirm pickup', 'East entrance', 'Gate E', (s) =>
-  cols(
-    art(s ? 'Gate E' : 'Gate A', s ? 2 : 1, 'route'),
-    stack(
-      label('44 Market Street'),
-      heading('Central Station'),
-      tabs(s, 'West entrance', 'East entrance'),
-      tag(s ? 'Gate E · Taxi lane' : 'Gate A · Bus stop'),
-    ),
-  ),
+demo(
+  'uber',
+  'Confirm pickup',
+  'East entrance',
+  'Gate E',
+  (step, ux) => {
+    if (ux) return ''
+
+    return marketPickup(state, null)
+  },
 )
 
 demo('vodafone', 'Plan allowances', 'May cycle', 'Resets June 1', (s) =>

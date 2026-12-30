@@ -215,15 +215,15 @@ adapt(
   'Preview pickup note',
   'Return to map',
   'West · Bus stop',
-  (step, active, control, base) =>
-    active
-      ? inset(
-          control,
-          heading('Central Station · 44 Market Street'),
-          tabs(step, 'West entrance', 'East entrance'),
-          lead(step ? 'Gate E · East · Taxi lane' : 'Gate A · West · Bus stop'),
-        )
-      : stack(base, control),
+  () => {
+    // The note, address and map share a candidate entrance.
+    // Only a confirmed review changes the saved gate.
+    const labels = interactions.get('uber')
+    return marketPickup(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

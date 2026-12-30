@@ -1,0 +1,64 @@
+#scene .work.market-pickup,#scene[data-kind][data-mode] .work.market-pickup {
+  --face:UberMove,UberMoveText,system-ui,Arial,sans-serif;display:block;width:100%;max-width:none;margin:0;padding:0;
+  background:white;color:black;text-align:left;font:400 16px/1.5 var(--face);overflow-wrap:anywhere
+}
+#scene .market-pickup * {box-sizing:border-box;min-width:0}
+#scene .market-pickup [hidden] {display:none!important}
+#scene .market-pickup .brandbar {background:black;color:white;margin:0;padding:12px 5%;border:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font:400 16px/1 var(--face);letter-spacing:0;text-transform:none}
+#scene .market-pickup .brandbar:before {display:none}
+#scene .market-pickup .brandbar strong {font:600 32px/1 var(--face);letter-spacing:-.065em}
+#scene .market-pickup button,#brief.uber-notes button {cursor:pointer;display:inline-flex;justify-content:center;align-items:center;min-height:44px;max-width:100%;padding:12px 18px;font:600 15px/1.32 system-ui,Arial,sans-serif;letter-spacing:0;text-transform:none;border:1px solid transparent;border-radius:999px;background:#efefef;color:black;box-shadow:none;margin:0;-webkit-tap-highlight-color:transparent}
+#scene .market-pickup [data-view] {background:white;color:black}
+#scene .market-trip {display:grid;grid-template-columns:minmax(320px, .8fr) 1.35fr;grid-template-rows:auto 1fr;gap:24px 5%;width:100%;max-width:1200px;margin:auto;padding:clamp(30px,5cqi,68px) 32px;align-items:start}
+#scene .market-trip h2 {color:black;font:700 clamp(36px,4.2cqi,52px)/1.1 var(--face);letter-spacing:-.044em;text-transform:none;margin:0 0 24px}
+#scene .market-station {position:relative;padding-left:30px;font:700 21px/1.4 var(--face)}
+#scene .market-station:before {content:"";position:absolute;left:0;top:8px;width:16px;height:16px;background:white;border:5px solid black;box-sizing:border-box;border-radius:50%}
+#scene .market-station span {color:#5e5e5e;font:400 16px/1.5 var(--face)}
+#scene .market-trip .market-map,#scene .market-trip .decision-note {position:relative;grid-column:2;grid-row:1/3;width:100%;aspect-ratio:4/3;background:#f3f3f3;border-radius:16px;overflow:hidden}
+#scene .market-map svg {display:block;width:100%;height:auto}
+#scene .market-map button[data-marker] {position:absolute;left:26%;top:55%;transform:translate(-50%,-100%);padding:0;width:48px;height:48px;color:black;background:white;border:2px solid black;font-size:21px;box-shadow:0 4px 12px #0003}
+#scene .market-map button[data-marker="1"] {left:71.4%}
+#scene .market-map button:after {content:"";position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-block-width:12px 0;border-top-color:black}
+#scene .market-map button[aria-pressed=true],#scene .market-pickup :is([data-entrance][aria-pressed=true],[data-review],[data-confirm]),#brief.uber-notes button {color:white;background:black}
+#scene .market-map button[aria-pressed=true] {outline:3px solid white;outline-offset:1px}
+#scene .market-options :is(.market-search,.market-gates) {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#scene .market-options .market-gates {align-items:stretch}
+#scene .market-options label {display:block;font:600 16px/1.35 var(--face);margin:0 0 8px}
+#scene .market-options .market-search {margin-bottom:16px}
+#scene .market-options input {appearance:none;flex:1;width:100%;background:#f3f3f3;color:black;padding:13px 16px;border-radius:12px;border:1px solid transparent;font:400 16px/1.4 var(--face)}
+#scene .market-options input::placeholder {color:#626262}
+#scene .market-options input::-webkit-search-cancel-button {display:none}
+#scene .market-options [data-entrance] {flex:1;padding-inline:10px}
+#scene .market-options [data-entrance][aria-pressed=true]:before {content:"";width:6px;height:10px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:10px;flex-shrink:0}
+#scene .market-options [role=status]:not(:empty) {font:500 15px/1.5 var(--face);margin:14px 0;color:#424242}
+#scene .market-choice {margin:24px 0 12px;padding-top:20px;border-top:1px solid #d5d5d5;font-weight:650}
+#scene .market-trip .decision-note {display:flex;flex-direction:column;justify-content:center;gap:24px;margin:0;padding:clamp(22px,4cqi,48px);border:0;color:black;font:500 clamp(20px,2.4cqi,32px)/1.4 var(--face);letter-spacing:-.02em}
+#scene .market-trip .decision-note strong {font:600 16px/1.4 var(--face);color:#535353;letter-spacing:0}
+#scene .market-pickup [data-review] {display:flex;width:100%;font-size:17px;min-height:54px;margin-top:16px}
+#scene .market-pickup dialog,#brief.uber-notes {width:min(92vw,450px);padding:24px;border-radius:24px;background:white;color:black;margin:auto;border:0;font:400 16px/1.5 system-ui}
+#scene .market-pickup dialog::backdrop,#brief.uber-notes::backdrop {background:#0008}
+#scene .market-pickup dialog h3 {font:700 26px/1.2 var(--face);letter-spacing:-.03em;color:black;margin:0}
+#scene .market-pickup dialog p {color:#414141;font:400 16px/1.5 var(--face);margin:16px 0}
+#scene .market-pickup dialog [data-change] {font-weight:700;color:black}
+#scene .market-pickup dialog button {margin:4px 4px 0 0}
+#scene .market-pickup button:enabled:hover,#brief.uber-notes button:hover {text-decoration:underline;text-underline-offset:3px}
+#scene .market-pickup button:enabled:active,#brief.uber-notes button:active {box-shadow:inset 0 0 0 3px #909090}
+#scene .market-pickup button:disabled {color:#5e5e5e;background:#efefef;cursor:not-allowed}
+#scene .market-pickup :is(input,button):focus-visible,#brief.uber-notes button:focus-visible {outline:3px solid #244fc7;outline-offset:3px;box-shadow:0 0 0 3px white}
+@container (max-width:840px) {
+  #scene .market-trip {grid-template-columns:1fr;gap:20px;padding:24px 16px 36px;max-width:600px}
+  #scene .market-trip :is(.market-map,.decision-note) {grid-column:1;grid-row:auto}
+  #scene .market-trip h2 {margin-bottom:16px}
+  #scene .market-trip .decision-note {gap:12px}
+}
+@container (max-width:420px) {
+  #scene .market-options [data-entrance] {font-size:clamp(13px,4cqi,14px);padding-inline:4px}
+  #scene .market-options [data-entrance][aria-pressed=true]:before {margin-right:6px}
+  #scene .market-choice {font-size:14px}
+  #scene .market-pickup dialog button {width:100%}
+}
+
+@container (max-width:304px) {
+  #scene .market-options .market-gates {flex-direction:column}
+  #scene .market-options [data-entrance] {font-size:15px}
+}

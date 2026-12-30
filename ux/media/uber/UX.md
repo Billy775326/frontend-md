@@ -20,13 +20,15 @@ After **Preview pickup note** look for `Taxi lane` · After **West entrance** lo
 
 ## Transfer and evaluation · 迁移与验证
 
-For venue access provide text landmarks even without a map. Ask the rider to state the gate and meeting point.
+For a venue with several doors, ask riders to describe the pickup without seeing the map. Check whether they name both the gate and landmark, and whether they can tell which gate is confirmed after canceling a change.
+
+在多入口场馆让乘客不看地图描述上车点，检查能否说出入口和地标，并在取消变更后认出已确认的入口。
 
 ## Control choice and limits · 控件与适用边界
 
-[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Let the address field select an entrance without dragging the map. If several doors share an address, request a named entrance before confirmation.
+[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Use words and map pins as equivalent entrance selectors. A street match alone cannot resolve a station with multiple gates. The fictional map uses no location access. [Visual states](https://github.com/Billy775326/frontend-md/blob/main/ux/media/uber/DESIGN.md).
 
-地址可替代拖图，同址多门再核对入口。
+入口文字和图钉均可选择同一上车点。共用街道地址的多个门须进一步选择。示意图不请求定位权限。
 
 ## Design preservation · 视觉保护
 
@@ -43,6 +45,22 @@ Offer a textual pickup card keyed to the active gate. Recompute the landmark and
 Bind address, gate and marker to one pickup choice. If location permission is missing, keep text selection usable. Ask for review before accepting an updated pickup point.
 
 **交互取舍**　按当前入口生成可读上车说明，切换后同步更新方向、站点和地标。
+
+## Distinguish lookup from confirmation · 区分查找与确认
+
+1. Search by street, gate or landmark. Keep the current selection until a rider chooses a match or a pin. Disable review while a query is unresolved. Clear or Escape restores both gates without discarding the last confirmation.
+2. Drive the pin, entrance, summary and note from one selection. In text mode update the entire meeting instruction when switching sides. Return to the same gate on the map.
+3. Review the gate and landmark in a dialog. When replacing a confirmed pickup, identify both gates. Go back and Escape retain the previous confirmation and return focus to review.
+4. Confirm once, return focus to the selected gate and prevent a duplicate confirmation. No location lookup, ride request or external message is sent.
+
+### 中文操作规则
+
+1. 按街道、门号或地标查找。选中结果或图钉前保留当前选择。查询尚未解决时禁用复核。清除或 Escape 恢复两个入口，保留此前确认。
+2. 图钉、入口、摘要和说明共用同一选择。文字模式切换方向时整句重算接车说明，返回地图后仍选中同一入口。
+3. 在弹窗复核门号和地标。更改已确认的上车点时列出新旧门号。返回或 Escape 保留原确认，并把焦点还给复核按钮。
+4. 确认一次后聚焦已选入口，防止重复确认。示例不查定位、不呼叫车辆、不发送外部消息。
+
+[Example · 示例实现](../../../examples/gallery/uber.js) · [Browser checks · 浏览器验证](../../../tests/uber.mjs)
 
 ## Acceptance
 

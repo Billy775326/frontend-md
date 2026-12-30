@@ -138,6 +138,7 @@ const renderers = new Map([
   ['suno', 'nightTakes'],
   ['theverge', 'signalEdition'],
   ['threads', 'riversideThread'],
+  ['uber', 'marketPickup'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

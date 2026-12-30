@@ -135,7 +135,7 @@ route('uber', {
   exercise: '切到东门，预览接车说明，再切到西门确认路标和地址。',
   steps: [['East entrance'], ['Preview pickup note', 'Taxi lane'], ['West entrance', 'Bus stop']],
   first: true,
-  render: () => facts('Station', 'Central', 'Gate', 'E', 'Meeting point', 'Taxi lane'),
+  render: () => '',
 })
 
 route('vodafone', {
