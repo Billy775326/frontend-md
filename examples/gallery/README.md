@@ -636,6 +636,12 @@ Open `index.html#ysl`. Remember Espresso / 40, inspect the weave and try Ivory /
 
 打开 `index.html#ysl`。记住深棕色 40 码，查看织纹后试选象牙色 38 码。放大接缝，切到纽扣后关闭。恢复保存的组合再回到整件夹克。
 
+## Shopify · Try a theme on a narrow screen
+
+Open `index.html#shopify`. Try Studio, edit the sample title and switch to phone preview. Compare it with live Canvas at the same width. Leave preview, simulate an install failure and retry. Verify the Studio title survives and Canvas retains its original title.
+
+打开 `index.html#shopify`。试装 Studio，编辑示例标题并切换到手机预览。同宽对照线上 Canvas，离开预览后模拟安装失败并重试，核对 Studio 保留草稿、Canvas 保留原名。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -648,6 +654,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run shopify:check` | Export `dist/shopify_design.html` and `dist/shopify_design_ux.html`. Check measured widths, title wrapping, draft isolation and installation recovery. |
 | `npm run ysl:check` | Export `dist/ysl_design.html` and `dist/ysl_design_ux.html`. Check saved and current choices, four image views, focus, scroll return and preview failure recovery. |
 | `npm run nike:check` | Export `dist/nike_design.html` and `dist/nike_design_ux.html`. Check size and finish pairs, detail crops, guide selection, sellout recovery and bag removal. |
 | `npm run mydealz:check` | Export `dist/mydealz_design.html` and `dist/mydealz_design_ux.html`. Check vote changes, membership errors, independent stock and expiry updates and late confirmation. |

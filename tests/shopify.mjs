@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict'
+import { checkWorkspace } from './workspace.mjs'
+
+await checkWorkspace({
+  id:'shopify',selector:'.sy-store',guide:'Store settings',back:'Back to themes',
+  entries:['Live store','Collection','Publishing'],
+  controls:'button,.sy-stage,.sy-preview,.sy-toolbar,.sy-product,.sy-detail h3,.sy-choice,dialog',
+},async ({page,root,act,get,hit,focused,fits,gallery,ux,width})=>{
+  const has = async value=>assert((await root.innerText()).includes(value),value)
+  const title = get('.sy-detail h3')
+  const original = await title.innerText()
+  const draft = 'Breakfast set <edition> & '+ 'Stoneware'.repeat(13)
+  const field = get('textarea')
+  const phone = async ()=>{
+    const shown = await get('.sy-preview').evaluate(el=>el.clientWidth)
+    if (!gallery) assert.equal(shown,320)
+    assert(shown<=320)
+    const lines = await title.evaluate(node=>Math.round(node.offsetHeight/parseFloat(getComputedStyle(node).lineHeight)))
+    assert(lines>=2)
+    await has(shown+' px shown · '+lines+' title lines')
+    await has('$79')
+    await has('Live · Canvas')
+    await fits()
+  }
+  assert(await get('.sy-photo').evaluate(async (node,file)=>{
+    const image = new Image()
+    image.src = getComputedStyle(node).backgroundImage.slice(5,-2)
+    await image.decode()
+    return image.naturalWidth>800 && (!file||image.src.startsWith('data:image/webp'))
+  },!gallery))
+  await act('What’s included')
+  await has('a pair of linen napkins')
+  await act('Try Studio')
+  await has('Unpublished draft')
+  await has('Live · Canvas')
+  assert.equal(await title.innerText(),original)
+  if (ux) {
+    await act('Preview phone')
+    await phone()
+    if (width===1280) for (const w of [761,760,401,400,369,368,320,1280]) {
+      await page.setViewportSize({width:w,height:785})
+      await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))))
+      await phone()
+    }
+  }
+  await act('Edit draft')
+  await field.fill('Discard this')
+  await act('Cancel')
+  assert(await focused('[data-edit]'))
+  await act('Edit draft')
+  assert.equal(await field.inputValue(),original)
+  await field.fill('  ')
+  await act('Save draft')
+  await has('Enter a product title')
+  assert(await focused('textarea'))
+  await fits()
+  await field.fill(draft)
+  assert.equal(await get('#sy-error').innerText(),'')
+  await act('Save draft')
+  assert.equal(await title.innerText(),draft)
+  assert.equal(await title.locator('*').count(),0)
+  if (ux) {
+    await phone()
+    await act('Compare with live')
+    assert.equal(await title.innerText(),original)
+    await phone()
+    await act('Back to Studio')
+    assert.equal(await title.innerText(),draft)
+    await phone()
+    await act('Fit storefront')
+  }
+  await act('Hide contents')
+  await act('Leave preview')
+  await has('Live · Canvas')
+  assert.equal(await title.innerText(),original)
+  await hit(get('[data-fail]'))
+  await act('Try Studio')
+  await has('Studio could not install')
+  await has('Canvas is still live')
+  assert.equal(await title.innerText(),original)
+  assert(!await get('[data-fail]').isChecked())
+  await fits()
+  await act('Retry Studio')
+  await has('Unpublished draft')
+  assert.equal(await title.innerText(),draft)
+  await act('Edit draft')
+  await field.fill('Uncommitted')
+  await page.keyboard.press('Escape')
+  assert(await focused('[data-edit]'))
+  assert.equal(await title.innerText(),draft)
+  await act('Leave preview')
+  assert.equal(await title.innerText(),original)
+})

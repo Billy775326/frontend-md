@@ -1,0 +1,88 @@
+#scene .work.sy-store,#scene[data-kind][data-mode] .work.sy-store {
+  --sy-face:"NeueHaasGrotesk Display",Helvetica,Arial,sans-serif;--sy-body:Inter,Arial,sans-serif;
+  width:100%;max-width:none;display:block;margin:0;padding:0;background:black;color:white;
+  font:400 16px/1.45 var(--sy-body);text-align:left;overflow-wrap:anywhere
+}
+#scene .sy-store * {box-sizing:border-box;min-width:0}
+#scene .sy-store :is(.brandbar,.sy-intro,.sy-toolbar,.sy-tools,.sy-mast,.decision-note) {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#scene .sy-store .brandbar {color:white;background:black;border:0;border-bottom:1px solid #1e2c31;margin:auto;padding:16px 5%;font:400 15px/1.3 var(--sy-body);letter-spacing:0}
+#scene .sy-store .brandbar:before {display:none}
+#scene .sy-store .brandbar strong {color:white;font:italic 900 30px/1 var(--sy-face);letter-spacing:-1.4px;margin:0 8px 0 0}
+#scene .sy-main {width:90%;max-width:1340px;margin:auto;padding:48px 0 64px}
+#scene .sy-store h2 {color:white;font:330 clamp(48px,6.4cqi,96px)/1 var(--sy-face);letter-spacing:-.065em;margin:0}
+#scene .sy-store p {font:400 16px/1.4 var(--sy-body);margin:6px 0;color:#52525b}
+#scene .sy-store .sy-intro {margin-bottom:32px;gap:24px}
+#scene .sy-store p.sy-live {display:inline-block;color:black;background:#c1fbd4;padding:6px 16px;border-radius:30px;font-weight:600;margin:16px 0 0}
+#scene .sy-choice {display:grid;grid-template-columns:auto auto;align-items:center;gap:10px 16px}
+#scene .sy-choice strong {font:400 28px/1.1 var(--sy-face)}
+#scene .sy-choice span {color:#d4d4d8;font-size:15px}
+#scene .sy-choice label {grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+#scene .sy-choice input {appearance:auto;width:20px;height:20px;flex:none;padding:0;margin:0;accent-color:#c1fbd4}
+#scene .sy-choice:has(label) [data-trial] {grid-column:1/-1}
+#scene .sy-store button,#brief.shopify-notes button {font:600 15px/1.35 Inter,Arial,sans-serif;display:inline-block;max-width:100%;background:black;color:white;border:2px solid white;border-radius:999px;padding:12px 22px;min-height:46px;margin:0;cursor:pointer;box-shadow:none}
+#scene .sy-store .brandbar button {margin-left:auto}
+#scene .sy-store [data-edit] {background:white;color:black}
+#scene .sy-store p.sy-error {background:#fbfbf5;color:#91230c;padding:16px;border-radius:12px;margin:0 0 18px}
+#scene .sy-stage {background:#fbfbf5;color:black;border-radius:28px;padding:24px}
+#scene .sy-toolbar strong {font-size:20px;letter-spacing:-.025em}
+#scene .sy-toolbar p {margin:4px 0 0;font-size:15px}
+#scene .sy-toolbar {margin-bottom:18px}
+#scene .sy-stage button,#scene .sy-store [data-close] {background:white;color:black;border:1px solid black}
+#scene .sy-store .sy-tools {justify-content:start}
+#scene .sy-stage button[aria-pressed=true],#scene .sy-stage [data-alternate] {background:black;color:white}
+#scene .sy-store .decision-note {padding:12px 16px;border-radius:12px;background:#d4f9e0;color:#10291d;border:0;margin:0 0 16px;font:500 15px/1.3 var(--sy-body)}
+#scene .sy-preview {container:shop / inline-size;width:100%;margin:auto;background:white;color:#191917;outline:1px solid #e4e4e7}
+#scene .sy-preview.sy-phone {max-width:320px}
+#scene .sy-preview .sy-mast {font:600 22px/1.15 var(--sy-face);padding:18px 24px;letter-spacing:-.04em;border-bottom:1px solid #e4e4e7}
+#scene .sy-mast span {font:400 13px/1.35 var(--sy-body);letter-spacing:0}
+#scene .sy-product {display:grid;grid-template-columns:48% 1fr;gap:5%;align-items:center;background:white;color:#111;padding:24px;border:0;margin:0}
+#scene .sy-photo {background:#e4e4e7 url("shopify-breakfast.webp") center/cover no-repeat;aspect-ratio:1.25}
+#scene .sy-store .sy-detail h3 {font:500 32px/1.15 var(--sy-face);color:#111;letter-spacing:-.04em;margin:0 0 16px;white-space:pre-wrap;overflow-wrap:anywhere;text-transform:none}
+#scene .sy-detail strong {font-size:20px}
+#scene .sy-detail button {margin-top:12px}
+#scene .sy-studio .sy-mast {font:400 26px/1.1 Georgia,serif;color:#faf6ed;background:#223832}
+#scene .sy-studio .sy-product {padding:0;gap:0;grid-template-columns:52% 48%;background:#f4eee3}
+#scene .sy-studio .sy-detail {padding:28px}
+#scene .sy-store .sy-studio h3 {color:#223832;font:400 38px/1.12 Georgia,serif;letter-spacing:-.035em}
+#scene .sy-studio .sy-photo {aspect-ratio:auto;height:100%;min-height:400px}
+#scene .sy-store dialog,#brief.shopify-notes {font:400 16px/1.45 Inter,Arial,sans-serif;width:min(92vw,480px);max-height:92dvh;border:0;background:#fbfbf5;color:black;border-radius:24px;padding:24px}
+#scene .sy-store dialog::backdrop,#brief.shopify-notes::backdrop {background:#0009}
+#scene .sy-store dialog h3 {font:500 28px/1.2 var(--sy-face);margin:0 0 12px;color:black}
+#scene .sy-store dialog label {display:block;font-weight:600;margin-top:20px}
+#scene .sy-store textarea {width:100%;font:400 16px/1.4 var(--sy-body);margin:8px 0;border:1px solid #52525b;border-radius:8px;padding:12px;background:white;color:black;resize:vertical}
+#scene .sy-store textarea[aria-invalid=true] {border:2px solid #91230c}
+#scene .sy-store #sy-error {color:#91230c;margin:0 0 16px}
+#scene .sy-store button:hover,#brief.shopify-notes button:hover {text-decoration:underline;text-underline-offset:3px}
+#scene .sy-store button:active,#brief.shopify-notes button:active {background:#3f3f46;color:white}
+#scene .sy-store :is(button,input,textarea):focus-visible,#brief.shopify-notes button:focus-visible {outline:3px solid #11559a;outline-offset:3px}
+#scene .sy-store :is(.brandbar,.sy-intro) :focus-visible {outline-color:#c1fbd4}
+@container shop (max-width:650px) {
+  #scene .sy-preview .sy-product {grid-template-columns:1fr;gap:16px;padding:16px}
+  #scene .sy-preview .sy-mast {padding:16px}
+  #scene .sy-store .sy-preview h3 {font-size:26px}
+  #scene .sy-studio .sy-product {padding:0;gap:0}
+  #scene .sy-studio .sy-detail {padding:18px}
+  #scene .sy-studio .sy-photo {aspect-ratio:1.35;min-height:0;height:auto}
+}
+@container (max-width:760px) {
+  #scene .sy-main {padding:24px 0 32px;width:94%}
+  #scene .sy-store .brandbar span {display:none}
+  #scene .sy-store h2 {font-size:clamp(38px,9cqi,56px)}
+  #scene .sy-store button {padding:12px 16px}
+  #scene .sy-stage {padding:16px;border-radius:18px}
+  #scene .sy-store .sy-intro {gap:20px;margin-bottom:20px}
+  #scene .sy-choice {width:100%;gap:8px}
+}
+@container (max-width:400px) {
+  #scene .sy-stage {padding:12px}
+  #scene .sy-store .sy-choice {grid-template-columns:1fr}
+  #scene .sy-store .sy-tools {gap:8px}
+  #scene .sy-store .sy-tools button {width:100%}
+}
+@container (max-width:368px) {
+  #scene .sy-main:has(.sy-phone) {width:100%}
+  #scene .sy-main:has(.sy-phone) .sy-intro {padding-inline:12px}
+  #scene .sy-stage:has(.sy-phone) {padding:16px 0 0;border-radius:0}
+  #scene .sy-stage:has(.sy-phone) :is(.sy-toolbar,.decision-note) {margin-inline:12px}
+  #scene .sy-preview.sy-phone {outline:0}
+}

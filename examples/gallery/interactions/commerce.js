@@ -76,15 +76,15 @@ adapt(
   'Preview phone',
   'Fit storefront',
   'Phone · 320 px',
-  (step, active, control, base) =>
-    stack(
-      row(control, tag(active ? 'Phone · 320 px' : 'Responsive')),
-      active
-        ? '<div style="width:min(320px,100%);margin:auto">' +
-            base.replace('class="columns"', 'class="stack"') +
-            '</div>'
-        : base,
-    ),
+  () => {
+    // Screen size is independent of the theme draft. Leave the
+    // published Canvas reference outside the sample storefront.
+    const labels = interactions.get('shopify')
+    return stonewareShop(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

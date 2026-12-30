@@ -52,7 +52,7 @@ route('shopify', {
   exercise: '试装 Studio，切到手机宽度检查长标题，离开预览核对线上主题。',
   steps: [['Try Studio'], ['Preview phone', 'Unpublished draft'], ['Fit storefront'], ['Leave preview']],
   first: true,
-  render: () => facts('Live', 'Canvas', 'Trial', 'Studio', 'Status', 'Draft'),
+  render: () => '',
 })
 
 route('starbucks', {

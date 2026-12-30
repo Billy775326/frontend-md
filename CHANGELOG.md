@@ -4,6 +4,8 @@
 
 ### Added
 
+- Preview Shopify Studio beside a persistent live theme label. Measure title wrapping and recover a saved draft after a simulated install failure.
+
 - Save the Saint Laurent fitting choice independently of the current swatch and size. Inspect the weave, seam and button without obscuring the garment.
 
 - Keep the selected shoe size across Nike color changes, inspect the matching photo and recheck stock before adding a pair to the local bag.

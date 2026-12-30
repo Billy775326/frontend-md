@@ -62,18 +62,18 @@ demo(
   },
 )
 
-demo('shopify', 'Storefront themes', 'Try Studio', 'Unpublished draft', (s) =>
-  stack(
-    row(tag('Live · Canvas'), flip(s, 'Try Studio', 'Leave preview')),
-    cols(
-      art(s ? 'Studio' : 'Canvas', s ? 0 : 4, 'poster'),
-      box(
-        label(s ? 'Unpublished draft' : 'Current theme'),
-        heading('Handmade stoneware breakfast set with linen napkins'),
-        label('Collection 04 · $79'),
-      ),
-    ),
-  ),
+demo(
+  'shopify',
+  'Storefront themes',
+  'Try Studio',
+  'Unpublished draft',
+  (step, ux) => {
+    if (ux) return ''
+    return stonewareShop(
+      state,
+      null,
+    )
+  },
 )
 
 demo('starbucks', 'Pickup order', 'Central station', 'Oat drink unavailable', (s) =>

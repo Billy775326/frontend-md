@@ -122,6 +122,7 @@ const renderers = new Map([
   ['mydealz', 'marketOffer'],
   ['nike', 'tempoRunner'],
   ['ysl', 'atelierLook'],
+  ['shopify', 'stonewareShop'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

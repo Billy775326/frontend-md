@@ -20,11 +20,11 @@ After **Preview phone** look for `Unpublished draft`.
 
 ## Transfer and evaluation · 迁移与验证
 
-For campaign editors name the deployed version alongside drafts. Ask a second person which theme visitors currently see.
+Ask which theme a customer would see after a draft edit and a failed install. If a merchant mistakes a local preview for a published change, revise the persistent live label and draft heading. 让商家在编辑草稿、安装失败后指出顾客能看到的主题。若误以为预览已经发布，应调整常驻线上标记与草稿标题。
 
 ## Control choice and limits · 控件与适用边界
 
-[Selection and detail · 选中与详情](../../../patterns/layout/inspector.md)　Open sample products inside the light theme preview. Moving a trial onto a live shop requires a separately named publish action and target.
+[Selection and detail · 选中与详情](../../../patterns/layout/inspector.md)　Open sample products inside the light theme preview. Moving a trial onto a live shop requires a separately named publish action and target. See [theme, phone preview and draft states](https://github.com/Billy775326/frontend-md/blob/main/ux/commerce/shopify/DESIGN.md).
 
 浅色预览内试装，正式发布另核对目标店铺。
 
@@ -43,6 +43,22 @@ Test long product names in a phone-width storefront before publishing. Preserve 
 Preview long names and prices at narrow widths. A failed theme install must leave the published theme unchanged and preserve draft settings. Separate publication from preview controls.
 
 **交互取舍**　用真实长度的商品名检查窄屏换行，切换草稿时线上主题标记始终留在预览外。
+
+## Preview without publishing · 试装与线上状态
+
+1. Keep Canvas as the live reference outside the preview. Try Studio changes the sample storefront only. Preserve the expanded product description across trials. No action publishes a theme or calls a real store.
+2. Use the same fictional breakfast set and $79 price in both themes. Phone preview constrains the storefront alone. Report the actual rendered width and line count even if the host is narrower than 320 px. Compare with live retains the viewport and draft.
+3. Edit the Studio sample title independently. Limit it to 160 characters and display it as text. Reject whitespace-only titles with the draft in focus. Cancel or Escape discards the uncommitted edit. Saving returns to the Studio preview.
+4. Leave preview restores Canvas. A simulated installation failure keeps the original product and the last saved Studio title. Clear the one-time failure setting and let Retry Studio reopen that draft in this session.
+
+### 中文操作规则
+
+1. 线上主题 Canvas 固定标在预览外。试装 Studio 只改变示例店铺，切换时保留已展开的商品说明。任何操作都不会发布主题或访问真实店铺。
+2. 两个主题共用虚构早餐套装与 79 美元价格。手机预览只约束店铺内容。即使宿主窄于 320 px，也报告实际渲染宽度和标题行数。对比线上主题时保留预览宽度和草稿。
+3. 单独编辑 Studio 示例标题。最多 160 个字符，按纯文本展示。全空白标题不可保存，焦点回到输入框。取消或按 Escape 丢弃未保存的修改。保存后回到 Studio 预览。
+4. 离开预览恢复 Canvas。模拟安装失败保留原商品和上次保存的 Studio 标题。清除单次失败选项，重试时在当前会话重新打开已保存草稿。
+
+[Example · 示例实现](../../../examples/gallery/shopify.js) · [Browser checks · 浏览器验证](../../../tests/shopify.mjs)
 
 ## Acceptance
 
