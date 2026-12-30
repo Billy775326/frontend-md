@@ -119,8 +119,8 @@ adapt(
   'Preview Travel board',
   'Close board',
   'No Harbor pin',
-  (step, active, control, base) =>
-    stack(row(control, active && tag(step ? 'Travel · Harbor' : 'No Harbor pin')), base),
+  () =>
+    coastBoard(state, interactions.get('pinterest')),
 )
 
 adapt(

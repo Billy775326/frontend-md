@@ -89,16 +89,16 @@ demo(
   },
 )
 
-demo('pinterest', 'Weekend inspiration', 'Save to Travel', 'Saved to Travel', (s) =>
-  cols(
-    stack(
-      art('Harbor', 1, 'port'),
-      flip(s, 'Save to Travel', 'Undo save'),
-      s ? tag('Saved to Travel') : label('Coastal walks'),
-    ),
-    stack(art('Posters', 3, 'poster'), label('Type studies')),
-    stack(art('Sunset', 0), label('Color ideas')),
-  ),
+demo(
+  'pinterest',
+  'Weekend inspiration',
+  'Save to Travel',
+  'Saved to Travel',
+  (step, ux) => {
+    if (ux) return ''
+
+    return coastBoard(state, null)
+  },
 )
 
 demo('playstation', 'Choose an edition', 'Previous console', 'Expansion unavailable', (s) =>

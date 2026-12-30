@@ -71,7 +71,7 @@ route('pinterest', {
     ['Undo save', 'No Harbor'],
   ],
   first: true,
-  render: (state) => (state.alternate ? '' : trail('Harbor', 'Travel', 'Saved', 1)),
+  render: () => '',
 })
 
 route('playstation', {

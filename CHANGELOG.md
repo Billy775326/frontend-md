@@ -4,6 +4,8 @@
 
 ### Added
 
+- Save coastal Pinterest pins to independent boards, recover a failed save and return from an image preview after the columns reflow.
+
 - Review two Oura activity weeks offline and distinguish missing data from recorded zeros in the chart and average.
 
 - Compare NVIDIA workstation examples at either resolution and pause the frame-rate gap when presets differ or a run is missing.

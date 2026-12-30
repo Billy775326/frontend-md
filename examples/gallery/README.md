@@ -702,6 +702,12 @@ Open `index.html#oura`. Remove Wednesday and check coverage. Compare June 3 with
 
 打开 `index.html#oura`。移除周三并核对覆盖天数。比较 6 月 3 日与 5 月 27 日，再返回恢复记录。戒指图片为本例生成，活动分钟数为模拟数据。
 
+## Pinterest · Weekend inspiration
+
+Open `index.html#pinterest`. Save Harbor to two boards and undo one membership. Preview the remaining board, locate Harbor, open its photo and resize before closing. The six coastal images were generated for this local exercise.
+
+打开 `index.html#pinterest`。将 Harbor 存到两个画板后撤销其中一个。预览另一画板，定位 Harbor，打开大图并在关闭前调整窗口宽度。六张海岸图为本地案例生成。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -714,6 +720,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run pinterest:check` | Export `dist/pinterest_design.html` and `dist/pinterest_design_ux.html`. Check six image previews, board selection, scoped undo, retry and focus after reflow. |
 | `npm run oura:check` | Export `dist/oura_design.html` and `dist/oura_design_ux.html`. Check date selection, missing samples, recorded zeros and weekly averages. |
 | `npm run nvidia:check` | Export `dist/nvidia_design.html` and `dist/nvidia_design_ux.html`. Check the shared scale, mismatched conditions, missing samples and gap recovery. |
 | `npm run ibm:check` | Export `dist/ibm_design.html` and `dist/ibm_design_ux.html`. Check count switching, stale snapshots and rename recovery. |
