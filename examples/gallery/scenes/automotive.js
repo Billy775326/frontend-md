@@ -33,16 +33,16 @@ demo(
   },
 )
 
-demo('ferrari', 'Racing archive', '1984 season', 'Monza · 1984', (s) =>
-  cols(
-    art('Heritage', 0, 'heritage'),
-    stack(
-      tabs(s, '1983 season', '1984 season'),
-      label('Video paused'),
-      heading(s ? 'Monza · 1984' : 'Monza · 1983'),
-      s ? 'Archive 84 · Chassis notes and pit log' : 'Archive 83 · Starting grid and team notes',
-    ),
-  ),
+demo(
+  'ferrari',
+  'Racing archive',
+  '1984 season',
+  'Monza · 1984',
+  (step, ux) => {
+    if (ux) return ''
+
+    return monzaArchive(state, null)
+  },
 )
 
 demo('lamborghini', 'Exterior finish', 'Glacier blue', 'Blue selected', (s) =>

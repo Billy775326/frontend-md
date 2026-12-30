@@ -54,21 +54,21 @@ adapt(
   'Text archive',
   'Show film still',
   'Season index',
-  (step, active, control, base) =>
-    active
-      ? stack(
-          row(control, heading('Season index')),
-          tabs(step, '1983 season', '1984 season'),
-          grid(
-            [
-              ['Circuit', 'Record'],
-              ['Monza · 1983', 'Starting grid and team notes'],
-              ['Monza · 1984', 'Chassis notes and pit log'],
-            ],
-            step + 1,
-          ),
-        )
-      : stack(base, control),
+  () => {
+    // Keep the two dimensions independent.
+    // The selected season determines which source sheet to read.
+    // The archive preference determines whether the still is visible.
+    // A comparison can stay open in either presentation.
+    const labels = interactions.get('ferrari')
+
+    return monzaArchive(
+      state,
+      {
+        action: labels.action,
+        undo: labels.undo,
+      },
+    )
+  },
 )
 
 adapt(

@@ -31,7 +31,7 @@ route('ferrari', {
   exercise: '打开文字档案，查 1984 年蒙扎记录，返回 1983 年再切回影像。',
   steps: [['Text archive'], ['1984 season', 'Monza · 1984'], ['1983 season'], ['Show film still']],
   first: true,
-  render: () => facts('Season', '1984', 'Circuit', 'Monza'),
+  render: () => '',
 })
 
 route('lamborghini', {

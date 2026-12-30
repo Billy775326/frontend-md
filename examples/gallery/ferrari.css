@@ -1,0 +1,48 @@
+#scene .work.monza,#scene[data-kind][data-mode] .work.monza {
+  --still:url("ferrari-monza.webp");--ferrari:"FerrariSans","Helvetica Neue",Arial,sans-serif;display:block;width:100%;max-width:none;margin:0;padding:0;color:white;background:#181818;text-align:left;font:400 16px/1.5 var(--ferrari)
+}
+#scene .monza * {box-sizing:border-box;min-width:0}
+#scene .monza [hidden] {display:none!important}
+#scene .monza .brandbar {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:8px 6%;min-height:64px;background:#181818;color:white;border:0;text-transform:none}
+#scene .monza .brandbar:before {display:none}
+#scene .monza .brandbar strong {font:bold 26px/1 Georgia,serif;letter-spacing:-1px}
+#scene .monza button,#brief.ferrari-notes button {min-height:48px;max-width:100%;border-radius:0;background:transparent;border:1px solid currentColor;padding:12px 24px;margin:0;color:inherit;font:600 14px/1.4 var(--ferrari,Arial);letter-spacing:1px;text-transform:none;cursor:pointer}
+#scene .monza button:hover,#brief.ferrari-notes button:hover {text-decoration:underline;text-underline-offset:4px}
+#scene .monza button:active,#scene .monza button[aria-expanded=true] {background:#181818;color:white}
+#scene .monza button:focus-visible,#brief.ferrari-notes button:focus-visible {outline:2px solid white;outline-offset:1px;box-shadow:0 0 0 5px #181818}
+#scene .monza .brandbar button {border:0;text-transform:uppercase;padding:8px 0;font-size:12px}
+#scene .monza-hero {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(90deg,#0009,transparent 67%),#181818 var(--still) center 54%/cover;min-height:38cqi;padding:5% 6%}
+#scene .monza-hero.monza-text {background:#181818;min-height:0;padding:24px 6%}
+#scene .monza small {display:block;color:inherit;font:500 13px/1.4 var(--ferrari);letter-spacing:1.25px;text-transform:uppercase}
+#scene .monza h2 {text-transform:uppercase;font:500 clamp(36px,6.5cqi,80px)/1 var(--ferrari);color:white;margin:16px 0 24px;max-width:7em;letter-spacing:-.025em}
+#scene .monza .monza-hero button {color:white;border:0;background:#da291c;padding:14px 32px}
+#scene .monza .monza-hero button:hover {background:#9d2211}
+#scene .monza .monza-hero button:active {background:#b01e0a}
+#scene .monza-page {background:white;color:#181818;padding:24px 8%}
+#scene .monza h3 {font:500 clamp(24px,3.4cqi,40px)/1.15 var(--ferrari);letter-spacing:-.02em;color:#181818;margin:8px 0 16px}
+#scene .monza-seasons {display:flex;gap:16px;border-bottom:1px solid #d2d2d2}
+#scene .monza .monza-seasons button {text-align:left;padding:12px 8px;border:0;border-bottom:4px solid transparent;letter-spacing:.4px}
+#scene .monza .monza-seasons button[aria-pressed=true] {border-color:#da291c;font-weight:700}
+#scene .monza-seasons span {display:block;margin-top:8px;font-weight:400}
+#scene .monza-record {display:grid;grid-template-columns:2fr 3fr;gap:24px;padding:32px 0}
+#scene .monza-record strong {font:500 24px/1.25 var(--ferrari)}
+#scene .monza-record p {max-width:58ch;margin:12px 0 20px;color:#303030;font:400 17px/1.55 var(--ferrari)}
+#scene .monza #monza-sheet {background:#f7f7f7;border-left:4px solid #da291c;padding:16px;margin-top:16px}
+#scene .monza .decision-note {margin:0;padding:20px 0;border:0;border-top:1px solid #d2d2d2;background:white;color:#181818}
+#scene .monza table {table-layout:fixed;width:100%;text-align:left;margin:20px 0 0;color:#181818;border-collapse:collapse;font:15px/1.4 var(--ferrari)}
+#scene .monza caption {text-align:left;padding:12px 0;font-weight:600}
+#scene .monza :is(th,td) {padding:12px 8px;background:transparent;color:#181818;text-align:left;border:0;border-bottom:1px solid #d2d2d2}
+#scene .monza tr[aria-current] {background:#f7f7f7;box-shadow:inset 4px 0 #da291c}
+#scene .monza th span {display:block;font-size:12px}
+#scene .monza .monza-credit {font-size:11px;color:#666;padding:16px 0}
+#brief.ferrari-notes {border:0;border-top:4px solid #da291c;font:16px/1.5 Arial,sans-serif;color:#181818;background:white}
+#brief.ferrari-notes button:active {background:#181818;color:white}
+@container (max-width:680px) {
+  #scene .monza-hero:not(.monza-text) {background:linear-gradient(0deg,#181818 46%,transparent 65%),#181818 var(--still) center top/100% auto no-repeat;padding:43% 6% 24px}
+  #scene .monza h2 {max-width:none;font-size:32px;margin:8px 0 16px}
+  #scene .monza-page {padding:20px 5%}
+  #scene .monza-record {grid-template-columns:1fr;gap:4px;padding:20px 0}
+  #scene .monza .monza-seasons {gap:8px}
+  #scene .monza .monza-seasons button {flex:1;padding:10px 4px}
+  #scene .monza table {font-size:14px}
+}

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Read the Ferrari Monza archive offline with a text index, two season sheets and a comparison that distinguishes missing pit records.
+
 - Inspect the Bugatti wheel and C-line with a numbered key, independent magnification and an offline pair.
 
 - BMW M links a silent circuit replay to sector times and keeps unrecorded intervals readable when playback is unavailable.
