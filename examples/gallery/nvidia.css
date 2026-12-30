@@ -1,0 +1,64 @@
+#scene .work.gpu-lab,#scene[data-kind][data-mode] .work.gpu-lab {
+  --gpu-type:"NVIDIA Sans",Arial,sans-serif;--gpu-green:#76b900;
+  background:#fff;color:#000;text-align:left;width:100%;max-width:none;margin:0;padding:0;
+  font:400 16px/1.45 var(--gpu-type);overflow-wrap:anywhere;display:block
+}
+#scene .gpu-lab * {box-sizing:border-box;min-width:0}
+#scene .gpu-lab :is(.brandbar,.gpu-strip,.gpu-settings,.gpu-measure) {display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+#scene .gpu-lab .brandbar {padding:8px 6%;margin:0;justify-content:flex-start;background:white;color:#1a1a1a;border:0;letter-spacing:0;font:500 15px/1.4 var(--gpu-type)}
+#scene .gpu-lab .brandbar:before {display:none}
+#scene .gpu-lab .brandbar strong {font:900 24px/1 var(--gpu-type);letter-spacing:-1.2px}
+#scene .gpu-lab .brandbar strong:before {content:"";display:inline-block;height:18px;width:18px;background:var(--gpu-green);margin-right:7px}
+#scene .gpu-lab .brandbar button {margin-left:auto;border:0;padding-inline:0}
+#scene .gpu-lab .gpu-hero {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;background:#000;color:#fff;padding:clamp(32px,5cqi,80px) 6%}
+#scene .gpu-hero span {font-weight:700;color:#76b900}
+#scene .gpu-hero svg {display:block;width:100%;height:auto}
+#scene .gpu-lab h2 {color:white;margin:12px 0 18px;font:800 clamp(36px,5.15cqi,78px)/1.02 var(--gpu-type);letter-spacing:-.043em;text-transform:none}
+#scene .gpu-lab h3 {color:#000;margin:0;font:700 clamp(26px,2.6cqi,40px)/1.13 var(--gpu-type);letter-spacing:-.025em;text-transform:none}
+#scene .gpu-lab p {font:400 17px/1.4 var(--gpu-type);color:inherit;margin:8px 0 0}
+#scene .gpu-body {padding:clamp(28px,4cqi,64px) 6%;max-width:1400px;margin:auto}
+#scene .gpu-plot {margin:24px 0;border-top:1px solid #ccc}
+#scene .gpu-run {display:grid;grid-template-columns:200px 1fr;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid #ccc}
+#scene .gpu-run strong {display:block;font-size:19px}
+#scene .gpu-run span {color:#525252;font-size:15px}
+#scene .gpu-lab .gpu-measure {flex-wrap:nowrap;justify-content:flex-end;gap:14px}
+#scene .gpu-measure b {width:80px;text-align:right;font-size:20px;font-variant-numeric:tabular-nums}
+#scene .gpu-track {flex:1;height:23px;background:#eee}
+#scene .gpu-track i {display:block;height:100%;background:var(--gpu-green)}
+#scene .gpu-split {display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #ccc}
+#scene .gpu-split .gpu-run {grid-template-columns:1fr auto;border:0;padding:20px}
+#scene .gpu-split .gpu-run + .gpu-run {border-left:1px solid #ccc}
+#scene .gpu-split .gpu-run span {font-weight:700;color:#1a1a1a}
+#scene .gpu-split .gpu-track {display:none}
+#scene .gpu-lab .gpu-missing {font-weight:700;color:#650b0b}
+#scene .gpu-lab .gpu-strip {justify-content:space-between;gap:16px}
+#scene .gpu-lab .gpu-settings {gap:10px 16px}
+#scene .gpu-lab button,#brief.nvidia-notes button {color:black;min-height:44px;font:700 16px/1.25 "NVIDIA Sans",Arial,sans-serif;letter-spacing:0;text-transform:none;margin:0;padding:10px 16px;background:transparent;border-radius:2px;max-width:100%;border:2px solid #76b900;box-shadow:none;cursor:pointer}
+#scene .gpu-lab :is([data-alternate],[data-align]),#brief.nvidia-notes button {background:#76b900;color:black}
+#scene .gpu-lab button[aria-pressed=true] {background:#000;color:white;border-color:#000}
+#scene .gpu-lab button:disabled {background:#e5e5e5;color:#555;border-color:transparent;cursor:default}
+#scene .gpu-lab button:enabled:hover,#brief.nvidia-notes button:hover {text-decoration:underline;text-underline-offset:4px}
+#scene .gpu-lab button:enabled:active,#brief.nvidia-notes button:active {background:#5a8d00;color:black}
+#scene .gpu-lab button:focus-visible,#brief.nvidia-notes button:focus-visible {outline:3px solid #000;outline-offset:3px}
+#scene .gpu-lab .gpu-comparison {display:block;background:#f7f7f7;color:#1a1a1a;margin:24px 0 0;border:0;border-radius:0;padding:24px;font:400 16px/1.45 var(--gpu-type)}
+#scene .gpu-comparison strong {display:block;text-wrap:balance;font-size:23px;line-height:1.25}
+#scene .gpu-comparison button {margin-top:16px}
+#brief.nvidia-notes {width:min(92%,480px);border:0;border-radius:2px;background:#fff;color:#000;padding:28px;font:400 16px/1.45 Arial,sans-serif}
+#brief.nvidia-notes h2 {margin:0}
+#brief.nvidia-notes::backdrop {background:#000b}
+@container (max-width:770px) {
+  #scene .gpu-lab .gpu-hero {grid-template-columns:1fr}
+  #scene .gpu-hero svg {max-height:148px}
+  #scene .gpu-split {grid-template-columns:1fr}
+  #scene .gpu-split .gpu-run {padding:16px 0}
+  #scene .gpu-split .gpu-run + .gpu-run {border:0;border-top:1px solid #ccc}
+  #scene .gpu-run {grid-template-columns:1fr;gap:8px;padding:16px 0}
+  #scene .gpu-lab .gpu-settings strong {width:100%}
+  #scene .gpu-lab .gpu-strip {align-items:stretch;flex-direction:column}
+}
+@container (max-width:500px) {
+  #scene .gpu-lab .brandbar span {display:none}
+  #scene .gpu-lab .gpu-settings button {width:100%}
+  #scene .gpu-lab .gpu-comparison {padding:16px}
+  #scene .gpu-measure b {width:68px;font-size:18px}
+}

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare NVIDIA workstation examples at either resolution and pause the frame-rate gap when presets differ or a run is missing.
+
 - Compare IBM monitoring runs offline, simulate a failed refresh and recover the same filtered task and rename draft.
 
 - Compare HP notebook drivers by product number and operating system, recover from an unsupported combination and export a matching text list.

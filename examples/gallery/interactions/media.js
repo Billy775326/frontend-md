@@ -88,8 +88,8 @@ adapt(
   'Calculate FPS gap',
   'Hide gap',
   '9 fps',
-  (step, active, control, base) =>
-    stack(base, row(control, active && tag(step ? 'Match resolutions first' : 'Studio A leads by 9 fps'))),
+  () =>
+    frameLab(state, interactions.get('nvidia')),
 )
 
 adapt(

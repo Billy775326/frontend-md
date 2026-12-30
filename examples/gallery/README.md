@@ -690,6 +690,12 @@ Open `index.html#ibm`. Filter to Atlas in UX, start renaming Support answers and
 
 在 `index.html#ibm` 的 UX 版筛选 Atlas，开始修改 Support answers 的名称。在 Local simulation 选择 **Fail next refresh**，刷新后核对时间，重试并保存。确认名称仍属于任务 #3，搜索批次进度变为 7/12。
 
+## NVIDIA · Viewport performance
+
+Open `index.html#nvidia`. In UX calculate the gap, choose **Compare 4K**, then **Use 4K for both**. Try Ultra detail and check what happens to the difference when no run is available.
+
+打开 `index.html#nvidia`。在 UX 版计算差值，依次选择 **Compare 4K** 和 **Use 4K for both**。尝试 Ultra 画质，检查缺少记录时如何处理差值。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -702,6 +708,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run nvidia:check` | Export `dist/nvidia_design.html` and `dist/nvidia_design_ux.html`. Check the shared scale, mismatched conditions, missing samples and gap recovery. |
 | `npm run ibm:check` | Export `dist/ibm_design.html` and `dist/ibm_design_ux.html`. Check count switching, stale snapshots and rename recovery. |
 | `npm run hp:check` | Export `dist/hp_design.html` and `dist/hp_design_ux.html`. Check model lookup, unsupported systems and the contents of exported lists. |
 | `npm run ghost:check` | Export `dist/ghost_design.html` and `dist/ghost_design_ux.html`. Check test counts, pending submissions, revision changes, keyboard editing and retry. |

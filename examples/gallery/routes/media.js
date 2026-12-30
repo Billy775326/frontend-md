@@ -48,7 +48,7 @@ route('nvidia', {
   exercise: '先算差距，切换到不同分辨率，确认排名暂停，再恢复相同条件。',
   steps: [['Calculate FPS gap'], ['Compare 4K', 'Different resolutions'], ['Match resolution', '9 fps']],
   first: true,
-  render: () => facts('Studio A', '1080p', 'Studio B', '4K', 'Ranking', 'Paused'),
+  render: () => '',
 })
 
 route('oura', {

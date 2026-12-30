@@ -56,15 +56,15 @@ demo(
   },
 )
 
-demo('nvidia', 'Benchmark lab', 'Compare 4K', 'Different resolutions', (s) =>
-  stack(
-    cols(
-      box(stat('Studio A · 1080p', '95 fps', 95)),
-      box(stat(s ? 'Studio B · 4K' : 'Studio B · 1080p', s ? '46 fps' : '86 fps', s ? 46 : 86)),
-    ),
-    row(flip(s, 'Compare 4K', 'Match resolution'), label('Sample workload · High detail')),
-    s ? note('Different resolutions · Ranking paused') : label('Comparable conditions'),
-  ),
+demo(
+  'nvidia',
+  'Benchmark lab',
+  'Compare 4K',
+  'Different resolutions',
+  (step, ux) => {
+    if (ux) return ''
+    return frameLab(state, null)
+  },
 )
 
 demo('oura', 'Your week', 'Remove Wednesday', 'Wednesday missing', (s) =>
