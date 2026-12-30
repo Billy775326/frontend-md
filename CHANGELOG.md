@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare HP notebook drivers by product number and operating system, recover from an unsupported combination and export a matching text list.
+
 - Audit a Ghost newsletter test by recipient and draft revision. Keep edits made while the simulated test awaits a receipt.
 
 - Inspect DJI field samples at 2×, keep settings with the selected frame and recover a shared copy without capture data.

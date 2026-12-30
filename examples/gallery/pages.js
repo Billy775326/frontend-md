@@ -878,7 +878,7 @@ page('hp', 'flow', 3,
   "Support / Drivers",
   "Identify the matching driver package for your notebook.",
   "Installation notes",
-  "System · Desktop OS version five.",
+  "System · Check whether the notebook runs Desktop OS 4 or 5.",
   "Model · Check the number on the underside of the notebook.",
   "Package · Each model needs a different package.",
 )

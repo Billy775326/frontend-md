@@ -128,6 +128,7 @@ const renderers = new Map([
   ['aljazeera', 'railCoverage'],
   ['dji', 'flightGallery'],
   ['ghost', 'weekendLetter'],
+  ['hp', 'driverDesk'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

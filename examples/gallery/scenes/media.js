@@ -42,18 +42,18 @@ demo(
   },
 )
 
-demo('hp', 'Device support', 'Studio 14', 'Driver 14B', (s) =>
-  stack(
-    tabs(s, 'Studio 13', 'Studio 14'),
-    cols(
-      art(s ? '14' : '13', 1, 'notebook'),
-      box(
-        label('System · Desktop OS 5'),
-        heading(s ? 'Driver 14B' : 'Driver 13A'),
-        s ? 'Compatible with Studio 14' : 'Compatible with Studio 13',
-      ),
-    ),
-  ),
+demo(
+  'hp',
+  'Device support',
+  'Studio 14',
+  'Driver 14B',
+  (step, ux) => {
+    // The UX adapter owns the full lookup surface.
+    if (ux) return ''
+
+    const labels = null
+    return driverDesk(state, labels)
+  },
 )
 
 demo('nvidia', 'Benchmark lab', 'Compare 4K', 'Different resolutions', (s) =>

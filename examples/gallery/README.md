@@ -678,6 +678,12 @@ Open `index.html#ghost`. Audit recipients, choose Wait for receipt under Deliver
 
 打开 `index.html#ghost`。展开收件人审计，在投递模拟中选择等待回执，试发后修改标题再检查回执。只有编辑收到旧稿。重置后再试单次失败。
 
+## HP · Notebook drivers
+
+Open `index.html#hp`. On Desktop OS 4, switch from Studio 13 to Studio 14. In UX try an unknown product number, then ST-140. Check the installed system before choosing Desktop OS 5. Save the fictional driver list as text.
+
+在 `index.html#hp` 选择 Desktop OS 4，从 Studio 13 切到 Studio 14。在 UX 版先输入未知编号，再查 ST-140。核对实际系统后改查 Desktop OS 5，保存模拟驱动清单文本。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -690,6 +696,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run hp:check` | Export `dist/hp_design.html` and `dist/hp_design_ux.html`. Check model lookup, unsupported systems and the contents of exported lists. |
 | `npm run ghost:check` | Export `dist/ghost_design.html` and `dist/ghost_design_ux.html`. Check test counts, pending submissions, revision changes, keyboard editing and retry. |
 | `npm run dji:check` | Export `dist/dji_design.html` and `dist/dji_design_ux.html`. Check square frames, zoom, focus, per-shot metadata and downloaded settings. |
 | `npm run apple:check` | Export `dist/apple_design.html` and `dist/apple_design_ux.html`. Check sample size estimates, configuration return, pickup recovery and availability by capacity. |

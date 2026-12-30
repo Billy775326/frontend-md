@@ -39,7 +39,7 @@ route('hp', {
   exercise: '核对十三代驱动，改选十四代，确认系统和包编号，切回检查旧值。',
   steps: [['Verify package'], ['Studio 14', '14 → 14B'], ['Studio 13', '13 → 13A']],
   first: true,
-  render: () => trail('Studio 14', 'Desktop OS 5', 'Driver 14B', 2),
+  render: () => '',
 })
 
 route('nvidia', {

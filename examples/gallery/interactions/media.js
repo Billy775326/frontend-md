@@ -73,12 +73,12 @@ adapt(
   'Verify package',
   'Close package check',
   '13 → 13A',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, active && tag(step ? '14 → 14B' : '13 → 13A')),
-      active && label('Desktop OS 5 · Matching package'),
-    ),
+  () => {
+    // Preserve device selection when the package check opens.
+    const labels = interactions.get('hp')
+
+    return driverDesk(state, labels)
+  },
 )
 
 adapt(
