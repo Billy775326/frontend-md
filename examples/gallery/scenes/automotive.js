@@ -23,14 +23,14 @@ demo(
   },
 )
 
-demo('bugatti', 'Exterior details', 'Inspect wheel', 'Detail 01', (s) =>
-  stack(
-    art(s ? 'Detail 01' : 'Side profile', 4, s ? 'alloy' : 'coupe'),
-    row(
-      flip(s, 'Inspect wheel', 'Return to side profile'),
-      label(s ? 'Alloy pattern · Front wheel' : 'Camera 2 · Driver side'),
-    ),
-  ),
+demo(
+  'bugatti',
+  'Exterior details',
+  'Inspect wheel',
+  'Detail 01',
+  (step, ux) => {
+    return ux ? '' : atelierExterior(state, null)
+  },
 )
 
 demo('ferrari', 'Racing archive', '1984 season', 'Monza · 1984', (s) =>

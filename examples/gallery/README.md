@@ -792,6 +792,12 @@ At `index.html#bmw-m`, select Sector 2 and inspect the simulated replay. In UX c
 
 在 `index.html#bmw-m` 选择第二段查看模拟回放。体验版核对用时 28 秒和结束时刻 01:02。选择第三段查看仅有计时的区间，再切回已录制赛段。
 
+## Bugatti · Exterior inspection
+
+At `index.html#bugatti`, inspect the wheel and the C-line in one generated side profile. In UX, open the inspection key, zoom the arc, inspect the wheel and return to the arc. Its magnification and numbered location should survive.
+
+在 `index.html#bugatti` 查看同一张生成侧视图的轮毂与车身弧线。在 UX 版展开索引，放大弧线，查看前轮再切回弧线，核对倍率与编号。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -808,6 +814,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run bugatti:check` | Export `dist/bugatti_design.html` and `dist/bugatti_design_ux.html`. Check the two crops, independent zoom, marker focus and image retry. |
 | `npm run bmw-m:check` | Export `dist/bmw-m_design.html` and `dist/bmw-m_design_ux.html`. Check replay boundaries, missing footage, retry and split times. |
 | `npm run bmw:check` | Export `dist/bmw_design.html` and `dist/bmw_design_ux.html`. Check fixed headers, precision, wheel inspection and empty groups. |
 | `npm run palantir:check` | Export `dist/palantir_design.html` and `dist/palantir_design_ux.html`. Check both scans, competing assignments, refresh and return. |

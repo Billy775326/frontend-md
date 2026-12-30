@@ -20,13 +20,15 @@ After **Inspect wheel** look for `Front alloy` · After **Return to side profile
 
 ## Transfer and evaluation · 迁移与验证
 
-In a museum viewer keep the object angle with the annotation. Ask which wheel was enlarged without reopening the detail.
+For a museum viewer, ask someone to alternate between two details, then reopen the enlarged one. Check which object and scale they recall. Omit the key when the object has only one feature.
+
+博物馆展品可用同样方式验证。请参与者在两个部位之间切换，再次打开曾放大的部位，核对其记住的位置与倍率。只有一处细节时可省略索引。
 
 ## Control choice and limits · 控件与适用边界
 
-[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Use the numbered detail index as a second way into the black stage. A different camera angle invalidates a hotspot unless it has a mapped counterpart.
+[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Pair the two numbered points with a text key outside the photograph. The coordinates belong to Camera 2. A second angle needs its own mapping. [Visual states](https://github.com/Billy775326/frontend-md/blob/main/ux/automotive/bugatti/DESIGN.md).
 
-细节可按编号进入，切视角后只沿用有对应点的标记。
+在照片外提供两处编号对应的文字索引。定位坐标只属于相机 2，新增视角需重新标定。
 
 ## Design preservation · 视觉保护
 
@@ -43,6 +45,20 @@ Expose a numbered inspection key outside the photograph. Retain the camera numbe
 Number hotspots with text counterparts. If a detail asset fails, retain the camera view and retry only the crop. On dismissal focus the corresponding inspection point.
 
 **交互取舍**　在照片外按编号定位工艺细节，进出轮毂特写保留相机角度。
+
+## Inspect two finishes · 查看两处工艺
+
+1. Open the alloy or the C-line from a direct action, a pin or the text key. Keep the camera and part visible alongside the enlarged crop.
+2. Remember each part’s magnification separately. Return or Escape restores focus to the opening control. If the key has since closed, focus the equivalent direct action.
+3. If the image cannot load, disable zoom, keep the part and offer a local retry. Restore its magnification on success. Leave the return action available throughout.
+
+### 中文操作规则
+
+1. 可从直接操作、图上标记或文字索引查看轮毂和车身弧线。特写旁保留相机编号与部件名。
+2. 两处部件分别记录倍率。返回或按 Escape 后焦点回到原入口。若索引已关闭，回到对应的直接操作。
+3. 图片加载失败时禁用缩放，保留部件选择并提供原位重试。成功后恢复原倍率。始终允许返回。
+
+[Example · 示例实现](../../../examples/gallery/bugatti.js) · [Browser checks · 浏览器验证](../../../tests/bugatti.mjs)
 
 ## Acceptance
 

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Inspect the Bugatti wheel and C-line with a numbered key, independent magnification and an offline pair.
+
 - BMW M links a silent circuit replay to sector times and keeps unrecorded intervals readable when playback is unavailable.
 
 - BMW compares two electric trims with fixed column names, a shared powertrain, reversible wheel units and recovery from an empty equipment filter.

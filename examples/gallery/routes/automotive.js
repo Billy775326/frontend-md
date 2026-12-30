@@ -22,7 +22,7 @@ route('bugatti', {
   exercise: '显示部件索引，检查前轮花纹，回侧视图核对相机编号。',
   steps: [['Show inspection key'], ['Inspect wheel', 'Front alloy'], ['Return to side profile', 'Camera 2']],
   first: true,
-  render: () => trail('Camera 2', 'Front wheel', 'Alloy detail', 2),
+  render: () => '',
 })
 
 route('ferrari', {

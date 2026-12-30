@@ -38,13 +38,13 @@ adapt(
   'Show inspection key',
   'Hide key',
   '01 · Front alloy',
-  (step, active, control, base) =>
-    stack(
-      base,
-      row(control, label('Camera 2')),
-      active &&
-        row(tag('01 · Front alloy'), step ? 'Radial pattern · Close view' : 'Driver side · Front wheel'),
-    ),
+  () => {
+    const labels = interactions.get('bugatti')
+
+    // The close view and the index use the same photograph.
+    // Each point retains its own magnification.
+    return atelierExterior(state, labels)
+  },
 )
 
 adapt(

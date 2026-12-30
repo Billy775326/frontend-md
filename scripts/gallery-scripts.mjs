@@ -15,6 +15,8 @@ function inlineNorthSession(source) {
 }
 
 const scriptAssets = new Map([
+  ['bugatti.js', source => source.replace('bugatti-profile.webp', () =>
+    'data:image/webp;base64,' + readFileSync(new URL('../examples/gallery/bugatti-profile.webp', import.meta.url), 'base64'))],
   ['bmw-m.js', inlineNorthSession],
   ['midjourney.js', inlineLakeProofs],
   ['spacex.js', inlinePolarReplay],
