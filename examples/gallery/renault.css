@@ -1,0 +1,47 @@
+#scene .work.city-packs,#scene[data-kind][data-mode] .work.city-packs {
+  --city:"NouvelR",Arial,sans-serif;display:block;width:100%;max-width:none;background:white;color:black;font:16px/1.4 var(--city);margin:0;padding:0;text-align:left
+}
+#scene .city-packs * {box-sizing:border-box;min-width:0}
+#scene .city-packs [hidden] {display:none!important}
+#scene .city-packs .brandbar,#scene .city-packs .brandbar strong,#scene .city-current {display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+#scene .city-packs .brandbar {background:black;color:white;text-transform:none;letter-spacing:0;margin:0;padding:10px 4%;border:0}
+#scene .city-packs .brandbar:before {display:none}
+#scene .city-packs .brandbar strong {font:700 22px/1 var(--city)}
+#scene .city-packs button,#brief.renault-notes button {padding:12px 16px;min-height:46px;max-width:100%;background:white;border:1px solid black;border-radius:0;font:700 15px/1.4 var(--city,Arial);color:black;cursor:pointer;margin:0;text-transform:none}
+#scene .city-packs .brandbar button {background:none;color:white;padding:10px 0;border:0;font-size:14px}
+#scene .city-packs button:is([data-confirm],[data-choose]),#brief.renault-notes button {color:black;background:#ffed00;border-color:transparent}
+#scene .city-packs button:is([data-alternate],[data-refresh]) {border:0;padding:10px 0;text-decoration:underline;text-underline-offset:4px;justify-self:start}
+#scene .city-packs button:hover,#brief.renault-notes button:hover {text-decoration:underline;text-underline-offset:3px}
+#scene .city-packs button:is([data-confirm],[data-choose]):hover {background:#e6d200}
+#scene .city-packs button:active,#brief.renault-notes button:active {box-shadow:inset 0 -4px #666}
+#scene .city-packs button:disabled {background:#eee;color:#666;cursor:default;text-decoration:none}
+#scene .city-packs button:focus-visible,#brief.renault-notes button:focus-visible {outline:2px solid black;outline-offset:2px;box-shadow:0 0 0 6px white}
+#scene .city-layout {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr)}
+#scene .city-model {display:flex;flex-direction:column;background:#f7f7f7}
+#scene .city-model h2 {font:700 clamp(32px,4.5cqi,62px)/1 var(--city);margin:0;padding:6%;color:black;letter-spacing:-.04em;text-transform:none}
+#scene .city-model span,#scene .city-options small {display:block;font:13px/1.5 var(--city);color:#555}
+#scene .city-model span {padding:14px 6%}
+#scene .city-car {background:#d6ccc4 url("renault-city.webp") center/contain no-repeat;aspect-ratio:1}
+#scene .city-options {padding:8%;align-self:start}
+#scene .city-options h3,#scene .city-options h4 {color:black;font:700 32px/1.15 var(--city);letter-spacing:-.03em;margin:0 0 20px}
+#scene .city-options h4 {font-size:24px;margin:0}
+#scene .city-current {padding:16px;border:2px solid black;border-left:10px solid #ffed00;gap:4px}
+#scene .city-options [role=status]:not(:empty) {padding-top:12px}
+#scene .city-options .decision-note {padding:8px 0;margin:0;background:white;color:black;border:0}
+#scene #city-wheels {display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;font:15px/1.4 var(--city)}
+#scene #city-wheels div {display:grid;gap:6px;justify-items:center;text-align:center;grid-template-rows:auto 1fr auto}
+#scene .city-offer,#scene .city-review {display:grid;gap:12px;padding:20px 0;border-top:1px solid #ccc;margin-top:12px}
+#scene .city-options :is(p,dl,dd) {font:inherit;margin:0;color:#222}
+#scene .city-options dl {display:grid;grid-template-columns:auto 1fr;gap:8px;background:#f7f7f7;padding:16px}
+#scene .city-options dd {font-weight:700;text-align:right}
+#scene .city-options [role=alert] {padding:12px;border-left:4px solid black;background:#fffad0}
+#brief.renault-notes {font:16px/1.5 Arial,sans-serif;border:0;border-top:6px solid #ffed00;background:white;color:black}
+@container (max-width:800px) {
+  #scene .city-layout {grid-template-columns:1fr}
+  #scene .city-model h2 {padding:16px 5%}
+  #scene .city-car {aspect-ratio:1.52;background-size:cover}
+  #scene .city-options {padding:20px 5%}
+  #scene .city-packs .brandbar strong {font-size:18px;gap:6px}
+  #scene .city-packs .brandbar {gap:6px}
+  #scene .city-options h3 {font-size:26px}
+}

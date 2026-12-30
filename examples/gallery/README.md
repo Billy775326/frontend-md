@@ -810,6 +810,12 @@ At `index.html#lamborghini` choose Glacier blue, zoom to the door and compare bo
 
 在 `index.html#lamborghini` 选择冰川蓝，放大车门并对照两种漆色。两幅预览由同一张生成图和颜色变换得到。返回单车时保留选色与倍率。实际选漆需查看实物。
 
+## Renault · Wheel packages
+
+Open `index.html#renault`. Try Touring, compare the wheels, then cancel. Sport should remain installed. Try again and refresh the sample quote. Reviewing €265 and confirming the replacement are separate actions. The generated car image illustrates the model.
+
+在 `index.html#renault` 试选旅行套件，对比后取消，检查运动轮组仍在。再次试选并刷新模拟报价，复核 265 欧元后还需单独确认替换。生成的车型图仅供示意。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -826,6 +832,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run renault:check` | Export `dist/renault_design.html` and `dist/renault_design_ux.html`. Check cancellation, changed quotes and swapping the installed wheels back. |
 | `npm run lamborghini:check` | Export `dist/lamborghini_design.html` and `dist/lamborghini_design_ux.html`. Check shared crops, paint selection and isolated preview retry. |
 | `npm run ferrari:check` | Export `dist/ferrari_design.html` and `dist/ferrari_design_ux.html`. Check the still, year index, source sheet and missing pit record. |
 | `npm run bugatti:check` | Export `dist/bugatti_design.html` and `dist/bugatti_design_ux.html`. Check the two crops, independent zoom, marker focus and image retry. |

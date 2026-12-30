@@ -96,20 +96,20 @@ adapt(
   'Compare wheel sets',
   'Hide comparison',
   'Sport · Installed',
-  (step, active, control, base) =>
-    stack(
-      row(control, label('Only one set fits')),
-      active &&
-        grid(
-          [
-            ['Package', 'Wheels'],
-            ['Sport · Installed', '19 in'],
-            ['Touring · Proposed', '17 in'],
-          ],
-          1,
-        ),
-      base,
-    ),
+  () => {
+    // The comparison remains available before and during review.
+    // Leave the installed set untouched until confirmation.
+    // Changing the quote invalidates the price under review.
+    const labels = interactions.get('renault')
+
+    return cityPacks(
+      state,
+      {
+        action: labels.action,
+        undo: labels.undo,
+      },
+    )
+  },
 )
 
 adapt(

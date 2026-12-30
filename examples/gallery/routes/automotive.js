@@ -49,7 +49,7 @@ route('renault', {
   exercise: '选择旅行套件，比较轮组，取消替换后检查运动轮组仍在。',
   steps: [['Choose touring'], ['Compare wheel sets', 'Sport · Installed'], ['Cancel replacement', 'Sport']],
   first: true,
-  render: () => compareValues('Proposed wheel change · awaiting decision', '19 in', '17 in'),
+  render: () => '',
 })
 
 route('tesla', {

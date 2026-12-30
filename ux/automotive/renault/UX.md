@@ -20,13 +20,15 @@ After **Compare wheel sets** look for `Sport · Installed` · After **Cancel rep
 
 ## Transfer and evaluation · 迁移与验证
 
-For hardware bundles identify incompatible parts before changing the basket. Ask which set is installed and which was proposed.
+For a hardware bundle, ask the buyer to name what stays, what leaves and what the new quote covers. If one replacement removes multiple accessories, list every affected item before asking for confirmation.
+
+硬件套餐可请购买者说明保留项、移除项和新报价的范围。若同一替换影响多项配件，应在确认前列全。
 
 ## Control choice and limits · 控件与适用边界
 
-[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Show the replacement beside the yellow package selection before changing it. If several packages conflict, review the entire removal list together.
+[Review before acting · 操作前复核](../../../patterns/forms/review.md)　Place an inline review next to the installed set. For multiple conflicts, use one combined removal list so the buyer can accept or cancel the complete change. [Visual states](https://github.com/Billy775326/frontend-md/blob/main/ux/automotive/renault/DESIGN.md).
 
-黄色选项旁预告替换，多项冲突集中核对移除范围。
+在已装套件旁原位核对。若有多个冲突，合并列出要移除的选项，允许一次确认或取消。
 
 ## Design preservation · 视觉保护
 
@@ -43,6 +45,20 @@ Show the conflicting wheel sets before the replacement prompt. Mark the installe
 Before replacing an incompatible wheel set, list additions and removals. Cancel restores the previous configuration. If pricing changes during review require a new confirmation.
 
 **交互取舍**　在确认前对齐两套餐件轮径，明确哪一项会被替换，取消后仍显示原厂运动轮。
+
+## Review the replacement · 确认轮组替换
+
+1. Compare wheel diameters without changing the installed set. Keep the yellow body outside the replacement. Show which wheels leave and which arrive.
+2. Cancel or Escape leaves the current set installed. Confirmation swaps both package and rim size together. Return focus to the next available package and show the outcome.
+3. Refresh quote simulates a change from €240 to €265. Block confirmation until the buyer reviews the revised cost. Reviewing a price does not fit the wheels. Cancellation retains the latest offer and the original set.
+
+### 中文操作规则
+
+1. 比较轮圈直径时保持已装套件。黄色车身不受影响，明确列出将拆卸和安装的轮组。
+2. 取消或按 Escape 保留原组合。确认后同时更新套件与轮径，焦点回到可选套件并显示结果。
+3. 刷新报价模拟从 240 欧元变为 265 欧元。复核新价格前禁止确认。复核本身不更换轮组。取消时保留最新报价和原轮组。
+
+[Example · 示例实现](../../../examples/gallery/renault.js) · [Browser checks · 浏览器验证](../../../tests/renault.mjs)
 
 ## Acceptance
 

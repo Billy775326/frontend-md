@@ -4,6 +4,8 @@
 
 ### Added
 
+- Review Renault wheel package conflicts in place, cancel a change and reconfirm a revised sample quote.
+
 - Compare two illustrative Lamborghini finishes in the same frame, with synchronized zoom and individual preview recovery.
 
 - Read the Ferrari Monza archive offline with a text index, two season sheets and a comparison that distinguishes missing pit records.

@@ -53,17 +53,17 @@ demo('lamborghini', 'Exterior finish', 'Glacier blue', 'Blue selected',
   },
 )
 
-demo('renault', 'Build your package', 'Choose touring', 'Replace sport wheels?', (s) =>
-  cols(
-    art('City edition', 5, 'compact'),
-    stack(
-      tag('Current · Sport'),
-      label('19 in sport wheels'),
-      s
-        ? note(heading('Replace sport wheels?'), 'Touring includes 17 in wheels.', back('Cancel replacement'))
-        : button('Choose touring'),
-    ),
-  ),
+demo(
+  'renault',
+  'Build your package',
+  'Choose touring',
+  'Replace sport wheels?',
+  (step, ux) => {
+    if (ux) return ''
+
+    // The installed set changes only after confirmation.
+    return cityPacks(state, null)
+  },
 )
 
 demo('tesla', 'Review your build', 'Edit finish', 'Finish options', (s) =>
