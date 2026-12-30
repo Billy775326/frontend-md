@@ -143,6 +143,7 @@ const renderers = new Map([
   ['wired', 'sleeperFeature'],
   ['deloitte', 'practiceFinder'],
   ['mckinsey', 'hybridSurvey'],
+  ['palantir', 'varianceCase'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

@@ -774,6 +774,12 @@ At `index.html#mckinsey`, open the data for Exhibit 03. In UX, check Q1’s 34 h
 
 在 `index.html#mckinsey` 打开图表 03 的数据。体验版核对第一季度 80 个团队中的 34 个混合办公团队，再查看缺少团队数的第三季度导出文件。切回第一季度后按 Escape 关闭表格。
 
+## Palantir · Inventory exception
+
+At `index.html#palantir`, trace both records for case 402. In UX prepare the handoff, simulate a reassignment and try to assign the old revision. Refresh the owner and transfer again. The discrepancy remains open.
+
+在 `index.html#palantir` 核对案例 402 的两条记录。体验版准备交接，模拟其他人分派后尝试提交旧版本。刷新责任人再转交，确认数量差异仍未解决。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -790,6 +796,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run palantir:check` | Export `dist/palantir_design.html` and `dist/palantir_design_ux.html`. Check both scans, competing assignments, refresh and return. |
 | `npm run mckinsey:check` | Export `dist/mckinsey_design.html` and `dist/mckinsey_design_ux.html`. Check all three quarterly samples, downloaded CSV values and exhibit focus. |
 | `npm run deloitte:check` | Export `dist/deloitte_design.html` and `dist/deloitte_design_ux.html`. Check the three selectors, unavailable practices and draft recovery. |
 | `npm run wired:check` | Export `dist/wired_design.html` and `dist/wired_design_ux.html`. Check both citations, the data table, enlarged reading and focus return. |

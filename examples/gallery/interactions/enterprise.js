@@ -30,10 +30,8 @@ adapt(
   'Prepare handoff',
   'Close summary',
   '80 − 68 = 12',
-  (step, active, control, base) =>
-    stack(
-      base,
-      control,
-      active && note(heading('402 · ' + (step ? 'Operations' : 'Intake')), '08:14 → 08:20 · 80 − 68 = 12'),
-    ),
+  () => {
+    const labels = interactions.get('palantir')
+    return varianceCase(state, labels)
+  },
 )

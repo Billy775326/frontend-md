@@ -22,5 +22,5 @@ route('palantir', {
   exercise: '准备交接，分派给运营，再退回受理，检查案例编号和差额。',
   steps: [['Prepare handoff'], ['Assign to operations', 'Owner · Operations'], ['Return to intake', '80 − 68']],
   first: true,
-  render: () => trail('Case 402', '12 missing', 'Operations', 2),
+  render: () => '',
 })

@@ -30,15 +30,13 @@ demo(
   },
 )
 
-demo('palantir', 'Inventory variance', 'Assign to operations', 'Owner · Operations', (s) =>
-  stack(
-    row(tag('Case 402'), heading('12 units unaccounted for')),
-    cols(
-      box(label('Evidence trail'), '08:14 · 80 scanned', '08:20 · 68 received'),
-      note(
-        heading(s ? 'Owner · Operations' : 'Owner · Intake'),
-        flip(s, 'Assign to operations', 'Return to intake'),
-      ),
-    ),
-  ),
+demo(
+  'palantir',
+  'Inventory variance',
+  'Assign to operations',
+  'Owner · Operations',
+  (step, ux) => {
+    if (ux) return ''
+    return varianceCase(state, null)
+  },
 )

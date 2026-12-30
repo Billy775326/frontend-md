@@ -4,6 +4,8 @@
 
 ### Added
 
+- Palantir preserves scan evidence and the unresolved quantity when a case changes owner, including after a competing assignment.
+
 - McKinsey keeps survey shares, observed counts and CSV downloads tied to the selected quarter and suppresses counts when a sample is unpublished.
 
 - Deloitte matches specialists by industry, office and service, preserves inquiry text and flags a changed recipient for review.
