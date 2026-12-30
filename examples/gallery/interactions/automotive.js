@@ -78,15 +78,15 @@ adapt(
   'Compare paints',
   'Single car',
   'Fixed lighting',
-  (step, active, control, base) =>
-    active
-      ? stack(
-          row(control, label('Fixed lighting · Side profile')),
-          cols(art('Solar gold', 5, 'wedge'), art('Glacier blue', 1, 'wedge')),
-          tabs(step, 'Solar gold', 'Glacier blue'),
-          tag(step ? 'Blue selected' : 'Gold selected'),
-        )
-      : stack(base, control),
+  () => {
+    const labels = interactions.get('lamborghini')
+
+    // Opening the comparison must never select a finish.
+    return paintStudio(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

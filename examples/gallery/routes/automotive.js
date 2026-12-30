@@ -40,7 +40,7 @@ route('lamborghini', {
   exercise: '选冰川蓝，打开同角度对照，返回金色检查光照条件。',
   steps: [['Glacier blue'], ['Compare paints', 'Fixed lighting'], ['Solar gold'], ['Single car']],
   first: true,
-  render: () => facts('Paint', 'Glacier blue', 'View', 'Side profile'),
+  render: () => '',
 })
 
 route('renault', {

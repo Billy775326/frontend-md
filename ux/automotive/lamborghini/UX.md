@@ -20,13 +20,15 @@ After **Compare paints** look for `Fixed lighting`.
 
 ## Transfer and evaluation · 迁移与验证
 
-For finish samples compare under one light source. Ask which paint was selected after closing the pair.
+For upholstery samples, compare the same seam at the same scale. Ask which fabric remains selected after comparison ends. Physical samples are still needed for colour decisions.
+
+比较内饰时可固定接缝位置与倍率，请参与者指出关闭对照后选中了哪块面料。实际选色仍需查看实物。
 
 ## Control choice and limits · 控件与适用边界
 
-[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Keep named swatches below the car silhouette and hold lighting steady. To review paint under another light, change lighting independently of paint.
+[Canvas tools · 画布工具](../../../patterns/layout/canvas.md)　Pair named swatches with one shared crop control. For daylight review, add a separate light setting that applies to both finishes. [Visual states](https://github.com/Billy775326/frontend-md/blob/main/ux/automotive/lamborghini/DESIGN.md).
 
-色名避开车身，独立切换光照以核对漆面。
+色样配文字，两个预览共用取景控件。若需日光对照，应单独设置同时作用于两张图的光照选项。
 
 ## Design preservation · 视觉保护
 
@@ -43,6 +45,20 @@ Put both finishes under the same studio light for comparison. Leave the selectio
 Keep camera, exposure and angle consistent across finishes. If a finish render fails, identify the missing paint and keep the previous view labeled. Name swatches for nonvisual selection.
 
 **交互取舍**　在同一机位并排看两种车漆，切换选择不会改变光照或取景。
+
+## Keep the selected finish · 保留已选漆色
+
+1. Change paint with named swatches. Comparing reveals gold and blue in a fixed order. It never changes the selected finish.
+2. Magnify both doors together. Keep that crop when the buyer changes paint, closes the pair or presses Escape. Return focus to the comparison control after Escape.
+3. When one image fails, retain the other preview and identify the missing colour. Retry only the failed image. Never relabel the working image.
+
+### 中文操作规则
+
+1. 通过带名称的色样选漆。开启对照时按金色、蓝色的固定顺序展示，不改变当前选择。
+2. 同步放大两扇车门。换色、关闭对照或按 Escape 后保留取景。按 Escape 后焦点回到对照按钮。
+3. 一张图加载失败时保留另一张，明确缺失的漆色。仅重试出错的图片，不改变正常预览的名称。
+
+[Example · 示例实现](../../../examples/gallery/lamborghini.js) · [Browser checks · 浏览器验证](../../../tests/lamborghini.mjs)
 
 ## Acceptance
 

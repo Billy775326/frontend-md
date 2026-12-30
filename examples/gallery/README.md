@@ -804,6 +804,12 @@ In `index.html#ferrari` open 1984 and read the fictional pit log. Switch to **Te
 
 在 `index.html#ferrari` 阅读 1984 年的虚构进站记录。切换到文字档案，保留对照并回到 1983 年，核对哪年缺少进站记录。生成的赛车图仅作示意。
 
+## Lamborghini · Paint comparison
+
+At `index.html#lamborghini` choose Glacier blue, zoom to the door and compare both finishes. Both previews use one generated photograph and a colour transform. Switching back to a single car retains the selected paint and zoom. Check a physical sample before choosing a real finish.
+
+在 `index.html#lamborghini` 选择冰川蓝，放大车门并对照两种漆色。两幅预览由同一张生成图和颜色变换得到。返回单车时保留选色与倍率。实际选漆需查看实物。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -820,6 +826,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run lamborghini:check` | Export `dist/lamborghini_design.html` and `dist/lamborghini_design_ux.html`. Check shared crops, paint selection and isolated preview retry. |
 | `npm run ferrari:check` | Export `dist/ferrari_design.html` and `dist/ferrari_design_ux.html`. Check the still, year index, source sheet and missing pit record. |
 | `npm run bugatti:check` | Export `dist/bugatti_design.html` and `dist/bugatti_design_ux.html`. Check the two crops, independent zoom, marker focus and image retry. |
 | `npm run bmw-m:check` | Export `dist/bmw-m_design.html` and `dist/bmw-m_design_ux.html`. Check replay boundaries, missing footage, retry and split times. |

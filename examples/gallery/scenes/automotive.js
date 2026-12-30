@@ -45,12 +45,12 @@ demo(
   },
 )
 
-demo('lamborghini', 'Exterior finish', 'Glacier blue', 'Blue selected', (s) =>
-  stack(
-    art('', s ? 1 : 5, 'wedge'),
-    row(tabs(s, 'Solar gold', 'Glacier blue'), tag(s ? 'Blue selected' : 'Gold selected')),
-    label('Locked camera · Side profile · Studio light'),
-  ),
+demo('lamborghini', 'Exterior finish', 'Glacier blue', 'Blue selected',
+  (step, ux) => {
+    if (ux) return ''
+
+    return paintStudio(state, null)
+  },
 )
 
 demo('renault', 'Build your package', 'Choose touring', 'Replace sport wheels?', (s) =>
