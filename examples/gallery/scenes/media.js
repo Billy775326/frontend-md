@@ -124,16 +124,16 @@ demo(
   },
 )
 
-demo('spotify', 'Up next', 'Move Echo to next', 'Next · Echo', (s) =>
-  cols(
-    stack(art('Orbit', 2, 'vinyl'), heading('Orbit · 01:12'), meter(42)),
-    box(
-      label('Play queue'),
-      heading(s ? 'Next · Echo' : 'Next · Iris'),
-      s ? '03   Iris' : '03   Echo',
-      flip(s, 'Move Echo to next', 'Undo reorder'),
-    ),
-  ),
+demo(
+  'spotify',
+  'Up next',
+  'Move Echo to next',
+  'Next · Echo',
+  (step, ux) => {
+    if (ux) return ''
+
+    return eveningMix(state, null)
+  },
 )
 
 demo('suno', 'Alternate takes', 'Take B', 'Clamped to 00:24', (s) =>

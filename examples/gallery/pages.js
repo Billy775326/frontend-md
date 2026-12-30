@@ -935,7 +935,7 @@ page('spotify', 'studio', 11,
   "Arrange the next two tracks without restarting the current song.",
   "Session",
   "Playlist · Three instrumentals for an evening walk.",
-  "Playback · The opening track is already in progress.",
+  "Playback · Short excerpts start at the displayed track position. Press Play to listen.",
   "Queue · The remaining songs can change order.",
 )
 page('suno', 'studio', 3,

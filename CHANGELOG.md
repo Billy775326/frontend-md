@@ -4,6 +4,8 @@
 
 ### Added
 
+- Reorder the Spotify example while an offline audio preview plays, move duplicate entries independently and undo without restarting playback.
+
 - Track a fictional SpaceX mission across UTC and Beijing dates and keep reminders independent of a silent offline replay.
 
 - Compare fictional PlayStation editions by playable content, block incompatible choices and restore the previous console and edition.

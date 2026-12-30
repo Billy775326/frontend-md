@@ -16,6 +16,7 @@
     "linear:check": "node scripts/check-pages.mjs --pair linear.app",
     "apple:check": "node scripts/check-pages.mjs --pair apple",
     "ibm:check": "node scripts/check-pages.mjs --pair ibm",
+    "spotify:check": "node scripts/check-pages.mjs --pair spotify",
     "spacex:check": "node scripts/check-pages.mjs --pair spacex",
     "playstation:check": "node scripts/check-pages.mjs --pair playstation",
     "pinterest:check": "node scripts/check-pages.mjs --pair pinterest",

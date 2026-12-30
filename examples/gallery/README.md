@@ -720,6 +720,12 @@ Open `index.html#spacex`. Pause the silent orbital rehearsal. In UX add Beijing 
 
 打开 `index.html#spacex`。暂停无声轨道预演。UX 版加上北京时间，保存提醒并模拟延期。将发射改为待定，再设置新窗口。核对两个日期后更新本地提醒。
 
+## Spotify · Evening walk
+
+Open `index.html#spotify`. Play Orbit, move Echo to next and undo. In UX add the copy and try a failed move before skipping tracks. The three previews are excerpts from one original instrumental reel generated with Sound. The cue positions and track names are fictional.
+
+打开 `index.html#spotify`。播放 Orbit，将 Echo 提到下一首并撤销。在 UX 版追加副本，模拟一次移动失败后再切歌。三个试听片段来自用 Sound 生成的一段原创器乐音频。曲名和起播位置为模拟数据。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -732,6 +738,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run spotify:check` | Export `dist/spotify_design.html` and `dist/spotify_design_ux.html`. Check actual playback, duplicate entries, failed reorders and automatic advance. |
 | `npm run spacex:check` | Export `dist/spacex_design.html` and `dist/spacex_design_ux.html`. Check delayed and unknown times, midnight rollover, reminder changes and playback isolation. |
 | `npm run playstation:check` | Export `dist/playstation_design.html` and `dist/playstation_design_ux.html`. Check content differences, hardware restrictions, review, replacement and restore. |
 | `npm run pinterest:check` | Export `dist/pinterest_design.html` and `dist/pinterest_design_ux.html`. Check six image previews, board selection, scoped undo, retry and focus after reflow. |

@@ -155,15 +155,15 @@ adapt(
   'Compact player',
   'Expand cover',
   'Now playing · Orbit',
-  (step, active, control, base) =>
-    active
-      ? inset(
-          row(control, tag('Now playing · Orbit · 01:12')),
-          heading(step ? 'Next · Echo' : 'Next · Iris'),
-          label(step ? '03 · Iris' : '03 · Echo'),
-          flip(step, 'Move Echo to next', 'Undo move'),
-        )
-      : stack(base, control),
+  () => {
+    // The compact view and the large cover share the queue.
+    // Playback belongs to the audio element, outside the list.
+    const labels = interactions.get('spotify')
+    return eveningMix(
+      state,
+      labels,
+    )
+  },
 )
 
 adapt(

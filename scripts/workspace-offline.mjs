@@ -1,4 +1,4 @@
-import { inlinePolarReplay } from './spacex-assets.mjs'
+import { inlineGalleryScript } from './gallery-scripts.mjs'
 import { fileURLToPath } from 'node:url'
 import { inlineGalleryPhotos } from './gallery-photos.mjs'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -6,6 +6,7 @@ import { acquireBrowser, releaseBrowser } from './browser.mjs'
 
 // Only local workspaces with a self-contained renderer and binding use this shell.
 const pages = new Map([
+  ['spotify', {render:'eveningMix', bind:'bindEveningMix', title:'Evening walk · Spotify', back:'Back to queue'}],
   ['spacex', {render:'polarWindow', bind:'bindPolarWindow', title:'Mission 08 · SpaceX', back:'Back to timeline'}],
   ['playstation', {render:'gliderEditions', bind:'bindGliderEditions', title:'Cloudbreak Reach · PlayStation', back:'Back to editions'}],
   ['pinterest', {render:'coastBoard', bind:'bindCoastBoard', title:'Weekend inspiration · Pinterest', back:'Back to pins'}],
@@ -121,7 +122,7 @@ ${inlineGalleryPhotos(read(id+'.css'))}
 </dialog>
 <script>
 'use strict'
-${id==='spacex'?inlinePolarReplay(read(id+'.js')):read(id+'.js')}
+${inlineGalleryScript(id+'.js',read(id+'.js'))}
 const state = { step:0, ux:${ux}, flow:{}, alternate:false }
 const scene = document.querySelector('#scene')
 let dispose

@@ -96,7 +96,7 @@ route('spotify', {
   goal: 'A listener wants Echo next without restarting Orbit.',
   exercise: '缩起播放器，把 Echo 提到下一首，撤销后检查播放位置。',
   steps: [['Compact player'], ['Move Echo to next', '01:12'], ['Undo move', '01:12']],
-  render: () => trail('Orbit · 01:12', 'Echo', 'Iris', 0),
+  render: () => '',
 })
 
 route('suno', {
