@@ -101,16 +101,16 @@ demo(
   },
 )
 
-demo('playstation', 'Choose an edition', 'Previous console', 'Expansion unavailable', (s) =>
-  stack(
-    tabs(s, 'Current console', 'Previous console'),
-    grid([
-      ['Content', 'Core', 'Deluxe'],
-      ['Base title', 'Included', 'Included'],
-      ['Expansion', '—', s ? 'Unsupported' : 'Included'],
-    ]),
-    s ? note('Expansion unavailable · Requires current console') : tag('Both editions available'),
-  ),
+demo(
+  'playstation',
+  'Choose an edition',
+  'Previous console',
+  'Expansion unavailable',
+  (step, ux) => {
+    if (ux) return ''
+
+    return gliderEditions(state, null)
+  },
 )
 
 demo('spacex', 'Mission 08', 'Delay 30 min', '14:30 UTC', (s) =>

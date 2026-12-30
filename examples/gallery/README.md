@@ -708,6 +708,12 @@ Open `index.html#pinterest`. Save Harbor to two boards and undo one membership. 
 
 打开 `index.html#pinterest`。将 Harbor 存到两个画板后撤销其中一个。预览另一画板，定位 Harbor，打开大图并在关闭前调整窗口宽度。六张海岸图为本地案例生成。
 
+## PlayStation · Cloudbreak Reach
+
+Open `index.html#playstation`. Save Deluxe on the current console. Switch to the previous console and compare the extra flights. Switch to Core, cancel the review and restore the original choice. The title, artwork and prices are fictional.
+
+打开 `index.html#playstation`。在当前代主机保存 Deluxe，切到旧主机后比较新增航线。改选 Core，取消核对，再恢复原选择。游戏、主视觉及价格均为本例虚构。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -720,6 +726,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run playstation:check` | Export `dist/playstation_design.html` and `dist/playstation_design_ux.html`. Check content differences, hardware restrictions, review, replacement and restore. |
 | `npm run pinterest:check` | Export `dist/pinterest_design.html` and `dist/pinterest_design_ux.html`. Check six image previews, board selection, scoped undo, retry and focus after reflow. |
 | `npm run oura:check` | Export `dist/oura_design.html` and `dist/oura_design_ux.html`. Check date selection, missing samples, recorded zeros and weekly averages. |
 | `npm run nvidia:check` | Export `dist/nvidia_design.html` and `dist/nvidia_design_ux.html`. Check the shared scale, mismatched conditions, missing samples and gap recovery. |

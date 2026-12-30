@@ -132,6 +132,7 @@ const renderers = new Map([
   ['nvidia', 'frameLab'],
   ['oura', 'activityWeek'],
   ['pinterest', 'coastBoard'],
+  ['playstation', 'gliderEditions'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

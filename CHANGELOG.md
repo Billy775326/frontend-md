@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare fictional PlayStation editions by playable content, block incompatible choices and restore the previous console and edition.
+
 - Save coastal Pinterest pins to independent boards, recover a failed save and return from an image preview after the columns reflow.
 
 - Review two Oura activity weeks offline and distinguish missing data from recorded zeros in the chart and average.

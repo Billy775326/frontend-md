@@ -79,7 +79,7 @@ route('playstation', {
   goal: 'A returning player wants to know whether a premium edition includes usable content on an older console.',
   exercise: '只看版本差别，换成旧主机，核对扩展支持情况，再切回。',
   steps: [['Edition differences'], ['Previous console', 'Expansion unavailable'], ['Current console']],
-  render: () => choice('Previous console', 'Core', 'Base content', 'Deluxe', 'Expansion unsupported'),
+  render: () => '',
 })
 
 route('spacex', {

@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict'
+import { checkWorkspace } from './workspace.mjs'
+
+await checkWorkspace({
+  id:'playstation',selector:'.flight-store',guide:'Edition guide',back:'Back to editions',
+  entries:['Core','Deluxe','Platform'],
+  controls:'h2,h3,button,table,td,th,dialog,.flight-options,.flight-plan,.flight-row,#flight-access',
+},async ({page,get,act,focused,fits,ux})=>{
+  const review = get('[data-review]')
+  const deluxe = get('[data-edition="1"]')
+  const saved = async text=>assert((await get('.flight-saved').innerText()).includes(text),text)
+  const selected = async text=>assert((await get('.flight-plan .flight-row').innerText()).includes(text),text)
+  const tableRows = async number=>assert.equal(await get('tbody tr').count(),number)
+  await tableRows(4)
+  await act('Deluxe')
+  await selected('Deluxe · $49')
+  await act('Review choice')
+  await fits()
+  assert((await get('dialog').innerText()).includes('plus North Ridge'))
+  await page.keyboard.press('Escape')
+  assert(await focused('[data-review]'))
+  await saved('No choice saved')
+  await act('Review choice')
+  await act('Save choice')
+  await saved('Current console · Deluxe · $49')
+  if (ux) {
+    await act('Edition differences')
+    await tableRows(2)
+    assert(!(await get('table').innerText()).includes('Base game'))
+  }
+  await act('Previous console')
+  await selected('Deluxe · $49')
+  await saved('Current console · Deluxe · $49')
+  assert(await review.isDisabled())
+  assert(await deluxe.isDisabled())
+  await review.dispatchEvent('click')
+  assert(!await get('dialog').isVisible())
+  assert((await get('#flight-access').innerText()).includes('base game and offline flight still work'))
+  await fits()
+  if (ux) {
+    assert.deepEqual(await get('.flight-value b').allTextContents(),['2 of 2 playable','2 of 3 playable','No extra flights'])
+    await act('Switch to Core · $39')
+    assert(await focused('[data-review]'))
+    await tableRows(2)
+    await act('Full contents')
+    await tableRows(4)
+  } else await act('Core')
+  await selected('Previous console')
+  await selected('Core · $39')
+  await act('Review choice')
+  assert(!(await get('dialog').innerText()).includes('North Ridge'))
+  await act('Cancel')
+  await act('Restore saved choice')
+  await selected('Current console')
+  await selected('Deluxe · $49')
+  assert(!await deluxe.isDisabled())
+  if (ux) assert.deepEqual(await get('.flight-value b').allTextContents(),['2 of 2 playable','3 of 3 playable','6 extra flights'])
+  await act('Core')
+  await act('Previous console')
+  await act('Review choice')
+  await act('Replace choice')
+  await saved('Previous console · Core · $39')
+  await act('Current console')
+  await act('Clear saved choice')
+  await saved('No choice saved')
+  await selected('Current console')
+  assert(await get('.flight-art').evaluate(async el=>{
+    const art = new Image()
+    art.src = getComputedStyle(el).backgroundImage.slice(5,-2)
+    await art.decode()
+    return art.naturalWidth===1440
+  }))
+})

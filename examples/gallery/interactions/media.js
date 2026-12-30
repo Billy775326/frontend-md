@@ -130,11 +130,11 @@ adapt(
   'Edition differences',
   'Full contents',
   'Expansion only',
-  (step, active, control, base) =>
-    stack(
-      row(control, active && tag('Expansion only')),
-      active ? base.replace(/<div role="row"[^>]*><span role="cell">Base title.*?<\/div>/, '') : base,
-    ),
+  () => {
+    const labels = interactions.get('playstation')
+
+    return gliderEditions(state, labels)
+  },
 )
 
 adapt(
