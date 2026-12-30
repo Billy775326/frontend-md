@@ -19,16 +19,5 @@ adapt(
   'Text menu',
   'Show artwork',
   'Selected · Clips',
-  (step, active, control, base) =>
-    stack(
-      control,
-      active
-        ? inset(
-            tabs(step, 'Clips', 'Manuals'),
-            tag(step ? 'Selected · Manuals' : 'Selected · Clips'),
-            heading(step ? 'Guide 07 · Controller setup' : 'Clip 04 · Studio tour'),
-            label(step ? '8 pages' : '3 min'),
-          )
-        : base,
-    ),
+  () => consoleLibrary(state, interactions.get('nintendo-2001')),
 )

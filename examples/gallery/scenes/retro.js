@@ -11,16 +11,10 @@ demo(
   },
 )
 
-demo('nintendo-2001', 'Media library', 'Manuals', 'Guide 07', (s) =>
-  block('retro stack')(
-    tabs(s, 'Clips', 'Manuals'),
-    cols(
-      art(s ? 'Guides' : 'Clips', s ? 1 : 3, s ? 'docs' : 'clip'),
-      stack(
-        heading(s ? 'Guide 07' : 'Clip 04'),
-        s ? 'Controller setup · 8 pages' : 'Studio tour · 3 min',
-        label('Reduced motion · Direct navigation'),
-      ),
-    ),
-  ),
+demo(
+  'nintendo-2001',
+  'Media library',
+  'Manuals',
+  'Guide 07',
+  (step, ux) => ux ? '' : consoleLibrary(state, null),
 )

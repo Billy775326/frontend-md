@@ -15,5 +15,5 @@ route('nintendo-2001', {
   goal: 'A visitor using a keyboard wants to locate the controller manual without playing a clip.',
   exercise: '打开文字菜单，切到手册，核对第七份说明的页数，再回到短片。',
   steps: [['Text menu'], ['Manuals', 'Selected · Manuals'], ['Clips', 'Selected · Clips']],
-  render: () => facts('Manual', '07', 'Topic', 'Controller setup', 'Length', '8 pages'),
+  render: () => '',
 })

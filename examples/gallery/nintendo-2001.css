@@ -1,0 +1,45 @@
+body:has(#brief.nintendo-2001-notes) {background:#21242e}
+#scene .work.console-media,#scene[data-kind][data-mode] .work.console-media {
+  --raised:#e7ecff #3d4f97 #3d4f97 #e7ecff;--sunken:#3d4f97 #e7ecff #e7ecff #3d4f97;background:#7a8aba;color:#21242e;display:block;border:5px solid;border-color:var(--raised);width:100%;max-width:1080px;margin:0 auto;padding:0;font:15px/1.45 Arial,sans-serif;text-align:left
+}
+#scene .console-media * {box-sizing:border-box;min-width:0}
+#scene .console-media [hidden] {display:none!important}
+#scene .console-media :is(.brandbar,.console-head,.console-nav,.console-turn) {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;margin:0;border:0}
+#scene .console-media .brandbar {background:radial-gradient(#40465a 1px,transparent 1px) 0 0/4px 4px,#21242e;color:white;text-transform:none;letter-spacing:0}
+#scene .console-media .brandbar:before {display:none}
+#scene .console-media .brandbar strong {background:white;color:#e60012;border:3px solid #e60012;border-radius:99px;padding:1px 12px;font:900 22px/1.2 Arial,sans-serif;letter-spacing:-1px}
+#scene .console-media .console-head {background:#9fbee7;color:#21242e;padding:20px;font:bold 14px/1.3 Arial,sans-serif}
+#scene .console-media h2 {font:900 italic clamp(29px,6cqi,64px)/1 Arial,sans-serif;text-transform:uppercase;letter-spacing:-.035em;color:white;-webkit-text-stroke:1.5px #21242e;text-shadow:3px 3px #3d4f97;margin:0;max-width:none}
+#scene .console-media button,#brief.nintendo-2001-notes button {min-height:44px;max-width:100%;cursor:pointer;background:#dedede;color:#21242e;border:3px solid;border-color:white #60619c #60619c white;font:bold 15px/1.3 Arial,sans-serif;padding:9px 16px;border-radius:0;margin:0;text-transform:none}
+#scene .console-media button:hover,#brief.nintendo-2001-notes button:hover {text-decoration:underline;text-underline-offset:3px}
+#scene .console-media button:is(:active,[aria-pressed=true],[aria-expanded=true]),#brief.nintendo-2001-notes button:active {background:#ecab37;color:#21242e;border-color:var(--sunken,#3d4f97 white white #3d4f97)}
+#scene .console-media button:focus-visible,#brief.nintendo-2001-notes button:focus-visible {outline:2px solid #21242e;outline-offset:1px;box-shadow:0 0 0 5px white}
+#scene .console-media button:disabled {color:#565865;border-color:#aaa;background:#ddd;cursor:default;text-decoration:none}
+#scene .console-media .console-nav {justify-content:flex-start;background:#21242e}
+#scene .console-media [data-alternate] {margin-left:auto;background:#9fbee7}
+#scene .console-bay {margin:24px;padding:16px;background:#8ba1d4;border:4px solid;border-color:var(--raised)}
+#scene .console-list {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+#scene .console-list button {text-align:left}
+#scene .console-list button[aria-pressed=true]:before {content:"";display:inline-block;border:6px solid transparent;border-left-color:#21242e}
+#scene .console-screen {display:flex;align-items:stretch;flex-wrap:wrap;border:4px solid;border-color:var(--sunken);background:#206479}
+#scene .console-art {flex:1 1 270px;width:100%;align-self:center;max-height:275px}
+#scene .console-card {flex:1 1 260px;padding:28px;background:white;font:16px/1.4 Arial,sans-serif}
+#scene .console-media h3 {margin:8px 0;color:#21242e;font:900 28px/1.1 Arial,sans-serif;letter-spacing:-1px}
+#scene .console-media .decision-note {color:#21242e;background:#c0d5e6;padding:8px 12px;border:0;margin:0;font:bold 15px/1.4 Arial,sans-serif}
+#scene .console-card button {margin-top:16px}
+#scene .console-media #console-reader {background:#fff;padding:20px;border:3px solid;border-color:var(--sunken);margin-top:16px}
+#scene .console-media p {margin:10px 0;color:#21242e;font:16px/1.5 Arial,sans-serif}
+#scene .console-media .console-turn {padding:8px 0 0}
+#scene .console-foot {background:#21242e;color:white;padding:14px;text-align:center;font:14px/1.4 Arial,sans-serif}
+#brief.nintendo-2001-notes {background:#c0d5e6;border:5px outset #8ba1d4;color:#21242e;font:16px/1.4 Arial,sans-serif}
+@container (max-width:575px) {
+  #scene .console-bay {margin:8px;padding:8px}
+  #scene .console-media .console-head {padding:14px}
+  #scene .console-media .brandbar,#scene .console-media .console-nav {padding:10px;gap:8px}
+  #scene .console-media button {font-size:14px;padding:8px}
+  #scene .console-media .console-nav button {flex:auto}
+  #scene .console-list {grid-template-columns:1fr}
+  #scene .console-card,#scene .console-media #console-reader {padding:14px}
+  #scene .console-art {max-height:140px}
+  #scene .console-media h2 {-webkit-text-stroke:1px #21242e}
+}

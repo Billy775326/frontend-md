@@ -828,6 +828,12 @@ Open `index.html#dell-1996` and follow the notebook link with Tab and Enter. In 
 
 在 `index.html#dell-1996` 用 Tab 与 Enter 打开笔记本条目。在文字目录中查询 `B16` 和不完整的 `N-22`，只有完整编号会进入笔记本详情。
 
+## Nintendo 2001 · Media library
+
+At `index.html#nintendo-2001` use the arrow keys on a category button, then open Guide 07. Switch between artwork and text, visit Clip 05 and return to the same page of the eight-page guide. The archive uses original drawings, sample booklets and transcript excerpts. No video plays.
+
+在 `index.html#nintendo-2001` 聚焦栏目后用方向键切换，打开 07 号手册。切换图文和文字模式，访问 05 号短片，再回到八页手册的原页码。示例使用原创插画、模拟手册和文字稿片段，不播放视频。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -844,6 +850,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run nintendo-2001:check` | Export `dist/nintendo-2001_design.html` and `dist/nintendo-2001_design_ux.html`. Check keyboard navigation, missing transcripts, reduced motion and all eight manual pages. |
 | `npm run dell-1996:check` | Export `dist/dell-1996_design.html` and `dist/dell-1996_design_ux.html`. Check the directory with failed images, exact code lookup and keyboard return. |
 | `npm run tesla:check` | Export `dist/tesla_design.html` and `dist/tesla_design_ux.html`. Check receipt navigation, retained choices and both directions of the sample dependency. |
 | `npm run renault:check` | Export `dist/renault_design.html` and `dist/renault_design_ux.html`. Check cancellation, changed quotes and swapping the installed wheels back. |

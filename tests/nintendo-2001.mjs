@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict'
+import { checkWorkspace } from './workspace.mjs'
+
+await checkWorkspace({
+  id:'nintendo-2001',selector:'.console-media',guide:'Library guide',back:'Back to library',
+  entries:['Clips','Manuals','Reading'],controls:'button,.console-screen,.console-list,.console-card,#console-reader,.decision-note',
+},async ({page,get,act,focused,fits,ux})=>{
+  await page.emulateMedia({reducedMotion:'reduce'})
+  const key = k=>page.keyboard.press(k)
+  const at = async text=>assert((await get('[role=status]').innerText()).includes(text))
+  await get('[data-category="0"]').focus()
+  await key('ArrowRight')
+  assert(await focused('[data-category="1"]'))
+  assert.match(await get('.console-card').innerText(),/Guide 07[\s\S]*8 pages/)
+  await key('Home')
+  await key('End')
+  assert(await focused('[data-category="1"]'))
+  await key('Tab')
+  if (ux) {
+    await key('Enter')
+    assert.equal(await get('.console-art').count(),0)
+    await key('Tab')
+  }
+  await key('Tab')
+  await key('Tab')
+  assert(await focused('[data-open]'))
+  await key('Enter')
+  await at('Page 1 of 8')
+  assert(await get('[data-move="-1"]').isDisabled())
+  await key('Tab')
+  await key('Enter')
+  await at('Page 2 of 8')
+  if (ux) {
+    await act('Show artwork')
+    await at('Page 2 of 8')
+    await act('Text menu')
+    await at('Page 2 of 8')
+  }
+  for (let n=3;n<=8;n++) {
+    await act('Next')
+    await at('Page '+n+' of 8')
+  }
+  assert(await get('[data-move="1"]').isDisabled())
+  assert(await focused('[data-move="-1"]'))
+  await act('Previous')
+  await fits()
+  await key('Escape')
+  assert(await focused('[data-open]'))
+  await act('Guide 08 · Display setup')
+  await act('Read manual')
+  await at('Guide 08 · Page 1 of 2')
+  await act('Close reader')
+  await act('Clips')
+  await act('Clip 05 · Sound booth')
+  await fits()
+  assert.match(await get('.console-card').innerText(),/Transcript unavailable · Clip 05/)
+  assert(await focused('[data-item="1"]'))
+  await act('Go to Clip 04')
+  await act('Read transcript')
+  await act('Next')
+  await at('01:00')
+  await act('Close reader')
+  await act('Manuals')
+  assert.equal(await get('[data-item="1"]').getAttribute('aria-pressed'),'true')
+  await act('Guide 07 · Controller setup')
+  await act('Read manual')
+  await at('Page 7 of 8')
+  await act('Close reader')
+  await get('[data-category="1"]').press('ArrowLeft')
+  assert(await focused('[data-category="0"]'))
+  assert.match(await get('.console-card').innerText(),/Clip 04[\s\S]*3 min/)
+  if (ux) await act('Show artwork')
+})
