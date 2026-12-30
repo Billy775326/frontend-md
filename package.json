@@ -16,6 +16,7 @@
     "linear:check": "node scripts/check-pages.mjs --pair linear.app",
     "apple:check": "node scripts/check-pages.mjs --pair apple",
     "ibm:check": "node scripts/check-pages.mjs --pair ibm",
+    "deloitte:check": "node scripts/check-pages.mjs --pair deloitte",
     "wired:check": "node scripts/check-pages.mjs --pair wired",
     "vodafone:check": "node scripts/check-pages.mjs --pair vodafone",
     "uber:check": "node scripts/check-pages.mjs --pair uber",

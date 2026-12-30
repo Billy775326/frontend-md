@@ -4,6 +4,8 @@
 
 ### Added
 
+- Deloitte matches specialists by industry, office and service, preserves inquiry text and flags a changed recipient for review.
+
 - WIRED lets readers verify weekly train counts at either citation and resume after resizing or dismissing the exhibit.
 
 - Vodafone compares day-15 balances in their original units and distinguishes a delayed roaming report from zero usage.

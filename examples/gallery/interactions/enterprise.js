@@ -5,7 +5,7 @@ adapt(
   'Check routing',
   'Close routing',
   'Energy → North',
-  (step, active, control, base) => stack(row(control, active && tag('Energy → North → Operations')), base),
+  () => practiceFinder(state, interactions.get('deloitte')),
 )
 
 adapt(

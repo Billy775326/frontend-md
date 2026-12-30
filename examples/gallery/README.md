@@ -762,6 +762,12 @@ At `index.html#wired`, go to **03 Timetable**. Compare weekly departures, then o
 
 在 `index.html#wired` 前往 **03 Timetable**，核对每周班次变化，再从西线段落打开图表。放大、调字号后按两次 Escape，检查是否回到第二处引用。
 
+## Deloitte · Find a specialist
+
+At `index.html#deloitte`, draft an energy question. Switch to Retail, North and Risk to inspect a missing match. Choose South and verify the question and new recipient before saving locally.
+
+在 `index.html#deloitte` 起草能源咨询。选择 Retail、North 和 Risk 查看无匹配状态，改选 South 后核对原问题和新收件人，再在本地保存。
+
 ## Where the examples come from · 示例来源
 
 The [visual references](../../THIRD_PARTY_NOTICES.md) inform palette, typography and components. Both versions are local implementations. Our [page data](pages.js), [page layouts](workspace.js) and [task renderers](scenes) supply the fictional records, decisions and interactions. [Playwright](../../tests/gallery.mjs) captures the versions described above using [task interactions](interactions) with [scenario paths](routes) or [independent journeys](journeys). System fonts stand in for proprietary faces. No original product history, user analytics or A/B test results are implied.
@@ -774,6 +780,7 @@ After [browser setup](../../README.md#verification), run from the repository roo
 
 | Command | Effect |
 | --- | --- |
+| `npm run deloitte:check` | Export `dist/deloitte_design.html` and `dist/deloitte_design_ux.html`. Check the three selectors, unavailable practices and draft recovery. |
 | `npm run wired:check` | Export `dist/wired_design.html` and `dist/wired_design_ux.html`. Check both citations, the data table, enlarged reading and focus return. |
 | `npm run vodafone:check` | Export `dist/vodafone_design.html` and `dist/vodafone_design_ux.html`. Check balances, reversed comparisons and missing roaming readings. |
 | `npm run uber:check` | Export `dist/uber_design.html` and `dist/uber_design_ux.html`. Check map pins, text lookup and review cancellation. |

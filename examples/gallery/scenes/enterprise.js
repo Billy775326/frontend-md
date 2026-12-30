@@ -1,17 +1,17 @@
-demo('deloitte', 'Find a specialist', 'Start inquiry', 'Inquiry draft', (s) =>
-  stack(
-    row(tag('Industry · Energy'), tag('Region · North'), tag('Service · Operations')),
-    s
-      ? note(
-          heading('Inquiry draft · Energy operations'),
-          field('Topic', 'Regional capacity review'),
-          back('Back to matches'),
-        )
-      : cols(
-          art('North', 2, 'skyline'),
-          box(heading('Regional operations team'), label('North office'), button('Start inquiry')),
-        ),
-  ),
+demo(
+  'deloitte',
+  'Find a specialist',
+  'Start inquiry',
+  'Inquiry draft',
+  // The match list and the draft share the same practice filters.
+  (step, ux) => {
+    if (ux) return ''
+
+    return practiceFinder(
+      state,
+      null,
+    )
+  },
 )
 
 demo('mckinsey', 'Changing patterns of work', 'View exhibit data', 'Survey responses', (s) =>

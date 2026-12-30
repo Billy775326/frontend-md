@@ -4,7 +4,7 @@ route('deloitte', {
   exercise: '确认路由，开始咨询，返回匹配页复核行业、地区和服务。',
   steps: [['Check routing'], ['Start inquiry', 'Inquiry draft'], ['Back to matches', 'Energy → North']],
   first: true,
-  render: () => trail('Energy', 'North', 'Operations', 2),
+  render: () => '',
 })
 
 route('mckinsey', {

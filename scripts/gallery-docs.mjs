@@ -141,6 +141,7 @@ const renderers = new Map([
   ['uber', 'marketPickup'],
   ['vodafone', 'planBalance'],
   ['wired', 'sleeperFeature'],
+  ['deloitte', 'practiceFinder'],
 ])
 function workspaceSource(id) {
   const file = 'examples/gallery/' + id + '.js'

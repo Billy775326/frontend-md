@@ -1,0 +1,55 @@
+#scene .work.practice-directory,#scene[data-kind][data-mode] .work.practice-directory {
+  --practice-font:"Open Sans",Arial,sans-serif;display:block;width:100%;max-width:none;margin:0;padding:0;background:white;
+  color:black;text-align:left;font:400 16px/1.5 var(--practice-font);overflow-wrap:anywhere
+}
+#scene .practice-directory * {min-width:0;box-sizing:border-box}
+#scene .practice-directory [hidden] {display:none!important}
+#scene .practice-directory .brandbar {background:black;color:white;border:0;margin:0;padding:10px 6%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font:400 16px/1 var(--practice-font);letter-spacing:0;text-transform:none}
+#scene .practice-directory .brandbar:before {display:none}
+#scene .practice-directory .brandbar strong {font:800 30px/1 var(--practice-font);letter-spacing:-.05em}
+#scene .practice-directory .brandbar span {color:#86bc25}
+#scene .practice-directory button,#brief.deloitte-notes button {cursor:pointer;min-height:44px;max-width:100%;padding:10px 26px;margin:0;border-radius:100px;border:1px solid #0076a8;font:600 16px/1.4 "Open Sans",Arial,sans-serif;letter-spacing:0;text-transform:none;background:white;color:#0076a8;box-shadow:none;-webkit-tap-highlight-color:transparent}
+#scene .practice-directory [data-view] {background:black;color:white;border-color:white;padding:10px 20px}
+#scene .practice-hero {--shade:linear-gradient(90deg,#0009,transparent 80%);padding:clamp(56px,7cqi,110px) 6%;background:var(--shade),#262b2e url("deloitte-practice.webp") center/cover;color:white}
+#scene .practice-hero h2 {font:700 clamp(32px,4.2cqi,48px)/1.15 var(--practice-font);letter-spacing:0;margin:10px 0 0;text-transform:none;color:white}
+#scene .practice-main {max-width:1240px;margin:auto;padding:40px 6% 64px}
+#scene .practice-filters {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+#scene .practice-filter {position:relative}
+#scene .practice-filter button {width:100%;border-radius:0;text-align:left;position:relative;padding:12px 38px 12px 16px;background:white;color:black;border:1px solid #707070}
+#scene .practice-filter button span {display:block;color:#53565a;font:400 14px/1.5 var(--practice-font)}
+#scene .practice-filter [data-filter]:after {content:"";position:absolute;right:18px;top:40%;width:9px;height:9px;border:solid #0076a8;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#scene .practice-filter [aria-expanded=true] {border-color:#0076a8;box-shadow:inset 0 -2px #0076a8}
+#scene .practice-filter [aria-expanded=true]:after {transform:rotate(225deg);top:46%}
+#scene .practice-choices {z-index:3;position:absolute;top:calc(100% + 6px);left:0;width:100%;border:1px solid #0076a8;background:white;box-shadow:0 6px 12px #0002}
+#scene .practice-choices button {border:0;font-weight:400}
+#scene .practice-choices [aria-pressed=true] {background:#e5f3fa;color:#00577a;font-weight:700}
+#scene .practice-choices [aria-pressed=true]:after {content:"";position:absolute;right:18px;top:15px;width:7px;height:13px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#scene .practice-directory .decision-note {display:block;background:#232729;color:white;font:600 16px/1.5 var(--practice-font);margin:16px 0;padding:16px;border:0;border-left:5px solid #007cb0;border-radius:0}
+#scene .practice-recipient {display:flex;align-items:center;gap:18px;border-top:1px solid #d0d0ce;margin:24px 0;padding-top:24px}
+#scene .practice-directory h3 {margin:0;font:700 24px/1.25 var(--practice-font);color:black;text-transform:none;letter-spacing:0}
+#scene .practice-directory p {font:400 16px/1.5 var(--practice-font);color:#53565a;margin:8px 0}
+#scene .practice-recipient p {margin:4px 0 0}
+#scene .practice-avatar {display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:50%;background:#53565a;color:white;font-size:21px}
+#scene .practice-directory :is([data-start],[data-review],[data-save]),#brief.deloitte-notes button {background:#0076a8;color:white;border-color:#0076a8}
+#scene .practice-draft {max-width:740px;padding-top:24px;border-top:3px solid #007cb0}
+#scene .practice-draft label {display:block;font:600 16px/1.5 var(--practice-font);margin:16px 0 6px}
+#scene .practice-draft :is(input,textarea) {background:white;border:1px solid #707070;box-shadow:none;width:100%;font:400 16px/1.5 var(--practice-font);color:black;padding:12px;border-radius:0;resize:vertical}
+#scene .practice-draft [aria-invalid=true] {border:2px solid #b52020}
+#scene .practice-draft [role=alert] {color:#a11818;margin-top:4px}
+#scene .practice-actions {display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 8px}
+#scene .practice-directory dialog,#brief.deloitte-notes {border:0;border-top:4px solid #007cb0;border-radius:0;width:min(92vw,540px);background:white;color:black;margin:auto;padding:clamp(20px,4vw,36px);font:400 16px/1.5 "Open Sans",Arial,sans-serif;overflow-wrap:anywhere}
+#scene .practice-directory dialog::backdrop,#brief.deloitte-notes::backdrop {background:#000a}
+#scene .practice-directory dialog [data-question] {white-space:pre-wrap}
+#scene .practice-directory button:enabled:hover,#brief.deloitte-notes button:hover {text-decoration:underline;text-underline-offset:3px}
+#scene .practice-directory button:enabled:active,#brief.deloitte-notes button:active {box-shadow:inset 0 0 0 2px currentColor}
+#scene .practice-directory button:disabled {cursor:not-allowed;border-color:#d0d0ce;background:#ededed;color:#53565a}
+#scene .practice-directory :focus-visible,#brief.deloitte-notes button:focus-visible {outline:3px solid #0076a8;outline-offset:2px;box-shadow:0 0 0 2px white}
+#scene .practice-choices button:focus-visible {outline-offset:-3px}
+@container (max-width:767px) {
+  #scene .practice-filters {grid-template-columns:1fr;gap:12px}
+  #scene .practice-choices {position:static;margin-top:6px;box-shadow:none}
+  #scene .practice-hero {background-position:78% center;--shade:linear-gradient(90deg,#000c,#0006)}
+  #scene .practice-main {padding-block:24px 36px}
+  #scene .practice-directory [data-view] {font-size:14px;padding-inline:14px}
+  #scene .practice-actions button {width:100%}
+}

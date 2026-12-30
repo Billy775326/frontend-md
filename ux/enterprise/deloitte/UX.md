@@ -20,13 +20,15 @@ After **Start inquiry** look for `Inquiry draft` · After **Back to matches** lo
 
 ## Transfer and evaluation · 迁移与验证
 
-For a referral portal keep destination distinct from submission. Ask who would receive the inquiry and whether it was sent.
+In referral workflows, ask the visitor to identify the recipient after a region change and say whether anyone has been contacted. Watch for retyped questions and stale recipient names.
+
+在转介流程中，换地区后请访客指出收件人并说明是否已经联系对方。观察问题是否需要重填、旧收件人是否残留。
 
 ## Control choice and limits · 控件与适用边界
 
-[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Carry the dark service trail into the inquiry form. Recheck regional eligibility when a visitor changes industry halfway through.
+[Ancestry and paths · 层级与路径](../../../patterns/navigation/breadcrumb.md)　Match industry, region and service as one route. Reveal it on first entry to the draft. If no one covers the selected combination, preserve the request and let the visitor choose a valid route explicitly. [Visual states](https://github.com/Billy775326/frontend-md/blob/main/ux/enterprise/deloitte/DESIGN.md).
 
-咨询沿用服务路径，换行业后复核地区资格。
+行业、地区和服务共同决定分派路径，首次起草时展示。无匹配时保留问题，由访客明确改选可用路径。
 
 ## Design preservation · 视觉保护
 
@@ -43,6 +45,22 @@ Carry the selected service path into the inquiry. Let the visitor reopen the rou
 Carry industry, service and region into the contact form. If routing changes, keep the typed question and show the new recipient before sending. Keep the path above fields on phones.
 
 **交互取舍**　咨询草稿中可回看行业、地区和服务的分派路径，不覆盖已填主题。
+
+## Change a specialist without losing the question · 更换顾问并保留问题
+
+1. Open one filter at a time with the current option focused. Arrows, Home and End move focus. Selection commits a choice. Escape, leaving the group or clicking elsewhere dismisses it without changing the selection.
+2. Recalculate the specialist after each selection. Retail risk has no North contact in this directory. Explain the South option, block a new inquiry or review and keep the text editable in an existing draft.
+3. Start with the selected practice above the fields. Closing the route or returning to matches keeps the topic and question. A changed destination names both contacts. A blank topic returns focus to the field with an inline correction.
+4. Review the current route, recipient and exact text. Escape and Keep editing leave the draft unsaved. Saving marks this revision in the current session only. A change of text or destination clears that mark. No message is sent.
+
+### 中文操作规则
+
+1. 同时只展开一个筛选器并聚焦已选项。方向键、Home 和 End 移动焦点。选择后才应用。Escape、移出选项组或点击外部均收起，不改选择。
+2. 每次选择后重算顾问。示例中北区零售风险业务没有联系人。说明南区可用，禁用新建咨询或复核，已有草稿仍可编辑。
+3. 咨询开始时在字段上方显示当前业务路径。收起路径或返回匹配页均保留主题和问题。收件人变化时显示新旧姓名。主题为空时原位提示并聚焦字段。
+4. 复核当前路径、收件人和完整文本。Escape 和继续编辑不会保存本次修改。保存仅标记当前会话中的版本，更改内容或收件人后清除标记，不发送消息。
+
+[Example · 示例实现](../../../examples/gallery/deloitte.js) · [Browser checks · 浏览器验证](../../../tests/deloitte.mjs)
 
 ## Acceptance
 
